@@ -180,6 +180,28 @@ before a record is written; yangson validates every instance.
 
 Running coverage: **4,870 raw / 4,053 normalized**.
 
+## Batch 8 — holdout-v4 (2026-11-28)
+
+Generator: `gen_corpus_v4.py holdout`. Built ONLY from the plan §4
+reservations: PM at FiveGigabitEthernet + TwoGigabitEthernet
+(45 normalized facts per list); IV/SR/TE/PV on TEST-NET-2/3 +
+2001:db8 values, OSPF pid 65100 / areas 51 + 0.0.0.51, ACL names
+HOLDOUT-ACL + EVAL-EDGE; RS profiles P21/P22. All instance records
+yangson-arbitrated by the same validate4 path as train.
+
+- total **223**: PM 90, IV 43, SR 14, TE 14, RS 48, PV 14
+- validation drops: 0 (development fixes: a 5-octet bystander
+  address, the PV parser's interface-list alternation extended to
+  the holdout lists, RS question contexts made unique)
+- zero-overlap gate inside the generator (against all v1–v4
+  train/dev, holdout-v3, bench) passed before writing
+- independent verification: `verify_v4_holdout.py` — zero prompt
+  overlap re-checked, PM facts re-derived from pyang, IV/SR/TE/PV
+  re-validated and re-applied/re-parsed independently, RS P21/P22
+  verdicts re-evaluated, and every v4 train/dev part scanned for
+  reserved markers — **223 checked, 0 errors**
+
+
 
 
 

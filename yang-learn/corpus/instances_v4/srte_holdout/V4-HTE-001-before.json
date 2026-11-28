@@ -1,0 +1,36 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiveGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "198.51.100.1",
+        "mask": "255.255.255.0"
+       }
+      }
+     }
+    },
+    {
+     "name": "1/0/2",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "198.51.100.201",
+        "mask": "255.255.255.0"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiveGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ipv6": {
+      "address": {
+       "prefix-list": [
+        {
+         "prefix": "2001:db8:1::/129"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

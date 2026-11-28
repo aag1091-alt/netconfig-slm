@@ -1,0 +1,58 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ip": {
+   "access-list": {
+    "Cisco-IOS-XE-acl:extended": [
+     {
+      "name": "HOLDOUT-ACL",
+      "access-list-seq-rule": [
+       {
+        "sequence": "10",
+        "ace-rule": {
+         "action": "permit",
+         "protocol": "tcp",
+         "ipv4-address": "198.51.100.0",
+         "mask": "0.0.0.255",
+         "dst-any": [
+          null
+         ],
+         "dst-eq": 443
+        }
+       },
+       {
+        "sequence": "20",
+        "ace-rule": {
+         "action": "deny",
+         "protocol": "udp",
+         "any": [
+          null
+         ],
+         "dst-any": [
+          null
+         ],
+         "log": [
+          null
+         ]
+        }
+       },
+       {
+        "sequence": "30",
+        "ace-rule": {
+         "action": "permit",
+         "protocol": "udp",
+         "any": [
+          null
+         ],
+         "dst-any": [
+          null
+         ],
+         "dst-eq": 53
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
