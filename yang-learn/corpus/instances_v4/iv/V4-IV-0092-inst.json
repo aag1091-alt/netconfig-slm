@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/6",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ipv6": {
+      "address": {
+       "prefix-list": [
+        {
+         "prefix": "fd00:20:1/64"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

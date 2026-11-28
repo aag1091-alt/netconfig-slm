@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "unnumbered": "GigabitEthernet1/0/24"
+     }
+    }
+   ]
+  }
+ }
+}

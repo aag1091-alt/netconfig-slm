@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ip": {
+   "access-list": {
+    "Cisco-IOS-XE-acl:extended": [
+     {
+      "name": "DMZ-IN",
+      "access-list-seq-rule": [
+       {
+        "sequence": "50",
+        "ace-rule": {
+         "action": "permitx",
+         "protocol": "tcp",
+         "ipv4-address": "10.0.0.0",
+         "mask": "0.0.0.255",
+         "dst-any": [
+          null
+         ],
+         "dst-eq": 443
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

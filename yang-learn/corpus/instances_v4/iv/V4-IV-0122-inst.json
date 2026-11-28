@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/8",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.20.3.1",
+        "mask": "255.255.255.0"
+       }
+      },
+      "unnumbered": "GigabitEthernet1/0/24"
+     }
+    }
+   ]
+  }
+ }
+}
