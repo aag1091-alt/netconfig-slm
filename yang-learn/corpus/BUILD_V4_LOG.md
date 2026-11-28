@@ -54,3 +54,48 @@ non-interface facts at their concrete path with per-subtree caps
   68,248 (6.3% of the 77,026 raw goal). One PM path resolved to an
   already-covered or duplicate transparent leaf.
 
+## Batch 2 — IV interface IP (2026-11-28)
+
+Generator: `gen_corpus_v4.py iv_ip`. Nine classes over routed-port
+states (GigabitEthernet/TenGigabitEthernet/FortyGigabitEthernet/
+FastEthernet): addr_pattern, mask_pattern, sec_pattern, mtu_range
+(68..18000), helper_pattern, must_switchport (SemanticError class,
+accepted per plan), choice_address (SchemaError), v6_prefix_pattern,
+v6_linklocal_pattern — each with matched valid controls.
+
+- generated 192 · yangson drops 0 · deduped 0 · final **192**
+  (108 invalid / 84 valid)
+- independent verification: `verify_v4_iv.py` (raw yangson,
+  re-checked verdicts/classes/nodes/prompts) — **291 IV records
+  (batches 2+3), 0 errors**
+- coverage: +0 new leaves (the classes' leaves were already
+  PM-evidenced in batch 1; this batch teaches the judgment form)
+
+## Batch 3 — IV routing + ACL (2026-11-28)
+
+Generator: `gen_corpus_v4.py iv_route`. Classes: route prefix/mask/
+metric/tag patterns+ranges, OSPF pid/rid/network/wildcard/area-union,
+ACL sequence/action/protocol/port/mask/choice, standard-ACL mask.
+
+- generated 99 · yangson drops 0 · deduped 0 · final **99**
+  (78 invalid / 21 valid)
+- arbitration findings (intended labels yangson rejected were
+  dropped during development, never relabeled):
+  - `VRF_DEF_MUST`: route entries under `ip/route/vrf` fire a
+    cross-tree must ("create ipv4 vrf first") unless a full
+    /native/vrf definition subtree is present — VRF route variants
+    dropped from IV/SR/TE scope.
+  - `UNCONSTRAINED_UNION`: `fwd-list/fwd` is union {Null0 enum,
+    ipv4-address, string} — the free string branch accepts any
+    value, so no invalid next-hop case exists; class converted to
+    valid-only records (incl. the Null0 form).
+  - `NO_RANGE_ORDER_RULE`: dst-range1 > dst-range2 is schema-legal
+    (yangson accepts); the class was removed.
+  - std-ace prefix form corrected to `ipv4-address-prefix` + `mask`
+    (the `ipv4-prefix`+`mask` form fires a must, "Ipv4 address
+    missing", at the mask node).
+- coverage: +0 new leaves (same reasoning as batch 2)
+
+Running coverage: **4,838 raw / 4,047 normalized** (unchanged).
+
+

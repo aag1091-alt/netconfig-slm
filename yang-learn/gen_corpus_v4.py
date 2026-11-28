@@ -333,11 +333,13 @@ def validate4(records: list[dict], subdir: str,
                 elif r["fact"]["expected_node"] not in detail:
                     ok, why = False, "node-mismatch"
             if ok:
-                r["validation"] = {
-                    "tool": "yangson", "verdict": v["verdict"],
-                    "verdict_kind": ("accepted" if intended == "valid"
-                                     else "rejected"),
-                    "detail": v.get("detail")}
+                val = {"tool": "yangson", "verdict": v["verdict"],
+                       "verdict_kind": ("accepted" if intended == "valid"
+                                        else "expected_rejection"),
+                       "detail": v.get("detail")}
+                if intended == "invalid":
+                    val["expected_node"] = r["fact"]["expected_node"]
+                r["validation"] = val
         elif fam in ("state_reconstruction", "typed_edit"):
             vb = got.get("before", {}).get("verdict")
             va = got.get("after", {}).get("verdict")
@@ -639,7 +641,606 @@ def gen_pm(force: bool = False) -> dict:
         "splits": dict(Counter(r["split"] for r in records))})
 
 
-BATCHES = {"pm": gen_pm}
+# ---------------------------------------------------------------- IV
+def _pretty(state) -> str:
+    return json.dumps(state, indent=1)
+
+
+def _iv_rec(rid, cls, label, state, intended, violated, expected_node,
+            path, facts, revs, group) -> dict:
+    return {
+        "id": rid, "family": "instance_validity",
+        "origin": "template_instance_v4",
+        "scenario_group": group,
+        "prompt": (f"Is this configuration instance valid against "
+                   f"{MODEL}? Answer valid or invalid, and if invalid "
+                   f"name the single rule it breaks.\n\n"
+                   f"Instance ({label}):\n{_pretty(state)}"),
+        "completion": ("Valid." if intended == "valid"
+                       else f"Invalid — {violated}."),
+        "fact": {"instance_ref": rid, "intended_verdict": intended,
+                 "violated_rule": violated,
+                 "expected_node": expected_node,
+                 "constraint_class": cls,
+                 "instance_file": f"instances_v4/iv/{rid}-inst.json",
+                 "path": path},
+        "source": {"modules": src_modules([path], facts, revs)},
+        "validation": None,
+        "_instance": state}
+
+
+def _if_state(lst, name, ip=None, ipv6=None, sw=False) -> dict:
+    e = {"name": name, "switchport-conf": {"switchport": sw}}
+    if ip is not None:
+        e["ip"] = ip
+    if ipv6 is not None:
+        e["ipv6"] = ipv6
+    return {ROOT: {"interface": {lst: [e]}}}
+
+
+def _addr_ip(primary=None, secondary=(), mtu=None, helper=(),
+             unnumbered=None) -> dict:
+    ip: dict = {}
+    if primary or secondary:
+        a: dict = {}
+        if primary:
+            a["primary"] = {"address": primary[0], "mask": primary[1]}
+        if secondary:
+            a["secondary"] = [{"address": x, "mask": m,
+                               "secondary": [None]}
+                              for x, m in secondary]
+        ip["address"] = a
+    if unnumbered:
+        ip["unnumbered"] = unnumbered
+    if mtu is not None:
+        ip["mtu"] = mtu
+    if helper:
+        ip["helper-address"] = [{"address": h} for h in helper]
+    return ip
+
+
+P_ADDR = ("/native/interface/GigabitEthernet/ip/address-choice/address/"
+          "address/address-choice/fixed-case/primary/address")
+P_MASK = ("/native/interface/GigabitEthernet/ip/address-choice/address/"
+          "address/address-choice/fixed-case/primary/mask")
+P_SEC = ("/native/interface/GigabitEthernet/ip/address-choice/address/"
+         "address/address-choice/fixed-case/secondary/address")
+P_MTU = "/native/interface/GigabitEthernet/ip/mtu"
+P_HELP = "/native/interface/GigabitEthernet/ip/helper-address/address"
+P_UNNUM = ("/native/interface/GigabitEthernet/ip/address-choice/"
+           "unnumbered/unnumbered")
+P_V6PFX = ("/native/interface/GigabitEthernet/ipv6/address/"
+           "prefix-list/prefix")
+P_V6LL = ("/native/interface/GigabitEthernet/ipv6/address/"
+          "link-local-address/address")
+
+IV_LISTS = ["GigabitEthernet", "TenGigabitEthernet",
+            "FortyGigabitEthernet", "FastEthernet"]
+IV_SUBNETS = [(10, 10), (10, 20), (172, 16), (192, 168), (10, 30),
+              (172, 17)]
+
+
+def _iv_ip_cases() -> list[dict]:
+    cases = []
+
+    def add(cls, label, state, intended, violated, node, path):
+        cases.append({"cls": cls, "label": label, "state": state,
+                      "intended": intended, "violated": violated,
+                      "node": node, "path": path})
+
+    for i, lst in enumerate(IV_LISTS):
+        for j, (a, b) in enumerate(IV_SUBNETS[:3]):
+            name = f"1/0/{i * 3 + j + 1}"
+            good = (f"{a}.{b}.{j + 2}.1", "255.255.255.0")
+            bad_addr = ["10.0.0.300", "10.0.0", "300.1.1.1"][j]
+            add("addr_pattern", f"primary address {bad_addr}",
+                _if_state(lst, name, ip=_addr_ip(
+                    primary=(bad_addr, "255.255.255.0"))),
+                "invalid",
+                f"ip/address/primary/address is inet:ipv4-address; "
+                f"'{bad_addr}' is not a valid IPv4 address",
+                "/ip/address/primary/address", P_ADDR)
+            if j == 0:
+                add("addr_pattern", f"primary address {good[0]}",
+                    _if_state(lst, name, ip=_addr_ip(primary=good)),
+                    "valid", None, "/ip/address/primary/address",
+                    P_ADDR)
+            bad_mask = ["255.255.255.300", "255.255.255",
+                        "255.255.255.0.0"][j]
+            add("mask_pattern", f"primary mask {bad_mask}",
+                _if_state(lst, name, ip=_addr_ip(
+                    primary=(good[0], bad_mask))),
+                "invalid",
+                f"ip/address/primary/mask is inet:ipv4-address; "
+                f"'{bad_mask}' is not a valid IPv4 address",
+                "/ip/address/primary/mask", P_MASK)
+            add("mask_pattern", f"primary mask 255.255.255.0, "
+                f"mtu 1500",
+                _if_state(lst, name, ip=_addr_ip(primary=good,
+                                                 mtu=1500)),
+                "valid", None, "/ip/address/primary/mask", P_MASK)
+            bad_sec = f"{a}.{b}.{j + 2}.300"
+            add("sec_pattern", f"secondary address {bad_sec}",
+                _if_state(lst, name, ip=_addr_ip(
+                    primary=good,
+                    secondary=[(bad_sec, "255.255.255.0")])),
+                "invalid",
+                f"ip/address/secondary/address is inet:ipv4-address; "
+                f"'{bad_sec}' is not a valid IPv4 address",
+                "/secondary", P_SEC)
+            if j == 1:
+                add("sec_pattern", "secondary address in range",
+                    _if_state(lst, name, ip=_addr_ip(
+                        primary=good,
+                        secondary=[(f"{a}.{b}.{j + 2}.2",
+                                    "255.255.255.0")])),
+                    "valid", None, "/secondary", P_SEC)
+            bad_mtu = [67, 18001, 0][j]
+            add("mtu_range", f"ip mtu {bad_mtu}",
+                _if_state(lst, name, ip=_addr_ip(primary=good,
+                                                 mtu=bad_mtu)),
+                "invalid",
+                f"ip/mtu is uint16 range 68..18000; {bad_mtu} is "
+                f"outside the range",
+                "/ip/mtu", P_MTU)
+            if j == 2:
+                add("mtu_range", "ip mtu 9000",
+                    _if_state(lst, name, ip=_addr_ip(primary=good,
+                                                     mtu=9000)),
+                    "valid", None, "/ip/mtu", P_MTU)
+            bad_help = f"{a}.{b}.0.300"
+            add("helper_pattern", f"helper-address {bad_help}",
+                _if_state(lst, name, ip=_addr_ip(
+                    primary=good, helper=[bad_help])),
+                "invalid",
+                f"ip/helper-address/address is inet:ipv4-address; "
+                f"'{bad_help}' is not a valid IPv4 address",
+                "/helper-address", P_HELP)
+            if j == 0:
+                add("helper_pattern", "helper-address in range",
+                    _if_state(lst, name, ip=_addr_ip(
+                        primary=good, helper=[f"{a}.{b}.0.5"])),
+                    "valid", None, "/helper-address", P_HELP)
+            add("must_switchport",
+                f"routed address with switchport still enabled on "
+                f"{lst} {name}",
+                _if_state(lst, name, ip=_addr_ip(primary=good),
+                          sw=True),
+                "invalid",
+                "ip/address has a must constraint: to configure an "
+                "IP address, switchport must be set to false first",
+                "/ip/address/primary/address", P_ADDR)
+            add("must_switchport",
+                f"routed address with switchport disabled on "
+                f"{lst} {name}",
+                _if_state(lst, name, ip=_addr_ip(
+                    primary=good,
+                    secondary=[(f"{a}.{b}.{j + 2}.2",
+                                "255.255.255.0")])),
+                "valid", None, "/ip/address/primary/address", P_ADDR)
+            add("choice_address",
+                f"fixed address and ip unnumbered both set on "
+                f"{lst} {name}",
+                _if_state(lst, name, ip=_addr_ip(
+                    primary=good,
+                    unnumbered="GigabitEthernet1/0/24")),
+                "invalid",
+                "ip/address-choice allows only one case: a fixed "
+                "address and unnumbered cannot both be present",
+                "unnumbered", P_UNNUM)
+            add("choice_address",
+                f"ip unnumbered only on {lst} {name}",
+                _if_state(lst, name, ip=_addr_ip(
+                    unnumbered="GigabitEthernet1/0/24")),
+                "valid", None, "unnumbered", P_UNNUM)
+            bad_pfx = ["fd00:20:1::/129", "fd00:zz::/64",
+                       "fd00:20:1/64"][j]
+            add("v6_prefix_pattern", f"ipv6 prefix {bad_pfx}",
+                _if_state(lst, name, ipv6={"address": {
+                    "prefix-list": [{"prefix": bad_pfx}]}}),
+                "invalid",
+                f"ipv6/address/prefix-list/prefix is "
+                f"inet:ipv6-prefix; '{bad_pfx}' is not a valid "
+                f"IPv6 prefix",
+                "/prefix-list", P_V6PFX)
+            if j == 1:
+                add("v6_prefix_pattern", "ipv6 prefix fd00:20:1::/64",
+                    _if_state(lst, name, ipv6={"address": {
+                        "prefix-list": [
+                            {"prefix": "fd00:20:1::/64"}]}}),
+                    "valid", None, "/prefix-list", P_V6PFX)
+            add("v6_prefix_pattern",
+                f"ipv6 prefix fd00:30:{j + 1}::/64",
+                _if_state(lst, name, ipv6={"address": {
+                    "prefix-list": [
+                        {"prefix": f"fd00:30:{j + 1}::/64"}]}}),
+                "valid", None, "/prefix-list", P_V6PFX)
+            bad_ll = ["fe80::1::2", "fe80:zz::1", "fe80::1/128"][j]
+            add("v6_linklocal_pattern", f"link-local {bad_ll}",
+                _if_state(lst, name, ipv6={"address": {
+                    "link-local-address": [
+                        {"address": bad_ll, "link-local": [None]}]}}),
+                "invalid",
+                f"ipv6/address/link-local-address/address is "
+                f"inet:ipv6-address; '{bad_ll}' is not a valid "
+                f"IPv6 address",
+                "/link-local-address", P_V6LL)
+            if j == 2:
+                add("v6_linklocal_pattern", "link-local fe80::1",
+                    _if_state(lst, name, ipv6={"address": {
+                        "link-local-address": [
+                            {"address": "fe80::1",
+                             "link-local": [None]}]}}),
+                    "valid", None, "/link-local-address", P_V6LL)
+            add("v6_linklocal_pattern",
+                f"link-local fe80::{j + 5}",
+                _if_state(lst, name, ipv6={"address": {
+                    "link-local-address": [
+                        {"address": f"fe80::{j + 5}",
+                         "link-local": [None]}]}}),
+                "valid", None, "/link-local-address", P_V6LL)
+    return cases
+
+
+def gen_iv_ip(force: bool = False) -> dict:
+    if not batch_guard("iv_ip", force):
+        return {"skipped": True}
+    facts, revs = wide_facts(), mod_revisions()
+    cases = _iv_ip_cases()
+    records = []
+    per_cls: Counter = Counter()
+    for c in cases:
+        per_cls[c["cls"]] += 1
+        n = per_cls[c["cls"]]
+        rid = f"V4-IV-{len(records) + 1:04d}"
+        records.append(_iv_rec(
+            rid, c["cls"], c["label"], c["state"], c["intended"],
+            c["violated"], c["node"], c["path"], facts, revs,
+            f"iv4:{c['cls']}:g{n // 3}"))
+    kept, vstats = validate4(records, "iv")
+    kept, n_dedup = dedupe(kept, all_prompts(
+        exclude=PARTS / "iv_ip.jsonl"))
+    assert_train_clean(kept, "iv_ip")
+    assign_splits(kept, quota=40)
+    write_part("iv_ip", kept)
+    return report("iv_ip", {
+        "generated": len(records), **vstats, "deduped": n_dedup,
+        "final": len(kept),
+        "by_class": dict(Counter(r["fact"]["constraint_class"]
+                                 for r in kept)),
+        "verdicts": dict(Counter(r["fact"]["intended_verdict"]
+                                 for r in kept))})
+
+
+# ------------------------------------------------------- IV routing/ACL
+EXT = "Cisco-IOS-XE-acl:extended"
+STD = "Cisco-IOS-XE-acl:standard"
+OSPFQ = "Cisco-IOS-XE-ospf:router-ospf"
+P_RPFX = "/native/ip/route/ip-route-interface-forwarding-list/prefix"
+P_RMASK = "/native/ip/route/ip-route-interface-forwarding-list/mask"
+P_RFWD = ("/native/ip/route/ip-route-interface-forwarding-list/"
+          "fwd-list/fwd")
+P_RMET = ("/native/ip/route/ip-route-interface-forwarding-list/"
+          "fwd-list/metric")
+P_RTAG = ("/native/ip/route/ip-route-interface-forwarding-list/"
+          "fwd-list/tag")
+P_OPID = "/native/router/router-ospf/ospf/process-id/id"
+P_ORID = "/native/router/router-ospf/ospf/process-id/router-id"
+P_ONIP = "/native/router/router-ospf/ospf/process-id/network/ip"
+P_ONWC = "/native/router/router-ospf/ospf/process-id/network/wildcard"
+P_OAREA = "/native/router/router-ospf/ospf/process-id/network/area"
+P_ASEQ = "/native/ip/access-list/extended/access-list-seq-rule/sequence"
+P_AACT = ("/native/ip/access-list/extended/access-list-seq-rule/"
+          "ace-rule/action")
+P_APRO = ("/native/ip/access-list/extended/access-list-seq-rule/"
+          "ace-rule/protocol")
+P_APORT = ("/native/ip/access-list/extended/access-list-seq-rule/"
+           "ace-rule/dst-port-choice/dst-eq-case/dst-eq")
+P_AMASK = ("/native/ip/access-list/extended/access-list-seq-rule/"
+           "ace-rule/source-choice/ipv4-prefix-case/mask")
+P_SMASK = ("/native/ip/access-list/standard/access-list-seq-rule/"
+           "deny-permit/permit/permit/std-ace/source-choice/"
+           "ipv4-prefix-case/mask")
+
+
+def _route_state(entries, vrf=None) -> dict:
+    rl = {"ip-route-interface-forwarding-list": entries}
+    if vrf:
+        return {ROOT: {"ip": {"route": {"vrf": [
+            {"name": vrf, **rl}]}}}}
+    return {ROOT: {"ip": {"route": rl}}}
+
+
+def _route_entry(prefix, mask, fwd, **fwd_extra) -> dict:
+    fe = {"fwd": fwd}
+    fe.update(fwd_extra)
+    return {"prefix": prefix, "mask": mask, "fwd-list": [fe]}
+
+
+def _ospf_state(proc) -> dict:
+    return {ROOT: {"router": {OSPFQ: {"ospf": {
+        "process-id": [proc]}}}}}
+
+
+def _acl_state(rules, name="EDGE-IN", std=False) -> dict:
+    key = STD if std else EXT
+    return {ROOT: {"ip": {"access-list": {key: [
+        {"name": name, "access-list-seq-rule": rules}]}}}}
+
+
+def _ace(**kw) -> dict:
+    return {"sequence": kw.pop("seq", "10"), "ace-rule": kw}
+
+
+def _iv_route_cases() -> list[dict]:
+    cases = []
+
+    def add(cls, label, state, intended, violated, node, path):
+        cases.append({"cls": cls, "label": label, "state": state,
+                      "intended": intended, "violated": violated,
+                      "node": node, "path": path})
+
+    pools = [("10.1.0.0", "255.255.0.0", "10.0.0.1"),
+             ("10.2.0.0", "255.255.0.0", "10.0.0.2"),
+             ("172.16.0.0", "255.240.0.0", "172.16.0.1"),
+             ("192.168.0.0", "255.255.0.0", "192.168.0.1"),
+             ("10.3.0.0", "255.255.0.0", "10.0.0.3"),
+             ("10.4.0.0", "255.255.0.0", "10.0.0.4"),
+             ("172.18.0.0", "255.255.0.0", "172.18.0.1"),
+             ("192.168.1.0", "255.255.0.0", "192.168.1.1")]
+    for i, (pfx, mask, fwd) in enumerate(pools):
+        vrf = None  # VRF route variants dropped: the vrf[name] must
+        # ("create ipv4 vrf first") requires a full /native/vrf
+        # definition subtree — reason code VRF_DEF_MUST, see log.
+        bad = ["999.1.1.1", "10.0.0.0.0", "10.0.0",
+               "10.0.0.0/16"][i % 4]
+        add("route_prefix_pattern", f"route prefix {bad}",
+            _route_state([_route_entry(bad, mask, fwd)], vrf),
+            "invalid",
+            f"route prefix is inet:ipv4-address; '{bad}' is not a "
+            f"valid IPv4 address",
+            "/prefix}", P_RPFX)
+        badm = ["255.255.0.300", "255.255.0", "0.0.0.0.0",
+                "255.255.255.300"][i % 4]
+        add("route_mask_pattern", f"route mask {badm}",
+            _route_state([_route_entry(pfx, badm, fwd)], vrf),
+            "invalid",
+            f"route mask is inet:ipv4-address; '{badm}' is not a "
+            f"valid IPv4 address",
+            "/mask}", P_RMASK)
+        # NOTE: no invalid fwd cases exist — fwd is union
+        # {enumeration {Null0}, inet:ipv4-address, string}; the free
+        # string branch accepts any value (reason UNCONSTRAINED_UNION).
+        if i % 2 == 0:
+            add("route_fwd_pattern", "next hop Null0",
+                _route_state([_route_entry(pfx, mask, "Null0")], vrf),
+                "valid", None, "/fwd}", P_RFWD)
+        if i % 3 == 0:
+            add("route_prefix_pattern", f"route prefix {pfx}",
+                _route_state([_route_entry(pfx, mask, fwd)], vrf),
+                "valid", None, "/prefix}", P_RPFX)
+        badmet = [0, 256][i % 2]
+        add("route_metric_range", f"route metric {badmet}",
+            _route_state([_route_entry(pfx, mask, fwd,
+                                       metric=badmet)], vrf),
+            "invalid",
+            f"fwd-list/metric is uint8 range 1..255; {badmet} is "
+            f"outside the range",
+            "/metric}", P_RMET)
+        if i == 0:
+            add("route_metric_range", "route metric 10",
+                _route_state([_route_entry(pfx, mask, fwd, metric=10)]),
+                "valid", None, "/metric}", P_RMET)
+            add("route_tag_range", "route tag 0",
+                _route_state([_route_entry(pfx, mask, fwd, tag=0)]),
+                "invalid",
+                "fwd-list/tag is uint32 range 1..4294967295; 0 is "
+                "outside the range",
+                "/tag}", P_RTAG)
+            add("route_tag_range", "route tag 100",
+                _route_state([_route_entry(pfx, mask, fwd, tag=100)]),
+                "valid", None, "/tag}", P_RTAG)
+        if i == 5:
+            add("route_tag_range", "route tag 4294967296",
+                _route_state([_route_entry(pfx, mask, fwd,
+                                           tag=4294967296)]),
+                "invalid",
+                "fwd-list/tag is uint32 range 1..4294967295; "
+                "4294967296 is outside the range",
+                "/tag}", P_RTAG)
+    for i, badpid in enumerate([0, 65536]):
+        add("ospf_pid_range", f"OSPF process {badpid}",
+            _ospf_state({"id": badpid,
+                         "network": [{"ip": "10.0.0.0",
+                                      "wildcard": "0.0.0.255",
+                                      "area": 0}]}),
+            "invalid",
+            f"ospf/process-id/id is uint16 range 1..65535; {badpid} "
+            f"is outside the range",
+            "/id}", P_OPID)
+    add("ospf_pid_range", "OSPF process 1",
+        _ospf_state({"id": 1, "router-id": "1.1.1.1",
+                     "network": [{"ip": "10.0.0.0",
+                                  "wildcard": "0.0.0.255",
+                                  "area": 0}]}),
+        "valid", None, "/id}", P_OPID)
+    for goodpid in (10, 100):
+        add("ospf_pid_range", f"OSPF process {goodpid}",
+            _ospf_state({"id": goodpid,
+                         "network": [{"ip": "10.1.0.0",
+                                      "wildcard": "0.0.255.255",
+                                      "area": 1}]}),
+            "valid", None, "/id}", P_OPID)
+    for i, badrid in enumerate(["999.1.1.1", "1.1.1", "1.1.1.1.1"]):
+        add("ospf_rid_pattern", f"OSPF router-id {badrid}",
+            _ospf_state({"id": 1, "router-id": badrid}),
+            "invalid",
+            f"ospf router-id is inet:ipv4-address; '{badrid}' is "
+            f"not a valid IPv4 address",
+            "/router-id}", P_ORID)
+    add("ospf_rid_pattern", "OSPF router-id 10.255.0.1",
+        _ospf_state({"id": 1, "router-id": "10.255.0.1"}),
+        "valid", None, "/router-id}", P_ORID)
+    for i, (badip, badwc) in enumerate(
+            [("10.0.0.300", "0.0.0.255"), ("10.0.0.0", "0.0.0.300")]):
+        proc = {"id": 10, "network": [{"ip": badip, "wildcard": badwc,
+                                       "area": 0}]}
+        cls = "ospf_network_pattern" if i == 0 else \
+            "ospf_wildcard_pattern"
+        node = "/ip}" if i == 0 else "/wildcard}"
+        path = P_ONIP if i == 0 else P_ONWC
+        leaf = "ip" if i == 0 else "wildcard"
+        val = badip if i == 0 else badwc
+        add(cls, f"OSPF network {badip} {badwc}",
+            _ospf_state(proc), "invalid",
+            f"ospf network/{leaf} is inet:ipv4-address; '{val}' is "
+            f"not a valid IPv4 address",
+            node, path)
+    for i, badarea in enumerate([4294967296, "0.0.0.300"]):
+        add("ospf_area_union", f"OSPF network area {badarea}",
+            _ospf_state({"id": 100, "network": [
+                {"ip": "10.1.0.0", "wildcard": "0.0.255.255",
+                 "area": badarea}]}),
+            "invalid",
+            "ospf network/area is a union of uint32 range "
+            "0..4294967295 and inet:ipv4-address; the value matches "
+            "neither",
+            "/area}", P_OAREA)
+    for good_area in (0, "0.0.0.1"):
+        add("ospf_area_union", f"OSPF network area {good_area}",
+            _ospf_state({"id": 100, "network": [
+                {"ip": "10.1.0.0", "wildcard": "0.0.255.255",
+                 "area": good_area}]}),
+            "valid", None, "/area}", P_OAREA)
+    acl_variants = [("EDGE-IN", "10"), ("EDGE-OUT", "20"),
+                    ("WEB-FILTER", "10"), ("MGMT-ACCESS", "30"),
+                    ("BLOCK-LIST", "40"), ("GUEST-IN", "10"),
+                    ("DMZ-IN", "50"), ("VPN-IN", "20")]
+    for i, (nm, seq) in enumerate(acl_variants):
+        base = {"action": "permit", "protocol": "tcp",
+                "ipv4-address": "10.0.0.0", "mask": "0.0.0.255",
+                "dst-any": [None], "dst-eq": 443}
+        badseq = ["0", "2147483648"][i % 2]
+        add("acl_seq_range", f"ACL {nm} sequence {badseq}",
+            _acl_state([_ace(seq=badseq, **base)], name=nm),
+            "invalid",
+            f"access-list-seq-rule/sequence is uint64 range "
+            f"1..2147483647; {badseq} is outside the range",
+            "/sequence}", P_ASEQ)
+        if i == 0:
+            add("acl_seq_range", f"ACL {nm} sequence {seq}",
+                _acl_state([_ace(seq=seq, **base)], name=nm),
+                "valid", None, "/sequence}", P_ASEQ)
+        if i == 2:
+            add("acl_port_range", f"ACL {nm} dst port 443",
+                _acl_state([_ace(seq=seq, **base)], name=nm),
+                "valid", None, "/dst-eq}", P_APORT)
+        if i == 3:
+            add("acl_action_enum", f"ACL {nm} action permit",
+                _acl_state([_ace(seq=seq, **base)], name=nm),
+                "valid", None, "/action}", P_AACT)
+        if i == 5:
+            add("acl_mask_pattern", f"ACL {nm} source mask in range",
+                _acl_state([_ace(seq=seq, **base)], name=nm),
+                "valid", None, "/mask}", P_AMASK)
+        if i == 6:
+            add("acl_proto_union", f"ACL {nm} protocol tcp",
+                _acl_state([_ace(seq=seq, **base)], name=nm),
+                "valid", None, "/protocol}", P_APRO)
+        add("acl_action_enum", f"ACL {nm} action permitx",
+            _acl_state([_ace(seq=seq, **{**base,
+                                         "action": "permitx"})],
+                       name=nm),
+            "invalid",
+            "ace-rule/action is an enumeration of permit and deny; "
+            "'permitx' is not a member",
+            "/action}", P_AACT)
+        add("acl_proto_union", f"ACL {nm} protocol tcpp",
+            _acl_state([_ace(seq=seq, **{**base,
+                                         "protocol": "tcpp"})],
+                       name=nm),
+            "invalid",
+            "ace-rule/protocol is a union of protocol names and "
+            "numbers 0..255; 'tcpp' matches neither",
+            "/protocol}", P_APRO)
+        badport = [70000, "http"][i % 2]
+        add("acl_port_range", f"ACL {nm} dst port {badport}",
+            _acl_state([_ace(seq=seq, **{**base,
+                                         "dst-eq": badport})],
+                       name=nm),
+            "invalid",
+            "ace-rule/dst-eq is a union of uint16 and well-known "
+            f"port names; '{badport}' matches neither",
+            "/dst-eq}", P_APORT)
+        add("acl_mask_pattern", f"ACL {nm} source mask 0.0.0.300",
+            _acl_state([_ace(seq=seq, **{**base,
+                                         "mask": "0.0.0.300"})],
+                       name=nm),
+            "invalid",
+            "ace-rule source mask is inet:ipv4-address; "
+            "'0.0.0.300' is not a valid IPv4 address",
+            "/mask}", P_AMASK)
+        if i == 1:
+            add("acl_choice", f"ACL {nm} two source cases",
+                _acl_state([_ace(seq=seq, **{
+                    "action": "deny", "protocol": "ip",
+                    "any": [None], "host": "10.9.9.9",
+                    "host-address": "10.9.9.9",
+                    "dst-any": [None]})], name=nm),
+                "invalid",
+                "ace-rule/source-choice allows only one case: any "
+                "and host cannot both be present",
+                "member-not-allowed", P_AMASK)
+    for i, nm in enumerate(["MGMT-ACCESS", "GUEST-IN"]):
+        std_rule = {"sequence": "10", "permit": {"std-ace": {
+            "ipv4-address-prefix": "10.0.0.0", "mask": "0.0.0.300"}}}
+        add("acl_std_mask", f"standard ACL {nm} mask 0.0.0.300",
+            _acl_state([std_rule], name=nm, std=True),
+            "invalid",
+            "std-ace source mask is inet:ipv4-address; "
+            "'0.0.0.300' is not a valid IPv4 address",
+            "/mask}", P_SMASK)
+        if i == 0:
+            ok_rule = {"sequence": "10", "permit": {"std-ace": {
+                "ipv4-address-prefix": "10.0.0.0",
+                "mask": "0.0.0.255"}}}
+            add("acl_std_mask", f"standard ACL {nm} mask in range",
+                _acl_state([ok_rule], name=nm, std=True),
+                "valid", None, "/mask}", P_SMASK)
+    return cases
+
+
+def gen_iv_route(force: bool = False) -> dict:
+    if not batch_guard("iv_route", force):
+        return {"skipped": True}
+    facts, revs = wide_facts(), mod_revisions()
+    cases = _iv_route_cases()
+    records = []
+    per_cls: Counter = Counter()
+    for c in cases:
+        per_cls[c["cls"]] += 1
+        n = per_cls[c["cls"]]
+        rid = f"V4-IV-{1001 + len(records):04d}"
+        records.append(_iv_rec(
+            rid, c["cls"], c["label"], c["state"], c["intended"],
+            c["violated"], c["node"], c["path"], facts, revs,
+            f"iv4:{c['cls']}:g{n // 3}"))
+    kept, vstats = validate4(records, "iv")
+    kept, n_dedup = dedupe(kept, all_prompts(
+        exclude=PARTS / "iv_route.jsonl"))
+    assert_train_clean(kept, "iv_route")
+    assign_splits(kept, quota=40)
+    write_part("iv_route", kept)
+    return report("iv_route", {
+        "generated": len(records), **vstats, "deduped": n_dedup,
+        "final": len(kept),
+        "by_class": dict(Counter(r["fact"]["constraint_class"]
+                                 for r in kept)),
+        "verdicts": dict(Counter(r["fact"]["intended_verdict"]
+                                 for r in kept))})
+
+
+BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route}
 
 
 def main() -> int:

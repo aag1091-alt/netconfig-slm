@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 100,
+       "network": [
+        {
+         "ip": "10.1.0.0",
+         "wildcard": "0.0.255.255",
+         "area": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

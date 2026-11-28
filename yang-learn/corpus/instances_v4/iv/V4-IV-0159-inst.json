@@ -1,0 +1,26 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/10",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ipv6": {
+      "address": {
+       "link-local-address": [
+        {
+         "address": "fe80::1::2",
+         "link-local": [
+          null
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

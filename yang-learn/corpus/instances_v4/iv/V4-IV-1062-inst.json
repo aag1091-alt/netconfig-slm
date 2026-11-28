@@ -1,0 +1,30 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ip": {
+   "access-list": {
+    "Cisco-IOS-XE-acl:extended": [
+     {
+      "name": "EDGE-OUT",
+      "access-list-seq-rule": [
+       {
+        "sequence": "20",
+        "ace-rule": {
+         "action": "deny",
+         "protocol": "ip",
+         "any": [
+          null
+         ],
+         "host": "10.9.9.9",
+         "host-address": "10.9.9.9",
+         "dst-any": [
+          null
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
