@@ -201,6 +201,50 @@ yangson-arbitrated by the same validate4 path as train.
   verdicts re-evaluated, and every v4 train/dev part scanned for
   reserved markers — **223 checked, 0 errors**
 
+## Batch 9 — stretch: SR/TE interface description (2026-11-28)
+
+Generator: `gen_corpus_v4.py srte_admin`. set_description /
+change_description / remove_description (unset op) × 4 lists.
+
+- generated 24 · drops 0 · final **24** (12 SR + 12 TE)
+- independent verification: `verify_v4_srte.py srte_admin` —
+  **24 checked, 0 errors**
+- coverage: +4 raw (description at the four lists)
+
+## Finalize — v4 additions assembled (2026-11-28)
+
+- `corpus/train_v4_additions.jsonl`: **5,213** records
+  (PM 4,414 · IV 208 · RS 335 · PV 94 · SR 81 · TE 81)
+- `corpus/dev_v4_additions.jsonl`: **311** records
+- `corpus/holdout_v4.jsonl`: **223** records (batch 8)
+- `corpus/manifest_v4_addendum.json`: splits, holdout, coverage,
+  validation summary, blockers. No new combined file (per plan);
+  token counts not computed — the Qwen tokenizer file used for
+  the v3 counts no longer exists on this VM.
+- FINAL COVERAGE (v3_coverage.py, v3 combined + v4 additions):
+  **4,874 raw / 4,053 normalized** of 154,052 / 68,248 eligible —
+  up from the v3 baseline 305 / 183; 6.3% of the 77,026 raw
+  50%-goal. Per-family newly evidenced: PM +4,533 raw / +3,864
+  normalized; SR/TE +16 raw; PV +16 raw / +6 normalized;
+  SR/TE-admin +4 raw; IV/RS re-evidenced already-covered leaves
+  in the judgment/profile forms.
+- v3 freeze verified by git: no v1/v2/v3 corpus file, part,
+  manifest or the combined train file was modified by this
+  build (only new v4 files were added).
+
+## Blockers carried forward
+
+- **B1 (library)**: Cisco-IOS-XE-bgp / Cisco-IOS-XE-rip absent
+  from the scoped yangson library → BGP instance families
+  unarbitrable; BGP is PM-only in v4. A library extension needs
+  re-validation of all prior verdicts — parent/Avinash decision.
+- **VRF_DEF_MUST**: VRF static routes need a full /native/vrf
+  definition subtree in-state; left for a later tranche.
+- Unarbitrable-by-design classes found and excluded with reason
+  codes: UNCONSTRAINED_UNION (fwd-list/fwd free-string union),
+  NO_RANGE_ORDER_RULE (ACL port-range order is schema-legal).
+
+
 
 
 

@@ -1,0 +1,81 @@
+{
+ "corpus": "v4 additions (tranche 2, BREADTH; train/dev only; benchmark v1, corpus v3 and holdout-v3 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v4.py",
+ "plan": "yang-learn/CORPUS_V4_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V4_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 5213,
+   "by_family": {
+    "instance_validity": 208,
+    "path_meaning": 4414,
+    "paired_view": 94,
+    "revised_schema": 335,
+    "state_reconstruction": 81,
+    "typed_edit": 81
+   },
+   "by_part": {
+    "pm": 4414,
+    "iv_ip": 150,
+    "iv_route": 58,
+    "srte_ip": 76,
+    "srte_acl_ospf": 68,
+    "srte_admin": 18,
+    "rs": 335,
+    "pv": 94
+   }
+  },
+  "dev_additions": {
+   "total": 311,
+   "by_family": {
+    "instance_validity": 83,
+    "path_meaning": 120,
+    "paired_view": 21,
+    "revised_schema": 25,
+    "state_reconstruction": 31,
+    "typed_edit": 31
+   },
+   "by_part": {
+    "pm": 120,
+    "iv_ip": 42,
+    "iv_route": 41,
+    "srte_ip": 28,
+    "srte_acl_ospf": 28,
+    "srte_admin": 6,
+    "rs": 25,
+    "pv": 21
+   }
+  }
+ },
+ "held_out_v4": {
+  "total": 223,
+  "by_family": {
+   "path_meaning": 90,
+   "instance_validity": 43,
+   "state_reconstruction": 14,
+   "typed_edit": 14,
+   "revised_schema": 48,
+   "paired_view": 14
+  },
+  "file": "holdout_v4.jsonl",
+  "overlap": "zero prompts shared with any v1-v4 train/dev file, holdout-v3 or benchmark v1 (verified in-generator and by verify_v4_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "baseline_v3_raw": 305,
+  "baseline_v3_normalized": 183,
+  "with_v4_additions_raw": 4874,
+  "with_v4_additions_normalized": 4053,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build: the Qwen tokenizer file used for v3 counts (/tmp/qwen-tok/tokenizer.json) no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "PM facts via pyang (wide load); IV/SR/TE verdicts via yangson against the scoped library (unmodified), intended labels yangson disagreed with dropped, never relabeled; SR/TE additionally apply-checked with a generic transparent-path applier; PV via yangson + ciscoconfparse2 round-trip equality; RS verdicts via in-generator predicates; every batch independently verified by fresh checker code (verify_v4_*.py, 0 errors each); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP appears in v4 as PM facts only. Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants were left out of IV/SR/TE scope."
+ ]
+}
