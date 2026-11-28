@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/14",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.20.9.1",
+        "mask": "255.255.255.0"
+       }
+      },
+      "mtu": 1500
+     },
+     "ipv6": {
+      "address": {
+       "prefix-list": [
+        {
+         "prefix": "fd00:20:8::/64"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

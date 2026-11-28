@@ -1,0 +1,40 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/15",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.30.10.1",
+        "mask": "255.255.255.0"
+       },
+       "secondary": [
+        {
+         "address": "10.30.10.2",
+         "mask": "255.255.255.0",
+         "secondary": [
+          null
+         ]
+        }
+       ]
+      }
+     },
+     "ipv6": {
+      "address": {
+       "prefix-list": [
+        {
+         "prefix": "fd00:20:29::/64"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

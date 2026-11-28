@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/12",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.10.7.1",
+        "mask": "255.255.255.0"
+       },
+       "secondary": [
+        {
+         "address": "10.10.7.2",
+         "mask": "255.255.255.0",
+         "secondary": [
+          null
+         ]
+        }
+       ]
+      },
+      "mtu": 1500
+     }
+    }
+   ]
+  }
+ }
+}
