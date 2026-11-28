@@ -31,3 +31,26 @@ holdout-topo; ACL holdout names HOLDOUT-ACL, EVAL-EDGE; RS profiles
 P15–P20 train / P21–P22 holdout.
 
 Running coverage: 305 raw / 183 normalized (unchanged).
+
+## Batch 1 — PM breadth (2026-11-28)
+
+Generator: `gen_corpus_v4.py pm`. Type-form records only (v1 format),
+facts from the pyang wide load; interface facts at up to 2 concrete
+lists per normalized fact (GigabitEthernet preferred, then
+Port-channel/Vlan/Tunnel + hash rotation, reserved lists excluded);
+non-interface facts at their concrete path with per-subtree caps
+(ospfv3 350, bgp-basics 300, aaa/route-map/line/ipv6-top 200).
+
+- generated 4,534 · deduped 0 · final **4,534** (train 4,414 / dev 120)
+- by subtree: ospf 809, iface-ip 809, iface-ipv6 534, ospfv3 350,
+  bgp-basics 300, acl 287, snmp 165, vrf 122, route 95, ntp 94,
+  dhcp 91, iface-admin 78, aaa 200, route-map 200, line 200,
+  ipv6-top 200
+- independent verification: `verify_v4_pm.py` (fresh pyang load,
+  facts re-derived, completions/prompts/reservations re-checked) —
+  **4,534 checked, 0 errors**
+- coverage (v3_coverage.py, strict rule): **+4,533 raw / +3,864
+  normalized** → running **4,838 raw / 4,047 normalized** of 154,052 /
+  68,248 (6.3% of the 77,026 raw goal). One PM path resolved to an
+  already-covered or duplicate transparent leaf.
+
