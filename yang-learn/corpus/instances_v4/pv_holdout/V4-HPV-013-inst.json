@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ip": {
+   "access-list": {
+    "Cisco-IOS-XE-acl:standard": [
+     {
+      "name": "EVAL-EDGE",
+      "access-list-seq-rule": [
+       {
+        "sequence": "10",
+        "permit": {
+         "std-ace": {
+          "ipv4-address-prefix": "203.0.113.0",
+          "mask": "0.0.0.255"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

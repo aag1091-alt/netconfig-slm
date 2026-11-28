@@ -35,7 +35,8 @@ def parse_cli(text):
     if lines[0].startswith("interface "):
         m = re.match(r"^interface (GigabitEthernet|"
                      r"TenGigabitEthernet|FortyGigabitEthernet|"
-                     r"FastEthernet)(\S+)$", lines[0])
+                     r"FastEthernet|FiveGigabitEthernet|"
+                     r"TwoGigabitEthernet)(\S+)$", lines[0])
         lst, name = m.group(1), m.group(2)
         e = {"name": name, "switchport-conf": {"switchport": False}}
         ip, addr, v6 = {}, {}, []

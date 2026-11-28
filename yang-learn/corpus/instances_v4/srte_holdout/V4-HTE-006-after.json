@@ -1,0 +1,45 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "203.0.113.1",
+        "mask": "255.255.255.0"
+       },
+       "secondary": [
+        {
+         "address": "203.0.113.2",
+         "mask": "255.255.255.0",
+         "secondary": [
+          null
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "1/0/2",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "203.0.113.201",
+        "mask": "255.255.255.0"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

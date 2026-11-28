@@ -698,10 +698,11 @@ def _pretty(state) -> str:
 
 
 def _iv_rec(rid, cls, label, state, intended, violated, expected_node,
-            path, facts, revs, group) -> dict:
+            path, facts, revs, group, inst_dir_name="iv",
+            origin="template_instance_v4") -> dict:
     return {
         "id": rid, "family": "instance_validity",
-        "origin": "template_instance_v4",
+        "origin": origin,
         "scenario_group": group,
         "prompt": (f"Is this configuration instance valid against "
                    f"{MODEL}? Answer valid or invalid, and if invalid "
@@ -713,7 +714,8 @@ def _iv_rec(rid, cls, label, state, intended, violated, expected_node,
                  "violated_rule": violated,
                  "expected_node": expected_node,
                  "constraint_class": cls,
-                 "instance_file": f"instances_v4/iv/{rid}-inst.json",
+                 "instance_file": (f"instances_v4/{inst_dir_name}/"
+                                   f"{rid}-inst.json"),
                  "path": path},
         "source": {"modules": src_modules([path], facts, revs)},
         "validation": None,
@@ -1350,7 +1352,9 @@ def _leaf_map(state) -> dict:
 
 
 def _srte_pair(sr_id, te_id, template, variant, sentence, before,
-               after, edits, edited_full, facts, revs):
+               after, edits, edited_full, facts, revs,
+               inst_dir_name="srte",
+               origin="template_instance_v4"):
     group = f"scen4:{template}:v{variant}"
     state_txt = _pretty(before)
     bmap, amap = _leaf_map(before), _leaf_map(after)
@@ -1361,7 +1365,7 @@ def _srte_pair(sr_id, te_id, template, variant, sentence, before,
     src = {"modules": src_modules([edited_full], facts, revs)}
     sr = {
         "id": sr_id, "family": "state_reconstruction",
-        "origin": "template_instance_v4", "task_form": "full_state",
+        "origin": origin, "task_form": "full_state",
         "executable_on_device": False, "scenario_group": group,
         "prompt": (f"Apply this edit to the configuration state and "
                    f"return the full resulting state. Preserve every "
@@ -1373,13 +1377,15 @@ def _srte_pair(sr_id, te_id, template, variant, sentence, before,
                  "preserved_paths": preserved,
                  "schema_only_reason": None,
                  "edits": edits,
-                 "before_file": f"instances_v4/srte/{sr_id}-before.json",
-                 "after_file": f"instances_v4/srte/{sr_id}-after.json"},
+                 "before_file": (f"instances_v4/{inst_dir_name}/"
+                                f"{sr_id}-before.json"),
+                 "after_file": (f"instances_v4/{inst_dir_name}/"
+                                f"{sr_id}-after.json")},
         "source": src, "validation": None,
         "_before": before, "_after": after}
     te = {
         "id": te_id, "family": "typed_edit",
-        "origin": "template_instance_v4", "task_form": "edit_spec",
+        "origin": origin, "task_form": "edit_spec",
         "executable_on_device": False, "scenario_group": group,
         "prompt": (f"Return the typed edit that transforms the state "
                    f"below as instructed — the edit operations only, "
@@ -1389,8 +1395,10 @@ def _srte_pair(sr_id, te_id, template, variant, sentence, before,
                    f"{state_txt}"),
         "completion": _pretty({"edits": edits}),
         "fact": {"edits": edits, "edited_path": edited_full,
-                 "before_file": f"instances_v4/srte/{te_id}-before.json",
-                 "after_file": f"instances_v4/srte/{te_id}-after.json"},
+                 "before_file": (f"instances_v4/{inst_dir_name}/"
+                                f"{te_id}-before.json"),
+                 "after_file": (f"instances_v4/{inst_dir_name}/"
+                                f"{te_id}-after.json")},
         "source": src, "validation": None,
         "_before": before, "_after": after}
     return sr, te
@@ -2360,12 +2368,14 @@ def _parse_iface(text: str) -> dict:
     parse = CiscoConfParse(text.splitlines())
     blocks = parse.find_objects(
         r"^interface (GigabitEthernet|TenGigabitEthernet|"
-        r"FortyGigabitEthernet|FastEthernet)\S+$")
+        r"FortyGigabitEthernet|FastEthernet|FiveGigabitEthernet|"
+        r"TwoGigabitEthernet)\S+$")
     if len(blocks) != 1:
         raise ValueError(f"{len(blocks)} interface blocks")
     obj = blocks[0]
     m = re.match(r"^interface (GigabitEthernet|TenGigabitEthernet|"
-                 r"FortyGigabitEthernet|FastEthernet)(\S+)$",
+                 r"FortyGigabitEthernet|FastEthernet|"
+                 r"FiveGigabitEthernet|TwoGigabitEthernet)(\S+)$",
                  obj.text)
     lst, name = m.group(1), m.group(2)
     e: dict = {"name": name}
@@ -2801,6 +2811,661 @@ def gen_pv(force: bool = False) -> dict:
 BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route,
            "srte_ip": gen_srte_ip, "srte_acl_ospf": gen_srte_acl_ospf,
            "rs": gen_rs, "pv": gen_pv}
+
+
+# ---------------------------------------------------------------- holdout
+HO_LISTS = ["FiveGigabitEthernet", "TwoGigabitEthernet"]
+HO_SUB_A = "198.51.100"   # TEST-NET-2
+HO_SUB_B = "203.0.113"    # TEST-NET-3
+
+
+def _ho_pm(facts, revs) -> list[dict]:
+    out = []
+    for lst in HO_LISTS:
+        group: dict[tuple, dict] = {}
+        for f in facts.values():
+            if if_family(f["path"]) != lst:
+                continue
+            sub = _pm_subtree(f)
+            if sub not in ("iface_ip", "iface_ipv6", "iface_admin"):
+                continue
+            key = (norm_path(f["transp"]), f["type"])
+            if key not in group or _prio(f) < _prio(group[key]):
+                group[key] = f
+        picked = sorted(group.values(),
+                        key=lambda f: (_prio(f), f["path"]))[:45]
+        for f in picked:
+            r = _pm_rec(f, f"V4-HPM-{len(out) + 1:03d}", revs)
+            r["origin"] = "generated_fact_v4_holdout"
+            r["scenario_group"] = f"hpm4:{f['path']}"
+            r["split"] = "held_out_v4"
+            out.append(r)
+    return out
+
+
+def _ho_iv_cases() -> list[dict]:
+    cases = []
+
+    def add(cls, label, state, intended, violated, node, path):
+        cases.append({"cls": cls, "label": label, "state": state,
+                      "intended": intended, "violated": violated,
+                      "node": node, "path": path})
+
+    for i, lst in enumerate(HO_LISTS):
+        sub = HO_SUB_A if i == 0 else HO_SUB_B
+        nm = "1/0/1"
+        good = (f"{sub}.1", "255.255.255.0")
+        Pf = lambda p: p.replace("GigabitEthernet", lst)  # noqa: E731
+        add("addr_pattern", f"primary address {sub}.300",
+            _if_state(lst, nm, ip=_addr_ip(
+                primary=(f"{sub}.300", "255.255.255.0"))),
+            "invalid",
+            f"ip/address/primary/address is inet:ipv4-address; "
+            f"'{sub}.300' is not a valid IPv4 address",
+            "/ip/address/primary/address", Pf(P_ADDR))
+        add("addr_pattern", f"primary address {sub}.1",
+            _if_state(lst, nm, ip=_addr_ip(primary=good)),
+            "valid", None, "/ip/address/primary/address",
+            Pf(P_ADDR))
+        add("mask_pattern", f"primary mask 255.255.255.300",
+            _if_state(lst, nm, ip=_addr_ip(
+                primary=(good[0], "255.255.255.300"))),
+            "invalid",
+            "ip/address/primary/mask is inet:ipv4-address; "
+            "'255.255.255.300' is not a valid IPv4 address",
+            "/ip/address/primary/mask", Pf(P_MASK))
+        add("sec_pattern", f"secondary address {sub}.300",
+            _if_state(lst, nm, ip=_addr_ip(
+                primary=good,
+                secondary=[(f"{sub}.300", "255.255.255.0")])),
+            "invalid",
+            f"ip/address/secondary/address is inet:ipv4-address; "
+            f"'{sub}.300' is not a valid IPv4 address",
+            "/secondary", Pf(P_SEC))
+        add("mtu_range", "ip mtu 18001",
+            _if_state(lst, nm, ip=_addr_ip(primary=good,
+                                           mtu=18001)),
+            "invalid",
+            "ip/mtu is uint16 range 68..18000; 18001 is outside "
+            "the range",
+            "/ip/mtu", Pf(P_MTU))
+        add("mtu_range", "ip mtu 1400",
+            _if_state(lst, nm, ip=_addr_ip(primary=good, mtu=1400)),
+            "valid", None, "/ip/mtu", Pf(P_MTU))
+        add("must_switchport",
+            f"routed address with switchport enabled on {lst}",
+            _if_state(lst, nm, ip=_addr_ip(primary=good), sw=True),
+            "invalid",
+            "ip/address has a must constraint: to configure an "
+            "IP address, switchport must be set to false first",
+            "/ip/address/primary/address", Pf(P_ADDR))
+        add("choice_address",
+            f"fixed address and ip unnumbered on {lst}",
+            _if_state(lst, nm, ip=_addr_ip(
+                primary=good, unnumbered="GigabitEthernet1/0/24")),
+            "invalid",
+            "ip/address-choice allows only one case: a fixed "
+            "address and unnumbered cannot both be present",
+            "unnumbered", Pf(P_UNNUM))
+        add("v6_prefix_pattern", "ipv6 prefix 2001:db8:1::/129",
+            _if_state(lst, nm, ipv6={"address": {"prefix-list": [
+                {"prefix": "2001:db8:1::/129"}]}}),
+            "invalid",
+            "ipv6/address/prefix-list/prefix is inet:ipv6-prefix; "
+            "'2001:db8:1::/129' is not a valid IPv6 prefix",
+            "/prefix-list", Pf(P_V6PFX))
+        add("v6_prefix_pattern", "ipv6 prefix 2001:db8:1::/64",
+            _if_state(lst, nm, ipv6={"address": {"prefix-list": [
+                {"prefix": "2001:db8:1::/64"}]}}),
+            "valid", None, "/prefix-list", Pf(P_V6PFX))
+    for i, (pfx, mask) in enumerate([("198.51.100.0", "255.255.255.0"),
+                                     ("203.0.113.0", "255.255.255.0")]):
+        fwd = f"{pfx.rsplit('.', 1)[0]}.1"
+        add("route_prefix_pattern", f"route prefix {pfx}.0",
+            _route_state([_route_entry(f"{pfx}.0", mask, fwd)]),
+            "invalid",
+            f"route prefix is inet:ipv4-address; '{pfx}.0' is not "
+            f"a valid IPv4 address",
+            "/prefix}", P_RPFX)
+        add("route_prefix_pattern", f"route prefix {pfx}",
+            _route_state([_route_entry(pfx, mask, fwd)]),
+            "valid", None, "/prefix}", P_RPFX)
+        add("route_metric_range", "route metric 256",
+            _route_state([_route_entry(pfx, mask, fwd,
+                                       metric=256)]),
+            "invalid",
+            "fwd-list/metric is uint8 range 1..255; 256 is "
+            "outside the range",
+            "/metric}", P_RMET)
+        add("route_mask_pattern", "route mask 255.255.255.300",
+            _route_state([_route_entry(pfx, "255.255.255.300",
+                                       fwd)]),
+            "invalid",
+            "route mask is inet:ipv4-address; '255.255.255.300' "
+            "is not a valid IPv4 address",
+            "/mask}", P_RMASK)
+    add("ospf_pid_range", "OSPF process 0",
+        _ospf_state({"id": 0}), "invalid",
+        "ospf/process-id/id is uint16 range 1..65535; 0 is "
+        "outside the range",
+        "/id}", P_OPID)
+    add("ospf_pid_range", "OSPF process 65100",
+        _ospf_state({"id": 65100, "router-id": "10.255.0.51",
+                     "network": [{"ip": "198.51.100.0",
+                                  "wildcard": "0.0.0.255",
+                                  "area": 51}]}),
+        "valid", None, "/id}", P_OPID)
+    add("ospf_area_union", "OSPF network area 4294967296",
+        _ospf_state({"id": 65100, "network": [
+            {"ip": "198.51.100.0", "wildcard": "0.0.0.255",
+             "area": 4294967296}]}),
+        "invalid",
+        "ospf network/area is a union of uint32 range "
+        "0..4294967295 and inet:ipv4-address; the value matches "
+        "neither",
+        "/area}", P_OAREA)
+    add("ospf_area_union", "OSPF network area 0.0.0.51",
+        _ospf_state({"id": 65100, "network": [
+            {"ip": "203.0.113.0", "wildcard": "0.0.0.255",
+             "area": "0.0.0.51"}]}),
+        "valid", None, "/area}", P_OAREA)
+    add("ospf_rid_pattern", "OSPF router-id 999.1.1.1",
+        _ospf_state({"id": 65100, "router-id": "999.1.1.1"}),
+        "invalid",
+        "ospf router-id is inet:ipv4-address; '999.1.1.1' is not "
+        "a valid IPv4 address",
+        "/router-id}", P_ORID)
+    for nm in ("HOLDOUT-ACL", "EVAL-EDGE"):
+        base = {"action": "permit", "protocol": "tcp",
+                "ipv4-address": "198.51.100.0", "mask": "0.0.0.255",
+                "dst-any": [None], "dst-eq": 443}
+        add("acl_seq_range", f"ACL {nm} sequence 0",
+            _acl_state([_ace(seq="0", **base)], name=nm),
+            "invalid",
+            "access-list-seq-rule/sequence is uint64 range "
+            "1..2147483647; 0 is outside the range",
+            "/sequence}", P_ASEQ)
+        add("acl_port_range", f"ACL {nm} dst port 70000",
+            _acl_state([_ace(seq="10", **{**base,
+                                          "dst-eq": 70000})],
+                       name=nm),
+            "invalid",
+            "ace-rule/dst-eq is a union of uint16 and well-known "
+            "port names; '70000' matches neither",
+            "/dst-eq}", P_APORT)
+        add("acl_action_enum", f"ACL {nm} action permitx",
+            _acl_state([_ace(seq="10", **{**base,
+                                          "action": "permitx"})],
+                       name=nm),
+            "invalid",
+            "ace-rule/action is an enumeration of permit and "
+            "deny; 'permitx' is not a member",
+            "/action}", P_AACT)
+        add("acl_mask_pattern", f"ACL {nm} source mask 0.0.0.300",
+            _acl_state([_ace(seq="10", **{**base,
+                                          "mask": "0.0.0.300"})],
+                       name=nm),
+            "invalid",
+            "ace-rule source mask is inet:ipv4-address; "
+            "'0.0.0.300' is not a valid IPv4 address",
+            "/mask}", P_AMASK)
+        add("acl_seq_range", f"ACL {nm} sequence 10",
+            _acl_state([_ace(seq="10", **base)], name=nm),
+            "valid", None, "/sequence}", P_ASEQ)
+    return cases
+
+
+def _ho_srte(facts, revs) -> list[dict]:
+    out = []
+    scens = []
+    for i, lst in enumerate(HO_LISTS):
+        sub = HO_SUB_A if i == 0 else HO_SUB_B
+        nm, nm2 = "1/0/1", "1/0/2"
+        il = f"/native/interface/{lst}"
+        ikeys = {il: {"name": nm}}
+        p1 = (f"{sub}.1", "255.255.255.0")
+        byst = _routed(nm2, primary=(f"{sub}.201",
+                                     "255.255.255.0"))
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["ip"]["address"]["primary"]["address"] = f"{sub}.33"
+        scens.append({
+            "template": "set_primary_addr",
+            "sentence": (f"Set the primary IPv4 address of {lst} "
+                         f"{nm} from {p1[0]} to {sub}.33. Change "
+                         f"nothing else."),
+            "before": _ifaces(lst, [t, byst]),
+            "after": _ifaces(lst, [t2, byst]),
+            "edits": [_edit(f"{il}/ip/address/primary/address",
+                            "set", il, {"name": nm}, ikeys,
+                            old=p1[0], new=f"{sub}.33")],
+            "edited": (f"/native/interface/{lst}/ip/address-choice/"
+                       f"address/address/address-choice/fixed-case/"
+                       f"primary/address")})
+        sec = {"address": f"{sub}.2", "mask": "255.255.255.0",
+               "secondary": [None]}
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["ip"]["address"]["secondary"] = [sec]
+        scens.append({
+            "template": "add_secondary",
+            "sentence": (f"Add a secondary IPv4 address {sub}.2 "
+                         f"255.255.255.0 to {lst} {nm}. Change "
+                         f"nothing else."),
+            "before": _ifaces(lst, [t, byst]),
+            "after": _ifaces(lst, [t2, byst]),
+            "edits": [_edit(f"{il}/ip/address/secondary",
+                            "add_entry",
+                            f"{il}/ip/address/secondary",
+                            {"address": sec["address"]}, ikeys,
+                            new=sec)],
+            "edited": (f"/native/interface/{lst}/ip/address-choice/"
+                       f"address/address/address-choice/fixed-case/"
+                       f"secondary/address")})
+        t = _routed(nm, primary=p1, mtu=1400)
+        t2 = deepcopy(t)
+        t2["ip"]["mtu"] = 1500
+        scens.append({
+            "template": "set_mtu",
+            "sentence": (f"Set the IP MTU of {lst} {nm} from "
+                         f"1400 to 1500. Change nothing else."),
+            "before": _ifaces(lst, [t, byst]),
+            "after": _ifaces(lst, [t2, byst]),
+            "edits": [_edit(f"{il}/ip/mtu", "set", il,
+                            {"name": nm}, ikeys, old=1400,
+                            new=1500)],
+            "edited": f"/native/interface/{lst}/ip/mtu"})
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["ipv6"] = {"address": {"prefix-list": [
+            {"prefix": "2001:db8:1::/64"}]}}
+        scens.append({
+            "template": "add_v6_prefix",
+            "sentence": (f"Add the IPv6 prefix 2001:db8:1::/64 "
+                         f"to {lst} {nm}. Change nothing else."),
+            "before": _ifaces(lst, [t, byst]),
+            "after": _ifaces(lst, [t2, byst]),
+            "edits": [_edit(f"{il}/ipv6/address/prefix-list",
+                            "add_entry",
+                            f"{il}/ipv6/address/prefix-list",
+                            {"prefix": "2001:db8:1::/64"}, ikeys,
+                            new={"prefix": "2001:db8:1::/64"})],
+            "edited": (f"/native/interface/{lst}/ipv6/address/"
+                       f"prefix-list/prefix")})
+    rl = "/native/ip/route/ip-route-interface-forwarding-list"
+    e1 = _route_entry("198.51.100.0", "255.255.255.0",
+                      "198.51.100.1")
+    new_e = _route_entry("203.0.113.0", "255.255.255.0",
+                         "203.0.113.1", metric=5)
+    scens.append({
+        "template": "add_route",
+        "sentence": (f"Add a static route to 203.0.113.0/24 via "
+                     f"203.0.113.1 with metric 5. Change nothing "
+                     f"else."),
+        "before": _route_state([e1]),
+        "after": _route_state([e1, new_e]),
+        "edits": [_edit(rl, "add_entry", rl,
+                        {"prefix": "203.0.113.0",
+                         "mask": "255.255.255.0"}, {}, new=new_e)],
+        "edited": P_RPFX})
+    em = _route_entry("203.0.113.0", "255.255.255.0",
+                      "203.0.113.1", metric=5)
+    em2 = deepcopy(em)
+    em2["fwd-list"][0]["metric"] = 15
+    scens.append({
+        "template": "set_metric",
+        "sentence": (f"Set the metric of the route to "
+                     f"203.0.113.0/24 (next hop 203.0.113.1) from "
+                     f"5 to 15. Change nothing else."),
+        "before": _route_state([e1, em]),
+        "after": _route_state([e1, em2]),
+        "edits": [_edit(f"{rl}/fwd-list/metric", "set",
+                        f"{rl}/fwd-list", {"fwd": "203.0.113.1"},
+                        {rl: {"prefix": "203.0.113.0",
+                              "mask": "255.255.255.0"},
+                         f"{rl}/fwd-list": {"fwd": "203.0.113.1"}},
+                        old=5, new=15)],
+        "edited": P_RMET})
+    pl = "/native/router/router-ospf/ospf/process-id"
+    pkeys = {pl: {"id": 65100}}
+    n1 = {"ip": "198.51.100.0", "wildcard": "0.0.0.255", "area": 51}
+    n2 = {"ip": "203.0.113.0", "wildcard": "0.0.0.255",
+          "area": "0.0.0.51"}
+    base = {"id": 65100, "router-id": "10.255.0.51",
+            "network": [n1]}
+    b2 = deepcopy(base)
+    b2["network"] = [n1, n2]
+    scens.append({
+        "template": "ospf_add_network",
+        "sentence": (f"Add the OSPF network statement "
+                     f"203.0.113.0 0.0.0.255 area 0.0.0.51 to "
+                     f"process 65100. Change nothing else."),
+        "before": _ospf_state(base), "after": _ospf_state(b2),
+        "edits": [_edit(f"{pl}/network", "add_entry",
+                        f"{pl}/network",
+                        {"ip": n2["ip"], "wildcard": n2["wildcard"]},
+                        pkeys, new=n2)],
+        "edited": P_ONIP})
+    b2 = deepcopy(base)
+    b2["network"] = [dict(n1, area=0)]
+    scens.append({
+        "template": "ospf_set_area",
+        "sentence": (f"Move the OSPF network statement "
+                     f"198.51.100.0 0.0.0.255 of process 65100 "
+                     f"from area 51 to area 0. Change nothing "
+                     f"else."),
+        "before": _ospf_state(base), "after": _ospf_state(b2),
+        "edits": [_edit(f"{pl}/network/area", "set",
+                        f"{pl}/network",
+                        {"ip": "198.51.100.0",
+                         "wildcard": "0.0.0.255"},
+                        {**pkeys, f"{pl}/network":
+                            {"ip": "198.51.100.0",
+                             "wildcard": "0.0.0.255"}},
+                        old=51, new=0)],
+        "edited": P_OAREA})
+    xl = "/native/ip/access-list/extended"
+    sl = f"{xl}/access-list-seq-rule"
+    nm = "HOLDOUT-ACL"
+    xkeys = {xl: {"name": nm}}
+    r1 = _ace(seq="10", action="permit", protocol="tcp",
+              **{"ipv4-address": "198.51.100.0",
+                 "mask": "0.0.0.255", "dst-any": [None],
+                 "dst-eq": 443})
+    r2 = _ace(seq="20", action="deny", protocol="udp",
+              any=[None], **{"dst-any": [None], "log": [None]})
+    r3 = _ace(seq="30", action="permit", protocol="udp",
+              any=[None], **{"dst-any": [None], "dst-eq": 53})
+    scens.append({
+        "template": "acl_add_rule",
+        "sentence": (f"Add rule 30 to access list {nm}: permit "
+                     f"udp from any to any, destination port 53. "
+                     f"Change nothing else."),
+        "before": _acl_state([r1, r2], name=nm),
+        "after": _acl_state([r1, r2, r3], name=nm),
+        "edits": [_edit(sl, "add_entry", sl, {"sequence": "30"},
+                        xkeys, new=r3)],
+        "edited": P_ASEQ})
+    r1d = deepcopy(r1)
+    r1d["ace-rule"]["action"] = "deny"
+    scens.append({
+        "template": "acl_set_action",
+        "sentence": (f"Change rule 10 of access list {nm} from "
+                     f"permit to deny. Change nothing else."),
+        "before": _acl_state([r1, r2], name=nm),
+        "after": _acl_state([r1d, r2], name=nm),
+        "edits": [_edit(f"{sl}/ace-rule/action", "set", sl,
+                        {"sequence": "10"},
+                        {**xkeys, sl: {"sequence": "10"}},
+                        old="permit", new="deny")],
+        "edited": P_AACT})
+    for i, sc in enumerate(scens):
+        sr, te = _srte_pair(
+            f"V4-HSR-{i + 1:03d}", f"V4-HTE-{i + 1:03d}",
+            sc["template"], i, sc["sentence"], sc["before"],
+            sc["after"], sc["edits"], sc["edited"], facts, revs,
+            inst_dir_name="srte_holdout",
+            origin="template_instance_v4_holdout")
+        for r in (sr, te):
+            r["scenario_group"] = "h" + r["scenario_group"]
+            r["split"] = "held_out_v4"
+            out.append(r)
+    return out
+
+
+def _ho_rs(facts, revs) -> list[dict]:
+    out = []
+
+    def prof(pid, title, rules):
+        header = (f"Answer using the deployment profile below, "
+                  f"which overrides the base schema where they "
+                  f"differ.\n\nDeployment profile {pid} ({title}): "
+                  + "; ".join(f"({i + 1}) {t}"
+                              for i, (t, _p, _q) in enumerate(rules))
+                  + ".\n\n")
+        for ri, (_t, paths, questions) in enumerate(rules, 1):
+            for qi, (q, allowed, why) in enumerate(questions):
+                rid = f"V4-HRS-{len(out) + 1:03d}"
+                out.append({
+                    "id": rid, "family": "revised_schema",
+                    "origin": "template_instance_v4_holdout",
+                    "scenario_group": (f"hrs4:{pid} rule ({ri}):"
+                                       f"g{qi // 3}"),
+                    "prompt": header + q,
+                    "completion": (f"{'Yes' if allowed else 'No'}. "
+                                   f"{why}."),
+                    "fact": {"profile_rule": f"{pid} rule ({ri})",
+                             "answer": {
+                                 "verdict": ("allowed" if allowed
+                                             else "not_allowed"),
+                                 "rule": f"{pid} rule ({ri})"}},
+                    "source": {"modules": src_modules(
+                        paths, facts, revs),
+                        "profile": (f"{pid} (authored, embedded "
+                                    f"in prompt)")},
+                    "validation": {"tool": "none",
+                                   "note": "profile rule, not base "
+                                           "schema"},
+                    "split": "held_out_v4"})
+
+    def subnet(ip, cidr):
+        return _ipaddr.ip_address(ip) in _ipaddr.ip_network(cidr)
+
+    prof("P21", "holdout addressing standard", [
+        ("primary IPv4 addresses must come from 198.51.100.0/24",
+         [P_ADDR],
+         [(f"A routed port is configured with primary address "
+           f"{ip}. Is that allowed?",
+           subnet(ip, "198.51.100.0/24"),
+           f"profile P21 rule (1) requires primary addresses in "
+           f"198.51.100.0/24; {ip} {'is in that range' if subnet(ip, '198.51.100.0/24') else 'is outside it'}")
+          for ip in ["198.51.100.1", "198.51.100.200", "10.0.0.1",
+                     "203.0.113.1", "198.51.100.254",
+                     "198.51.101.1"]]),
+        ("ip mtu must not exceed 1400", [P_MTU],
+         [(f"A routed port is configured with ip mtu {v}. Is "
+           f"that allowed?", v <= 1400,
+           f"profile P21 rule (2) caps ip mtu at 1400; {v} "
+           f"{'is within the cap' if v <= 1400 else 'exceeds it'}")
+          for v in [1280, 1400, 1401, 1500, 9000, 576]]),
+        ("the OSPF process-id must be 65100", [P_OPID],
+         [(f"An OSPF process serving subnet 10.{160 + i}.0.0/24 "
+           f"is configured with process-id {v}. Is that allowed?",
+           v == 65100,
+           f"profile P21 rule (3) fixes the process-id at 65100; "
+           f"{v} {'is 65100' if v == 65100 else 'is not 65100'}")
+          for i, v in enumerate([65100, 1, 10, 65100, 100,
+                                 65000])]),
+        ("OSPF network statements must use area 51", [P_OAREA],
+         [(f"An OSPF network statement uses area {v}. Is that "
+           f"allowed?", v in ("51", "0.0.0.51"),
+           f"profile P21 rule (4) allows only area 51; area {v} "
+           f"{'is area 51' if v in ('51', '0.0.0.51') else 'is not area 51'}")
+          for v in ["51", "0.0.0.51", "0", "1", "0.0.0.1", "52"]]),
+    ])
+    prof("P22", "holdout ACL policy", [
+        ("extended ACL names must be HOLDOUT-ACL or EVAL-EDGE",
+         [P_ANAME],
+         [(f"An extended ACL named {n} is applied on interface "
+           f"GigabitEthernet1/0/{i + 1}. Is that allowed?",
+           n in ("HOLDOUT-ACL", "EVAL-EDGE"),
+           f"profile P22 rule (1) approves only HOLDOUT-ACL and "
+           f"EVAL-EDGE; {n} {'is approved' if n in ('HOLDOUT-ACL', 'EVAL-EDGE') else 'is not approved'}")
+          for i, n in enumerate(["HOLDOUT-ACL", "EVAL-EDGE",
+                                 "EDGE-IN", "EDGE-OUT",
+                                 "HOLDOUT-ACL", "TEST-ACL"])]),
+        ("no ACE may permit protocol ip from any source to any "
+         "destination", [P_AACT, P_APRO],
+         [(f"An ACE in extended ACL "
+           f"{['HOLDOUT-ACL', 'EVAL-EDGE'][i % 2]} {c}. Is that "
+           f"allowed?", ok,
+           f"profile P22 rule (2) forbids only a permit of "
+           f"protocol ip from any source to any destination; "
+           f"this ACE {'is exactly that' if not ok else 'is not that combination'}")
+          for i, (c, ok) in enumerate([
+              ("permits protocol ip from any source to any "
+               "destination", False),
+              ("permits protocol tcp from any source to any "
+               "destination", True),
+              ("denies protocol ip from any source to any "
+               "destination", True),
+              ("permits protocol ip from any source to any "
+               "destination", False),
+              ("permits protocol ip from 198.51.100.0 0.0.0.255 "
+               "to any destination", True),
+              ("permits protocol udp from any source to any "
+               "destination", True)])]),
+        ("permitted destination ports must be 80 or 443",
+         [P_APORT],
+         [(f"An ACE in extended ACL "
+           f"{['HOLDOUT-ACL', 'EVAL-EDGE'][i % 2]} permits tcp "
+           f"traffic to destination port {v}. Is that allowed?",
+           v in (80, 443),
+           f"profile P22 rule (3) allows only destination ports "
+           f"80 and 443; {v} {'is one of them' if v in (80, 443) else 'is not one of them'}")
+          for i, v in enumerate([80, 443, 22, 8080, 443, 1024])]),
+        ("static route next hops must be in 203.0.113.0/24",
+         [P_RFWD],
+         [(f"A static route uses next hop {ip}. Is that "
+           f"allowed?", subnet(ip, "203.0.113.0/24"),
+           f"profile P22 rule (4) requires next hops in "
+           f"203.0.113.0/24; {ip} {'is in that range' if subnet(ip, '203.0.113.0/24') else 'is outside it'}")
+          for ip in ["203.0.113.1", "203.0.113.254", "10.0.0.1",
+                     "198.51.100.1", "203.0.113.9",
+                     "203.0.114.1"]]),
+    ])
+    return out
+
+
+def _ho_pv(revs) -> list[dict]:
+    out = []
+    states: list[tuple[str, dict]] = []
+    for i, lst in enumerate(HO_LISTS):
+        sub = HO_SUB_A if i == 0 else HO_SUB_B
+        states.append(("iface", _ifaces(lst, [_routed(
+            "1/0/1", primary=(f"{sub}.1", "255.255.255.0"),
+            secondary=[(f"{sub}.2", "255.255.255.0")], mtu=1400)])))
+        states.append(("iface", _ifaces(lst, [_routed(
+            "1/0/2", primary=(f"{sub}.5", "255.255.255.0"),
+            v6=["2001:db8:1::/64"])])))
+    states.append(("routes", _route_state([
+        _route_entry("198.51.100.0", "255.255.255.0",
+                     "198.51.100.1"),
+        _route_entry("203.0.113.0", "255.255.255.0",
+                     "203.0.113.1", metric=5, tag=700)])))
+    states.append(("routes", _route_state([
+        _route_entry("203.0.113.0", "255.255.255.0",
+                     "203.0.113.1")])))
+    for nm in ("HOLDOUT-ACL", "EVAL-EDGE"):
+        rules = [_ace(seq="10", action="permit", protocol="tcp",
+                      **{"ipv4-address": "198.51.100.0",
+                         "mask": "0.0.0.255", "dst-any": [None],
+                         "dst-eq": 443}),
+                 _ace(seq="20", action="deny", protocol="udp",
+                      any=[None], **{"dst-any": [None],
+                                     "log": [None]})]
+        states.append(("acl", _acl_state(rules, name=nm)))
+        srules = [{"sequence": "10", "permit": {"std-ace": {
+            "ipv4-address-prefix": "203.0.113.0",
+            "mask": "0.0.0.255"}}}]
+        states.append(("acl", _acl_state(srules, name=nm,
+                                         std=True)))
+    for si, (kind, state) in enumerate(states):
+        label, render, parse = PV_KINDS[kind]
+        cli, subs = render(state)
+        try:
+            if parse(cli) != state or render(parse(cli))[0] != cli:
+                raise ValueError("round-trip mismatch")
+        except Exception as e:
+            print(f"  HO PV state {si} dropped: {e}")
+            continue
+        digest = hashlib.sha256(cli.encode()).hexdigest()[:12]
+        for direction in (["cli_to_yang", "yang_to_cli"]
+                          if si % 3 == 0 else ["cli_to_yang"]):
+            rid = f"V4-HPV-{len(out) + 1:03d}"
+            if direction == "cli_to_yang":
+                prompt = (f"Here is an IOS XE {label} in CLI "
+                          f"form. Return the equivalent instance "
+                          f"of {MODEL} as JSON.\n\n{cli}")
+                completion = _pretty(state)
+            else:
+                prompt = (f"Here is an instance of {MODEL}. "
+                          f"Return the equivalent IOS XE CLI "
+                          f"configuration.\n\n{_pretty(state)}")
+                completion = cli
+            out.append({
+                "id": rid, "family": "paired_view",
+                "origin": "template_instance_v4_holdout",
+                "scenario_group": f"hpv4:{digest}",
+                "prompt": prompt, "completion": completion,
+                "fact": {"direction": direction,
+                         "subject_paths": subs,
+                         "instance_file": (f"instances_v4/"
+                                           f"pv_holdout/"
+                                           f"{rid}-inst.json"),
+                         "round_trip": "pass"},
+                "source": {"modules": src_modules_any(subs, revs)},
+                "validation": None,
+                "_instance": state, "split": "held_out_v4"})
+    return out
+
+
+def gen_holdout(force: bool = False) -> dict:
+    if HOLDOUT_FILE.exists() and not force:
+        print(f"holdout: {HOLDOUT_FILE.name} exists "
+              f"({len(load_jsonl(HOLDOUT_FILE))} records) — "
+              f"skipping (use --force)")
+        return {"skipped": True}
+    facts, revs = wide_facts(), mod_revisions()
+    records: list[dict] = []
+    records += _ho_pm(facts, revs)
+    iv_cases = _ho_iv_cases()
+    per_cls: Counter = Counter()
+    iv_records = []
+    for c in iv_cases:
+        per_cls[c["cls"]] += 1
+        n = per_cls[c["cls"]]
+        rid = f"V4-HIV-{len(iv_records) + 1:03d}"
+        iv_records.append(_iv_rec(
+            rid, c["cls"], c["label"], c["state"], c["intended"],
+            c["violated"], c["node"], c["path"], facts, revs,
+            f"hiv4:{c['cls']}:g{n // 3}", inst_dir_name="iv_holdout",
+            origin="template_instance_v4_holdout"))
+    for r in iv_records:
+        r["split"] = "held_out_v4"
+    kept_iv, v1 = validate4(iv_records, "iv_holdout")
+    records += kept_iv
+    srte_records = _ho_srte(facts, revs)
+    kept_srte, v2 = validate4(srte_records, "srte_holdout",
+                              applier=apply_edit)
+    records += kept_srte
+    records += _ho_rs(facts, revs)
+    pv_records = _ho_pv(revs)
+    kept_pv, v3 = validate4(pv_records, "pv_holdout")
+    records += kept_pv
+    # zero-overlap gate against every train/dev file and holdout-v3
+    train_prompts = all_prompts()
+    clash = [r["id"] for r in records
+             if r["prompt"] in train_prompts]
+    if clash:
+        raise SystemExit(f"holdout prompt overlap: {clash[:5]}")
+    seen: set = set()
+    for r in records:
+        if r["prompt"] in seen:
+            raise SystemExit(f"holdout internal dup: {r['id']}")
+        seen.add(r["prompt"])
+    HOLDOUT_FILE.write_text(
+        "".join(json.dumps(r) + "\n" for r in records))
+    return report("holdout", {
+        "total": len(records),
+        "by_family": dict(Counter(r["family"] for r in records)),
+        "iv_dropped": v1["dropped"], "srte_dropped": v2["dropped"],
+        "pv_dropped": v3["dropped"]})
+
+
+BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route,
+           "srte_ip": gen_srte_ip, "srte_acl_ospf": gen_srte_acl_ospf,
+           "rs": gen_rs, "pv": gen_pv, "holdout": gen_holdout}
 
 
 def main() -> int:
