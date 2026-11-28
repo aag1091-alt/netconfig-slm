@@ -130,5 +130,31 @@ acl_add_remark, acl_std_add_rule.
   **4,854 raw / 4,047 normalized**. The new raw leaves are edited
   leaves at interface lists PM's two-per-fact picks did not choose.
 
+## Batch 6 — RS profiles P15–P20 (2026-11-28)
+
+Generator: `gen_corpus_v4.py rs`. Six authored profiles × 4 rules ×
+15 questions over the new subtrees: P15 routed-port standard, P16
+static-route policy, P17 OSPF design standard, P18 ACL change
+policy, P19 addressing plan, P20 change-control basics. Verdicts
+from in-generator predicates with the rule cited verbatim in every
+completion (v3 RS discipline); P13/P14 (holdout-v3) and P1–P12 are
+not reused; P21/P22 are reserved for holdout-v4.
+
+- generated 360 · deduped 0 · final **360** (202 allowed /
+  158 not_allowed)
+- independent verification: `verify_v4_rs.py` re-parses every
+  tested value from the question text and re-evaluates all 24
+  rules with separately implemented predicates — **360 checked,
+  0 errors**. The verifier caught a real generator bug in
+  development (presence rules used `startswith("with")`, which
+  also matches "without…"; 14 records were mislabeled before the
+  fix — labels corrected at the source and the batch regenerated;
+  RS labels are generator predicates, not yangson verdicts).
+- coverage: +0 new leaves (rule source paths were already
+  PM-evidenced)
+
+Running coverage: **4,854 raw / 4,047 normalized** (unchanged).
+
+
 
 

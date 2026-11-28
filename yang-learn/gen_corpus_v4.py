@@ -1846,8 +1846,431 @@ def gen_srte_acl_ospf(force: bool = False) -> dict:
                      1001, facts, revs)
 
 
+# ---------------------------------------------------------------- RS
+import ipaddress as _ipaddr
+
+
+def _rs_profiles() -> list[dict]:
+    """Each rule: text (as printed in the profile), paths (schema
+    paths the rule constrains), and questions: a list of
+    (question_sentence, allowed, why) with verdicts computed from
+    the rule predicate at authoring time below."""
+    P = []
+
+    def prof(pid, title, rules):
+        P.append({"pid": pid, "title": title, "rules": rules})
+
+    def rule(text, paths, questions):
+        return {"text": text, "paths": paths, "questions": questions}
+
+    # ---- P15 routed-port standard
+    masks = ["255.255.255.0", "255.255.255.128", "255.255.255.192",
+             "255.255.0.0", "255.255.255.224", "255.0.0.0",
+             "255.255.254.0", "255.255.255.252", "255.255.255.128",
+             "255.255.128.0", "255.255.255.0", "255.255.255.64",
+             "255.255.255.192", "255.255.255.240", "255.255.255.128"]
+    ok_masks = {"255.255.255.0", "255.255.255.128", "255.255.255.192"}
+    prof("P15", "routed-port standard", [
+        rule("primary IPv4 masks are restricted to 255.255.255.0, "
+             "255.255.255.128 and 255.255.255.192",
+             [P_MASK],
+             [(f"A routed port on subnet 10.{80 + i}.0.0/24 is "
+               f"configured with primary mask {m}. Is that "
+               f"allowed?", m in ok_masks,
+               f"profile P15 rule (1) restricts primary masks to "
+               f"255.255.255.0, 255.255.255.128 and 255.255.255.192; "
+               f"{m} {'is one of them' if m in ok_masks else 'is not one of them'}")
+              for i, m in enumerate(masks)]),
+        rule("ip mtu must not exceed 1500", [P_MTU],
+             [(f"A routed port is configured with ip mtu {v}. Is "
+               f"that allowed?", v <= 1500,
+               f"profile P15 rule (2) caps ip mtu at 1500; {v} "
+               f"{'is within the cap' if v <= 1500 else 'exceeds it'}")
+              for v in [1280, 1400, 1499, 1500, 1501, 1600, 2000,
+                        4470, 9000, 18000, 576, 68, 1200, 1480,
+                        1550]]),
+        rule("a routed port may have at most 2 secondary IPv4 "
+             "addresses", [P_SEC],
+             [(f"A routed port on subnet 10.{30 + i}.0.0/24 is "
+               f"configured with {n} secondary IPv4 addresses. Is "
+               f"that allowed?", n <= 2,
+               f"profile P15 rule (3) allows at most 2 secondary "
+               f"addresses; {n} {'is within the limit' if n <= 2 else 'exceeds it'}")
+              for i, n in enumerate([0, 1, 2, 3, 4, 5, 2, 0, 3, 1,
+                                     6, 2, 4, 0, 2])]),
+        rule("helper addresses must be in 10.0.0.0/8", [P_HELP],
+             [(f"A routed port is configured with helper address "
+               f"{ip}. Is that allowed?",
+               _ipaddr.ip_address(ip) in _ipaddr.ip_network(
+                   "10.0.0.0/8"),
+               f"profile P15 rule (4) requires helper addresses in "
+               f"10.0.0.0/8; {ip} {'is in that range' if _ipaddr.ip_address(ip) in _ipaddr.ip_network('10.0.0.0/8') else 'is outside it'}")
+              for ip in ["10.0.0.5", "10.1.2.3", "172.16.0.5",
+                         "192.168.0.5", "10.255.255.254", "11.0.0.1",
+                         "10.0.0.1", "172.31.0.9", "10.20.30.40",
+                         "8.8.8.8", "10.0.1.1", "169.254.0.1",
+                         "10.100.0.2", "192.168.1.1", "10.9.9.9"]]),
+    ])
+    # ---- P16 static-route policy
+    prof("P16", "static-route policy", [
+        rule("static route metrics must not exceed 10", [P_RMET],
+             [(f"A static route to 10.{90 + i}.0.0/16 is "
+               f"configured with metric {v}. Is that allowed?",
+               v <= 10,
+               f"profile P16 rule (1) caps static route metrics at "
+               f"10; {v} {'is within the cap' if v <= 10 else 'exceeds it'}")
+              for i, v in enumerate([1, 2, 5, 10, 11, 20, 100, 255,
+                                     3, 10, 15, 1, 254, 7, 10])]),
+        rule("static route next hops must be in 10.0.0.0/8",
+             [P_RFWD],
+             [(f"A static route uses next hop {ip}. Is that "
+               f"allowed?",
+               _ipaddr.ip_address(ip) in _ipaddr.ip_network(
+                   "10.0.0.0/8"),
+               f"profile P16 rule (2) requires next hops in "
+               f"10.0.0.0/8; {ip} {'is in that range' if _ipaddr.ip_address(ip) in _ipaddr.ip_network('10.0.0.0/8') else 'is outside it'}")
+              for ip in ["10.0.0.1", "10.0.0.2", "172.16.0.1",
+                         "192.168.0.1", "10.255.0.1", "10.1.1.1",
+                         "11.0.0.1", "10.0.1.254", "172.20.0.1",
+                         "10.9.8.7", "192.168.1.254", "10.0.0.9",
+                         "10.200.0.1", "8.8.4.4", "10.3.3.3"]]),
+        rule("static route tags must not exceed 999", [P_RTAG],
+             [(f"A static route to 10.{100 + i}.0.0/16 is "
+               f"configured with tag {v}. Is that allowed?",
+               v <= 999,
+               f"profile P16 rule (3) caps static route tags at "
+               f"999; {v} {'is within the cap' if v <= 999 else 'exceeds it'}")
+              for i, v in enumerate([1, 50, 100, 999, 1000, 5000,
+                                     4294967295, 42, 998, 1001, 7,
+                                     999, 12345, 300, 1000])]),
+        rule("static routes must not be /32 host routes", [P_RMASK],
+             [(f"A static route to {pfx} uses mask {m}. Is that "
+               f"allowed?", m != "255.255.255.255",
+               f"profile P16 rule (4) forbids /32 host routes; "
+               f"mask {m} {'is a /32' if m == '255.255.255.255' else 'is not a /32'}")
+              for pfx, m in [("10.1.0.0", "255.255.0.0"),
+                             ("10.1.0.5", "255.255.255.255"),
+                             ("10.2.0.0", "255.255.0.0"),
+                             ("192.168.0.0", "255.255.0.0"),
+                             ("10.3.3.3", "255.255.255.255"),
+                             ("172.16.0.0", "255.240.0.0"),
+                             ("10.4.0.0", "255.255.255.0"),
+                             ("10.5.5.5", "255.255.255.255"),
+                             ("10.6.0.0", "255.255.0.0"),
+                             ("10.7.7.7", "255.255.255.255"),
+                             ("10.8.0.0", "255.0.0.0"),
+                             ("10.9.0.0", "255.255.255.0"),
+                             ("10.10.10.10", "255.255.255.255"),
+                             ("10.11.0.0", "255.255.0.0"),
+                             ("10.12.0.0", "255.255.255.0")]]),
+    ])
+    # ---- P17 OSPF design standard
+    prof("P17", "OSPF design standard", [
+        rule("the OSPF process-id must be 1", [P_OPID],
+             [(f"An OSPF process serving subnet 10.{40 + i}.0.0/24 "
+               f"is configured with process-id {v}. Is that "
+               f"allowed?", v == 1,
+               f"profile P17 rule (1) fixes the process-id at 1; "
+               f"{v} {'is 1' if v == 1 else 'is not 1'}")
+              for i, v in enumerate([1, 2, 10, 100, 110, 1, 65535,
+                                     42, 1, 7, 1000, 1, 3, 1, 99])]),
+        rule("OSPF network statements must use area 0 or area 1",
+             [P_OAREA],
+             [(f"An OSPF network statement for 10.{110 + i}.0.0 "
+               f"uses area {v}. Is that allowed?",
+               v in ("0", "1", "0.0.0.0", "0.0.0.1"),
+               f"profile P17 rule (2) allows only areas 0 and 1; "
+               f"area {v} {'is one of them' if v in ('0', '1', '0.0.0.0', '0.0.0.1') else 'is not one of them'}")
+              for i, v in enumerate(
+                  ["0", "1", "2", "3", "0.0.0.0", "0.0.0.1",
+                   "0.0.0.2", "10", "51", "0", "1", "0.0.0.1", "4",
+                   "0.0.0.0", "100"])]),
+        rule("OSPF router-ids must be in 10.255.0.0/16", [P_ORID],
+             [(f"An OSPF process is configured with router-id "
+               f"{ip}. Is that allowed?",
+               _ipaddr.ip_address(ip) in _ipaddr.ip_network(
+                   "10.255.0.0/16"),
+               f"profile P17 rule (3) requires router-ids in "
+               f"10.255.0.0/16; {ip} {'is in that range' if _ipaddr.ip_address(ip) in _ipaddr.ip_network('10.255.0.0/16') else 'is outside it'}")
+              for ip in ["10.255.0.1", "10.255.0.2", "1.1.1.1",
+                         "10.255.1.1", "10.254.0.1", "10.255.255.254",
+                         "192.168.0.1", "10.255.0.10", "10.0.0.1",
+                         "10.255.3.4", "172.16.0.1", "10.255.0.99",
+                         "10.255.128.1", "10.1.1.1", "10.255.0.5"]]),
+        rule("OSPF area default costs must not exceed 100",
+             [P_OAREACOST],
+             [(f"An OSPF area carrying subnet 10.{130 + i}.0.0/24 "
+               f"is configured with default cost {v}. Is that "
+               f"allowed?", v <= 100,
+               f"profile P17 rule (4) caps area default costs at "
+               f"100; {v} {'is within the cap' if v <= 100 else 'exceeds it'}")
+              for i, v in enumerate([1, 10, 25, 100, 101, 200, 1000,
+                                     50, 99, 100, 65535, 5, 150, 100,
+                                     42])]),
+    ])
+    # ---- P18 ACL change policy
+    combos = [
+        ("permits protocol ip from any source to any destination",
+         False),
+        ("permits protocol tcp from any source to any destination",
+         True),
+        ("denies protocol ip from any source to any destination",
+         True),
+        ("permits protocol ip from 10.0.0.0 0.0.0.255 to any "
+         "destination", True),
+        ("permits protocol ip from any source to host 10.0.0.5",
+         True),
+        ("permits protocol udp from any source to any destination",
+         True),
+        ("permits protocol ip from any source to any destination",
+         False),
+        ("denies protocol tcp from any source to any destination",
+         True),
+        ("permits protocol ip from any source to any destination",
+         False),
+        ("permits protocol icmp from any source to any "
+         "destination", True),
+        ("permits protocol ip from host 10.0.0.9 to any "
+         "destination", True),
+        ("permits protocol ip from any source to any destination",
+         False),
+        ("permits protocol tcp from 10.0.0.0 0.0.0.255 to any "
+         "destination", True),
+        ("permits protocol ip from any source to 10.0.0.0 "
+         "0.0.0.255", True),
+        ("permits protocol ip from any source to any destination",
+         False),
+    ]
+    acl_names_15 = ["EDGE-IN", "EDGE-OUT", "WEB-FILTER",
+                    "MGMT-ACCESS", "BLOCK-LIST", "GUEST-IN",
+                    "DMZ-IN", "VPN-IN", "CORE-IN", "CORE-OUT",
+                    "LAB-IN", "IOT-IN", "PCI-IN", "DEV-IN", "WAN-IN"]
+    prof("P18", "ACL change policy", [
+        rule("no ACE may permit protocol ip from any source to "
+             "any destination", [P_AACT, P_APRO],
+             [(f"An ACE in extended ACL {acl_names_15[i]} {c}. Is "
+               f"that allowed?", ok,
+               f"profile P18 rule (1) forbids only a permit of "
+               f"protocol ip from any source to any destination; "
+               f"this ACE {'is exactly that' if not ok else 'is not that combination'}")
+              for i, (c, ok) in enumerate(combos)]),
+        rule("permitted destination ports must not exceed 1024",
+             [P_APORT],
+             [(f"An ACE in extended ACL {acl_names_15[i]} permits "
+               f"tcp traffic to destination port {v}. Is that "
+               f"allowed?", v <= 1024,
+               f"profile P18 rule (2) caps permitted destination "
+               f"ports at 1024; {v} {'is within the cap' if v <= 1024 else 'exceeds it'}")
+              for i, v in enumerate([80, 443, 22, 1024, 1025, 8080,
+                                     8443, 53, 1023, 3306, 25, 110,
+                                     993, 5060, 1024])]),
+        rule("the lowest-sequence rule of every ACL must be a "
+             "deny", [P_ASEQ, P_AACT],
+             [(f"The lowest-sequence rule (sequence {s}) of ACL "
+               f"{acl_names_15[i]} has action {a}. Is that "
+               f"allowed?", a == "deny",
+               f"profile P18 rule (3) requires the first rule to "
+               f"be a deny; this one {'is a deny' if a == 'deny' else 'is a permit'}")
+              for i, (s, a) in enumerate(
+                  [("10", "deny"), ("10", "permit"), ("1", "deny"),
+                   ("5", "permit"), ("10", "deny"), ("20", "permit"),
+                   ("1", "permit"), ("10", "deny"), ("5", "deny"),
+                   ("10", "permit"), ("30", "deny"),
+                   ("10", "permit"), ("1", "deny"), ("10", "deny"),
+                   ("20", "permit")])]),
+        rule("ACE source wildcard masks are restricted to "
+             "0.0.0.0, 0.0.0.63, 0.0.0.127 and 0.0.0.255", [P_AMASK],
+             [(f"An ACE in extended ACL {acl_names_15[i]} matches "
+               f"source addresses with wildcard mask {m}. Is that "
+               f"allowed?",
+               m in {"0.0.0.0", "0.0.0.63", "0.0.0.127",
+                     "0.0.0.255"},
+               f"profile P18 rule (4) restricts source wildcard "
+               f"masks to 0.0.0.0, 0.0.0.63, 0.0.0.127 and "
+               f"0.0.0.255; {m} {'is one of them' if m in {'0.0.0.0', '0.0.0.63', '0.0.0.127', '0.0.0.255'} else 'is not one of them'}")
+              for i, m in enumerate(
+                  ["0.0.0.255", "0.0.0.127", "0.0.0.63", "0.0.0.0",
+                   "0.0.255.255", "0.0.0.31", "0.0.0.255",
+                   "0.255.255.255", "0.0.0.127", "0.0.1.255",
+                   "0.0.0.63", "0.0.0.15", "0.0.0.0", "0.0.0.255",
+                   "0.0.3.255"])]),
+    ])
+    # ---- P19 addressing plan
+    prof("P19", "addressing plan", [
+        rule("primary IPv4 addresses must come from 10.20.0.0/16",
+             [P_ADDR],
+             [(f"A routed port is configured with primary address "
+               f"{ip}. Is that allowed?",
+               _ipaddr.ip_address(ip) in _ipaddr.ip_network(
+                   "10.20.0.0/16"),
+               f"profile P19 rule (1) requires primary addresses "
+               f"in 10.20.0.0/16; {ip} {'is in that range' if _ipaddr.ip_address(ip) in _ipaddr.ip_network('10.20.0.0/16') else 'is outside it'}")
+              for ip in ["10.20.0.1", "10.20.1.1", "10.10.0.1",
+                         "10.20.255.254", "10.21.0.1", "192.168.0.1",
+                         "10.20.0.33", "172.16.0.1", "10.20.9.9",
+                         "10.2.0.1", "10.20.100.100", "10.200.0.1",
+                         "10.20.0.2", "10.19.0.1", "10.20.55.55"]]),
+        rule("IPv6 prefixes must come from fd00:20::/32",
+             [P_V6PFX],
+             [(f"A routed port is configured with IPv6 prefix "
+               f"{p}. Is that allowed?",
+               _ipaddr.ip_network(p, strict=False).network_address
+               in _ipaddr.ip_network("fd00:20::/32"),
+               f"profile P19 rule (2) requires IPv6 prefixes in "
+               f"fd00:20::/32; {p} {'is in that range' if _ipaddr.ip_network(p, strict=False).network_address in _ipaddr.ip_network('fd00:20::/32') else 'is outside it'}")
+              for p in ["fd00:20:1::/64", "fd00:20:ffff::/64",
+                        "fd00:30:1::/64", "fd00:21::/64",
+                        "fe80::/64", "fd00:20::/48",
+                        "fd00:20:abcd::/64", "fd00:2a:1::/64",
+                        "fd00:20:2::/64", "2001:470:1::/64",
+                        "fd00:20:99::/64", "fd00:200::/64",
+                        "fd00:20:5::/64", "fd00:22::/64",
+                        "fd00:20:7::/64"]]),
+        rule("server-facing routed ports must not have secondary "
+             "IPv4 addresses", [P_SEC],
+             [(f"A server-facing routed port on subnet "
+               f"10.{50 + i}.0.0/24 is configured with {n} "
+               f"secondary IPv4 addresses. Is that allowed?",
+               n == 0,
+               f"profile P19 rule (3) forbids secondary addresses "
+               f"on server-facing ports; {n} {'means none are configured' if n == 0 else 'are configured'}")
+              for i, n in enumerate([0, 1, 2, 0, 3, 0, 1, 0, 2, 0,
+                                     4, 0, 1, 0, 5])]),
+        rule("link-local addresses must be in fe80::/16",
+             [P_V6LL],
+             [(f"A routed port is configured with link-local "
+               f"address {ip}. Is that allowed?",
+               _ipaddr.ip_address(ip) in _ipaddr.ip_network(
+                   "fe80::/16"),
+               f"profile P19 rule (4) requires link-local "
+               f"addresses in fe80::/16; {ip} {'is in that range' if _ipaddr.ip_address(ip) in _ipaddr.ip_network('fe80::/16') else 'is outside it'}")
+              for ip in ["fe80::1", "fe80::2", "fe90::1",
+                         "fe80:0:0:0:1::", "fec0::1", "fe80::ffff",
+                         "ff80::1", "fe80:1::1", "fe7f::1",
+                         "fe80::10", "feb0::1", "fe80::99",
+                         "fe80:abcd::1", "fe80::5", "feff::1"]]),
+    ])
+    # ---- P20 change-control basics
+    prof("P20", "change-control basics", [
+        rule("every static route must carry a tag", [P_RTAG],
+             [(f"A static route to 10.{60 + i}.0.0/16 is "
+               f"configured {d}. Is that allowed?",
+               d.startswith("with "),
+               f"profile P20 rule (1) requires every static route "
+               f"to carry a tag; this route {'has one' if d.startswith('with ') else 'does not'}")
+              for i, d in enumerate(
+                  ["with tag 100", "without a tag", "with tag 7",
+                   "without a tag", "with tag 999", "without a tag",
+                   "with tag 1", "without a tag", "with tag 42",
+                   "without a tag", "with tag 500", "without a tag",
+                   "with tag 2024", "without a tag",
+                   "with tag 88"])]),
+        rule("OSPF network wildcard masks are restricted to "
+             "0.0.0.255 and 0.0.255.255", [P_ONWC],
+             [(f"An OSPF network statement for 10.{140 + i}.0.0 "
+               f"uses wildcard mask {m}. Is that allowed?",
+               m in {"0.0.0.255", "0.0.255.255"},
+               f"profile P20 rule (2) restricts wildcard masks "
+               f"to 0.0.0.255 and 0.0.255.255; {m} {'is one of them' if m in {'0.0.0.255', '0.0.255.255'} else 'is not one of them'}")
+              for i, m in enumerate(
+                  ["0.0.0.255", "0.0.255.255", "0.0.0.127",
+                   "0.0.0.0", "0.255.255.255", "0.0.0.255",
+                   "0.0.1.255", "0.0.255.255", "0.0.0.63",
+                   "0.0.0.255", "0.0.255.255", "0.0.3.255",
+                   "0.0.0.255", "0.0.0.31", "0.0.255.255"])]),
+        rule("extended ACL names must come from the approved set "
+             "EDGE-IN, EDGE-OUT, MGMT-ACCESS", [P_ANAME],
+             [(f"An extended ACL named {n} is applied on "
+               f"interface GigabitEthernet1/0/{i + 1}. Is that "
+               f"allowed?",
+               n in {"EDGE-IN", "EDGE-OUT", "MGMT-ACCESS"},
+               f"profile P20 rule (3) approves only EDGE-IN, "
+               f"EDGE-OUT and MGMT-ACCESS; {n} {'is approved' if n in {'EDGE-IN', 'EDGE-OUT', 'MGMT-ACCESS'} else 'is not approved'}")
+              for i, n in enumerate(
+                  ["EDGE-IN", "EDGE-OUT", "MGMT-ACCESS",
+                   "BLOCK-LIST", "WEB-FILTER", "GUEST-IN", "EDGE-IN",
+                   "DMZ-IN", "MGMT-ACCESS", "VPN-IN", "EDGE-OUT",
+                   "TEST-ACL", "EDGE-IN", "OLD-ACL",
+                   "MGMT-ACCESS"])]),
+        rule("every OSPF process must have an explicit router-id",
+             [P_ORID],
+             [(f"An OSPF process serving subnet 10.{70 + i}.0.0/24 "
+               f"is configured {d}. Is that allowed?",
+               d.startswith("with "),
+               f"profile P20 rule (4) requires an explicit "
+               f"router-id; this process {'has one' if d.startswith('with ') else 'does not'}")
+              for i, d in enumerate(
+                  ["with router-id 10.255.0.1",
+                   "without an explicit router-id",
+                   "with router-id 10.255.0.2",
+                   "without an explicit router-id",
+                   "with router-id 1.1.1.1",
+                   "without an explicit router-id",
+                   "with router-id 10.255.0.3",
+                   "without an explicit router-id",
+                   "with router-id 10.255.0.4",
+                   "without an explicit router-id",
+                   "with router-id 10.255.0.5",
+                   "without an explicit router-id",
+                   "with router-id 10.255.0.6",
+                   "without an explicit router-id",
+                   "with router-id 10.255.0.7"])]),
+    ])
+    return P
+
+
+def gen_rs(force: bool = False) -> dict:
+    if not batch_guard("rs", force):
+        return {"skipped": True}
+    facts, revs = wide_facts(), mod_revisions()
+    records = []
+    for prof in _rs_profiles():
+        pid, title = prof["pid"], prof["title"]
+        profile_txt = "; ".join(
+            f"({i + 1}) {r['text']}"
+            for i, r in enumerate(prof["rules"]))
+        header = (f"Answer using the deployment profile below, "
+                  f"which overrides the base schema where they "
+                  f"differ.\n\nDeployment profile {pid} ({title}): "
+                  f"{profile_txt}.\n\n")
+        for ri, r in enumerate(prof["rules"], 1):
+            for qi, (q, allowed, why) in enumerate(r["questions"]):
+                rid = f"V4-RS-{len(records) + 1:04d}"
+                records.append({
+                    "id": rid, "family": "revised_schema",
+                    "origin": "template_instance_v4",
+                    "scenario_group": (f"rs4:{pid} rule ({ri}):"
+                                       f"g{qi // 5}"),
+                    "prompt": header + q,
+                    "completion": (f"{'Yes' if allowed else 'No'}. "
+                                   f"{why}."),
+                    "fact": {"profile_rule": f"{pid} rule ({ri})",
+                             "answer": {
+                                 "verdict": ("allowed" if allowed
+                                             else "not_allowed"),
+                                 "rule": f"{pid} rule ({ri})"}},
+                    "source": {"modules": src_modules(
+                        r["paths"], facts, revs),
+                        "profile": (f"{pid} (authored, embedded in "
+                                    f"prompt)")},
+                    "validation": {"tool": "none",
+                                   "note": "profile rule, not base "
+                                           "schema"}})
+    records, n_dedup = dedupe(records, all_prompts(
+        exclude=PARTS / "rs.jsonl"))
+    assert_train_clean(records, "rs")
+    assign_splits(records, quota=24)
+    write_part("rs", records)
+    return report("rs", {
+        "generated": len(records) + n_dedup, "deduped": n_dedup,
+        "final": len(records),
+        "verdicts": dict(Counter(r["fact"]["answer"]["verdict"]
+                                 for r in records))})
+
+
 BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route,
-           "srte_ip": gen_srte_ip, "srte_acl_ospf": gen_srte_acl_ospf}
+           "srte_ip": gen_srte_ip, "srte_acl_ospf": gen_srte_acl_ospf,
+           "rs": gen_rs}
 
 
 def main() -> int:
