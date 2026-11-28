@@ -155,6 +155,32 @@ not reused; P21/P22 are reserved for holdout-v4.
 
 Running coverage: **4,854 raw / 4,047 normalized** (unchanged).
 
+## Batch 7 — PV paired views (2026-11-28)
+
+Generator: `gen_corpus_v4.py pv`. Deterministic CLI renderers +
+strict ciscoconfparse2 parsers for three families: routed-interface
+addressing (`no switchport`, ip address/secondary/mtu/helper, ipv6
+address), static routes (metric/tag forms), extended + standard
+ACLs (any/host/prefix sources and destinations, eq/range ports,
+established/log flags, remarks). Every state passes both
+round-trips (parse∘render = identity, render∘parse = identity)
+before a record is written; yangson validates every instance.
+
+- states 86 · round-trip drops 0 · generated 115 · yangson drops 0
+  · deduped 0 · final **115** (86 cli_to_yang + 29 yang_to_cli)
+- independent verification: `verify_v4_pv.py` (separately written
+  line/token parser + renderer, raw yangson, subject-path
+  eligibility) — **115 checked, 0 errors**
+- note: the companion `host`/`dst-host` leaves are status
+  obsolete, so CLI host tokens evidence `host-address` /
+  `dst-host-address` only (subject paths adjusted accordingly)
+- coverage: **+16 raw / +6 normalized** → running **4,870 raw /
+  4,053 normalized** (switchport-conf/switchport, the secondary
+  marker leaf, ACL name leaves at new positions)
+
+Running coverage: **4,870 raw / 4,053 normalized**.
+
+
 
 
 

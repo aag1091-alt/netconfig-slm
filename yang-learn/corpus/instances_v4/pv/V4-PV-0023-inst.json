@@ -1,0 +1,36 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/13",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.20.8.1",
+        "mask": "255.255.255.0"
+       },
+       "secondary": [
+        {
+         "address": "10.20.8.2",
+         "mask": "255.255.255.0",
+         "secondary": [
+          null
+         ]
+        }
+       ]
+      },
+      "helper-address": [
+       {
+        "address": "10.20.0.5"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ip": {
+   "route": {
+    "ip-route-interface-forwarding-list": [
+     {
+      "prefix": "10.55.0.0",
+      "mask": "255.255.0.0",
+      "fwd-list": [
+       {
+        "fwd": "10.0.0.1"
+       }
+      ]
+     },
+     {
+      "prefix": "10.56.0.0",
+      "mask": "255.255.0.0",
+      "fwd-list": [
+       {
+        "fwd": "10.0.0.2",
+        "tag": 100
+       }
+      ]
+     },
+     {
+      "prefix": "10.57.0.0",
+      "mask": "255.255.0.0",
+      "fwd-list": [
+       {
+        "fwd": "10.0.0.3",
+        "metric": 5,
+        "tag": 200
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -278,6 +278,51 @@ def src_modules(paths: list[str], facts: dict, revs: dict) -> list[dict]:
             for m, ps in sorted(by_mod.items())]
 
 
+def path_modules() -> dict:
+    """full schema path -> defining module for ALL eligible leaves
+    (PV provenance for unconstrained leaves). Cached like facts."""
+    mod_file = FACTS_CACHE.with_name("path_modules_v4.json")
+    if mod_file.exists():
+        return json.loads(mod_file.read_text())
+    eligible, stmt_index = _eligible()
+    ctx, _info, errs = GC.load_schema(BUNDLE)
+    if errs:
+        raise SystemExit(f"wide load errors: {errs}")
+    mod = ctx.get_module("Cisco-IOS-XE-native")
+    from schema_tools import defining_module
+    out: dict[str, str] = {}
+
+    def walk(stmt):
+        for child in getattr(stmt, "i_children", []) or []:
+            if child.keyword not in DATA_KWS:
+                continue
+            if child.keyword in ("leaf", "leaf-list"):
+                p = schema_path(child)
+                ent = stmt_index.get(p)
+                if ent and ent[1] in eligible:
+                    out[p] = defining_module(child)
+            walk(child)
+
+    for top in getattr(mod, "i_children", []) or []:
+        if top.keyword in DATA_KWS:
+            walk(top)
+    mod_file.write_text(json.dumps(out))
+    return out
+
+
+def src_modules_any(paths: list[str], revs: dict) -> list[dict]:
+    mods = path_modules()
+    by_mod: dict[str, list[str]] = defaultdict(list)
+    for p in paths:
+        m = mods.get(p)
+        if m is None:
+            raise SystemExit(f"no module for path {p}")
+        by_mod[m].append(p)
+    return [{"module": m, "revision": revs.get(m),
+             "paths": sorted(ps)}
+            for m, ps in sorted(by_mod.items())]
+
+
 # ------------------------------------------------------------ validation
 def _chunks(seq, n):
     for i in range(0, len(seq), n):
@@ -2271,6 +2316,491 @@ def gen_rs(force: bool = False) -> dict:
 BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route,
            "srte_ip": gen_srte_ip, "srte_acl_ospf": gen_srte_acl_ospf,
            "rs": gen_rs}
+
+
+# ---------------------------------------------------------------- PV
+def _cli_iface(state) -> tuple[str, list[str]]:
+    """Render a single-interface routed state to CLI + subject
+    paths (full schema paths)."""
+    lst = next(iter(state[ROOT]["interface"]))
+    e = state[ROOT]["interface"][lst][0]
+    lines = [f"interface {lst}{e['name']}", " no switchport"]
+    subs = [f"/native/interface/{lst}/switchport-conf/switchport"]
+    ip = e.get("ip", {})
+    addr = ip.get("address", {})
+    base = (f"/native/interface/{lst}/ip/address-choice/address/"
+            f"address/address-choice/fixed-case")
+    if "primary" in addr:
+        p = addr["primary"]
+        lines.append(f" ip address {p['address']} {p['mask']}")
+        subs += [f"{base}/primary/address", f"{base}/primary/mask"]
+    for s in addr.get("secondary", []):
+        lines.append(f" ip address {s['address']} {s['mask']} "
+                     f"secondary")
+        subs += [f"{base}/secondary/address",
+                 f"{base}/secondary/mask",
+                 f"{base}/secondary/secondary"]
+    if "mtu" in ip:
+        lines.append(f" ip mtu {ip['mtu']}")
+        subs.append(f"/native/interface/{lst}/ip/mtu")
+    for h in ip.get("helper-address", []):
+        lines.append(f" ip helper-address {h['address']}")
+        subs.append(f"/native/interface/{lst}/ip/helper-address/"
+                    f"address")
+    for pl in e.get("ipv6", {}).get("address", {}).get(
+            "prefix-list", []):
+        lines.append(f" ipv6 address {pl['prefix']}")
+        subs.append(f"/native/interface/{lst}/ipv6/address/"
+                    f"prefix-list/prefix")
+    return "\n".join(lines), subs
+
+
+def _parse_iface(text: str) -> dict:
+    from ciscoconfparse2 import CiscoConfParse
+    parse = CiscoConfParse(text.splitlines())
+    blocks = parse.find_objects(
+        r"^interface (GigabitEthernet|TenGigabitEthernet|"
+        r"FortyGigabitEthernet|FastEthernet)\S+$")
+    if len(blocks) != 1:
+        raise ValueError(f"{len(blocks)} interface blocks")
+    obj = blocks[0]
+    m = re.match(r"^interface (GigabitEthernet|TenGigabitEthernet|"
+                 r"FortyGigabitEthernet|FastEthernet)(\S+)$",
+                 obj.text)
+    lst, name = m.group(1), m.group(2)
+    e: dict = {"name": name}
+    ip: dict = {}
+    addr: dict = {}
+    v6: list = []
+    for child in obj.children:
+        line = child.text.strip()
+        if line == "no switchport":
+            e["switchport-conf"] = {"switchport": False}
+            continue
+        mm = re.match(r"^ip address (\S+) (\S+) secondary$", line)
+        if mm:
+            addr.setdefault("secondary", []).append(
+                {"address": mm.group(1), "mask": mm.group(2),
+                 "secondary": [None]})
+            continue
+        mm = re.match(r"^ip address (\S+) (\S+)$", line)
+        if mm:
+            addr["primary"] = {"address": mm.group(1),
+                               "mask": mm.group(2)}
+            continue
+        mm = re.match(r"^ip mtu (\d+)$", line)
+        if mm:
+            ip["mtu"] = int(mm.group(1))
+            continue
+        mm = re.match(r"^ip helper-address (\S+)$", line)
+        if mm:
+            ip.setdefault("helper-address", []).append(
+                {"address": mm.group(1)})
+            continue
+        mm = re.match(r"^ipv6 address (\S+)$", line)
+        if mm:
+            v6.append({"prefix": mm.group(1)})
+            continue
+        raise ValueError(f"unrecognized line {line!r}")
+    if addr:
+        ip["address"] = addr
+    if ip:
+        e["ip"] = ip
+    if v6:
+        e["ipv6"] = {"address": {"prefix-list": v6}}
+    return {ROOT: {"interface": {lst: [e]}}}
+
+
+def _cli_routes(state) -> tuple[str, list[str]]:
+    entries = state[ROOT]["ip"]["route"][
+        "ip-route-interface-forwarding-list"]
+    lines, subs = [], []
+    for e in entries:
+        fe = e["fwd-list"][0]
+        line = (f"ip route {e['prefix']} {e['mask']} {fe['fwd']}")
+        subs += [P_RPFX, P_RMASK, P_RFWD]
+        if "metric" in fe:
+            line += f" {fe['metric']}"
+            subs.append(P_RMET)
+        if "tag" in fe:
+            line += f" tag {fe['tag']}"
+            subs.append(P_RTAG)
+        lines.append(line)
+    return "\n".join(lines), subs
+
+
+def _parse_routes(text: str) -> dict:
+    from ciscoconfparse2 import CiscoConfParse
+    parse = CiscoConfParse(text.splitlines())
+    entries = []
+    for obj in parse.find_objects(r"^ip route \S+"):
+        m = re.match(r"^ip route (\S+) (\S+) (\S+)"
+                     r"(?: (\d+))?(?: tag (\d+))?$", obj.text)
+        if not m:
+            raise ValueError(f"bad route line {obj.text!r}")
+        fe = {"fwd": m.group(3)}
+        if m.group(4):
+            fe["metric"] = int(m.group(4))
+        if m.group(5):
+            fe["tag"] = int(m.group(5))
+        entries.append({"prefix": m.group(1), "mask": m.group(2),
+                        "fwd-list": [fe]})
+    if not entries:
+        raise ValueError("no route lines")
+    return {ROOT: {"ip": {"route": {
+        "ip-route-interface-forwarding-list": entries}}}}
+
+
+def _ace_src(ace) -> tuple[str, list[str]]:
+    base = ("/native/ip/access-list/extended/access-list-seq-rule/"
+            "ace-rule/source-choice")
+    if "any" in ace:
+        return "any", [f"{base}/any-case/any"]
+    if "host-address" in ace:
+        # the companion 'host' leaf is status obsolete (ineligible);
+        # the CLI token evidences host-address only
+        return (f"host {ace['host-address']}",
+                [f"{base}/host-case/host-address"])
+    return (f"{ace['ipv4-address']} {ace['mask']}",
+            [f"{base}/ipv4-prefix-case/ipv4-address",
+             f"{base}/ipv4-prefix-case/mask"])
+
+
+def _ace_dst(ace) -> tuple[str, list[str]]:
+    base = ("/native/ip/access-list/extended/access-list-seq-rule/"
+            "ace-rule/destination-choice")
+    if "dst-any" in ace:
+        return "any", [f"{base}/any-case/dst-any"]
+    if "dst-host-address" in ace:
+        return (f"host {ace['dst-host-address']}",
+                [f"{base}/host-case/dst-host-address"])
+    return (f"{ace['dest-ipv4-address']} {ace['dest-mask']}",
+            [f"{base}/ipv4-prefix-case/dest-ipv4-address",
+             f"{base}/ipv4-prefix-case/dest-mask"])
+
+
+def _cli_acl(state) -> tuple[str, list[str]]:
+    key = EXT if EXT in state[ROOT]["ip"]["access-list"] else STD
+    entry = state[ROOT]["ip"]["access-list"][key][0]
+    kind = "extended" if key == EXT else "standard"
+    lines = [f"ip access-list {kind} {entry['name']}"]
+    subs = [f"/native/ip/access-list/{kind}/name"]
+    sbase = f"/native/ip/access-list/{kind}/access-list-seq-rule"
+    for r in entry["access-list-seq-rule"]:
+        subs.append(f"{sbase}/sequence")
+        if kind == "standard":
+            act = "permit" if "permit" in r else "deny"
+            ace = r[act]["std-ace"]
+            abase = (f"{sbase}/deny-permit/{act}/{act}/std-ace/"
+                     f"source-choice")
+            if "any" in ace:
+                body = "any"
+                subs.append(f"{abase}/any-case/any")
+            elif "host-address" in ace:
+                body = f"host {ace['host-address']}"
+                subs.append(f"{abase}/host-case/host-address")
+            else:
+                body = (f"{ace['ipv4-address-prefix']} "
+                        f"{ace['mask']}")
+                subs += [f"{abase}/ipv4-prefix-case/"
+                         f"ipv4-address-prefix",
+                         f"{abase}/ipv4-prefix-case/mask"]
+            lines.append(f" {r['sequence']} {act} {body}")
+            continue
+        if "remark" in r:
+            lines.append(f" {r['sequence']} remark {r['remark']}")
+            subs.append(f"{sbase}/remark")
+            continue
+        ace = r["ace-rule"]
+        subs += [f"{sbase}/ace-rule/action",
+                 f"{sbase}/ace-rule/protocol"]
+        src, ssubs = _ace_src(ace)
+        dst, dsubs = _ace_dst(ace)
+        subs += ssubs + dsubs
+        sport = ""
+        if "src-eq" in ace:
+            sport = f" eq {ace['src-eq']}"
+            subs.append(f"{sbase}/ace-rule/src-port-choice/"
+                        f"src-eq-case/src-eq")
+        dport = ""
+        if "dst-eq" in ace:
+            dport = f" eq {ace['dst-eq']}"
+            subs.append(P_APORT)
+        if "dst-range1" in ace:
+            dport = (f" range {ace['dst-range1']} "
+                     f"{ace['dst-range2']}")
+            subs += [f"{sbase}/ace-rule/dst-port-choice/"
+                     f"dst-range-case/dst-range1",
+                     f"{sbase}/ace-rule/dst-port-choice/"
+                     f"dst-range-case/dst-range2"]
+        flags = ""
+        if "established" in ace:
+            flags += " established"
+            subs.append(f"{sbase}/ace-rule/established")
+        if "log" in ace:
+            flags += " log"
+            subs.append(f"{sbase}/ace-rule/log")
+        lines.append(f" {r['sequence']} {ace['action']} "
+                     f"{ace['protocol']} {src}{sport} {dst}"
+                     f"{dport}{flags}")
+    return "\n".join(lines), subs
+
+
+def _parse_acl_addr(toks, i, std=False):
+    """Parse an address spec at toks[i]; return (ace_fragment,
+    next_i)."""
+    if toks[i] == "any":
+        return {"any": [None]}, i + 1
+    if toks[i] == "host":
+        return {"host": toks[i + 1], "host-address": toks[i + 1]}, \
+            i + 2
+    if std:
+        return {"ipv4-address-prefix": toks[i], "mask": toks[i + 1]}, \
+            i + 2
+    return {"ipv4-address": toks[i], "mask": toks[i + 1]}, i + 2
+
+
+def _parse_acl(text: str) -> dict:
+    from ciscoconfparse2 import CiscoConfParse
+    parse = CiscoConfParse(text.splitlines())
+    blocks = parse.find_objects(r"^ip access-list (extended|"
+                                r"standard) \S+$")
+    if len(blocks) != 1:
+        raise ValueError(f"{len(blocks)} acl blocks")
+    obj = blocks[0]
+    m = re.match(r"^ip access-list (extended|standard) (\S+)$",
+                 obj.text)
+    kind, name = m.group(1), m.group(2)
+    rules = []
+    for child in obj.children:
+        line = child.text.strip()
+        mm = re.match(r"^(\d+) remark (.+)$", line)
+        if mm:
+            rules.append({"sequence": mm.group(1),
+                          "remark": mm.group(2)})
+            continue
+        toks = line.split()
+        seq, rest = toks[0], toks[1:]
+        if kind == "standard":
+            act = rest[0]
+            frag, used = _parse_acl_addr(rest, 1, std=True)
+            if used != len(rest):
+                raise ValueError(f"trailing tokens in {line!r}")
+            if "host-address" in frag:
+                pass
+            rules.append({"sequence": seq,
+                          act: {"std-ace": frag}})
+            continue
+        action, proto = rest[0], rest[1]
+        ace = {"action": action, "protocol": proto}
+        frag, i = _parse_acl_addr(rest, 2)
+        ace.update(frag)
+        if i < len(rest) and rest[i] == "eq" and \
+                (i + 2 < len(rest) or proto in ("tcp", "udp")):
+            # src port only if a destination spec still follows
+            tail = rest[i + 2:]
+            if tail and tail[0] in ("any", "host") or \
+                    (tail and re.match(r"^\d+\.\d+\.\d+\.\d+$",
+                                       tail[0])):
+                ace["src-eq"] = int(rest[i + 1]) \
+                    if rest[i + 1].isdigit() else rest[i + 1]
+                i += 2
+        if i < len(rest) and rest[i] == "any":
+            ace["dst-any"] = [None]
+            i += 1
+        elif i < len(rest) and rest[i] == "host":
+            ace["dst-host"] = rest[i + 1]
+            ace["dst-host-address"] = rest[i + 1]
+            i += 2
+        elif i < len(rest):
+            ace["dest-ipv4-address"] = rest[i]
+            ace["dest-mask"] = rest[i + 1]
+            i += 2
+        if i < len(rest) and rest[i] == "eq":
+            ace["dst-eq"] = int(rest[i + 1]) \
+                if rest[i + 1].isdigit() else rest[i + 1]
+            i += 2
+        elif i < len(rest) and rest[i] == "range":
+            ace["dst-range1"] = int(rest[i + 1])
+            ace["dst-range2"] = int(rest[i + 2])
+            i += 3
+        while i < len(rest):
+            if rest[i] == "established":
+                ace["established"] = [None]
+            elif rest[i] == "log":
+                ace["log"] = [None]
+            else:
+                raise ValueError(f"bad token {rest[i]!r} in "
+                                 f"{line!r}")
+            i += 1
+        rules.append({"sequence": seq, "ace-rule": ace})
+    key = EXT if kind == "extended" else STD
+    return {ROOT: {"ip": {"access-list": {key: [
+        {"name": name, "access-list-seq-rule": rules}]}}}}
+
+
+PV_KINDS = {
+    "iface": ("interface configuration", _cli_iface, _parse_iface),
+    "routes": ("static route configuration", _cli_routes,
+               _parse_routes),
+    "acl": ("access-list configuration", _cli_acl, _parse_acl),
+}
+
+
+def _pv_states() -> list[tuple[str, dict]]:
+    states: list[tuple[str, dict]] = []
+    combos = ["primary", "primary_sec", "primary_mtu",
+              "primary_helper", "primary_v6", "primary_sec_mtu",
+              "primary_sec_helper", "primary_mtu_v6",
+              "primary_sec_v6", "primary_helper_mtu"]
+    for li, (lst, nm, _nm2) in enumerate(SRTE_LISTS):
+        for ci, combo in enumerate(combos):
+            a, b = IV_SUBNETS[(li + ci) % len(IV_SUBNETS)]
+            name = nm if ci < 5 else (
+                f"1/0/{ci + 7}" if lst != "FastEthernet"
+                else f"0/{ci + 3}")
+            kw = {"primary": (f"{a}.{b}.{ci + 2}.1",
+                              "255.255.255.0")}
+            if "sec" in combo:
+                kw["secondary"] = [(f"{a}.{b}.{ci + 2}.2",
+                                    "255.255.255.0")]
+            if "mtu" in combo:
+                kw["mtu"] = 9000 if ci % 2 == 0 else 1500
+            if "helper" in combo:
+                kw["helper"] = [f"{a}.{b}.0.5"]
+            if "v6" in combo:
+                kw["v6"] = [f"fd00:20:{li * 10 + ci + 1}::/64"]
+            states.append(("iface",
+                           _ifaces(lst, [_routed(name, **kw)])))
+    for k in range(10):
+        s = 40 + 3 * k
+        es = [_route_entry(f"10.{s}.0.0", "255.255.0.0",
+                           "10.0.0.1")]
+        if k % 3 == 1:
+            es.append(_route_entry(f"10.{s + 1}.0.0",
+                                   "255.255.0.0", "10.0.0.2",
+                                   metric=10))
+        if k % 3 == 2:
+            es.append(_route_entry(f"10.{s + 1}.0.0",
+                                   "255.255.0.0", "10.0.0.2",
+                                   tag=100))
+            es.append(_route_entry(f"10.{s + 2}.0.0",
+                                   "255.255.0.0", "10.0.0.3",
+                                   metric=5, tag=200))
+        states.append(("routes", _route_state(es)))
+    acl_names = ["EDGE-IN", "EDGE-OUT", "WEB-FILTER", "MGMT-ACCESS",
+                 "BLOCK-LIST", "GUEST-IN"]
+    for k in range(24):
+        nm = acl_names[k % len(acl_names)]
+        port = [443, 80, 22, 8080][k % 4]
+        rules = [_ace(seq="10", action="permit", protocol="tcp",
+                      **{"ipv4-address": f"10.{k}.0.0",
+                         "mask": "0.0.0.255", "dst-any": [None],
+                         "dst-eq": port})]
+        if k % 2 == 0:
+            rules.append(_ace(seq="20", action="deny",
+                              protocol="udp",
+                              **{"host": "10.9.9.9",
+                                 "host-address": "10.9.9.9",
+                                 "dst-host": "10.8.8.8",
+                                 "dst-host-address": "10.8.8.8",
+                                 "dst-range1": 8000,
+                                 "dst-range2": 9000, "log": [None]}))
+        if k % 3 == 0:
+            rules.append(_ace(seq="30", action="permit",
+                              protocol="tcp", any=[None],
+                              **{"dest-ipv4-address": "10.5.0.0",
+                                 "dest-mask": "0.0.255.255",
+                                 "src-eq": 12345, "dst-eq": "www"}))
+        if k % 4 == 1:
+            rules.append({"sequence": "40",
+                          "remark": "managed by change control"})
+        if k % 5 == 2:
+            rules.append(_ace(seq="50", action="permit",
+                              protocol="tcp", any=[None],
+                              **{"dst-any": [None],
+                                 "established": [None]}))
+        states.append(("acl", _acl_state(rules, name=nm)))
+    for k in range(12):
+        nm = acl_names[k % len(acl_names)]
+        rules = [{"sequence": "10", "permit": {"std-ace": {
+            "ipv4-address-prefix": f"10.{k}.0.0",
+            "mask": "0.0.0.255"}}}]
+        if k % 2 == 0:
+            rules.append({"sequence": "20", "deny": {"std-ace": {
+                "host": "10.9.9.9", "host-address": "10.9.9.9"}}})
+        if k % 3 == 0:
+            rules.append({"sequence": "30", "permit": {"std-ace": {
+                "any": [None]}}})
+        states.append(("acl", _acl_state(rules, name=nm,
+                                         std=True)))
+    return states
+
+
+def gen_pv(force: bool = False) -> dict:
+    if not batch_guard("pv", force):
+        return {"skipped": True}
+    revs = mod_revisions()
+    records, dropped_rt = [], 0
+    for si, (kind, state) in enumerate(_pv_states()):
+        label, render, parse = PV_KINDS[kind]
+        cli, subs = render(state)
+        try:
+            back = parse(cli)
+            if back != state:
+                raise ValueError("parse(render(state)) != state")
+            cli2, _ = render(back)
+            if cli2 != cli:
+                raise ValueError("render(parse(cli)) != cli")
+        except Exception as e:
+            dropped_rt += 1
+            print(f"  PV state {si} ({kind}) round-trip failed: {e}")
+            continue
+        digest = hashlib.sha256(cli.encode()).hexdigest()[:12]
+        group = f"pv4:{digest}"
+        for direction in (["cli_to_yang", "yang_to_cli"]
+                          if si % 3 == 0 else ["cli_to_yang"]):
+            rid = f"V4-PV-{len(records) + 1:04d}"
+            if direction == "cli_to_yang":
+                prompt = (f"Here is an IOS XE {label} in CLI "
+                          f"form. Return the equivalent instance "
+                          f"of {MODEL} as JSON.\n\n{cli}")
+                completion = _pretty(state)
+            else:
+                prompt = (f"Here is an instance of {MODEL}. "
+                          f"Return the equivalent IOS XE CLI "
+                          f"configuration.\n\n{_pretty(state)}")
+                completion = cli
+            records.append({
+                "id": rid, "family": "paired_view",
+                "origin": "template_instance_v4",
+                "scenario_group": group,
+                "prompt": prompt, "completion": completion,
+                "fact": {"direction": direction,
+                         "subject_paths": subs,
+                         "instance_file": (f"instances_v4/pv/"
+                                           f"{rid}-inst.json"),
+                         "round_trip": "pass"},
+                "source": {"modules": src_modules_any(subs, revs)},
+                "validation": None,
+                "_instance": state})
+    kept, vstats = validate4(records, "pv")
+    kept, n_dedup = dedupe(kept, all_prompts(
+        exclude=PARTS / "pv.jsonl"))
+    assert_train_clean(kept, "pv")
+    assign_splits(kept, quota=20)
+    write_part("pv", kept)
+    return report("pv", {
+        "states": len(_pv_states()), "round_trip_dropped":
+        dropped_rt, "generated": len(records), **vstats,
+        "deduped": n_dedup, "final": len(kept),
+        "directions": dict(Counter(r["fact"]["direction"]
+                                   for r in kept))})
+
+
+BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route,
+           "srte_ip": gen_srte_ip, "srte_acl_ospf": gen_srte_acl_ospf,
+           "rs": gen_rs, "pv": gen_pv}
 
 
 def main() -> int:

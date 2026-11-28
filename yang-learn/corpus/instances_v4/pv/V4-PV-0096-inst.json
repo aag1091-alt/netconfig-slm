@@ -1,0 +1,46 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ip": {
+   "access-list": {
+    "Cisco-IOS-XE-acl:extended": [
+     {
+      "name": "MGMT-ACCESS",
+      "access-list-seq-rule": [
+       {
+        "sequence": "10",
+        "ace-rule": {
+         "action": "permit",
+         "protocol": "tcp",
+         "ipv4-address": "10.21.0.0",
+         "mask": "0.0.0.255",
+         "dst-any": [
+          null
+         ],
+         "dst-eq": 80
+        }
+       },
+       {
+        "sequence": "30",
+        "ace-rule": {
+         "action": "permit",
+         "protocol": "tcp",
+         "any": [
+          null
+         ],
+         "dest-ipv4-address": "10.5.0.0",
+         "dest-mask": "0.0.255.255",
+         "src-eq": 12345,
+         "dst-eq": "www"
+        }
+       },
+       {
+        "sequence": "40",
+        "remark": "managed by change control"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
