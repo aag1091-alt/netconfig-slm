@@ -182,7 +182,12 @@ def assert_train_clean(records, where: str) -> None:
                 raise SystemExit(
                     f"RESERVATION VIOLATION in {where}: {marker} "
                     f"in {r['id']}")
-        fam = if_family(r.get("fact", {}).get("path", "") or "")
+        fact = r.get("fact", {})
+        fpath = fact.get("path") or fact.get("edited_path") or ""
+        try:
+            fam = if_family(fpath)
+        except Exception:
+            fam = None
         if fam in NO_TRAIN_LISTS:
             raise SystemExit(
                 f"RESERVATION VIOLATION in {where}: list {fam} "
@@ -479,7 +484,8 @@ def apply_edit(state: dict, edits: list[dict]) -> dict:
             if op == "add_entry":
                 node.append(edit["new"])
             else:
-                key = keys[edit["path"]]
+                key = keys.get(edit["path"]) or \
+                    edit["target"]["key"]
                 node[:] = [e for e in node
                            if not all(e.get(k) == v
                                       for k, v in key.items())]
@@ -1240,7 +1246,608 @@ def gen_iv_route(force: bool = False) -> dict:
                                  for r in kept))})
 
 
-BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route}
+# ---------------------------------------------------------------- SR/TE
+def _instance_leaf_paths(state) -> list[str]:
+    """All leaf paths of a JSON instance in yangson notation
+    (/Root/child/list[i]/leaf), for fact.changed/preserved_paths."""
+    out = []
+
+    def walk(node, path):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                walk(v, f"{path}/{k}")
+        elif isinstance(node, list):
+            if node and all(not isinstance(x, (dict, list))
+                            for x in node):
+                out.append(path)  # leaf-list / empty-leaf list
+            for i, v in enumerate(node):
+                walk(v, f"{path}[{i}]")
+        else:
+            out.append(path)
+
+    root = next(iter(state))
+    walk(state[root], f"/{root}")
+    return out
+
+
+def _edit(path, op, target_list, target_key, keys, old=None,
+          new=None) -> dict:
+    e = {"target": {"list": target_list, "key": target_key},
+         "keys": keys, "path": path, "op": op}
+    if old is not None:
+        e["old"] = old
+    if new is not None:
+        e["new"] = new
+    return e
+
+
+def _leaf_map(state) -> dict:
+    """instance-notation leaf path -> value, for changed/preserved
+    computation."""
+    out = {}
+
+    def walk(node, path):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                walk(v, f"{path}/{k}")
+        elif isinstance(node, list):
+            if node and all(not isinstance(x, (dict, list))
+                            for x in node):
+                out[path] = node
+            for i, v in enumerate(node):
+                walk(v, f"{path}[{i}]")
+        else:
+            out[path] = node
+
+    root = next(iter(state))
+    walk(state[root], f"/{root}")
+    return out
+
+
+def _srte_pair(sr_id, te_id, template, variant, sentence, before,
+               after, edits, edited_full, facts, revs):
+    group = f"scen4:{template}:v{variant}"
+    state_txt = _pretty(before)
+    bmap, amap = _leaf_map(before), _leaf_map(after)
+    changed = sorted(p for p in set(bmap) | set(amap)
+                     if bmap.get(p) != amap.get(p))
+    preserved = sorted(p for p in bmap
+                       if p in amap and bmap[p] == amap[p])
+    src = {"modules": src_modules([edited_full], facts, revs)}
+    sr = {
+        "id": sr_id, "family": "state_reconstruction",
+        "origin": "template_instance_v4", "task_form": "full_state",
+        "executable_on_device": False, "scenario_group": group,
+        "prompt": (f"Apply this edit to the configuration state and "
+                   f"return the full resulting state. Preserve every "
+                   f"value the edit does not change.\n\nEdit: "
+                   f"{sentence}\n\nState:\n{state_txt}"),
+        "completion": _pretty(after),
+        "fact": {"edited_path": edited_full,
+                 "changed_paths": changed,
+                 "preserved_paths": preserved,
+                 "schema_only_reason": None,
+                 "edits": edits,
+                 "before_file": f"instances_v4/srte/{sr_id}-before.json",
+                 "after_file": f"instances_v4/srte/{sr_id}-after.json"},
+        "source": src, "validation": None,
+        "_before": before, "_after": after}
+    te = {
+        "id": te_id, "family": "typed_edit",
+        "origin": "template_instance_v4", "task_form": "edit_spec",
+        "executable_on_device": False, "scenario_group": group,
+        "prompt": (f"Return the typed edit that transforms the state "
+                   f"below as instructed — the edit operations only, "
+                   f"not the full state. Each edit names its target "
+                   f"list and key. Preserve every value the edit does "
+                   f"not touch.\n\nEdit: {sentence}\n\nState:\n"
+                   f"{state_txt}"),
+        "completion": _pretty({"edits": edits}),
+        "fact": {"edits": edits, "edited_path": edited_full,
+                 "before_file": f"instances_v4/srte/{te_id}-before.json",
+                 "after_file": f"instances_v4/srte/{te_id}-after.json"},
+        "source": src, "validation": None,
+        "_before": before, "_after": after}
+    return sr, te
+
+
+def _routed(name, primary=None, secondary=(), mtu=None, helper=(),
+            v6=()) -> dict:
+    e = {"name": name, "switchport-conf": {"switchport": False}}
+    ip = _addr_ip(primary=primary, secondary=secondary, mtu=mtu,
+                  helper=helper)
+    if ip:
+        e["ip"] = ip
+    if v6:
+        e["ipv6"] = {"address": {"prefix-list": [
+            {"prefix": p} for p in v6]}}
+    return e
+
+
+def _ifaces(lst, entries) -> dict:
+    return {ROOT: {"interface": {lst: entries}}}
+
+
+SRTE_LISTS = [("GigabitEthernet", "1/0/3", "1/0/4"),
+              ("TenGigabitEthernet", "1/0/3", "1/0/4"),
+              ("FortyGigabitEthernet", "1/0/3", "1/0/4"),
+              ("FastEthernet", "0/1", "0/2")]
+
+
+def _srte_ip_scenarios() -> list[dict]:
+    """Each scenario: template, sentence, before, after, edits,
+    edited_full (schema path at the scenario's list)."""
+    out = []
+    for k, (lst, nm, nm2) in enumerate(SRTE_LISTS):
+        a, b = IV_SUBNETS[k % len(IV_SUBNETS)]
+        p1 = (f"{a}.{b}.2.1", "255.255.255.0")
+        p2 = (f"{a}.{b}.9.1", "255.255.255.0")
+        bystander = _routed(nm2, primary=p2)
+        il = f"/native/interface/{lst}"
+        ikeys = {il: {"name": nm}}
+        full = lambda suffix: (  # noqa: E731
+            f"/native/interface/{lst}/ip/address-choice/address/"
+            f"address/address-choice/fixed-case/{suffix}")
+
+        # after-states are built per template via deepcopy of the
+        # target entry mutated directly (independent of the edits;
+        # validate4's apply-check cross-verifies).
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["ip"]["address"]["primary"]["address"] = f"{a}.{b}.2.33"
+        out.append({
+            "template": "set_primary_addr",
+            "sentence": (f"Set the primary IPv4 address of {lst} "
+                         f"{nm} from {p1[0]} to {a}.{b}.2.33. "
+                         f"Change nothing else."),
+            "before": _ifaces(lst, [t, bystander]),
+            "after": _ifaces(lst, [t2, bystander]),
+            "edits": [_edit(f"{il}/ip/address/primary/address", "set",
+                            il, {"name": nm}, ikeys, old=p1[0],
+                            new=f"{a}.{b}.2.33")],
+            "edited": full("primary/address")})
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["ip"]["address"]["primary"]["mask"] = "255.255.255.128"
+        out.append({
+            "template": "set_mask",
+            "sentence": (f"Change the subnet mask of the primary "
+                         f"IPv4 address of {lst} {nm} from "
+                         f"255.255.255.0 to 255.255.255.128. Change "
+                         f"nothing else."),
+            "before": _ifaces(lst, [t, bystander]),
+            "after": _ifaces(lst, [t2, bystander]),
+            "edits": [_edit(f"{il}/ip/address/primary/mask", "set",
+                            il, {"name": nm}, ikeys,
+                            old="255.255.255.0", new="255.255.255.128")],
+            "edited": full("primary/mask")})
+        sec = {"address": f"{a}.{b}.2.2", "mask": "255.255.255.0",
+               "secondary": [None]}
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["ip"]["address"]["secondary"] = [sec]
+        out.append({
+            "template": "add_secondary",
+            "sentence": (f"Add a secondary IPv4 address "
+                         f"{sec['address']} 255.255.255.0 to {lst} "
+                         f"{nm}. Change nothing else."),
+            "before": _ifaces(lst, [t, bystander]),
+            "after": _ifaces(lst, [t2, bystander]),
+            "edits": [_edit(f"{il}/ip/address/secondary", "add_entry",
+                            f"{il}/ip/address/secondary",
+                            {"address": sec["address"]}, ikeys,
+                            new=sec)],
+            "edited": full("secondary/address")})
+        sec2 = {"address": f"{a}.{b}.2.3", "mask": "255.255.255.0",
+                "secondary": [None]}
+        t = _routed(nm, primary=p1, secondary=[
+            (sec["address"], "255.255.255.0"),
+            (sec2["address"], "255.255.255.0")])
+        t2 = deepcopy(t)
+        t2["ip"]["address"]["secondary"] = [sec]
+        out.append({
+            "template": "remove_secondary",
+            "sentence": (f"Remove the secondary IPv4 address "
+                         f"{sec2['address']} from {lst} {nm}. "
+                         f"Change nothing else."),
+            "before": _ifaces(lst, [t, bystander]),
+            "after": _ifaces(lst, [t2, bystander]),
+            "edits": [_edit(f"{il}/ip/address/secondary",
+                            "remove_entry",
+                            f"{il}/ip/address/secondary",
+                            {"address": sec2["address"]}, ikeys,
+                            old=sec2)],
+            "edited": full("secondary/address")})
+        t = _routed(nm, primary=p1, mtu=1500)
+        t2 = deepcopy(t)
+        t2["ip"]["mtu"] = 9000
+        out.append({
+            "template": "set_mtu",
+            "sentence": (f"Set the IP MTU of {lst} {nm} from 1500 "
+                         f"to 9000. Change nothing else."),
+            "before": _ifaces(lst, [t, bystander]),
+            "after": _ifaces(lst, [t2, bystander]),
+            "edits": [_edit(f"{il}/ip/mtu", "set", il, {"name": nm},
+                            ikeys, old=1500, new=9000)],
+            "edited": f"/native/interface/{lst}/ip/mtu"})
+        h = {"address": f"{a}.{b}.0.5"}
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["ip"]["helper-address"] = [h]
+        out.append({
+            "template": "add_helper",
+            "sentence": (f"Add the helper address {h['address']} "
+                         f"to {lst} {nm}. Change nothing else."),
+            "before": _ifaces(lst, [t, bystander]),
+            "after": _ifaces(lst, [t2, bystander]),
+            "edits": [_edit(f"{il}/ip/helper-address", "add_entry",
+                            f"{il}/ip/helper-address",
+                            {"address": h["address"]}, ikeys, new=h)],
+            "edited": (f"/native/interface/{lst}/ip/helper-address/"
+                       f"address")})
+        pfx = f"fd00:20:{k + 1}::/64"
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["ipv6"] = {"address": {"prefix-list": [{"prefix": pfx}]}}
+        out.append({
+            "template": "add_v6_prefix",
+            "sentence": (f"Add the IPv6 prefix {pfx} to {lst} {nm}. "
+                         f"Change nothing else."),
+            "before": _ifaces(lst, [t, bystander]),
+            "after": _ifaces(lst, [t2, bystander]),
+            "edits": [_edit(f"{il}/ipv6/address/prefix-list",
+                            "add_entry",
+                            f"{il}/ipv6/address/prefix-list",
+                            {"prefix": pfx}, ikeys,
+                            new={"prefix": pfx})],
+            "edited": (f"/native/interface/{lst}/ipv6/address/"
+                       f"prefix-list/prefix")})
+        old_pfx, new_pfx = "fd00:20:1::/64", f"fd00:20:{k + 5}::/64"
+        t = _routed(nm, primary=p1, v6=[old_pfx])
+        t2 = deepcopy(t)
+        t2["ipv6"]["address"]["prefix-list"] = [{"prefix": new_pfx}]
+        out.append({
+            "template": "set_v6_prefix",
+            "sentence": (f"Change the IPv6 prefix of {lst} {nm} "
+                         f"from {old_pfx} to {new_pfx}. Change "
+                         f"nothing else."),
+            "before": _ifaces(lst, [t, bystander]),
+            "after": _ifaces(lst, [t2, bystander]),
+            "edits": [_edit(f"{il}/ipv6/address/prefix-list/prefix",
+                            "set",
+                            f"{il}/ipv6/address/prefix-list",
+                            {"prefix": old_pfx},
+                            {**ikeys,
+                             f"{il}/ipv6/address/prefix-list":
+                                 {"prefix": old_pfx}},
+                            old=old_pfx, new=new_pfx)],
+            "edited": (f"/native/interface/{lst}/ipv6/address/"
+                       f"prefix-list/prefix")})
+    # ---- static routes (per-variant distinct subnets, stride 6)
+    rl = "/native/ip/route/ip-route-interface-forwarding-list"
+    for k in range(4):
+        s = 10 + 6 * k
+        e1 = _route_entry(f"10.{s}.0.0", "255.255.0.0", "10.0.0.1")
+        new_e = _route_entry(f"10.{s + 1}.0.0", "255.255.0.0",
+                             "10.0.0.2")
+        out.append({
+            "template": "add_route",
+            "sentence": (f"Add a static route to "
+                         f"{new_e['prefix']}/16 via "
+                         f"{new_e['fwd-list'][0]['fwd']}. Change "
+                         f"nothing else."),
+            "before": _route_state([e1]),
+            "after": _route_state([e1, new_e]),
+            "edits": [_edit(rl, "add_entry", rl,
+                            {"prefix": new_e["prefix"],
+                             "mask": new_e["mask"]}, {}, new=new_e)],
+            "edited": P_RPFX})
+        e2 = _route_entry(f"10.{s + 2}.0.0", "255.255.0.0",
+                          "10.0.0.3")
+        out.append({
+            "template": "remove_route",
+            "sentence": (f"Remove the static route to "
+                         f"10.{s + 2}.0.0/16. Change nothing else."),
+            "before": _route_state([e1, e2]),
+            "after": _route_state([e1]),
+            "edits": [_edit(rl, "remove_entry", rl,
+                            {"prefix": e2["prefix"],
+                             "mask": e2["mask"]},
+                            {rl: {"prefix": e2["prefix"],
+                                  "mask": e2["mask"]}}, old=e2)],
+            "edited": P_RPFX})
+        em = _route_entry(f"10.{s + 3}.0.0", "255.255.0.0",
+                          "10.0.0.4", metric=5)
+        em2 = deepcopy(em)
+        em2["fwd-list"][0]["metric"] = 10
+        mkeys = {rl: {"prefix": em["prefix"], "mask": em["mask"]},
+                 f"{rl}/fwd-list": {"fwd": "10.0.0.4"}}
+        out.append({
+            "template": "set_metric",
+            "sentence": (f"Set the metric of the route to "
+                         f"10.{s + 3}.0.0/16 (next hop 10.0.0.4) "
+                         f"from 5 to 10. Change nothing else."),
+            "before": _route_state([e1, em]),
+            "after": _route_state([e1, em2]),
+            "edits": [_edit(f"{rl}/fwd-list/metric", "set",
+                            f"{rl}/fwd-list", {"fwd": "10.0.0.4"},
+                            mkeys, old=5, new=10)],
+            "edited": P_RMET})
+        en = _route_entry(f"10.{s + 4}.0.0", "255.255.0.0",
+                          "10.0.0.5")
+        en2 = deepcopy(en)
+        en2["fwd-list"][0]["fwd"] = "10.0.0.9"
+        nkeys = {rl: {"prefix": en["prefix"], "mask": en["mask"]},
+                 f"{rl}/fwd-list": {"fwd": "10.0.0.5"}}
+        out.append({
+            "template": "set_next_hop",
+            "sentence": (f"Change the next hop of the route to "
+                         f"10.{s + 4}.0.0/16 from 10.0.0.5 to "
+                         f"10.0.0.9. Change nothing else."),
+            "before": _route_state([e1, en]),
+            "after": _route_state([e1, en2]),
+            "edits": [_edit(f"{rl}/fwd-list/fwd", "set",
+                            f"{rl}/fwd-list", {"fwd": "10.0.0.5"},
+                            nkeys, old="10.0.0.5", new="10.0.0.9")],
+            "edited": P_RFWD})
+        et = _route_entry(f"10.{s + 5}.0.0", "255.255.0.0",
+                          "10.0.0.6", tag=50)
+        et2 = deepcopy(et)
+        et2["fwd-list"][0]["tag"] = 100
+        tkeys = {rl: {"prefix": et["prefix"], "mask": et["mask"]},
+                 f"{rl}/fwd-list": {"fwd": "10.0.0.6"}}
+        out.append({
+            "template": "set_tag",
+            "sentence": (f"Set the tag of the route to "
+                         f"10.{s + 5}.0.0/16 (next hop 10.0.0.6) "
+                         f"from 50 to 100. Change nothing else."),
+            "before": _route_state([e1, et]),
+            "after": _route_state([e1, et2]),
+            "edits": [_edit(f"{rl}/fwd-list/tag", "set",
+                            f"{rl}/fwd-list", {"fwd": "10.0.0.6"},
+                            tkeys, old=50, new=100)],
+            "edited": P_RTAG})
+    return out
+
+
+def _gen_srte(name: str, scenarios: list[dict], id_base: int,
+              facts, revs) -> dict:
+    records = []
+    for i, sc in enumerate(scenarios):
+        variant = i
+        sr, te = _srte_pair(
+            f"V4-SR-{id_base + i:04d}", f"V4-TE-{id_base + i:04d}",
+            sc["template"], variant, sc["sentence"], sc["before"],
+            sc["after"], sc["edits"], sc["edited"], facts, revs)
+        records += [sr, te]
+    kept, vstats = validate4(records, "srte", applier=apply_edit)
+    kept, n_dedup = dedupe(kept, all_prompts(
+        exclude=PARTS / f"{name}.jsonl"))
+    assert_train_clean(kept, name)
+    assign_splits(kept, quota=28)
+    write_part(name, kept)
+    return report(name, {
+        "generated": len(records), **vstats, "deduped": n_dedup,
+        "final": len(kept),
+        "by_family": dict(Counter(r["family"] for r in kept)),
+        "by_template": dict(Counter(
+            r["scenario_group"].split(":")[1] for r in kept
+            if r["family"] == "state_reconstruction"))})
+
+
+def gen_srte_ip(force: bool = False) -> dict:
+    if not batch_guard("srte_ip", force):
+        return {"skipped": True}
+    facts, revs = wide_facts(), mod_revisions()
+    return _gen_srte("srte_ip", _srte_ip_scenarios(), 1, facts, revs)
+
+
+# ------------------------------------------------- SR/TE OSPF + ACL
+P_OAREACOST = ("/native/router/router-ospf/ospf/process-id/area/"
+               "default-cost")
+P_AACT_FULL = P_AACT
+P_ANAME = "/native/ip/access-list/extended/name"
+P_SSEQ = ("/native/ip/access-list/standard/access-list-seq-rule/"
+          "sequence")
+
+
+def _srte_acl_ospf_scenarios() -> list[dict]:
+    out = []
+    pids = [1, 10, 100, 110]
+    for k, pid in enumerate(pids):
+        pl = "/native/router/router-ospf/ospf/process-id"
+        pkeys = {pl: {"id": pid}}
+        n1 = {"ip": "10.0.0.0", "wildcard": "0.0.0.255", "area": 0}
+        n2 = {"ip": f"10.{20 + k}.0.0", "wildcard": "0.0.255.255",
+              "area": 1}
+        base = {"id": pid, "router-id": "1.1.1.1", "network": [n1]}
+        b2 = deepcopy(base)
+        b2["network"] = [n1, n2]
+        out.append({
+            "template": "ospf_add_network",
+            "sentence": (f"Add the OSPF network statement "
+                         f"{n2['ip']} {n2['wildcard']} area "
+                         f"{n2['area']} to process {pid}. Change "
+                         f"nothing else."),
+            "before": _ospf_state(base), "after": _ospf_state(b2),
+            "edits": [_edit(f"{pl}/network", "add_entry",
+                            f"{pl}/network",
+                            {"ip": n2["ip"],
+                             "wildcard": n2["wildcard"]}, pkeys,
+                            new=n2)],
+            "edited": P_ONIP})
+        b2 = deepcopy(base)
+        b2["network"] = [dict(n1, area=2)]
+        out.append({
+            "template": "ospf_set_area",
+            "sentence": (f"Move the OSPF network statement "
+                         f"10.0.0.0 0.0.0.255 of process {pid} from "
+                         f"area 0 to area 2. Change nothing else."),
+            "before": _ospf_state(base), "after": _ospf_state(b2),
+            "edits": [_edit(f"{pl}/network/area", "set",
+                            f"{pl}/network",
+                            {"ip": "10.0.0.0",
+                             "wildcard": "0.0.0.255"},
+                            {**pkeys, f"{pl}/network":
+                                {"ip": "10.0.0.0",
+                                 "wildcard": "0.0.0.255"}},
+                            old=0, new=2)],
+            "edited": P_OAREA})
+        b2 = deepcopy(base)
+        b2["router-id"] = f"10.255.0.{k + 1}"
+        out.append({
+            "template": "ospf_set_rid",
+            "sentence": (f"Set the OSPF router-id of process {pid} "
+                         f"from 1.1.1.1 to 10.255.0.{k + 1}. Change "
+                         f"nothing else."),
+            "before": _ospf_state(base), "after": _ospf_state(b2),
+            "edits": [_edit(f"{pl}/router-id", "set", pl,
+                            {"id": pid}, pkeys, old="1.1.1.1",
+                            new=f"10.255.0.{k + 1}")],
+            "edited": P_ORID})
+        b2 = deepcopy(base)
+        b2["network"] = [n1]
+        bfull = deepcopy(base)
+        bfull["network"] = [n1, n2]
+        out.append({
+            "template": "ospf_remove_network",
+            "sentence": (f"Remove the OSPF network statement "
+                         f"{n2['ip']} {n2['wildcard']} from process "
+                         f"{pid}. Change nothing else."),
+            "before": _ospf_state(bfull), "after": _ospf_state(b2),
+            "edits": [_edit(f"{pl}/network", "remove_entry",
+                            f"{pl}/network",
+                            {"ip": n2["ip"],
+                             "wildcard": n2["wildcard"]}, pkeys,
+                            old=n2)],
+            "edited": P_ONIP})
+        a1 = {"area-id": 1, "default-cost": 10}
+        a2 = {"area-id": 2, "default-cost": 20}
+        base2 = {"id": pid, "area": [a1]}
+        b2 = deepcopy(base2)
+        b2["area"] = [a1, a2]
+        out.append({
+            "template": "ospf_add_area",
+            "sentence": (f"Add area 2 with default cost 20 to "
+                         f"OSPF process {pid}. Change nothing "
+                         f"else."),
+            "before": _ospf_state(base2), "after": _ospf_state(b2),
+            "edits": [_edit(f"{pl}/area", "add_entry", f"{pl}/area",
+                            {"area-id": 2}, pkeys, new=a2)],
+            "edited": ("/native/router/router-ospf/ospf/process-id/"
+                       "area/area-id")})
+        b2 = deepcopy(base2)
+        b2["area"] = [dict(a1, **{"default-cost": 25})]
+        out.append({
+            "template": "ospf_set_area_cost",
+            "sentence": (f"Set the default cost of OSPF area 1 in "
+                         f"process {pid} from 10 to 25. Change "
+                         f"nothing else."),
+            "before": _ospf_state(base2), "after": _ospf_state(b2),
+            "edits": [_edit(f"{pl}/area/default-cost", "set",
+                            f"{pl}/area", {"area-id": 1},
+                            {**pkeys, f"{pl}/area": {"area-id": 1}},
+                            old=10, new=25)],
+            "edited": P_OAREACOST})
+    names = ["EDGE-IN", "EDGE-OUT", "WEB-FILTER", "MGMT-ACCESS"]
+    for k, nm in enumerate(names):
+        xl = "/native/ip/access-list/extended"
+        sl = f"{xl}/access-list-seq-rule"
+        xkeys = {xl: {"name": nm}}
+        r1 = _ace(seq="10", action="permit", protocol="tcp",
+                  **{"ipv4-address": "10.0.0.0", "mask": "0.0.0.255",
+                     "dst-any": [None], "dst-eq": 443})
+        r2 = _ace(seq="20", action="deny", protocol="udp",
+                  any=[None], **{"dst-any": [None], "log": [None]})
+        r3 = _ace(seq="30", action="permit", protocol="udp",
+                  any=[None], **{"dst-any": [None], "dst-eq": 53})
+        st = lambda rules: _acl_state(rules, name=nm)  # noqa: E731
+        out.append({
+            "template": "acl_add_rule",
+            "sentence": (f"Add rule 30 to access list {nm}: permit "
+                         f"udp from any to any, destination port "
+                         f"53. Change nothing else."),
+            "before": st([r1, r2]), "after": st([r1, r2, r3]),
+            "edits": [_edit(sl, "add_entry", sl, {"sequence": "30"},
+                            xkeys, new=r3)],
+            "edited": P_ASEQ})
+        r1d = deepcopy(r1)
+        r1d["ace-rule"]["action"] = "deny"
+        out.append({
+            "template": "acl_set_action",
+            "sentence": (f"Change rule 10 of access list {nm} "
+                         f"from permit to deny. Change nothing "
+                         f"else."),
+            "before": st([r1, r2]), "after": st([r1d, r2]),
+            "edits": [_edit(f"{sl}/ace-rule/action", "set", sl,
+                            {"sequence": "10"},
+                            {**xkeys, sl: {"sequence": "10"}},
+                            old="permit", new="deny")],
+            "edited": P_AACT_FULL})
+        r1p = deepcopy(r1)
+        r1p["ace-rule"]["dst-eq"] = 8443
+        out.append({
+            "template": "acl_set_port",
+            "sentence": (f"Change the destination port of rule "
+                         f"10 of access list {nm} from 443 to "
+                         f"8443. Change nothing else."),
+            "before": st([r1, r2]), "after": st([r1p, r2]),
+            "edits": [_edit(f"{sl}/ace-rule/dst-eq", "set", sl,
+                            {"sequence": "10"},
+                            {**xkeys, sl: {"sequence": "10"}},
+                            old=443, new=8443)],
+            "edited": P_APORT})
+        out.append({
+            "template": "acl_remove_rule",
+            "sentence": (f"Remove rule 20 from access list {nm}. "
+                         f"Change nothing else."),
+            "before": st([r1, r2]), "after": st([r1]),
+            "edits": [_edit(sl, "remove_entry", sl,
+                            {"sequence": "20"},
+                            {**xkeys, sl: {"sequence": "20"}},
+                            old=r2)],
+            "edited": P_ASEQ})
+        r0 = {"sequence": "5", "remark": "managed by change control"}
+        out.append({
+            "template": "acl_add_remark",
+            "sentence": (f"Add a remark rule at sequence 5 of "
+                         f"access list {nm}: 'managed by change "
+                         f"control'. Change nothing else."),
+            "before": st([r1, r2]), "after": st([r1, r2, r0]),
+            "edits": [_edit(sl, "add_entry", sl, {"sequence": "5"},
+                            xkeys, new=r0)],
+            "edited": P_ASEQ})
+        srule = {"sequence": "20", "deny": {"std-ace": {
+            "host": "10.9.9.9", "host-address": "10.9.9.9"}}}
+        sbase = [{"sequence": "10", "permit": {"std-ace": {
+            "ipv4-address-prefix": "10.0.0.0",
+            "mask": "0.0.0.255"}}}]
+        stdl = "/native/ip/access-list/standard"
+        ssl = f"{stdl}/access-list-seq-rule"
+        out.append({
+            "template": "acl_std_add_rule",
+            "sentence": (f"Add rule 20 to standard access list "
+                         f"{nm}: deny host 10.9.9.9. Change "
+                         f"nothing else."),
+            "before": _acl_state(sbase, name=nm, std=True),
+            "after": _acl_state(sbase + [srule], name=nm, std=True),
+            "edits": [_edit(ssl, "add_entry", ssl,
+                            {"sequence": "20"},
+                            {stdl: {"name": nm}}, new=srule)],
+            "edited": P_SSEQ})
+    return out
+
+
+def gen_srte_acl_ospf(force: bool = False) -> dict:
+    if not batch_guard("srte_acl_ospf", force):
+        return {"skipped": True}
+    facts, revs = wide_facts(), mod_revisions()
+    return _gen_srte("srte_acl_ospf", _srte_acl_ospf_scenarios(),
+                     1001, facts, revs)
+
+
+BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route,
+           "srte_ip": gen_srte_ip, "srte_acl_ospf": gen_srte_acl_ospf}
 
 
 def main() -> int:

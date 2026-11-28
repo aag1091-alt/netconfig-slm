@@ -98,4 +98,37 @@ ACL sequence/action/protocol/port/mask/choice, standard-ACL mask.
 
 Running coverage: **4,838 raw / 4,047 normalized** (unchanged).
 
+## Batch 4 — SR/TE interface IP + static routes (2026-11-28)
+
+Generator: `gen_corpus_v4.py srte_ip`. Thirteen templates × 4
+variants × (SR+TE): set_primary_addr, set_mask, add_secondary,
+remove_secondary, set_mtu, add_helper, add_v6_prefix, set_v6_prefix,
+add_route, remove_route, set_metric, set_next_hop, set_tag. States
+carry a bystander entry whose preservation is accounted in
+fact.preserved_paths. TE edits carry a v4 `keys` extension (key
+values for every list on the edit path — needed for multi-list
+paths; `target` still names the deepest list as in v1).
+
+- generated 104 · yangson/apply drops 0 · deduped 0 · final **104**
+  (52 SR + 52 TE)
+- independent verification: `verify_v4_srte.py` (raw yangson +
+  separately implemented applier + changed/preserved recomputation)
+  — **200 SR/TE records (batches 4+5), 0 errors**
+
+## Batch 5 — SR/TE OSPF + ACL (2026-11-28)
+
+Generator: `gen_corpus_v4.py srte_acl_ospf`. Twelve templates × 4
+variants × (SR+TE): ospf_add_network, ospf_set_area, ospf_set_rid,
+ospf_remove_network, ospf_add_area, ospf_set_area_cost,
+acl_add_rule, acl_set_action, acl_set_port, acl_remove_rule,
+acl_add_remark, acl_std_add_rule.
+
+- generated 96 · drops 0 (after one development fix: add_entry
+  appends, so the remark scenario's after-state is append-ordered)
+  · final **96** (48 SR + 48 TE)
+- coverage (batches 4+5): **+16 raw / +0 normalized** → running
+  **4,854 raw / 4,047 normalized**. The new raw leaves are edited
+  leaves at interface lists PM's two-per-fact picks did not choose.
+
+
 
