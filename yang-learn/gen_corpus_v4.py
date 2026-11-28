@@ -1362,7 +1362,10 @@ def _srte_pair(sr_id, te_id, template, variant, sentence, before,
                      if bmap.get(p) != amap.get(p))
     preserved = sorted(p for p in bmap
                        if p in amap and bmap[p] == amap[p])
-    src = {"modules": src_modules([edited_full], facts, revs)}
+    if edited_full in facts:
+        src = {"modules": src_modules([edited_full], facts, revs)}
+    else:  # unconstrained leaf (e.g. description): module-level prov
+        src = {"modules": src_modules_any([edited_full], revs)}
     sr = {
         "id": sr_id, "family": "state_reconstruction",
         "origin": origin, "task_form": "full_state",
@@ -1664,7 +1667,7 @@ def _srte_ip_scenarios() -> list[dict]:
 
 
 def _gen_srte(name: str, scenarios: list[dict], id_base: int,
-              facts, revs) -> dict:
+              facts, revs, quota: int = 28) -> dict:
     records = []
     for i, sc in enumerate(scenarios):
         variant = i
@@ -1677,7 +1680,7 @@ def _gen_srte(name: str, scenarios: list[dict], id_base: int,
     kept, n_dedup = dedupe(kept, all_prompts(
         exclude=PARTS / f"{name}.jsonl"))
     assert_train_clean(kept, name)
-    assign_splits(kept, quota=28)
+    assign_splits(kept, quota=quota)
     write_part(name, kept)
     return report(name, {
         "generated": len(records), **vstats, "deduped": n_dedup,
@@ -1693,6 +1696,70 @@ def gen_srte_ip(force: bool = False) -> dict:
         return {"skipped": True}
     facts, revs = wide_facts(), mod_revisions()
     return _gen_srte("srte_ip", _srte_ip_scenarios(), 1, facts, revs)
+
+
+# ------------------------------------------------- SR/TE interface admin
+def _srte_admin_scenarios() -> list[dict]:
+    out = []
+    descs = ["Uplink to distribution", "Server-facing port",
+             "WAN edge link", "Lab bench port"]
+    for k, (lst, nm, nm2) in enumerate(SRTE_LISTS):
+        il = f"/native/interface/{lst}"
+        ikeys = {il: {"name": nm}}
+        a, b = IV_SUBNETS[k % len(IV_SUBNETS)]
+        p1 = (f"{a}.{b}.2.1", "255.255.255.0")
+        byst = _routed(nm2, primary=(f"{a}.{b}.9.1",
+                                     "255.255.255.0"))
+        dpath = f"{il}/description"
+        dfull = f"/native/interface/{lst}/description"
+        t = _routed(nm, primary=p1)
+        t2 = deepcopy(t)
+        t2["description"] = descs[k]
+        out.append({
+            "template": "set_description",
+            "sentence": (f"Set the description of {lst} {nm} to "
+                         f"'{descs[k]}'. Change nothing else."),
+            "before": _ifaces(lst, [t, byst]),
+            "after": _ifaces(lst, [t2, byst]),
+            "edits": [_edit(dpath, "set", il, {"name": nm}, ikeys,
+                            new=descs[k])],
+            "edited": dfull})
+        t = _routed(nm, primary=p1)
+        t["description"] = "Old link"
+        t2 = deepcopy(t)
+        t2["description"] = descs[k]
+        out.append({
+            "template": "change_description",
+            "sentence": (f"Change the description of {lst} {nm} "
+                         f"from 'Old link' to '{descs[k]}'. "
+                         f"Change nothing else."),
+            "before": _ifaces(lst, [t, byst]),
+            "after": _ifaces(lst, [t2, byst]),
+            "edits": [_edit(dpath, "set", il, {"name": nm}, ikeys,
+                            old="Old link", new=descs[k])],
+            "edited": dfull})
+        t = _routed(nm, primary=p1)
+        t["description"] = descs[k]
+        t2 = deepcopy(t)
+        del t2["description"]
+        out.append({
+            "template": "remove_description",
+            "sentence": (f"Remove the description from {lst} "
+                         f"{nm}. Change nothing else."),
+            "before": _ifaces(lst, [t, byst]),
+            "after": _ifaces(lst, [t2, byst]),
+            "edits": [_edit(dpath, "unset", il, {"name": nm},
+                            ikeys, old=descs[k])],
+            "edited": dfull})
+    return out
+
+
+def gen_srte_admin(force: bool = False) -> dict:
+    if not batch_guard("srte_admin", force):
+        return {"skipped": True}
+    facts, revs = wide_facts(), mod_revisions()
+    return _gen_srte("srte_admin", _srte_admin_scenarios(), 2001,
+                     facts, revs, quota=6)
 
 
 # ------------------------------------------------- SR/TE OSPF + ACL
@@ -3465,7 +3532,127 @@ def gen_holdout(force: bool = False) -> dict:
 
 BATCHES = {"pm": gen_pm, "iv_ip": gen_iv_ip, "iv_route": gen_iv_route,
            "srte_ip": gen_srte_ip, "srte_acl_ospf": gen_srte_acl_ospf,
-           "rs": gen_rs, "pv": gen_pv, "holdout": gen_holdout}
+           "rs": gen_rs, "pv": gen_pv, "holdout": gen_holdout,
+           "srte_admin": gen_srte_admin}
+
+PART_NAMES = ("pm", "iv_ip", "iv_route", "srte_ip", "srte_acl_ospf",
+              "srte_admin", "rs", "pv")
+
+
+def gen_finalize() -> dict:
+    import subprocess
+    parts = {}
+    for name in PART_NAMES:
+        p = PARTS / f"{name}.jsonl"
+        if not p.exists():
+            raise SystemExit(f"missing part file {p}")
+        parts[name] = load_jsonl(p)
+    all_v4 = [r for name in PART_NAMES for r in parts[name]]
+    ids = [r["id"] for r in all_v4]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("duplicate record ids across v4 parts")
+    train_add = sorted((r for r in all_v4 if r["split"] == "train"),
+                       key=lambda r: r["id"])
+    dev_add = sorted((r for r in all_v4 if r["split"] == "dev"),
+                     key=lambda r: r["id"])
+    for fname, recs in (("train_v4_additions.jsonl", train_add),
+                        ("dev_v4_additions.jsonl", dev_add)):
+        (CORPUS / fname).write_text(
+            "".join(json.dumps(r) + "\n" for r in recs))
+    holdout = load_jsonl(HOLDOUT_FILE)
+    # combined coverage: v3 combined train + v4 additions (train+dev)
+    cov_out = Path("/tmp/v4cov/final.json")
+    cmd = [sys.executable, str(HERE / "v3_coverage.py"),
+           "--cache", str(COV_CACHE),
+           "--files", str(CORPUS / "train_v3_combined.jsonl"),
+           str(CORPUS / "train_v4_additions.jsonl"),
+           str(CORPUS / "dev_v4_additions.jsonl"),
+           "--out", str(cov_out)]
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    cov = json.loads(cov_out.read_text())
+    addendum = {
+        "corpus": "v4 additions (tranche 2, BREADTH; train/dev "
+                  "only; benchmark v1, corpus v3 and holdout-v3 "
+                  "frozen, untouched; no new combined file — the "
+                  "v3 combined train remains the checkpoint)",
+        "generator": "gen_corpus_v4.py",
+        "plan": "yang-learn/CORPUS_V4_PLAN.md",
+        "build_log": "yang-learn/corpus/BUILD_V4_LOG.md",
+        "splits": {
+            "train_additions": {
+                "total": len(train_add),
+                "by_family": dict(Counter(
+                    r["family"] for r in train_add)),
+                "by_part": {n: sum(
+                    1 for r in parts[n] if r["split"] == "train")
+                    for n in PART_NAMES}},
+            "dev_additions": {
+                "total": len(dev_add),
+                "by_family": dict(Counter(
+                    r["family"] for r in dev_add)),
+                "by_part": {n: sum(
+                    1 for r in parts[n] if r["split"] == "dev")
+                    for n in PART_NAMES}}},
+        "held_out_v4": {
+            "total": len(holdout),
+            "by_family": dict(Counter(
+                r["family"] for r in holdout)),
+            "file": "holdout_v4.jsonl",
+            "overlap": "zero prompts shared with any v1-v4 "
+                       "train/dev file, holdout-v3 or benchmark "
+                       "v1 (verified in-generator and by "
+                       "verify_v4_holdout.py)"},
+        "coverage_strict": {
+            "rule": "v3_coverage.py direct-evidence accounting",
+            "denominator_raw": cov["denominator"],
+            "denominator_normalized":
+                cov["normalized_denominator"],
+            "baseline_v3_raw": 305,
+            "baseline_v3_normalized": 183,
+            "with_v4_additions_raw": cov["covered_strict_count"],
+            "with_v4_additions_normalized":
+                cov["covered_strict_normalized"],
+            "goal_raw_50pct": 77026},
+        "tokens": {
+            "note": "not computed in this build: the Qwen "
+                    "tokenizer file used for v3 counts "
+                    "(/tmp/qwen-tok/tokenizer.json) no longer "
+                    "exists on this VM; record counts and "
+                    "coverage are the reported metrics"},
+        "validation": "PM facts via pyang (wide load); IV/SR/TE "
+                      "verdicts via yangson against the scoped "
+                      "library (unmodified), intended labels "
+                      "yangson disagreed with dropped, never "
+                      "relabeled; SR/TE additionally apply-checked "
+                      "with a generic transparent-path applier; "
+                      "PV via yangson + ciscoconfparse2 round-trip "
+                      "equality; RS verdicts via in-generator "
+                      "predicates; every batch independently "
+                      "verified by fresh checker code "
+                      "(verify_v4_*.py, 0 errors each); all "
+                      "additions prompt-deduped against every "
+                      "earlier split, part and holdout",
+        "blockers": [
+            "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are "
+            "absent from the scoped yangson library, so no BGP/RIP "
+            "instance could be arbitrated; BGP appears in v4 as "
+            "PM facts only. Extending the library requires "
+            "re-validating all prior verdicts and was NOT done.",
+            "VRF_DEF_MUST: static routes under ip/route/vrf "
+            "require a full /native/vrf definition subtree to "
+            "satisfy a cross-tree must; VRF route variants were "
+            "left out of IV/SR/TE scope."],
+    }
+    (CORPUS / "manifest_v4_addendum.json").write_text(
+        json.dumps(addendum, indent=1) + "\n")
+    return report("finalize", {
+        "train_additions": len(train_add),
+        "dev_additions": len(dev_add),
+        "held_out_v4": len(holdout),
+        "train_by_family": addendum["splits"]["train_additions"]
+        ["by_family"],
+        "coverage_raw": cov["covered_strict_count"],
+        "coverage_normalized": cov["covered_strict_normalized"]})
 
 
 def main() -> int:
@@ -3475,7 +3662,10 @@ def main() -> int:
     if not names or names == ["all"]:
         names = list(BATCHES)
     for name in names:
-        BATCHES[name](force=force)
+        if name == "finalize":
+            gen_finalize()
+        else:
+            BATCHES[name](force=force)
     return 0
 
 
