@@ -1,0 +1,45 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.20.2.1",
+        "mask": "255.255.255.0"
+       }
+      }
+     },
+     "ipv6": {
+      "address": {
+       "prefix-list": [
+        {
+         "prefix": "fd00:20:2::/64"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "1/0/4",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.20.9.1",
+        "mask": "255.255.255.0"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

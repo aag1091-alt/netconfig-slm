@@ -1,0 +1,37 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.10.2.1",
+        "mask": "255.255.255.0"
+       }
+      },
+      "mtu": 9000
+     }
+    },
+    {
+     "name": "1/0/4",
+     "switchport-conf": {
+      "switchport": false
+     },
+     "ip": {
+      "address": {
+       "primary": {
+        "address": "10.10.9.1",
+        "mask": "255.255.255.0"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
