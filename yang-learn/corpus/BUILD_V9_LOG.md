@@ -50,3 +50,25 @@ group, capped by priority order).
   zero overlap vs all v1–v8 files and v9 parts, PM facts
   re-derived from a fresh pyang wide load, reservation checks on
   every path): **90 checked, 0 errors**
+
+## Batch 2 — PM breadth (2026-11-30)
+
+Generator: `gen_corpus_v9.py pm`. Interface only: up to 2 NEW
+concrete lists per (child segment, normalized path, type) group,
+v5/v6/v7/v8 preference order, all nine reserved lists excluded
+(FiveGigabitEthernet, TwoGigabitEthernet, TwentyFiveGigE,
+HundredGigE, BDI, Ethernet, BD-VIF, Bundle, WPAN).
+
+- generated **3,443** records, 3,443 distinct paths, 0 deduped
+  (exactly the plan's 3,443 group-arithmetic maximum)
+- by class (largest): interface 3,443 (storm-control 818, ip 459,
+  ospfv3 438, ipv6 316, isis 192, service 191, ethernet 112,
+  plim 98, switchport-config 89, l2protocol-tunnel 88, vrrp 86,
+  standby 64, …)
+- splits: train 3,283 / dev 160 (group-ordered, quota 160)
+- yangson drops: n/a — PM facts are pyang-only; no instance was
+  arbitrated in this tranche and the scoped library is unmodified
+- independent verification `verify_v9_pm.py` (facts re-derived
+  from a fresh pyang load, overlap + reservation + used-path
+  checks against every v1–v8 file and holdout-v9): **3,443
+  checked, 0 errors**
