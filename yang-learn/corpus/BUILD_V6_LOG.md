@@ -44,3 +44,70 @@ per class).
   zero overlap vs all v1–v5 files and v6 parts, PM facts
   re-derived from a fresh pyang wide load, reservation checks on
   every path): **162 checked, 0 errors**
+
+## Batch 2 — PM breadth (2026-11-30)
+
+Generator: `gen_corpus_v6.py pm`. Non-interface: ALL remaining
+train-eligible facts under v5's `class5` scoping with v5's caps
+lifted (priority order within class unchanged). Interface: up to
+2 NEW concrete lists per (child segment, normalized path, type)
+group, v5 preference order, all four reserved lists excluded.
+
+- generated **19,892** records, 19,892 distinct paths, 0 deduped
+  (below the plan's 25,000–35,000 estimate: the interface side has
+  ~1,945 (segment, normalized, type) groups, so 2 per group =
+  3,889; the other ~49,900 remaining interface facts are further
+  concrete lists for those same groups, available to later
+  tranches at the same 2-per-group-per-tranche rate)
+- by class (largest): bgp_other 8,354 (PM-only, B1), lisp 1,822,
+  policy 1,215, router_nhrp 1,063, router_router_eigrp 901,
+  router_isis 751, crypto 558, template 520, voice 402, tail
+  classes 417, interface 3,889 (storm-control 818, ip 510,
+  ospfv3 438, ipv6 316, service 200, isis 196, …)
+- splits: train 19,732 / dev 160 (group-ordered, quota 160)
+- yangson drops: n/a — PM facts are pyang-only; no instance was
+  arbitrated in this tranche and the scoped library is unmodified
+- independent verification `verify_v6_pm.py` (facts re-derived
+  from a fresh pyang load, overlap + reservation + used-path
+  checks against every v1–v5 file and holdout-v6): **19,892
+  checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0, PM 0)
+- ambiguous-schema exclusion: the ATM load-interval path stays
+  excluded by construction (v5 precedent)
+- relabels: 0; padding: none
+- PV / IV / SR / TE / RS: not generated in this tranche — PM-only
+  scope per plan (no new yangson probes run; NO_RENDERER stands
+  for PV on the new families)
+
+## Finalize (2026-11-30)
+
+`gen_corpus_v6.py finalize` assembled the PM part (19,892
+records) into `train_v6_additions.jsonl` (**19,732**) and
+`dev_v6_additions.jsonl` (**160**) and wrote
+`manifest_v6_addendum.json`. All additions are path_meaning.
+
+Strict coverage (v3_coverage.py accounting, file set = v5 set +
+v6 train/dev additions): **27,063 → 46,951 raw** and
+**23,593 → 39,596 normalized** (of 154,052 / 68,248 eligible;
+46,951 raw = 60.9% of the 77,026-path 50% goal).
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v6 (gated in-generator; independently verified by
+verify_v6_pm.py / verify_v6_holdout.py). Git freeze check: since
+the v5 finalize commit b1ca234, only v6 files were created — no
+v1–v5 corpus file, generator, or the scoped library was touched.
+
+Corpus totals after v6: **train 31,832 + 19,732 = 51,564**;
+dev additions 806 + 160 = 966; holdouts 250 (v3) + 223 (v4) +
+307 (v5) + 162 (v6) = 942.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. Remaining breadth for later tranches: ~49,900 interface
+facts (further concrete lists per group), plus IV/SR/TE/RS depth
+for the families PM-covered here and in v5. Token counts not
+computed (tokenizer file absent on this VM, same as v4/v5).
