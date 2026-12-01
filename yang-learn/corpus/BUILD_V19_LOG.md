@@ -108,3 +108,61 @@ vasiright, Ethernet-Internal).
   **1,128 checked, 0 errors** on the first run — no new
   ambiguous/conflicting-definition path surfaced (both known
   AMBIGUOUS_PATHS were already excluded by construction)
+
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0, PM 0)
+- ambiguous-schema exclusions: both ATM load-interval paths
+  (the v5 ATM-subinterface path and the v12-found
+  `/native/interface/ATM/load-interval`) stay excluded by
+  construction in `AMBIGUOUS_PATHS`; no new ambiguous path was
+  found by verification in this build
+- relabels: 0; padding: none
+- PV / IV / SR / TE / RS: not generated in this tranche — PM-only
+  scope per plan (no new yangson probes run; NO_RENDERER stands
+  for PV on the new families)
+
+## Finalize (2026-12-01)
+
+`gen_corpus_v19.py finalize` assembled the PM part (1,128
+records) into `train_v19_additions.jsonl` (**968**) and
+`dev_v19_additions.jsonl` (**160**) and wrote
+`manifest_v19_addendum.json`. All additions are path_meaning.
+
+Strict coverage (v3_coverage.py accounting, file set = v18 set +
+v19 train/dev additions): **73,402 → 74,530 raw** and **39,596 →
+39,596 normalized** (of 154,052 / 68,248 eligible; 74,530 raw =
+96.8% of the 77,026-path 50% goal). Raw rises by exactly the
+1,128 new paths; normalized is unchanged because every v19
+record is a further concrete list under a normalized path an
+earlier tranche already covered — this tranche buys raw-leaf
+depth, not new normalized breadth, exactly as the plan's group
+arithmetic implied.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v19 (gated in-generator; independently verified by
+verify_v19_pm.py / verify_v19_holdout.py). Git freeze check:
+since the v18 finalize commit a387c39, only v19 files were
+created — no v1–v18 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v19: **train 76,112 + 968 = 77,080**;
+dev (incl. base) 2,886 + 160 = 3,046; holdouts 250 (v3) + 223
+(v4) + 307 (v5) + 162 (v6) + 90 (v7) + 90 (v8) + 90 (v9) + 90
+(v10) + 90 (v11) + 90 (v12) + 90 (v13) + 90 (v14) + 90 (v15) +
+90 (v16) + 90 (v17) + 90 (v18) + 90 (v19) = 2,112.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. Remaining breadth for later tranches (recounted after
+v19): 20,802 interface facts remain unused — 402
+train-eligible in 277 (segment, normalized, type) groups (next
+tranche at the same 2-per-group rate yields exactly 377 by
+group-size arithmetic), 20,400 at the twenty-nine reserved
+lists (holdout-only), plus the 2,300 non-interface facts in the
+v5/v6 reserved hash slices and IV/SR/TE/RS depth for the
+families PM-covered in v5–v19. Token counts not computed
+(tokenizer file absent on this VM, same as v4–v18).
