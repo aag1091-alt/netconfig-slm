@@ -1,0 +1,53 @@
+{
+ "corpus": "v12 additions (tranche 10, BREADTH, PM-only, interface-only; train/dev only; benchmark v1, corpora v1-v11 and holdouts v3/v4/v5/v6/v7/v8/v9/v10/v11 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v12.py",
+ "plan": "yang-learn/CORPUS_V12_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V12_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 1626,
+   "by_family": {
+    "path_meaning": 1626
+   },
+   "by_part": {
+    "pm": 1626
+   }
+  },
+  "dev_additions": {
+   "total": 160,
+   "by_family": {
+    "path_meaning": 160
+   },
+   "by_part": {
+    "pm": 160
+   }
+  }
+ },
+ "held_out_v12": {
+  "total": 90,
+  "by_family": {
+   "path_meaning": 90
+  },
+  "file": "holdout_v12.jsonl",
+  "overlap": "zero prompts shared with any v1-v12 train/dev file, holdout-v3, holdout-v4, holdout-v5, holdout-v6, holdout-v7, holdout-v8, holdout-v9, holdout-v10, holdout-v11 or benchmark v1 (gated in-generator; independently verified by verify_v12_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v12_raw": 63237,
+  "before_v12_normalized": 39596,
+  "with_v12_additions_raw": 65023,
+  "with_v12_additions_normalized": 39596,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4/v5/v6/v7/v8/v9/v10/v11): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "PM facts via pyang (wide load) only \u2014 PM needs no yangson verdict; the scoped library was not modified and no instance was arbitrated in this tranche; every batch independently verified by fresh checker code (verify_v12_pm.py, verify_v12_holdout.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP appear in v12 as PM facts only. Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them."
+ ]
+}

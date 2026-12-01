@@ -88,3 +88,61 @@ AppNav-Compress, L2LISP, Async).
   another list's load-interval fact and reports **1,786 checked,
   0 errors**
 
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0, PM 0)
+- ambiguous-schema exclusions: the v5 ATM-subinterface
+  load-interval path stays excluded by construction, and
+  `/native/interface/ATM/load-interval` was added to the
+  generator's exclusions during this build after independent
+  verification caught its two conflicting leaf definitions
+  (see Batch 2); the in-group replacement kept the tranche at
+  the full 1,786 records
+- relabels: 0; padding: none
+- PV / IV / SR / TE / RS: not generated in this tranche — PM-only
+  scope per plan (no new yangson probes run; NO_RENDERER stands
+  for PV on the new families)
+
+## Finalize (2026-12-01)
+
+`gen_corpus_v12.py finalize` assembled the PM part (1,786
+records) into `train_v12_additions.jsonl` (**1,626**) and
+`dev_v12_additions.jsonl` (**160**) and wrote
+`manifest_v12_addendum.json`. All additions are path_meaning.
+
+Strict coverage (v3_coverage.py accounting, file set = v11 set +
+v12 train/dev additions): **63,237 → 65,023 raw** and **39,596 →
+39,596 normalized** (of 154,052 / 68,248 eligible; 65,023 raw =
+84.4% of the 77,026-path 50% goal). Raw rises by exactly the
+1,786 new paths; normalized is unchanged because every v12
+record is a further concrete list under a normalized path an
+earlier tranche already covered — this tranche buys raw-leaf
+depth, not new normalized breadth, exactly as the plan's group
+arithmetic implied.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v12 (gated in-generator; independently verified by
+verify_v12_pm.py / verify_v12_holdout.py). Git freeze check:
+since the v11 finalize commit 27a1189, only v12 files were
+created — no v1–v11 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v12: **train 67,067 + 1,626 = 68,693**;
+dev (incl. base) 1,766 + 160 = 1,926; holdouts 250 (v3) + 223
+(v4) + 307 (v5) + 162 (v6) + 90 (v7) + 90 (v8) + 90 (v9) + 90
+(v10) + 90 (v11) + 90 (v12) = 1,482.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. Remaining breadth for later tranches (recounted after
+v12): 30,940 interface facts remain unused — 15,102
+train-eligible in 735 (segment, normalized, type) groups (next
+tranche at the same 2-per-group rate yields ≈1,440), 15,838 at
+the fifteen reserved lists (holdout-only), plus the 2,300
+non-interface facts in the v5/v6 reserved hash slices and
+IV/SR/TE/RS depth for the families PM-covered in v5–v12. Token
+counts not computed (tokenizer file absent on this VM, same as
+v4–v11).
