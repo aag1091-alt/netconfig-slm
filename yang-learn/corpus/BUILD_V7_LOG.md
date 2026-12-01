@@ -78,3 +78,44 @@ HundredGigE, BDI, Ethernet).
 - PV / IV / SR / TE / RS: not generated in this tranche — PM-only
   scope per plan (no new yangson probes run; NO_RENDERER stands
   for PV on the new families)
+
+## Finalize (2026-11-30)
+
+`gen_corpus_v7.py finalize` assembled the PM part (3,722
+records) into `train_v7_additions.jsonl` (**3,562**) and
+`dev_v7_additions.jsonl` (**160**) and wrote
+`manifest_v7_addendum.json`. All additions are path_meaning.
+
+Strict coverage (v3_coverage.py accounting, file set = v6 set +
+v7 train/dev additions): **46,951 → 50,668 raw** and **39,596 →
+39,596 normalized** (of 154,052 / 68,248 eligible; 50,668 raw =
+65.8% of the 77,026-path 50% goal). Raw rises by 3,717 of the
+3,722 new paths (5 were already covered by non-PM evidence in the
+base files); normalized is unchanged because every v7 record is
+a further concrete list under a normalized path an earlier
+tranche already covered — this tranche buys raw-leaf depth, not
+new normalized breadth, exactly as the plan's group arithmetic
+implied.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v7 (gated in-generator; independently verified by
+verify_v7_pm.py / verify_v7_holdout.py). Git freeze check: since
+the v5 finalize commit b1ca234, only v6 and v7 files were
+created — no v1–v5 corpus file, generator, or the scoped library
+was touched (v6's own freeze check covers b1ca234 → v6).
+
+Corpus totals after v7: **train 51,564 + 3,562 = 55,126**;
+dev additions 966 + 160 = 1,126; holdouts 250 (v3) + 223 (v4) +
+307 (v5) + 162 (v6) + 90 (v7) = 1,032.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. Remaining breadth for later tranches (recounted after
+v7): 45,757 interface facts remain unused — 35,929 train-eligible
+in 1,841 (segment, normalized, type) groups (next tranche at the
+same 2-per-group rate yields ≈3,668), 9,828 at the six reserved
+lists (holdout-only), plus the 2,300 non-interface facts in the
+v5/v6 reserved hash slices and IV/SR/TE/RS depth for the families
+PM-covered in v5–v7. Token counts not computed (tokenizer file
+absent on this VM, same as v4/v5/v6).
