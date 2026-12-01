@@ -1,0 +1,81 @@
+# Corpus v21 build log — BREADTH tranche 19 (PM-focused, interface-only, FINAL PM train sweep)
+
+Plan: `yang-learn/CORPUS_V21_PLAN.md` (commit df16034, before any
+v21 generation). Direction: Avinash, in chat 2026-11-30 — focus
+only on generating the dataset, do not wait for Codex's review.
+Launched by the hourly self-check 2026-12-01 ~14:25 PT. Method:
+pyang facts only; scoped yangson library unmodified (B1 stands,
+BGP/RIP PM-only); this tranche is PM-only by scope. $0 spend, no
+training, no publishing.
+
+Baseline (line-counted 2026-12-01): train 77,297 (v1 1,047 + v2
+371 + v3 2,782 + v4 5,213 + v5 22,419 + v6 19,732 + v7 3,562 +
+v8 3,508 + v9 3,283 + v10 2,833 + v11 2,317 + v12 1,626 + v13
+1,280 + v14 1,244 + v15 1,244 + v16 1,231 + v17 1,217 + v18
+1,203 + v19 968 + v20 217); dev (incl. base) 3,206; holdouts 250
+(v3) + 223 (v4) + 307 (v5) + 162 (v6) + 90 (v7) + 90 (v8) + 90
+(v9) + 90 (v10) + 90 (v11) + 90 (v12) + 90 (v13) + 90 (v14) + 90
+(v15) + 90 (v16) + 90 (v17) + 90 (v18) + 90 (v19) + 90 (v20) =
+2,202.
+Coverage after v20: 74,907 raw / 39,596 normalized of 154,052 /
+68,248 eligible (97.2% of the 77,026-path 50% goal).
+
+Inventory (measured pre-generation, plan §1): wide facts
+99,491; PM paths used by v1–v20: 76,985; remaining 22,635
+(interface 20,335, non-interface 2,300 — ALL 2,300 in the v5
+mod-17 / v6 mod-23 reserved hash slices, re-verified 0 outside,
+so non-interface train breadth remains exhausted). Interface
+train-eligible (twenty-nine reserved lists excluded): 25
+facts in 24 (segment, normalized, type) groups → at most
+25 records at 2 new concrete lists per group (exactly the
+v20 log's prediction). This is the final PM interface train
+sweep.
+
+Reservations (plan §2, fixed before generation): holdout
+interface lists TwoGigabitEthernet + Ethernet — both ALREADY
+train-excluded (holdout-v5 / holdout-v7–v8 lists respectively),
+chosen because no fresh 45+45 reservation is possible any
+more and because they have the fewest PM paths used so far
+among the already-reserved lists (45 distinct used paths
+each; remaining groups 1,808 / 1,223 respectively, ties broken
+by largest remaining-group count). NO_TRAIN_LISTS is
+therefore unchanged from v20 (twenty-nine lists):
+FiveGigabitEthernet, TwoGigabitEthernet, TwentyFiveGigE,
+HundredGigE, BDI, Ethernet, BD-VIF, Bundle, WPAN,
+Embedded-Service-Engine, Service-Engine, Virtual-WPAN,
+AppNav-Compress, L2LISP, Async, GMPLS, LORAWAN, SM,
+Group-Async, AppNav-UnCompress, MFR, Virtual-PPP, nve,
+PRP-channel, HSR-ring, Wlan-GigabitEthernet, vasileft,
+vasiright, Ethernet-Internal; both ambiguous ATM
+load-interval paths stay excluded.
+Holdout-v21 sizing: 45 per list (plan §2, so both lists are
+represented).
+
+Split-quota deviation (plan §3, disclosed): the PM batch uses
+a scaled dev quota of 5 instead of the established fixed 160,
+because 160 would send all 25 records to dev and leave zero
+train additions; the group-ordered split mechanism is
+unchanged.
+
+
+## Batch 1 — Holdout-v21 (2026-12-01)
+
+Generator: `gen_corpus_v21.py holdout`. PM only, from reserved
+material only (plan §2): interface lists TwoGigabitEthernet +
+Ethernet (45 records per list, 1 per (child segment, normalized
+fact, type) group, capped by priority order).
+
+- total **90**: all path_meaning (Ethernet 45,
+  TwoGigabitEthernet 45)
+- zero-overlap gate inside the generator (against all v1–v20
+  train/dev files, parts_v4–parts_v20, holdout-v3–v20, bench v1)
+  passed before writing: 0 dropped
+- independent verification: `verify_v21_holdout.py` (fresh code:
+  zero overlap vs all v1–v20 files and v21 parts, PM facts
+  re-derived from a fresh pyang wide load, reservation checks on
+  every path): **90 checked, 0 errors**
+
+Note: `gen_corpus_v21.py`, `verify_v21_holdout.py` and
+`verify_v21_pm.py` were written after the plan commit df16034
+and are committed with this batch (same as v20); no v21
+generation preceded the plan commit.
