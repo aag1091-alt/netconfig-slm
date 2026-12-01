@@ -50,6 +50,13 @@ PRIOR_FILES = (
     + sorted((CORPUS / "parts_v11").glob("*.jsonl")))
 
 AMBIGUOUS_PATH = V11.AMBIGUOUS_PATH
+# v12 addition (found by verify_v12_pm.py on the first PM run):
+# /native/interface/ATM/load-interval has the same two conflicting
+# leaf definitions as the v5 ATM-subinterface path (interfaces
+# uint16 30..600/default 300 vs atm uint32) — excluded, never
+# arbitrated by hand, same as the v5 precedent.
+AMBIGUOUS_PATHS = {AMBIGUOUS_PATH,
+                   "/native/interface/ATM/load-interval"}
 MARKERS = V11.MARKERS
 
 
@@ -145,7 +152,7 @@ def gen_holdout(force: bool = False) -> dict:
         for f in facts.values():
             if f["source"]["module"].endswith("-obsolete"):
                 continue
-            if f["path"] in used or f["path"] == AMBIGUOUS_PATH:
+            if f["path"] in used or f["path"] in AMBIGUOUS_PATHS:
                 continue
             if if_family(f["path"]) == ho_list:
                 groups[(V5._iface_child(f["transp"]),
@@ -199,7 +206,7 @@ def gen_pm(force: bool = False) -> dict:
             continue
         if f["path"] in used:
             continue
-        if f["path"] == AMBIGUOUS_PATH:
+        if f["path"] in AMBIGUOUS_PATHS:
             continue
         if not f["transp"].startswith("/native/interface/"):
             continue  # v12 is interface-only (plan §1: non-interface
