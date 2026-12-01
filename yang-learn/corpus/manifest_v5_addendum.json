@@ -1,0 +1,71 @@
+{
+ "corpus": "v5 additions (tranche 3, BREADTH; train/dev only; benchmark v1, corpora v1-v4 and holdouts v3/v4 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v5.py",
+ "plan": "yang-learn/CORPUS_V5_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V5_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 22419,
+   "by_family": {
+    "instance_validity": 22,
+    "path_meaning": 22038,
+    "revised_schema": 335,
+    "state_reconstruction": 12,
+    "typed_edit": 12
+   },
+   "by_part": {
+    "pm": 22038,
+    "iv_o6": 22,
+    "srte_o6": 24,
+    "rs": 335
+   }
+  },
+  "dev_additions": {
+   "total": 207,
+   "by_family": {
+    "instance_validity": 14,
+    "path_meaning": 160,
+    "revised_schema": 25,
+    "state_reconstruction": 4,
+    "typed_edit": 4
+   },
+   "by_part": {
+    "pm": 160,
+    "iv_o6": 14,
+    "srte_o6": 8,
+    "rs": 25
+   }
+  }
+ },
+ "held_out_v5": {
+  "total": 307,
+  "by_family": {
+   "path_meaning": 162,
+   "instance_validity": 17,
+   "state_reconstruction": 4,
+   "typed_edit": 4,
+   "revised_schema": 120
+  },
+  "file": "holdout_v5.jsonl",
+  "overlap": "zero prompts shared with any v1-v5 train/dev file, holdout-v3, holdout-v4 or benchmark v1 (gated in-generator; independently verified by verify_v5_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v5_raw": 4874,
+  "before_v5_normalized": 4053,
+  "with_v5_additions_raw": 27063,
+  "with_v5_additions_normalized": 23593,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "PM facts via pyang (wide load); IV/SR/TE verdicts via yangson against the scoped library (unmodified), intended labels yangson disagreed with dropped, never relabeled; SR/TE additionally apply-checked with the v4 transparent-path applier; RS verdicts via in-generator predicates; every batch independently verified by fresh checker code (verify_v5_*.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP appears in v5 as PM facts only (expanded beyond v4's basics cap). Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new v5 families (OSPFv3, storm-control, ip-other), so PV was skipped for them (v4 precedent: OSPF PV skipped on the same ground)."
+ ]
+}
