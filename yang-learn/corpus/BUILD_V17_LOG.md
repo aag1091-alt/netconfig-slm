@@ -73,3 +73,33 @@ Note: `gen_corpus_v17.py`, `verify_v17_holdout.py` and
 `verify_v17_pm.py` were written after the plan commit 56187cf
 and are committed with this batch (in v16 they rode in the plan
 commit); no v17 generation preceded the plan commit.
+
+
+## Batch 2 — PM breadth (2026-12-01)
+
+Generator: `gen_corpus_v17.py pm`. Interface only: up to 2 NEW
+concrete lists per (child segment, normalized path, type)
+group, v5–v16 preference order, all twenty-five reserved lists
+excluded (FiveGigabitEthernet, TwoGigabitEthernet,
+TwentyFiveGigE, HundredGigE, BDI, Ethernet, BD-VIF, Bundle,
+WPAN, Embedded-Service-Engine, Service-Engine, Virtual-WPAN,
+AppNav-Compress, L2LISP, Async, GMPLS, LORAWAN, SM,
+Group-Async, AppNav-UnCompress, MFR, Virtual-PPP, nve,
+PRP-channel, HSR-ring).
+
+- generated **1,377** records, 1,377 distinct paths, 0 deduped
+  (exactly the plan's 1,377 group-arithmetic maximum)
+- by class (largest): interface 1,377 (storm-control 818, ip
+  141, ipv6 90, standby 64, l2protocol-tunnel 60, redundancy 28,
+  backup 24, uplink-extension 16, ntp 14, access-session 12,
+  dampening 10, l2protocol 10, …)
+- splits: train 1,217 / dev 160 (group-ordered, quota 160)
+- yangson drops: n/a — PM facts are pyang-only; no instance was
+  arbitrated in this tranche and the scoped library is
+  unmodified
+- independent verification `verify_v17_pm.py` (facts
+  re-derived from a fresh pyang load, overlap + reservation +
+  used-path checks against every v1–v16 file and holdout-v17):
+  **1,377 checked, 0 errors** on the first run — no new
+  ambiguous/conflicting-definition path surfaced (both known
+  AMBIGUOUS_PATHS were already excluded by construction)
