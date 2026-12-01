@@ -63,3 +63,33 @@ group, capped by priority order).
   zero overlap vs all v1–v15 files and v16 parts, PM facts
   re-derived from a fresh pyang wide load, reservation checks on
   every path): **90 checked, 0 errors**
+
+
+## Batch 2 — PM breadth (2026-12-01)
+
+Generator: `gen_corpus_v16.py pm`. Interface only: up to 2 NEW
+concrete lists per (child segment, normalized path, type) group,
+v5–v15 preference order, all twenty-three reserved lists excluded
+(FiveGigabitEthernet, TwoGigabitEthernet, TwentyFiveGigE,
+HundredGigE, BDI, Ethernet, BD-VIF, Bundle, WPAN,
+Embedded-Service-Engine, Service-Engine, Virtual-WPAN,
+AppNav-Compress, L2LISP, Async, GMPLS, LORAWAN, SM, Group-Async,
+AppNav-UnCompress, MFR, Virtual-PPP, nve).
+
+- generated **1,391** records, 1,391 distinct paths, 0 deduped
+  (13 below the plan's 1,404 group-arithmetic maximum — recounted
+  pre-generation state shows exactly 13 of the 702 groups had
+  only 1 train-eligible fact remaining, so 1,391 is the exact
+  achievable yield, not a shortfall)
+- by class (largest): interface 1,391 (storm-control 818, ip
+  142, ipv6 90, standby 64, l2protocol-tunnel 60, redundancy 28,
+  service-policy 13, backup 24, …)
+- splits: train 1,231 / dev 160 (group-ordered, quota 160)
+- yangson drops: n/a — PM facts are pyang-only; no instance was
+  arbitrated in this tranche and the scoped library is unmodified
+- independent verification `verify_v16_pm.py` (facts re-derived
+  from a fresh pyang load, overlap + reservation + used-path
+  checks against every v1–v15 file and holdout-v16): **1,391
+  checked, 0 errors** on the first run — no new
+  ambiguous/conflicting-definition path surfaced (both known
+  AMBIGUOUS_PATHS were already excluded by construction)
