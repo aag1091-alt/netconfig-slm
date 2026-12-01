@@ -72,3 +72,55 @@ HundredGigE, BDI, Ethernet, BD-VIF, Bundle, WPAN).
   from a fresh pyang load, overlap + reservation + used-path
   checks against every v1–v8 file and holdout-v9): **3,443
   checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0, PM 0)
+- ambiguous-schema exclusion: the ATM load-interval path stays
+  excluded by construction (v5 precedent)
+- relabels: 0; padding: none
+- PV / IV / SR / TE / RS: not generated in this tranche — PM-only
+  scope per plan (no new yangson probes run; NO_RENDERER stands
+  for PV on the new families)
+
+## Finalize (2026-11-30)
+
+`gen_corpus_v9.py finalize` assembled the PM part (3,443
+records) into `train_v9_additions.jsonl` (**3,283**) and
+`dev_v9_additions.jsonl` (**160**) and wrote
+`manifest_v9_addendum.json`. All additions are path_meaning.
+
+Strict coverage (v3_coverage.py accounting, file set = v8 set +
+v9 train/dev additions): **54,330 → 57,767 raw** and **39,596 →
+39,596 normalized** (of 154,052 / 68,248 eligible; 57,767 raw =
+75.0% of the 77,026-path 50% goal). Raw rises by 3,437 of the
+3,443 new paths (6 were already covered by non-PM evidence in the
+base files); normalized is unchanged because every v9 record is
+a further concrete list under a normalized path an earlier
+tranche already covered — this tranche buys raw-leaf depth, not
+new normalized breadth, exactly as the plan's group arithmetic
+implied.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v9 (gated in-generator; independently verified by
+verify_v9_pm.py / verify_v9_holdout.py). Git freeze check: since
+the v8 finalize commit 3b8c07e, only v9 files were created — no
+v1–v8 corpus file, generator, or the scoped library was touched
+(the untracked docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/
+entries predate this build and are unrelated).
+
+Corpus totals after v9: **train 58,634 + 3,283 = 61,917**;
+dev (incl. base) 1,286 + 160 = 1,446; holdouts 250 (v3) + 223
+(v4) + 307 (v5) + 162 (v6) + 90 (v7) + 90 (v8) + 90 (v9) = 1,212.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. Remaining breadth for later tranches (recounted after
+v9): 38,466 interface facts remain unused — 26,346 train-eligible
+in 1,557 (segment, normalized, type) groups (next tranche at the
+same 2-per-group rate yields ≈2,993), 12,120 at the nine
+reserved lists (holdout-only), plus the 2,300 non-interface facts
+in the v5/v6 reserved hash slices and IV/SR/TE/RS depth for the
+families PM-covered in v5–v9. Token counts not computed
+(tokenizer file absent on this VM, same as v4/v5/v6/v7/v8).
