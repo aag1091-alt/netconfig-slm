@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 200,
+     "area-config": [
+      {
+       "area-id": 2,
+       "default-cost": 16777214
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
