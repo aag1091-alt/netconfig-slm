@@ -45,3 +45,36 @@ capped at 90 by priority order).
   zero overlap vs all v1–v6 files and v7 parts, PM facts
   re-derived from a fresh pyang wide load, reservation checks on
   every path): **90 checked, 0 errors**
+
+## Batch 2 — PM breadth (2026-11-30)
+
+Generator: `gen_corpus_v7.py pm`. Interface only: up to 2 NEW
+concrete lists per (child segment, normalized path, type) group,
+v5/v6 preference order, all six reserved lists excluded
+(FiveGigabitEthernet, TwoGigabitEthernet, TwentyFiveGigE,
+HundredGigE, BDI, Ethernet).
+
+- generated **3,722** records, 3,722 distinct paths, 0 deduped
+  (3 below the plan's 3,725 group-arithmetic maximum — three
+  groups yielded a single new list after all exclusions)
+- by class (largest): interface 3,722 (storm-control 818, ip 510,
+  ospfv3 438, ipv6 316, service 200, isis 192, ethernet 112,
+  plim 98, switchport-config 98, l2protocol-tunnel 88, vrrp 86,
+  authentication 72, standby 64, …)
+- splits: train 3,562 / dev 160 (group-ordered, quota 160)
+- yangson drops: n/a — PM facts are pyang-only; no instance was
+  arbitrated in this tranche and the scoped library is unmodified
+- independent verification `verify_v7_pm.py` (facts re-derived
+  from a fresh pyang load, overlap + reservation + used-path
+  checks against every v1–v6 file and holdout-v7): **3,722
+  checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0, PM 0)
+- ambiguous-schema exclusion: the ATM load-interval path stays
+  excluded by construction (v5 precedent)
+- relabels: 0; padding: none
+- PV / IV / SR / TE / RS: not generated in this tranche — PM-only
+  scope per plan (no new yangson probes run; NO_RENDERER stands
+  for PV on the new families)
