@@ -97,3 +97,46 @@ AppNav-Compress, L2LISP, Async, GMPLS, LORAWAN).
 - PV / IV / SR / TE / RS: not generated in this tranche — PM-only
   scope per plan (no new yangson probes run; NO_RENDERER stands
   for PV on the new families)
+
+## Finalize (2026-12-01)
+
+`gen_corpus_v13.py finalize` assembled the PM part (1,440
+records) into `train_v13_additions.jsonl` (**1,280**) and
+`dev_v13_additions.jsonl` (**160**) and wrote
+`manifest_v13_addendum.json`. All additions are path_meaning.
+
+Strict coverage (v3_coverage.py accounting, file set = v12 set +
+v13 train/dev additions): **65,023 → 66,463 raw** and **39,596 →
+39,596 normalized** (of 154,052 / 68,248 eligible; 66,463 raw =
+86.3% of the 77,026-path 50% goal). Raw rises by exactly the
+1,440 new paths; normalized is unchanged because every v13
+record is a further concrete list under a normalized path an
+earlier tranche already covered — this tranche buys raw-leaf
+depth, not new normalized breadth, exactly as the plan's group
+arithmetic implied.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v13 (gated in-generator; independently verified by
+verify_v13_pm.py / verify_v13_holdout.py). Git freeze check:
+since the v12 finalize commit 05ce9e0, only v13 files were
+created — no v1–v12 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v13: **train 68,693 + 1,280 = 69,973**;
+dev (incl. base) 1,926 + 160 = 2,086; holdouts 250 (v3) + 223
+(v4) + 307 (v5) + 162 (v6) + 90 (v7) + 90 (v8) + 90 (v9) + 90
+(v10) + 90 (v11) + 90 (v12) + 90 (v13) = 1,572.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. Remaining breadth for later tranches (recounted after
+v13): 29,409 interface facts remain unused — 12,502
+train-eligible in 702 (segment, normalized, type) groups (next
+tranche at the same 2-per-group rate yields ≈1,404), 16,907 at
+the seventeen reserved lists (holdout-only), plus the 2,300
+non-interface facts in the v5/v6 reserved hash slices and
+IV/SR/TE/RS depth for the families PM-covered in v5–v13. Token
+counts not computed (tokenizer file absent on this VM, same as
+v4–v12).
