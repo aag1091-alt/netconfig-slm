@@ -57,3 +57,43 @@ group, capped by priority order).
   zero overlap vs all v1–v12 files and v13 parts, PM facts
   re-derived from a fresh pyang wide load, reservation checks on
   every path): **90 checked, 0 errors**
+
+
+## Batch 2 — PM breadth (2026-12-01)
+
+Generator: `gen_corpus_v13.py pm`. Interface only: up to 2 NEW
+concrete lists per (child segment, normalized path, type) group,
+v5–v12 preference order, all seventeen reserved lists excluded
+(FiveGigabitEthernet, TwoGigabitEthernet, TwentyFiveGigE,
+HundredGigE, BDI, Ethernet, BD-VIF, Bundle, WPAN,
+Embedded-Service-Engine, Service-Engine, Virtual-WPAN,
+AppNav-Compress, L2LISP, Async, GMPLS, LORAWAN).
+
+- generated **1,440** records, 1,440 distinct paths, 0 deduped
+  (exactly the plan's 1,440 group-arithmetic maximum)
+- by class (largest): interface 1,440 (storm-control 818, ip
+  167, ipv6 90, standby 64, l2protocol-tunnel 60, redundancy 28,
+  service-policy 26, backup 24, …)
+- splits: train 1,280 / dev 160 (group-ordered, quota 160)
+- yangson drops: n/a — PM facts are pyang-only; no instance was
+  arbitrated in this tranche and the scoped library is unmodified
+- independent verification `verify_v13_pm.py` (facts re-derived
+  from a fresh pyang load, overlap + reservation + used-path
+  checks against every v1–v12 file and holdout-v13): **1,440
+  checked, 0 errors** on the first run — no new
+  ambiguous/conflicting-definition path surfaced (both v12
+  AMBIGUOUS_PATHS were already excluded by construction)
+
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0, PM 0)
+- ambiguous-schema exclusions: both ATM load-interval paths
+  (the v5 ATM-subinterface path and the v12-found
+  `/native/interface/ATM/load-interval`) stay excluded by
+  construction in `AMBIGUOUS_PATHS`; no new ambiguous path was
+  found by verification in this build
+- relabels: 0; padding: none
+- PV / IV / SR / TE / RS: not generated in this tranche — PM-only
+  scope per plan (no new yangson probes run; NO_RENDERER stands
+  for PV on the new families)
