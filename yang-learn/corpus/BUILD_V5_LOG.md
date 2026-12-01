@@ -135,3 +135,35 @@ P28 IPv6 plan; 4 rules × 15 questions each.
 - relabels: 0; padding: none
 - PV: not generated for the new families — no renderer exists
   for them (reason NO_RENDERER, v4 precedent for OSPF)
+
+## Finalize (2026-11-30)
+
+`gen_corpus_v5.py finalize` assembled the parts (22,626 records)
+into `train_v5_additions.jsonl` (**22,419**) and
+`dev_v5_additions.jsonl` (**207**) and wrote
+`manifest_v5_addendum.json`. Train by family: path_meaning
+22,038, revised_schema 335, instance_validity 22,
+state_reconstruction 12, typed_edit 12. Dev by family:
+path_meaning 160, revised_schema 25, instance_validity 14,
+state_reconstruction 4, typed_edit 4.
+
+Strict coverage (v3_coverage.py accounting, file set = v4 set +
+v5 train/dev additions): **4,874 → 27,063 raw** and
+**4,053 → 23,593 normalized** (of 154,052 / 68,248 eligible;
+27,063 raw = 35.1% of the 77,026-path 50% goal).
+
+Final cross-checks: additions' id set equals the union of the
+four part files; additions contain 0 internal duplicate prompts
+and 0 prompts shared with any earlier file or with holdout-v5.
+Git freeze check: since the plan commit, only v5 files were
+created or changed — no v1–v4 corpus file, generator, or the
+scoped library was touched.
+
+Corpus totals after v5: **train 9,413 + 22,419 = 31,832**;
+dev additions 599 + 207 = 806; holdouts 250 (v3) + 223 (v4) +
+307 (v5) = 780.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. Token counts not computed (tokenizer file absent on
+this VM, same as v4).
