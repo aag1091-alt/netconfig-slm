@@ -56,3 +56,35 @@ group, capped by priority order).
   re-derived from a fresh pyang wide load, reservation checks on
   every path): **90 checked, 0 errors**
 
+
+## Batch 2 — PM breadth (2026-12-01)
+
+Generator: `gen_corpus_v12.py pm`. Interface only: up to 2 NEW
+concrete lists per (child segment, normalized path, type) group,
+v5–v11 preference order, all fifteen reserved lists excluded
+(FiveGigabitEthernet, TwoGigabitEthernet, TwentyFiveGigE,
+HundredGigE, BDI, Ethernet, BD-VIF, Bundle, WPAN,
+Embedded-Service-Engine, Service-Engine, Virtual-WPAN,
+AppNav-Compress, L2LISP, Async).
+
+- generated **1,786** records, 1,786 distinct paths, 0 deduped
+  (exactly the plan's 1,786 group-arithmetic maximum)
+- by class (largest): interface 1,786 (storm-control 818, ip
+  240, ospfv3 219, ipv6 124, standby 64, l2protocol-tunnel 60,
+  redundancy 28, service-policy 26, backup 24, …)
+- splits: train 1,626 / dev 160 (group-ordered, quota 160)
+- yangson drops: n/a — PM facts are pyang-only; no instance was
+  arbitrated in this tranche and the scoped library is unmodified
+- independent verification `verify_v12_pm.py` (facts re-derived
+  from a fresh pyang load, overlap + reservation + used-path
+  checks against every v1–v11 file and holdout-v12): first run
+  found 2 errors on ONE record — `/native/interface/ATM/
+  load-interval` has the same two conflicting leaf definitions
+  as the v5 ATM-subinterface path (Cisco-IOS-XE-interfaces:
+  uint16 30..600, default 300, yang line 3951; Cisco-IOS-XE-atm:
+  uint32, no default, yang line 151). The generator now excludes
+  that path too (`AMBIGUOUS_PATHS`, v5 precedent — dropped, never
+  arbitrated by hand); the re-run replaced it in-group with
+  another list's load-interval fact and reports **1,786 checked,
+  0 errors**
+
