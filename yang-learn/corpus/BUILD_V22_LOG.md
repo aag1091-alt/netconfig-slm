@@ -89,3 +89,34 @@ companion so prompts stay distinct).
   zero overlap vs prior files and holdout-v22, holdout-NET
   exclusion, yangson re-validation of every on-disk instance
   file): **65 checked, 0 errors**
+
+
+## Batch 3 — SR/TE IS-IS (2026-12-01)
+
+Generator: `gen_corpus_v22.py srte_isis`. Ten scenario
+templates (set lsp-mtu, set lsp-refresh-interval, set
+max-area-addresses, add fast-flood, add psnp-interval, add
+NET entry, remove NET entry, set is-type levels, add protocol
+shutdown with NET present, unset lsp-mtu) × 4 variants, each
+as a state_reconstruction + typed_edit pair, apply-checked
+in-generator with the v4 transparent-path applier.
+
+- generated **80** records; yangson drops: **0** (every
+  before/after state valid, every pair apply-checked)
+- prompt dedupe: **6 dropped**, all legitimate collisions,
+  reported not padded:
+  - `isis_set_levels:v1` pair — its NET-free before state +
+    sentence are identical to holdout-v22's reserved
+    set_levels scenario (level-1 → level-2-only); the holdout
+    was generated first and wins, exactly as designed
+  - `isis_add_net:v3` pair — identical to v1 (same base
+    lsp-mtu 1492, same NET added)
+  - `isis_add_shutdown:v3` pair — identical to v1 (same base
+    NET, same sentence)
+- final **74**: state_reconstruction 37 / typed_edit 37;
+  splits train 66 / dev 8 (group-ordered quota 8)
+- independent verification `verify_v22_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v22 and the IV part,
+  holdout-NET exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **74 checked, 0 errors**

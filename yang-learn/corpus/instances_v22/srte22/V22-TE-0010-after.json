@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "net": [
+     {
+      "tag": "49.0001.1921.6800.1001.00"
+     }
+    ],
+    "psnp-interval": {
+     "number": 100
+    }
+   }
+  }
+ }
+}
