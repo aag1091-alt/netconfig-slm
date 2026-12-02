@@ -2,7 +2,8 @@
 """Generate coverage/data/coverage.json for the YANG coverage dashboard.
 
 Measures how much of the IOS XE 26.2.1 native YANG surface (Catalyst 9K
-family set, YangModels/yang pinned bundle) the yang-learn corpus v1
+family set, YangModels/yang pinned bundle) the yang-learn corpus
+(base splits plus all versioned additions, currently through v22)
 exercises, per canonical schema path.
 
 Method (see coverage/README.md for the full methodology):
@@ -55,6 +56,24 @@ SPLIT_FILES = {
     "benchmark": "yang-learn/corpus/benchmark.jsonl",
     "held_out": "yang-learn/held_out.jsonl",
 }
+# Versioned additions files (yang-learn/corpus/), aggregated into the
+# split they extend. train_v3_combined.jsonl is deliberately NOT
+# matched: it duplicates the v1-v3 train records.
+ADDITION_GLOBS = {
+    "train": ["train_v*_additions.jsonl"],
+    "dev": ["dev_v*_additions.jsonl"],
+    "held_out": ["holdout_v*.jsonl", "held_out_v*.jsonl"],
+}
+
+
+def split_files_for(repo: Path, split: str) -> list[Path]:
+    """Base split file first, then every additions file for the split,
+    in filename order."""
+    files = [repo / SPLIT_FILES[split]]
+    corpus_dir = repo / "yang-learn" / "corpus"
+    for pattern in ADDITION_GLOBS.get(split, []):
+        files += sorted(corpus_dir.glob(pattern))
+    return files
 # Snapshot of outputs/yang-learn-run1/scores.json (run-1 bench v1
 # scores, produced by yang-learn/score_bench.py in the main checkout;
 # the outputs/ tree is not committed, so the snapshot is vendored
@@ -384,10 +403,12 @@ def extract_record_paths(record: dict) -> tuple[set[str], set[str]]:
 def load_records(repo: Path) -> dict[str, list[dict]]:
     out = {}
     for split in SPLITS:
-        fn = repo / SPLIT_FILES[split]
-        out[split] = [json.loads(l) for l in
-                      fn.read_text(encoding="utf-8").splitlines()
-                      if l.strip()]
+        records = []
+        for fn in split_files_for(repo, split):
+            records += [json.loads(l) for l in
+                        fn.read_text(encoding="utf-8").splitlines()
+                        if l.strip()]
+        out[split] = records
     return out
 
 
@@ -425,18 +446,21 @@ def compute_fingerprints(repo: Path, bundle: Path,
     Recorded in meta.fingerprint at generation time;
     coverage/check_freshness.py recomputes and compares them."""
     inputs: dict[str, str] = {}
-    for rel in list(SPLIT_FILES.values()) + [SCORES_FILE,
-                                             "coverage/priorities.yaml"]:
-        inputs[rel] = sha256_file(repo / rel)
+    split_paths = [f for split in SPLITS
+                   for f in split_files_for(repo, split)]
+    for path in split_paths + [repo / SCORES_FILE,
+                               repo / "coverage/priorities.yaml"]:
+        inputs[path.relative_to(repo).as_posix()] = sha256_file(path)
     digest = hashlib.sha256()
     for rel in sorted(inputs):
         digest.update(f"{rel}:{inputs[rel]}\n".encode())
     if records is None:
         counts = {}
         for split in SPLITS:
-            text = (repo / SPLIT_FILES[split]).read_text(
-                encoding="utf-8")
-            counts[split] = sum(1 for l in text.splitlines() if l.strip())
+            counts[split] = sum(
+                1 for fn in split_files_for(repo, split)
+                for l in fn.read_text(encoding="utf-8").splitlines()
+                if l.strip())
     else:
         counts = {split: len(records[split]) for split in SPLITS}
     return {
@@ -759,7 +783,7 @@ def main() -> int:
 
     census = yang_set_classes(bundle)
     meta = {
-        "title": "IOS XE 26.2.1 YANG coverage — yang-learn corpus v1",
+        "title": "IOS XE 26.2.1 YANG coverage — yang-learn corpus (through v22)",
         "scope": "Native model surface: the /native tree of "
                  "Cisco-IOS-XE-native with all Cisco-IOS-XE augments "
                  "applied. Schema coverage only — no device/XE "
@@ -778,9 +802,11 @@ def main() -> int:
             "skipped_unadvertised_deviation_files":
                 load_info["skipped_unadvertised_deviations"],
             "pyang_error_tags": load_info["pyang_error_tags"],
-            "corpus": "yang-learn corpus v1, frozen at commit "
-                      "5189d33 (train/dev/test/benchmark) + "
-                      "held_out.jsonl (8 hand-authored)",
+            "corpus": "yang-learn corpus through v22: base splits "
+                      "(train/dev/test/benchmark, frozen at commit "
+                      "5189d33 for v1) plus all v2-v22 additions "
+                      "files, + held_out.jsonl (8 hand-authored) and "
+                      "v3-v22 holdout files",
             "model_scores": "coverage/data/run1_scores.json — "
                             "snapshot of outputs/yang-learn-run1/"
                             "scores.json (bench v1, run 1, 217 items, "
