@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "protocol": {
+     "shutdown": [
+      null
+     ]
+    }
+   }
+  }
+ }
+}
