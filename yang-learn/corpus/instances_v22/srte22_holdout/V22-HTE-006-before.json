@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "net": [
+     {
+      "tag": "49.0099.1000.0000.9901.00"
+     }
+    ],
+    "max-area-addresses": 5
+   }
+  }
+ }
+}
