@@ -2,7 +2,8 @@
 
 A static status page that shows, as an expandable multi-level tree,
 how much of the **IOS XE 26.2.1 native YANG surface** (Catalyst 9K
-family set) the yang-learn corpus v1 exercises — every node carries
+family set) the yang-learn corpus (base splits plus all versioned
+additions, currently through v22) exercises — every node carries
 covered/total counts and a percentage computed from **descendant
 leaf counts** (never an average of child percentages).
 
@@ -11,37 +12,28 @@ leaf means a corpus record exercises that schema path, not that any
 IOS XE device accepts a configuration. Schema-valid ≠
 device-accepted (see `yang-learn/SCALE_DESIGN.md` §8).
 
-## Headline (corpus v1, this commit)
+## Headline (corpus through v22, this commit)
+
+Split counts aggregated by the generator: train 77,437 · dev 3,230 ·
+test 160 · benchmark 209 · held_out 2,343.
 
 | metric | value |
 |---|---|
 | Denominator — eligible leaves under `/native` | **154,052** |
-| Covered by the training split | 106 leaves · **0.07 %** |
-| Covered by corpus train+dev+test | 122 leaves · **0.08 %** |
-| Covered by benchmark / held-out splits | 29 / 4 leaves |
+| Covered by the training split | 72,251 leaves · **46.9 %** |
+| Covered by corpus train+dev+test | 74,993 leaves · **48.68 %** |
+| Covered by benchmark / held-out splits | 29 / 1,861 leaves |
 | Denominator if interface-type replicas are counted once | 68,248 (labelled view, not the headline) |
 | Run-1 model pass on bench v1 | 160/217 · 73.7 % (family-level in the page) |
 
-Top-level sections (eligible leaves · covered by train):
-
-| section | total | train-covered | % |
-|---|---:|---:|---:|
-| interface | 98,209 | 84 | 0.09 |
-| router | 24,293 | 0 | 0.00 |
-| ip | 6,103 | 0 | 0.00 |
-| crypto | 2,563 | 0 | 0.00 |
-| policy | 2,297 | 0 | 0.00 |
-| template | 1,881 | 0 | 0.00 |
-| ipv6 | 1,474 | 0 | 0.00 |
-| flow | 1,466 | 0 | 0.00 |
-| aaa | 1,176 | 0 | 0.00 |
-| snmp-server | 979 | 0 | 0.00 |
-| … (277 sections in total) | | | |
-| **vlan** | **117** | **22** | **18.80** |
-
-The corpus v1 slice is deliberately narrow — `/native/vlan` plus the
-interface switchport subtrees — and the dashboard says so in numbers
-rather than hiding it behind a scoped denominator.
+Per-section covered/total counts are in the live page's tree (the
+v1-era static section table was removed rather than left stale).
+Note: the tranche manifests' own accounting reports 74,934 covered
+raw paths (97.3 % of the 77,026-path goal, which counts each raw
+path once); the generator's canonical-leaf resolution lands 59
+leaves higher (74,993) because elided choice/case paths and
+collapsed transparent paths map onto eligible leaves the raw-path
+accounting does not credit. Both figures are reported as-is.
 
 ## The metric
 
@@ -119,8 +111,9 @@ e.g. path_meaning structure records) attach to that tree node as
 held-out records are hand-mapped in the generator (`YL-HO-04`,
 `YL-HO-05`: the mode leaf on the wrapper surface + the mode choice
 construct); `YL-HO-07/08` name no schema node and contribute only
-family-level pass data. Evidence resolution for corpus v1:
-**2,134 leaf matches, 889 construct matches, 0 unresolved.**
+family-level pass data. Evidence resolution for the corpus
+through v22: **85,079 leaf matches, 2,439 construct matches,
+0 unresolved.**
 
 **Overlays are separate.** Training (train), corpus (train+dev+test),
 dev, test, benchmark, and held-out coverage are independent overlays
@@ -149,9 +142,11 @@ re-run the generator to change them.
   `vendor/cisco/xe/2621` (IOS XE 26.2.1), `yang-set-cat9k` module set.
 - Inventory tool: pyang 2.7.1 (one non-fatal `BAD_DEVIATION` warning
   in the full load; recorded in the JSON's provenance block).
-- Corpus: yang-learn corpus v1, frozen at commit `5189d33`
-  (train 1,047 · dev 78 · test 160 · benchmark 209) plus the 8
-  hand-authored `held_out.jsonl` records.
+- Corpus: yang-learn corpus through v22 — base splits frozen at
+  commit `5189d33` for v1 (train 1,047 · dev 78 · test 160 ·
+  benchmark 209) plus all v2–v22 additions files (train 77,437 ·
+  dev 3,230 in total), the 8 hand-authored `held_out.jsonl`
+  records, and the v3–v22 holdout files (held_out 2,343 in total).
 - The 17.18.1 YANG slice is a different release and is **out of
   scope** here; this dashboard is 26.2.1 only.
 
