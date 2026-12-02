@@ -67,3 +67,25 @@ Note: `gen_corpus_v22.py`, `verify_v22_holdout.py`,
 `verify_v22_common.py` were written after the plan commit
 1881f77 and are committed with this batch (same as v20/v21);
 no v22 generation preceded the plan commit.
+
+
+## Batch 2 — IV IS-IS (2026-12-01)
+
+Generator: `gen_corpus_v22.py iv_isis`. The ten probed classes
+(plan §1), each with matched valid controls, two rounds over
+the train NET/value domains (round B range bads carry a NET
+companion so prompts stay distinct).
+
+- generated **65** records: invalid 33 / valid 32
+- by class: six range classes (lsp-mtu, lsp-refresh-interval,
+  max-lsp-lifetime, max-area-addresses, fast-flood/number,
+  psnp-interval/number) 8 each = 48; levels enumeration 5;
+  backdoor when-gate 3; shutdown must 4; nsf musts 5
+- yangson drops: **0** — every intended verdict confirmed,
+  every invalid rejected at the expected node
+- prompt dedupe vs all prior files + holdout-v22: 0 dropped
+- splits: train 54 / dev 11 (group-ordered quota 10)
+- independent verification `verify_v22_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v22, holdout-NET
+  exclusion, yangson re-validation of every on-disk instance
+  file): **65 checked, 0 errors**
