@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "is-type": {
+     "levels": "level-2-only"
+    },
+    "net": [
+     {
+      "tag": "49.0099.1000.0000.9901.00"
+     }
+    ]
+   }
+  }
+ }
+}

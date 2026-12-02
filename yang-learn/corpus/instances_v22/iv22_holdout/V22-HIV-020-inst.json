@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "psnp-interval": {
+     "number": 42
+    },
+    "protocol": {
+     "shutdown": [
+      null
+     ]
+    }
+   }
+  }
+ }
+}
