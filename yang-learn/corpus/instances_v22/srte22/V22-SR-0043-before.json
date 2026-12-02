@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "net": [
+     {
+      "tag": "49.0002.1921.6800.2001.00"
+     }
+    ],
+    "lsp-refresh-interval": 1800
+   }
+  }
+ }
+}
