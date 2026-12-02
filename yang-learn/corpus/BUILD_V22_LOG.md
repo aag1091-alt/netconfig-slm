@@ -120,3 +120,66 @@ in-generator with the v4 transparent-path applier.
   holdout-NET exclusion, yangson re-validation of every
   on-disk before/after file, independent apply-check):
   **74 checked, 0 errors**
+
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (holdout 0, IV 0, SR/TE 0 — every intended
+  label confirmed by yangson; intended labels are dropped,
+  never relabeled, when yangson disagrees — none did)
+- prompt-collision dedupes: 6, all in SR/TE (detailed in
+  batch 3: one train pair lost to the earlier holdout's
+  identical reserved scenario, two pairs intra-train
+  duplicates) — reported, not padded
+- ambiguous-schema exclusions: none new; both ATM
+  load-interval paths remain excluded by construction in the
+  PM generators (not touched by this depth tranche)
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — depth-only
+  scope per plan (PV NO_RENDERER; RS deferred, needs new
+  declarative predicate design over IS-IS instances)
+
+## Finalize (2026-12-01)
+
+`gen_corpus_v22.py finalize` assembled the IV part (65) and
+the SR/TE part (74) into `train_v22_additions.jsonl` (**120**)
+and `dev_v22_additions.jsonl` (**19**) and wrote
+`manifest_v22_addendum.json`. By family: train = IV 54, SR 33,
+TE 33; dev = IV 11, SR 4, TE 4.
+
+Strict coverage (v3_coverage.py accounting, file set = v21
+set + v22 train/dev additions): **74,932 → 74,934 raw** and
+**39,596 → 39,598 normalized** (of 154,052 / 68,248 eligible;
+74,934 raw = 97.3% of the 77,026-path 50% goal). The plan
+expected coverage to stay flat (the IS-IS leaves were already
+PM-evidenced); strict accounting in fact credits +2 raw /
++2 normalized — two leaves whose first direct evidence is an
+IV/SR/TE record rather than a PM record. The tranche's gain
+is depth, not breadth, either way.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v22 (gated in-generator; independently verified by
+verify_v22_iv.py / verify_v22_srte.py / verify_v22_holdout.py).
+Git freeze check: since the v21 finalize commit bd2d476, only
+v22 files were created — no v1–v21 corpus file, generator, or
+the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v22: **train 77,317 + 120 = 77,437**;
+dev (incl. base) 3,211 + 19 = 3,230; holdouts 2,292 + 43
+(v22) = 2,335.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. Remaining frontiers for later tranches:
+IV/SR/TE/RS depth for the other families PM-covered in
+v5–v21 (new yangson probes per family, plan-first — LISP,
+policy, crypto, SNMP, AAA modules are in the scoped library),
+RS profiles over IS-IS, the 20,220 interface facts at the
+twenty-nine reserved lists (holdout-only; train reuse would
+break holdout disjointness and needs Avinash's word), and the
+2,300 non-interface facts in the v5/v6 reserved hash slices
+(same caveat). Token counts not computed (tokenizer file
+absent on this VM, same as v4–v21).
