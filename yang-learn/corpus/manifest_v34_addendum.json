@@ -1,0 +1,61 @@
+{
+ "corpus": "v34 additions (tranche 30, DEPTH, IV + SR/TE, AAA only; train/dev only; benchmark v1, corpora v1-v33 and holdouts v3-v33 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v34.py",
+ "plan": "yang-learn/CORPUS_V34_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V34_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 114,
+   "by_family": {
+    "instance_validity": 64,
+    "state_reconstruction": 25,
+    "typed_edit": 25
+   },
+   "by_part": {
+    "iv_aaa": 64,
+    "srte_aaa": 50
+   }
+  },
+  "dev_additions": {
+   "total": 22,
+   "by_family": {
+    "instance_validity": 16,
+    "state_reconstruction": 3,
+    "typed_edit": 3
+   },
+   "by_part": {
+    "iv_aaa": 16,
+    "srte_aaa": 6
+   }
+  }
+ },
+ "held_out_v34": {
+  "total": 24,
+  "by_family": {
+   "instance_validity": 10,
+   "state_reconstruction": 7,
+   "typed_edit": 7
+  },
+  "file": "holdout_v34.jsonl",
+  "overlap": "zero prompts shared with any v1-v33 train/dev file, holdout-v3..v33 or benchmark v1 (gated in-generator; independently verified by verify_v34_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v34_raw": 74955,
+  "before_v34_normalized": 39619,
+  "with_v34_additions_raw": 74955,
+  "with_v34_additions_normalized": 39619,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v33): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v32 transparent-path applier; every batch independently verified by fresh checker code (verify_v34_holdout.py, verify_v34_iv.py, verify_v34_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: cross-tree must expressions requiring sibling definition subtrees remain out of IV/SR/TE scope; the v34 rotation uses only the five AAA headroom classes with no must/when (plan \u00a71).",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was skipped in v34: RS over these leaves already exists (v33, four of five leaves); this tranche is IV/SR/TE second-pass depth only (plan \u00a73)."
+ ]
+}

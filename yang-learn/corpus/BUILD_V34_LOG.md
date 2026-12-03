@@ -77,3 +77,59 @@ transparent-path applier (`_apply34`).
   on-disk before/after file, independent apply-check):
   **56 checked, 0 errors** (first run clean); holdout-v34
   re-verified in the same session: **24 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches (holdout 0, IV 0, SR/TE 0
+  — every intended label confirmed)
+- prompt-collision dedupes: 0 (holdout 0 overlap, IV 0, SR/TE 0)
+- ambiguous-schema exclusions: none new; the v32 NO-GO classes
+  (unqualified members, union-typed group/cache leaves, all
+  must/when facts) were excluded at plan time, never generated
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — second-pass
+  IV/SR/TE depth only per plan (PV NO_RENDERER; RS over these
+  leaves already exists in v33 for four of the five)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v34.py finalize` assembled the IV part (80) and the
+SR/TE part (56) into `train_v34_additions.jsonl` (**114**) and
+`dev_v34_additions.jsonl` (**22**) and wrote
+`manifest_v34_addendum.json`. By family: train = IV 64, SR 25,
+TE 25; dev = IV 16, SR 3, TE 3.
+
+Strict coverage (v3_coverage.py accounting, file set = v33
+set + v34 train/dev additions): **74,955 raw / 39,619
+normalized — flat** (of 154,052 / 68,248 eligible; 74,955 raw
+= 97.3% of the 77,026-path 50% goal). Exactly as the plan
+expected: every headroom leaf was already evidenced by v32
+IV/SR/TE records (day/hours siblings) and v33 RS records. The
+tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v34 (gated in-generator; independently verified by
+verify_v34_iv.py / verify_v34_srte.py / verify_v34_holdout.py).
+Git freeze check: since the v33 coverage commit 4e73ca2, only
+v34 files were created — no v1–v33 corpus file, generator, or
+the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v34: **train 81,001 + 114 = 81,115**;
+dev (incl. base) 3,502 + 22 = 3,524; holdouts 3,546 + 24
+(v34) = 3,570.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. With v34 every probed-GO AAA class has IV/SR/TE
+depth, completing the second-pass AAA headroom. Remaining
+frontiers need a fresh methodology call: second-pass depth in
+earlier families, cross-family compositions, or new arbitrable
+ground (new probes into un-probed subtrees — e.g. the rest of
+the aaa tree, which v32 left un-probed); the 20,220 interface
+facts at the reserved lists stay holdout-only by design, as do
+the 2,300 non-interface facts in the v5/v6 reserved hash
+slices. Token counts not computed (tokenizer file absent on
+this VM, same as v4–v33).
