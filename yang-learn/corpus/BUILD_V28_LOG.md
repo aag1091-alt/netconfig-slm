@@ -86,3 +86,35 @@ during this batch: the duplicate-key IV records first pointed
 their source lookup at the policy LIST path (not a leaf, no
 fact) — they now cite the `policy-name` key-leaf path; no
 record content changed.
+
+
+## Batch 2 — IV crypto (2026-12-02)
+
+Generator: `gen_corpus_v28.py iv_crypto`. The 35 probed range
+classes plus 11 special classes (plan §1), each with matched
+valid controls, two rounds over the train name/value domains
+(round B bads carry a companion leaf so prompts stay distinct).
+
+- generated **312** records: invalid 150 / valid 162
+- by class: thirty-five range classes (call admission ike sa,
+  ike/all in-negotiation-sa, ipsec sa; cluster holdtime, port,
+  master/primary overload-limit + crypto/system weights,
+  secondary hello/update/priority/max-session/load-normalization,
+  slave hello/update/priority/max-session; cookie-challenge,
+  dpd, retry-interval, fragmentation mtu, nat keepalive,
+  redirect max-redirects, diagnose error; policy
+  session-lifetime, dhcp timeout, ipv6 prefix, configuration
+  version, ipsec flow-limit, mobileopt-serv port-number, route
+  distance) = 268; eleven special classes (dpd-query and
+  redirect-gateway enumerations, configuration-url / dns
+  primary / dns secondary / wins primary / netmask / ipv6-dns
+  primary patterns, wins-secondary and ipv6-dns-secondary
+  when-gates, policy-name duplicate key) 4 each = 44
+- yangson drops: **0** — every intended verdict confirmed,
+  every invalid rejected at the expected node
+- prompt dedupe vs all prior files + holdout-v28: 0 dropped
+- splits: train 300 / dev 12 (group-ordered quota 12)
+- independent verification `verify_v28_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v28, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **312 checked, 0 errors**

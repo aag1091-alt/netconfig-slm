@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "cluster-options": {
+     "master": {
+      "weight": {
+       "system-load": 50
+      }
+     }
+    }
+   }
+  }
+ }
+}

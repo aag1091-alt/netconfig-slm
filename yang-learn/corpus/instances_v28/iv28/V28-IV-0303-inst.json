@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "authorization": {
+     "policy": [
+      {
+       "policy-name": "POL-CORE",
+       "wins": {
+        "primary": "10.3.3.1",
+        "secondary": "10.3.3.2"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

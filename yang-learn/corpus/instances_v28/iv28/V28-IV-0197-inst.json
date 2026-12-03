@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "nat": {
+     "keepalive": 60
+    }
+   }
+  }
+ }
+}

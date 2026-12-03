@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "authorization": {
+     "policy": [
+      {
+       "policy-name": "POL-EDGE",
+       "netmask": "255.256.255.0"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
