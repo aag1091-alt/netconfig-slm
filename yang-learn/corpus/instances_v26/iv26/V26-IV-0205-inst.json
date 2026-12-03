@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-EDGE",
+     "class": [
+      {
+       "name": "CM-EDGE",
+       "action-list": [
+        {
+         "action-type": "shape-average"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

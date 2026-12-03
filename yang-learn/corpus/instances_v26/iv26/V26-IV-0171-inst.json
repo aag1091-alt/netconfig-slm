@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-EDGE",
+     "prematch": "match-all",
+     "match": {
+      "ip-address-list": [
+       "192.168.1.1"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
