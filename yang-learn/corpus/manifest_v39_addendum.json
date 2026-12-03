@@ -1,0 +1,61 @@
+{
+ "corpus": "v39 additions (tranche 37, DEPTH, IV + SR/TE, crypto headroom only; train/dev only; benchmark v1, corpora v1-v38 and holdouts v3-v38 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v39.py",
+ "plan": "yang-learn/CORPUS_V39_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V39_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 522,
+   "by_family": {
+    "instance_validity": 340,
+    "state_reconstruction": 91,
+    "typed_edit": 91
+   },
+   "by_part": {
+    "iv_crypto_headroom": 340,
+    "srte_crypto_headroom": 182
+   }
+  },
+  "dev_additions": {
+   "total": 26,
+   "by_family": {
+    "instance_validity": 16,
+    "state_reconstruction": 5,
+    "typed_edit": 5
+   },
+   "by_part": {
+    "iv_crypto_headroom": 16,
+    "srte_crypto_headroom": 10
+   }
+  }
+ },
+ "held_out_v39": {
+  "total": 156,
+  "by_family": {
+   "instance_validity": 108,
+   "state_reconstruction": 24,
+   "typed_edit": 24
+  },
+  "file": "holdout_v39.jsonl",
+  "overlap": "zero prompts shared with any v1-v38 train/dev file, holdout-v3..v38 or benchmark v1 (gated in-generator; independently verified by verify_v39_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v39_raw": 74965,
+  "before_v39_normalized": 39629,
+  "with_v39_additions_raw": 74970,
+  "with_v39_additions_normalized": 39634,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v38): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v39_holdout.py, verify_v39_iv.py, verify_v39_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v39: crypto headroom RS profiles are deferred to v40 (plan \u00a73)."
+ ]
+}
