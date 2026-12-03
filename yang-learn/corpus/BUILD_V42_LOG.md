@@ -66,3 +66,55 @@ rules count both leaves).
   and tested value(s) back out of each prompt): **360
   checked, 0 errors** (first run clean); holdout-v42
   re-verified in the same session: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0 overlap, RS 0)
+- yangson drops: n/a — RS records carry no yangson arbitration
+  (profile predicates over pyang facts, v23–v40 precedent);
+  every verdict independently re-evaluated, 0 errors
+- ambiguous-schema exclusions: none new; the v41 enum/pattern/
+  length specials and duplicate-key specials were excluded
+  from RS targeting at plan time (plan §1), never generated
+- relabels: 0; padding: none
+- PM / PV / IV / SR / TE: not generated in this tranche —
+  RS depth only per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v42.py finalize` assembled the RS part (360) into
+`train_v42_additions.jsonl` (**335**) and
+`dev_v42_additions.jsonl` (**25**) and wrote
+`manifest_v42_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v41
+set + v42 train/dev additions): **74,973 raw / 39,637
+normalized** (of 154,052 / 68,248 eligible; 74,973 raw =
+97.3% of the 77,026-path 50% goal) — **flat** vs v41, as the
+plan predicted: every RS rule-target leaf was already
+evidenced by v41; the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v42 (gated in-generator; independently verified by
+verify_v42_rs.py / verify_v42_holdout.py). Git freeze check:
+since the v41 coverage commit 8af50e6, only v42 files were
+created — no v1–v41 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v42: **train 83,900 + 335 = 84,235**;
+dev (incl. base) 3,695 + 25 = 3,720; holdouts 4,480 + 120
+(v42) = 4,600.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v42 the SNMP rest-of-tree has full
+IV/SR/TE/RS depth on the v41 probe map. Next frontiers:
+cross-family compositions, second-pass depth in other
+families, or new arbitrable ground. The 20,220 interface
+facts at the reserved lists stay holdout-only by design, as
+do the 2,300 non-interface facts in the v5/v6 reserved hash
+slices. Token counts not computed (tokenizer file absent on
+this VM, same as v4–v41).
