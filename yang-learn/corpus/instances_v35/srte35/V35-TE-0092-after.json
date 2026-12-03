@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:server": {
+    "radius": {
+     "proxy": {
+      "timer": {
+       "disconnect": {
+        "reauth-fail": 100
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

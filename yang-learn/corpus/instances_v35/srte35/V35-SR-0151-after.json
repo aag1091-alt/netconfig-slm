@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "tacacsplus": [
+      {
+       "name": "GRP-EDGE",
+       "cache": {
+        "expiry": 7200
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

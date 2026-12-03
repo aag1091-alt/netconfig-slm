@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "radius": [
+      {
+       "name": "GRP-EDGE",
+       "cache": {
+        "expiry-time": {
+         "expiry": 86400
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

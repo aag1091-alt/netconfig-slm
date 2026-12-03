@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:attribute": {
+    "list": [
+     {
+      "name": "ATTR-CORE",
+      "attribute": {
+       "type": [
+        {
+         "attr-name": "password",
+         "attr-value": "z",
+         "tag": 1
+        },
+        {
+         "attr-name": "timeout",
+         "attr-value": "w",
+         "tag": 7
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}
