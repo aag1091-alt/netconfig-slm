@@ -1,0 +1,61 @@
+{
+ "corpus": "v30 additions (tranche 28, DEPTH, IV + SR/TE, SNMP only; train/dev only; benchmark v1, corpora v1-v29 and holdouts v3-v29 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v30.py",
+ "plan": "yang-learn/CORPUS_V30_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V30_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 310,
+   "by_family": {
+    "instance_validity": 184,
+    "state_reconstruction": 63,
+    "typed_edit": 63
+   },
+   "by_part": {
+    "iv_snmp": 184,
+    "srte_snmp": 126
+   }
+  },
+  "dev_additions": {
+   "total": 26,
+   "by_family": {
+    "instance_validity": 16,
+    "state_reconstruction": 5,
+    "typed_edit": 5
+   },
+   "by_part": {
+    "iv_snmp": 16,
+    "srte_snmp": 10
+   }
+  }
+ },
+ "held_out_v30": {
+  "total": 96,
+  "by_family": {
+   "instance_validity": 62,
+   "state_reconstruction": 17,
+   "typed_edit": 17
+  },
+  "file": "holdout_v30.jsonl",
+  "overlap": "zero prompts shared with any v1-v30 train/dev file, holdout-v3..v29 or benchmark v1 (gated in-generator; independently verified by verify_v30_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v30_raw": 74945,
+  "before_v30_normalized": 39609,
+  "with_v30_additions_raw": 74950,
+  "with_v30_additions_normalized": 39614,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v29): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v30_holdout.py, verify_v30_iv.py, verify_v30_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope (the same must pattern excludes snmp-server allow/vrf in v30).",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v30: SNMP RS profiles need new declarative predicate design (plan \u00a73)."
+ ]
+}

@@ -169,3 +169,73 @@ plan/batch-1 note).
   on-disk before/after file, independent apply-check):
   **136 checked, 0 errors**; holdout-v30 re-verified in the
   same session: **96 checked, 0 errors**
+
+
+## Drops summary (whole build)
+
+- yangson drops: 0 in the final parts (holdout 0, IV 0, SR/TE
+  0 — every intended label confirmed by yangson; intended
+  labels are dropped, never relabeled, when yangson disagrees
+  — none did). The first holdout run's 6 drops were
+  generator-side defects (expected-node strings for the two
+  qualified top-level leaves, and the v4 applier's qualified
+  leaf assignment), fixed and regenerated before any train
+  batch — see Batch 1.
+- prompt-collision dedupes: 0 in the final parts (the SR/TE
+  first run's 8 in-batch collisions were fixed generator-side
+  and regenerated, see Batch 3; holdout generated first, every
+  train prompt distinct by construction — companion leaves and
+  per-variant values)
+- ambiguous-schema exclusions: none new; the probe NO-GO
+  classes (unqualified members, integer-form numeric
+  enumerations, traps bgp suboptions, allow/vrf must-gate)
+  were excluded at plan time, never generated. Both ATM
+  load-interval paths remain excluded by construction in the
+  PM generators (not touched by this depth tranche).
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — depth-only
+  scope per plan (PV NO_RENDERER; RS deferred to v31, needs
+  new declarative predicate design over SNMP instances)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v30.py finalize` assembled the IV part (200) and
+the SR/TE part (136) into `train_v30_additions.jsonl` (**310**)
+and `dev_v30_additions.jsonl` (**26**) and wrote
+`manifest_v30_addendum.json`. By family: train = IV 184, SR 63,
+TE 63; dev = IV 16, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v29
+set + v30 train/dev additions): **74,945 → 74,950 raw** and
+**39,609 → 39,614 normalized** (of 154,052 / 68,248 eligible;
+74,950 raw = 97.3% of the 77,026-path 50% goal). The plan
+expected coverage to stay ~flat (the SNMP leaves were already
+PM-evidenced); strict accounting in fact credits +5 raw / +5
+normalized — leaves whose first direct evidence is an
+IV/SR/TE record rather than a PM record (the v24/v28 pattern).
+The tranche's gain is depth, not breadth, either way.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v30 (gated in-generator; independently verified by
+verify_v30_iv.py / verify_v30_srte.py / verify_v30_holdout.py).
+Git freeze check: since the v29 coverage commit ad29d5b, only
+v30 files were created — no v1–v29 corpus file, generator, or
+the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v30: **train 79,691 + 310 = 80,001**;
+dev (incl. base) 3,400 + 26 = 3,426; holdouts 3,114 + 96
+(v30) = 3,210.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. Remaining frontiers for later tranches: RS
+profiles over SNMP (deferred from this tranche),
+IV/SR/TE/RS depth for AAA (new yangson probes per family,
+plan-first), the 20,220 interface facts at the reserved lists
+(holdout-only by design), and the 2,300 non-interface facts
+in the v5/v6 reserved hash slices (same caveat). Token counts
+not computed (tokenizer file absent on this VM, same as
+v4–v29).
