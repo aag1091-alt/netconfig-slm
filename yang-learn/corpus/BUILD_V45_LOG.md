@@ -1,0 +1,40 @@
+# Corpus v45 build log — DEPTH tranche 43 (IV + SR/TE, LISP rest-of-tree)
+
+Plan: `yang-learn/CORPUS_V45_PLAN.md` (commit 16aaaf3, committed
+BEFORE any v45 generation). Baseline: corpus total **84,900
+train**, dev (incl. base) 3,771, holdouts total 4,820. Coverage
+after v44 (strict): **74,976 raw / 39,640 normalized** (97.3% of
+the 77,026 goal). Method: pyang facts only, yangson verdicts
+only, fresh reserved holdout first with zero overlap, independent
+verification per batch, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training.
+
+Probes (plan §1, pre-generation, 2026-12-03): 54 yangson
+instances over 27 candidate classes drawn from the 206
+must/when-free range/enumeration facts under
+`/native/router/lisp/` that v24 did not use — ALL 27 GO (25
+range classes incl. the site-id / RLS-weight / LS-weight
+list-bearing classes, + the site service-etr address-family and
+extranet service-type enumerations), 0 NO-GO. The remaining
+~179 unprobed candidates (deeper list-nested / route-import
+subtrees) stay unprobed headroom, never generated.
+
+## Batch 1 — Holdout-v45 (2026-12-03)
+
+Generator: `gen_corpus_v45.py holdout`. IV + SR/TE from
+reserved material only (plan §2): NEW holdout names LS-RES45 /
+RLS-RES45 / S-RES45 / EXT-RES45, addresses 10.98.0.x, SR/TE
+base domain-id 9800 and per-class value pools disjoint from
+the train pools and from v24's reservations.
+
+- total **111**: instance_validity 79, state_reconstruction 16,
+  typed_edit 16
+- yangson drops: 0 (IV 0, SR/TE 0); prompt-overlap dedupes: 0 —
+  zero-overlap gate inside the generator (against all v1–v44
+  train/dev files, parts_v3–parts_v44, holdout-v3–v44,
+  held_out_v3, bench v1) passed before writing
+- independent verification: `verify_v45_holdout.py` (fresh code:
+  split field, v24-holdout-marker exclusion, zero overlap vs all
+  other files, yangson re-validation of every instance / before /
+  after file, independent apply-check): **111 checked,
+  0 errors** (first run clean)

@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "site": [
+     {
+      "sname": "S-RES45",
+      "allow-locator-service-etr": [
+       {
+        "instance-id": 98,
+        "address-family": "ipv5"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
