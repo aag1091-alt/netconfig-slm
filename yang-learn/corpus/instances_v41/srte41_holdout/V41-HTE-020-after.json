@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:host-config": {
+    "ip-community-port": [
+     {
+      "ip-address": "10.99.0.1",
+      "community-or-user": "COMM-HOLDOUT",
+      "udp-port": 162,
+      "version": "3"
+     }
+    ]
+   }
+  }
+ }
+}
