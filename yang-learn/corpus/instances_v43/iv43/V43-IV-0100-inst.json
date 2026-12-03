@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "uloop-ribupdate": {
+     "microloop": {
+      "avoidance": {
+       "rib-update-delay": 600000
+      }
+     }
+    }
+   }
+  }
+ }
+}

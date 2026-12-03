@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "set-sa-bit": {
+     "intervals": {
+      "start": 10,
+      "clear": 100,
+      "maximum": 500
+     }
+    }
+   }
+  }
+ }
+}

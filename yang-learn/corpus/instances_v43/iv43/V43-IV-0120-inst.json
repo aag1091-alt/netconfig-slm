@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "mpls": {
+     "traffic-eng": {
+      "scanner": {
+       "max-flash": {
+        "max-flash-value": 100
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

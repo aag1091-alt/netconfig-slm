@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "lsp-fast-flooding": {
+     "remote-psnp-delay": 0
+    },
+    "net": [
+     {
+      "tag": "49.0001.1921.6800.1001.00"
+     }
+    ]
+   }
+  }
+ }
+}

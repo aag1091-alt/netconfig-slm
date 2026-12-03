@@ -37,6 +37,22 @@ disjoint from the train pools.
   after file, independent apply-check): **100 checked,
   0 errors** (first run clean)
 
+## Batch 2 — IV IS-IS rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v43.py iv_isis_rest`. The 22 §1 range
+classes (two rounds: boundary bads/valids plain, then bads with
+a NET companion + mid valids) + the area-password/encrypt
+enumeration class.
+
+- generated **180** records; yangson drops **0**; prompt
+  dedupes **0**
+- final **180**: instance_validity 180 (invalid 90 / valid 90);
+  splits train 164 / dev 16
+- independent verification `verify_v43_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v43, holdout-NET
+  exclusion, yangson re-validation with expected node):
+  **180 checked, 0 errors** (first run clean)
+
 Note: `gen_corpus_v43.py`, `verify_v43_holdout.py`,
 `verify_v43_iv.py`, `verify_v43_srte.py` and
 `verify_v43_common.py` were written after the plan commit
