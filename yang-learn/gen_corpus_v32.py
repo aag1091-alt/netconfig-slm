@@ -1065,7 +1065,7 @@ HOLDOUT_VARIANTS = [
      "maxsess": (4242, 7777), "sessid": ("common", "unique"),
      "jitter": (4242, 8888), "periodic": (4242, 777),
      "attempts": (7, 3),
-     "display": ("number-failures", "last-failure"),
+     "display": ("last-success", "last-failure"),
      "track": (7, 3), "minlen": (9, 11),
      "deadtime": (424, 242), "macdelim": ("none", "hyphen"),
      "tactimeout": (42, 142),
