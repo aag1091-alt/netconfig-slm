@@ -74,3 +74,84 @@ Note: `gen_corpus_v33.py`, `verify_v33_holdout.py`,
 `verify_v33_rs.py` and `verify_v33_common.py` were written after
 the plan commit a773458 and are committed with this batch (same
 as v20–v32); no v33 generation preceded the plan commit.
+
+
+## Batch 2 — RS AAA (2026-12-03)
+
+Generator: `gen_corpus_v33.py rs_aaa`. Profiles P71–P76
+(plan §2), 4 rules × 15 questions each.
+
+- generated **360** records: allowed 225 / not_allowed 135
+- prompt dedupe vs all prior files + holdout-v33: **0 dropped**
+  — the plan's distinct-leaf-per-profile guard removed the v23
+  P32-style in-profile collision by construction (every profile
+  targets at least four distinct leaves; the two pair rules use
+  digit-free short nouns so both values stay extractable)
+- splits: train 335 / dev 25 (group-ordered quota 24, the
+  v23/v25/v27/v29/v31 RS precedent)
+- independent verification `verify_v33_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v33, holdout-profile
+  exclusion, verdict re-evaluation from prompt text):
+  **360 checked, 0 errors** (first run clean); holdout-v33
+  re-verified in the same session: **120 checked, 0 errors**
+
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation: {tool:
+  none}` (profile rules, not base schema; v3–v5, v23, v25, v27,
+  v29, v31 precedent)
+- prompt-collision dedupes: 0 (holdout 0 overlap, RS 0 — every
+  train prompt distinct by construction: distinct leaves per
+  profile, boundary-hugging value sets, scenario numbers)
+- ambiguous-schema exclusions: none new; the choice-crossing
+  periodic leaf, the narrow extended-delay /
+  character-repetition leaves, the duplicate-key classes and
+  the v32 NO-GO classes were excluded at plan time, never
+  generated
+- relabels: 0; padding: none
+- PM / PV / IV / SR / TE: not generated in this tranche —
+  depth-only RS scope per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v33.py finalize` assembled the RS part (360) into
+`train_v33_additions.jsonl` (**335**) and
+`dev_v33_additions.jsonl` (**25**) and wrote
+`manifest_v33_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v32
+set + v33 train/dev additions): **74,955 raw / 39,619
+normalized — flat** (of 154,052 / 68,248 eligible; 74,955 raw
+= 97.3% of the 77,026-path 50% goal). Exactly as the plan
+expected: every RS rule-target leaf was already evidenced by
+v32 IV/SR/TE records. The tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v33 (gated in-generator; independently verified by
+verify_v33_rs.py / verify_v33_holdout.py). Git freeze check:
+since the v32 coverage commit a08470a, only v33 files were
+created — no v1–v32 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v33: **train 80,666 + 335 = 81,001**;
+dev (incl. base) 3,477 + 25 = 3,502; holdouts 3,426 + 120
+(v33) = 3,546.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. With v33 the first full IV/SR/TE/RS depth pass
+over the standing family order (IS-IS, LISP, policy, crypto,
+SNMP, AAA) is COMPLETE. Remaining frontiers need a fresh
+methodology call: second-pass depth (probed-GO headroom
+classes — AAA lifetime/seconds, the narrow leaves, and the
+analogous headroom in earlier families), cross-family
+compositions, or new arbitrable ground; the 20,220 interface
+facts at the reserved lists stay holdout-only by design, as do
+the 2,300 non-interface facts in the v5/v6 reserved hash
+slices. Token counts not computed (tokenizer file absent on
+this VM, same as v4–v32).
