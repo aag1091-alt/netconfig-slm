@@ -181,3 +181,70 @@ distinct by construction.
   on-disk before/after file, independent apply-check):
   **136 checked, 0 errors**; holdout-v32 re-verified in the
   same session after its regeneration: **96 checked, 0 errors**
+
+
+## Drops summary (whole build)
+
+- yangson drops: 0 in the final parts (holdout 0, IV 0, SR/TE
+  0 — every intended label confirmed by yangson; intended
+  labels are dropped, never relabeled, when yangson disagrees
+  — none did)
+- prompt-collision dedupes: 0 in the final parts (the SR/TE
+  first run's 2 in-batch collisions against the holdout's
+  display scenario were fixed generator-side — the holdout
+  variant's display pair changed and both files regenerated,
+  see Batch 3; holdout generated first, every train prompt
+  distinct by construction — companion leaves and per-variant
+  values)
+- ambiguous-schema exclusions: none new; the probe NO-GO
+  classes (unqualified members, union-typed group/cache
+  leaves, all must/when facts) were excluded at plan time,
+  never generated. Five probed-GO common-criteria classes
+  (special-case, lifetime minutes/month/seconds/year) were
+  left as disclosed headroom to keep the tranche at v30 scale.
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — depth-only
+  scope per plan (PV NO_RENDERER; RS deferred to v33, needs
+  new declarative predicate design over AAA instances)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v32.py finalize` assembled the IV part (220) and
+the SR/TE part (136) into `train_v32_additions.jsonl` (**330**)
+and `dev_v32_additions.jsonl` (**26**) and wrote
+`manifest_v32_addendum.json`. By family: train = IV 204, SR 63,
+TE 63; dev = IV 16, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v31
+set + v32 train/dev additions): **74,950 → 74,955 raw** and
+**39,614 → 39,619 normalized** (of 154,052 / 68,248 eligible;
+74,955 raw = 97.3% of the 77,026-path 50% goal). The plan
+expected coverage to stay ~flat (the AAA leaves were already
+PM-evidenced); strict accounting in fact credits +5 raw / +5
+normalized — leaves whose first direct evidence is an
+IV/SR/TE record rather than a PM record (the v24/v28/v30
+pattern). The tranche's gain is depth, not breadth, either way.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v32 (gated in-generator; independently verified by
+verify_v32_iv.py / verify_v32_srte.py / verify_v32_holdout.py).
+Git freeze check: since the v31 coverage commit 64a992e, only
+v32 files were created — no v1–v31 corpus file, generator, or
+the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v32: **train 80,336 + 330 = 80,666**;
+dev (incl. base) 3,451 + 26 = 3,477; holdouts 3,330 + 96
+(v32) = 3,426.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. Remaining frontiers for later tranches: RS
+profiles over AAA (deferred from this tranche), the five
+probed-GO AAA headroom classes (plan §1), the 20,220 interface
+facts at the reserved lists (holdout-only by design), and the
+2,300 non-interface facts in the v5/v6 reserved hash slices
+(same caveat). Token counts not computed (tokenizer file
+absent on this VM, same as v4–v31).
