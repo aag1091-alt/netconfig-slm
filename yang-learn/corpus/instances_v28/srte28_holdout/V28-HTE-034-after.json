@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "authorization": {
+     "policy": [
+      {
+       "policy-name": "POL-HOLDOUT"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

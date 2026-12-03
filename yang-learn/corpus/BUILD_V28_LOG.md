@@ -1,0 +1,88 @@
+# Corpus v28 build log — DEPTH tranche 26 (IV + SR/TE, crypto)
+
+Plan: `yang-learn/CORPUS_V28_PLAN.md` (commit bc7921d, before any
+v28 generation). Direction: Avinash's standing dataset-only
+direction (2026-11-30), clarified 2026-12-02 — generation runs
+freely; crypto is the next depth frontier after IS-IS (v22
+IV/SR/TE, v23 RS), LISP (v24 IV/SR/TE, v25 RS) and policy (v26
+IV/SR/TE, v27 RS). Method: pyang facts only; yangson verdicts
+only, scoped library unmodified (B1 stands, BGP/RIP PM-only);
+this tranche is IV + SR/TE only for `/native/crypto` (PV
+NO_RENDERER, RS deferred per plan §3). $0 spend, no training.
+Publishing: push + coverage Pages refresh authorized
+(2026-12-02); the slm.aag1091.com public-log clone is not
+touched.
+
+Baseline (line-counted 2026-12-02): train 78,930 (v1 1,047 + v2
+371 + v3 2,782 + v4 5,213 + v5 22,419 + v6 19,732 + v7 3,562 +
+v8 3,508 + v9 3,283 + v10 2,833 + v11 2,317 + v12 1,626 + v13
+1,280 + v14 1,244 + v15 1,244 + v16 1,231 + v17 1,217 + v18
+1,203 + v19 968 + v20 217 + v21 20 + v22 120 + v23 334 + v24
+192 + v25 335 + v26 297 + v27 335); dev (incl. base) 3,353;
+holdouts 250 (v3) + 223 (v4) + 307 (v5) + 162 (v6) + 90 (v7) +
+90 (v8) + 90 (v9) + 90 (v10) + 90 (v11) + 90 (v12) + 90 (v13) +
+90 (v14) + 90 (v15) + 90 (v16) + 90 (v17) + 90 (v18) + 90 (v19)
++ 90 (v20) + 90 (v21) + 43 (v22) + 120 (v23) + 69 (v24) + 120
+(v25) + 104 (v26) + 120 (v27) = 2,868.
+Coverage after v27: 74,943 raw / 39,607 normalized of 154,052 /
+68,248 eligible (97.3% of the 77,026-path 50% goal). This is a
+depth tranche over leaves already PM-evidenced in v5/v6, so
+coverage is expected to stay ~flat; the gain is IV/SR/TE depth
+on a previously PM-only family.
+
+Probes (plan §1, run pre-generation 2026-12-02, 112 instances,
+yangson via validate_instances.py): 35 range classes (call
+admission ike/ipsec/all limits; ikev2 cluster-options
+holdtime/port, master+primary overload-limit and weights,
+secondary hello/update/priority/max-session/load-normalization,
+slave hello/update/priority/max-session; cookie-challenge, dpd,
+retry-interval, fragmentation mtu, nat keepalive, redirect
+max-redirects, diagnose error; authorization policy
+session-lifetime in uint64 STRING form, dhcp timeout, ipv6
+prefix, configuration version, ipsec flow-limit, mobileopt-serv
+port-number, route distance), 2 enumerations (dpd-query,
+redirect gateway), 6 patterns (configuration url, dns
+primary/secondary, wins primary, netmask, ipv6 dns primary),
+2 when-gates (wins secondary, ipv6 dns secondary — SchemaError
+member-not-allowed without the primary), and the policy-name
+duplicate-key rejection. NO-GO: session-lifetime in integer form
+(yangson rejects every integer uint64, RawTypeError) and
+unqualified crypto children (RawMemberError) — both excluded,
+never relabeled; the rest of the crypto tree was not probed and
+is out of scope.
+
+Reservations (plan §2, fixed before generation): holdout names
+POL-HOLDOUT / POL-HOLDOUT-KEEP and per-class holdout value pools
+are disjoint from the train pools; train names are POL-CORE /
+POL-EDGE. The generator asserts no holdout marker ("HOLDOUT")
+appears in any train/dev record. Holdout-v28 is generated FIRST.
+
+
+## Batch 1 — Holdout-v28 (2026-12-02)
+
+Generator: `gen_corpus_v28.py holdout`. IV + SR/TE from reserved
+material only (plan §2): holdout names/values.
+
+- total **126**: instance_validity 92, state_reconstruction 17,
+  typed_edit 17 (17 crypto scenarios × SR/TE pair)
+- yangson drops: 0 (IV 0, SR/TE 0 — every intended label
+  confirmed, every SR/TE pair apply-checked in-generator)
+- zero-overlap gate inside the generator (against all v1–v27
+  train/dev files, parts_v3–parts_v27, holdout-v3–v27, bench
+  v1) passed before writing: 0 dropped
+- independent verification: `verify_v28_holdout.py` (fresh code:
+  split field, train-name exclusion, zero overlap vs all prior
+  files, yangson re-validation of every on-disk
+  instance/before/after file, independent apply-check with a
+  keys-based list-selecting applier): **126 checked, 0 errors**
+  (first run clean)
+
+Note: `gen_corpus_v28.py`, `verify_v28_holdout.py`,
+`verify_v28_iv.py`, `verify_v28_srte.py` and
+`verify_v28_common.py` were written after the plan commit
+bc7921d and are committed with this batch (same as v20–v27); no
+v28 generation preceded the plan commit. One generator fix
+during this batch: the duplicate-key IV records first pointed
+their source lookup at the policy LIST path (not a leaf, no
+fact) — they now cite the `policy-name` key-leaf path; no
+record content changed.

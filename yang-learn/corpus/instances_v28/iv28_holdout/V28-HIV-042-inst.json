@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "cluster-options": {
+     "slave": {
+      "max-session": 4242
+     }
+    }
+   }
+  }
+ }
+}
