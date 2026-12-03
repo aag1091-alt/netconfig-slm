@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:packetsize": 5000
+  }
+ }
+}

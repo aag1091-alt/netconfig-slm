@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:view": [
+    {
+     "name": "VIEW-KEEP-A",
+     "mib": "systemMib"
+    },
+    {
+     "name": "VIEW-NEW-A",
+     "mib": "ifMib",
+     "inc-exl": "included"
+    }
+   ]
+  }
+ }
+}
