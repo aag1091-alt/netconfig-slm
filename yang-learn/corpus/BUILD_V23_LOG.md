@@ -58,3 +58,29 @@ Note: `gen_corpus_v23.py`, `verify_v23_common.py`,
 `verify_v23_rs.py` and `verify_v23_holdout.py` were written
 after the plan commit and are committed with this batch (same
 as v20–v22); no v23 generation preceded the plan commit.
+
+
+## Batch 2 — RS IS-IS P31–P36 (2026-12-02)
+
+Generator: `gen_corpus_v23.py rs_isis`. Six authored profiles
+(plan §2), 4 rules × 15 questions each.
+
+- generated **360** records: allowed 221 / not_allowed 139
+  (pre-dedupe)
+- prompt dedupe vs all prior files + holdout-v23 + intra-batch:
+  **1 dropped**, a genuine label conflict, reported not padded:
+  P32 rule (1) scenario 3 and P32 rule (4) scenario 3 produce
+  the identical prompt (same P32 header; both ask "The IS-IS
+  max-lsp-lifetime is set to 600 (scenario 3)") with opposite
+  verdicts — rule (1) floor 1200 → No, rule (4) multiple of 60
+  → Yes. The dedupe gate kept the first (rule (1), V23-RS-0063)
+  and dropped the later twin (V23-RS-0108); an identical prompt
+  must not carry two labels.
+- final **359**: revised_schema 359; splits train 334 / dev 25
+  (group-ordered quota 24, v5 RS precedent); verdicts after
+  dedupe: allowed 220 / not_allowed 139 (the dropped twin was
+  the allowed rule-(4) record)
+- independent verification `verify_v23_rs.py` (fresh code:
+  zero overlap vs prior files and holdout-v23, P31–P36-only,
+  verdict re-evaluation from prompt text, completion/verdict
+  agreement): **359 checked, 0 errors**
