@@ -1094,13 +1094,18 @@ def _crypto_scenarios(variants):
                     _ike_state({"dpd-container": {"dpd": new}}),
                     [V4._edit(P_DPD, "set", P_DPDC, {}, {},
                               old=old, new=new)], P_DPD))
-        # set_dpdq
+        # set_dpdq (the state also carries the variant's dpd
+        # value as a companion: only two dpd-query values exist,
+        # so the bare states would repeat across variants — and
+        # the v0 pair would collide with the holdout pair)
         old, new = var["dpdq"]
         out.append(("cry_set_dpd_query", v,
                     f"Set the ikev2 dpd-query from {old} to {new}. "
                     f"Change nothing else.",
-                    _ike_state({"dpd-container": {"dpd-query": old}}),
-                    _ike_state({"dpd-container": {"dpd-query": new}}),
+                    _ike_state({"dpd-container": {
+                        "dpd": var["dpd"][0], "dpd-query": old}}),
+                    _ike_state({"dpd-container": {
+                        "dpd": var["dpd"][0], "dpd-query": new}}),
                     [V4._edit(P_DPDQ, "set", P_DPDC, {}, {},
                               old=old, new=new)], P_DPDQ))
         # set_fragmtu

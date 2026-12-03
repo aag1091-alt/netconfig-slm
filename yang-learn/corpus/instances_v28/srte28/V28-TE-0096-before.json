@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "authorization": {
+     "policy": [
+      {
+       "policy-name": "POL-CORE",
+       "dns": {
+        "primary": "192.168.1.1"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
