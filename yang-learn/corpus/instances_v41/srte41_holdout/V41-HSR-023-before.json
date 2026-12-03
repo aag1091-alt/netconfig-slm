@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:user": {
+    "names": [
+     {
+      "username": "USER-HOLDOUT",
+      "grpname": "GRP-HOLDOUT",
+      "v3": {
+       "auth-config": {
+        "sha-2": "256",
+        "password": "pw-holdout"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

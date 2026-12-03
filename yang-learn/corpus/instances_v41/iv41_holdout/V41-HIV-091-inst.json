@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:group": [
+    {
+     "id": "GRP-HOLDOUT",
+     "v3": {
+      "security-level-list-context": [
+       {
+        "security-level": "priv",
+        "context": "CTX-HOLDOUT"
+       },
+       {
+        "security-level": "priv",
+        "context": "CTX-HOLDOUT",
+        "match": "exact"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

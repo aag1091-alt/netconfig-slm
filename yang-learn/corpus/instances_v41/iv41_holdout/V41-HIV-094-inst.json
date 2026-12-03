@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:host-config": {
+    "ip-community": [
+     {
+      "ip-address": "10.99.0.1",
+      "community-or-user": "COMM-HOLDOUT",
+      "version": "3"
+     },
+     {
+      "ip-address": "10.99.0.2",
+      "community-or-user": "COMM-HOLDOUT",
+      "version": "1"
+     }
+    ]
+   }
+  }
+ }
+}

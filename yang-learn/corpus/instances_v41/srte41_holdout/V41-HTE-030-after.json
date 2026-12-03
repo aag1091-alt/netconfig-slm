@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:source-interface": {
+    "informs": {
+     "Loopback": 7777
+    }
+   }
+  }
+ }
+}
