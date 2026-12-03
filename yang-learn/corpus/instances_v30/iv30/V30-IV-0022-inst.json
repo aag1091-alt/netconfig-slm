@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:ip": {
+    "dscp": 100
+   },
+   "Cisco-IOS-XE-snmp:packetsize": 1500
+  }
+ }
+}

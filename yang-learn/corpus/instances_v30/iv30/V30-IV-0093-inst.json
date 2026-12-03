@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:enable": {
+    "enable-choice": {
+     "traps": {
+      "atm": {
+       "subif": {
+        "count": 0
+       }
+      }
+     }
+    }
+   },
+   "Cisco-IOS-XE-snmp:packetsize": 1500
+  }
+ }
+}

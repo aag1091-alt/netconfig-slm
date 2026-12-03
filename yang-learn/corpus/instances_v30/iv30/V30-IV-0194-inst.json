@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:context": [
+    {
+     "name": "CTX-EDGE"
+    },
+    {
+     "name": "CTX-EDGE"
+    }
+   ],
+   "Cisco-IOS-XE-snmp:packetsize": 1500
+  }
+ }
+}

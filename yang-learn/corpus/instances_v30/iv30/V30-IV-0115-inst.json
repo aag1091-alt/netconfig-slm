@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:enable": {
+    "enable-choice": {
+     "traps": {
+      "port-security": {
+       "trap-rate": 0
+      }
+     }
+    }
+   }
+  }
+ }
+}
