@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "site": [
+     {
+      "sname": "S-HOLDOUT",
+      "allow-locator-default-etr": [
+       {
+        "instance-id": 99,
+        "address-family": "ipv5"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "locator-set": [
+     {
+      "name": "LS-HOLDOUT",
+      "ip-address": [
+       {
+        "ip": "10.99.0.1",
+        "priority-and-weight": {
+         "track-peers": [
+          null
+         ],
+         "decrement": 5
+        }
+       }
+      ]
+     }
+    ],
+    "domain-id": 9900
+   }
+  }
+ }
+}

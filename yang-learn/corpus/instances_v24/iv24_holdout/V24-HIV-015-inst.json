@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "map-server": {
+     "site-registration": {
+      "warning-threshold": 33
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 9900,
+    "service": {
+     "ipv4": {
+      "encapsulation": "vxlan"
+     }
+    }
+   }
+  }
+ }
+}

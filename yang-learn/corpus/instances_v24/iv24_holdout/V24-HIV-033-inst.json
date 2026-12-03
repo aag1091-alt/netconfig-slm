@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "remote-locator-set": [
+     {
+      "name": "RLS-HOLDOUT",
+      "ipv4-address": [
+       {
+        "address": "10.99.0.2"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

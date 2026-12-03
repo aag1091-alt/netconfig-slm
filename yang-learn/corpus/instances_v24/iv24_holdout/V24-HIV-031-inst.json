@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "prefix-list": [
+     {
+      "name": "PL-HOLDOUT",
+      "ipv4-prefix": [
+       {
+        "prefix": "10.99.0.0/24"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

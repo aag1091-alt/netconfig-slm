@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "control-packet": {
+     "mtu": 200
+    },
+    "domain-id": 9900
+   }
+  }
+ }
+}
