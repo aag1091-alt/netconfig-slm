@@ -102,3 +102,67 @@ transparent-path applier as the apply-check.
   before/after state, independent apply-check): **176
   checked, 0 errors** (first run clean); holdout-v41
   re-verified in the same session: **140 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 in the committed batches (the two
+  pre-commit regeneration fixes — the CEM-pattern train-pair
+  value change in batch 2 and the NORTH/SOUTH variant
+  contexts in batch 3 — were prompt-dedupe collisions caught
+  by the generator's own zero-overlap gate before any commit,
+  disclosed in the batch notes; no labels were relabeled)
+- prompt-collision dedupes: 0 in the committed batches
+  (holdout 0 overlap, IV 0, SR/TE 0)
+- ambiguous-schema exclusions: none new; the plan §1
+  exclusions (traps bgp-suboptions leaf-lists, the VRF-must
+  remote/ip-vrf lists, union-typed leaves as arbitrated
+  values, plain unconstrained leaves, boolean/empty leaves,
+  must/when-bearing facts) were excluded at plan time, never
+  generated
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — IV/SR/TE
+  depth only per plan (PV NO_RENDERER; RS deferred to a
+  later tranche)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v41.py finalize` assembled the IV part (264)
+and SR/TE part (176) into `train_v41_additions.jsonl`
+(**418**) and `dev_v41_additions.jsonl` (**22**) and wrote
+`manifest_v41_addendum.json`. By family: train = IV 252,
+SR 83, TE 83; dev = IV 12, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v40
+set + v41 train/dev additions): **74,973 raw / 39,637
+normalized** (of 154,052 / 68,248 eligible; 74,973 raw =
+97.3% of the 77,026-path 50% goal) — **+3/+3** over v40's
+74,970 / 39,634: a handful of rest-of-tree leaves are first
+evidenced by IV/SR/TE instance states rather than PM
+records; the tranche's gain is depth, not breadth, as the
+plan predicted.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v41 (gated in-generator; independently verified by
+verify_v41_iv.py / verify_v41_srte.py / verify_v41_holdout.py).
+Git freeze check: since the v40 coverage commit 7f74e29,
+only v41 files were created — no v1–v40 corpus file,
+generator, or the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries
+predate this build and are unrelated).
+
+Corpus totals after v41: **train 83,482 + 418 = 83,900**;
+dev (incl. base) 3,673 + 22 = 3,695; holdouts 4,340 + 140
+(v41) = 4,480.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v41 the SNMP rest-of-tree named in
+v30 §1 has IV/SR/TE depth (the VRF-must and union-typed
+subtrees excluded at plan time, §1). Next frontiers: RS
+profiles over the SNMP rest-of-tree, cross-family
+compositions, or new arbitrable ground. The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices. Token counts not computed (tokenizer
+file absent on this VM, same as v4–v40).
