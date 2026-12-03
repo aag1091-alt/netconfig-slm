@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-EDGE",
+     "class": [
+      {
+       "name": "CM-CORE"
+      },
+      {
+       "name": "CM-EDGE",
+       "action-list": [
+        {
+         "action-type": "trust",
+         "trust": "cos"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

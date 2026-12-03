@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-CORE",
+     "class": [
+      {
+       "name": "CM-CORE",
+       "action-list": [
+        {
+         "action-type": "bandwidth",
+         "bandwidth": {
+          "bits": 8000
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

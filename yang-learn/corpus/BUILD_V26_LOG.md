@@ -111,3 +111,34 @@ companion so prompts stay distinct).
   zero overlap vs prior files and holdout-v26, holdout-marker
   exclusion, yangson re-validation of every on-disk instance
   file): **215 checked, 0 errors**
+
+
+## Batch 3 — SR/TE policy (2026-12-02)
+
+Generator: `gen_corpus_v26.py srte_policy`. Thirteen scenario
+templates (set class-map match cos, set class-map match dscp,
+set class-map prematch, set class-map description, add
+class-map, remove class-map, set policy-map type, set bandwidth
+bits, set bandwidth percent, add policy-map class, remove
+policy-map class, add policy-map, set trust) × 4 variants, each
+as a state_reconstruction + typed_edit pair, apply-checked
+in-generator with the v4 transparent-path applier.
+
+- generated **104** records; yangson drops: **0** (every
+  before/after state valid, every pair apply-checked)
+- prompt dedupe: **0 dropped** after one generator fix — the
+  first run deduped 8 records: the remove-class-map and
+  remove-policy-map-class scenarios for variants v0/v2 and
+  v1/v3 produced identical prompts (their states depend only on
+  the cm/cm_keep/pm fields, which repeat across those variant
+  pairs). The removed entries now carry the variant's own cos /
+  trust values, making every prompt distinct by construction;
+  regenerated with --force, no record label changed
+- final **104**: state_reconstruction 52 / typed_edit 52;
+  splits train 94 / dev 10 (group-ordered quota 10)
+- independent verification `verify_v26_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v26 and the IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **104 checked, 0 errors**; holdout-v26 re-verified in the
+  same run: **104 checked, 0 errors**
