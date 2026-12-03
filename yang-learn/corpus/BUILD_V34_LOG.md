@@ -55,3 +55,25 @@ repeated bad values stay distinct, the v32 round-B mechanism).
   overlap vs prior files and holdout-v34, holdout-marker
   exclusion, yangson re-validation of every on-disk instance
   file): **80 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE AAA headroom (2026-12-03)
+
+Generator: `gen_corpus_v34.py srte_aaa`. Seven scenario templates
+(set special-case, set lifetime minutes, set lifetime month, set
+lifetime seconds, set lifetime year, add common-criteria entry
+with special-case, remove common-criteria entry carrying
+special-case) × 4 variants, each as a state_reconstruction +
+typed_edit pair, apply-checked in-generator with the v32
+transparent-path applier (`_apply34`).
+
+- generated **56** records; yangson drops: **0** (every
+  before/after state valid, every pair apply-checked)
+- prompt dedupe: 0 dropped
+- final **56**: state_reconstruction 28 / typed_edit 28;
+  splits train 50 / dev 6 (group-ordered quota 6)
+- independent verification `verify_v34_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v34 and the IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **56 checked, 0 errors** (first run clean); holdout-v34
+  re-verified in the same session: **24 checked, 0 errors**

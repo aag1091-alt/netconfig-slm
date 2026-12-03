@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:common-criteria": [
+    {
+     "policy": "POL-CORE",
+     "lifetime": {
+      "seconds": 0
+     }
+    }
+   ]
+  }
+ }
+}
