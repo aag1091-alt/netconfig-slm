@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:common-criteria": [
+    {
+     "policy": "POL-CORE",
+     "lifetime": {
+      "seconds": 60
+     }
+    }
+   ],
+   "Cisco-IOS-XE-aaa:max-sessions": 2000
+  }
+ }
+}
