@@ -99,3 +99,44 @@ transparent-path applier as the apply-check.
 - relabels: 0; padding: none
 - PM / PV / RS: not generated in this tranche — IV/SR/TE
   depth only per plan (PV NO_RENDERER; RS deferred to v40)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v39.py finalize` assembled the IV part (356) and
+SR/TE part (192) into `train_v39_additions.jsonl` (**522**)
+and `dev_v39_additions.jsonl` (**26**) and wrote
+`manifest_v39_addendum.json`. By family: train = IV 340,
+SR 91, TE 91; dev = IV 16, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v38
+set + v39 train/dev additions): **74,970 raw / 39,634
+normalized** (of 154,052 / 68,248 eligible; 74,970 raw =
+97.3% of the 77,026-path 50% goal) — **+5/+5** over v38's
+74,965 / 39,629: a handful of headroom leaves are first
+evidenced by IV/SR/TE instance states rather than PM records;
+the tranche's gain is depth, not breadth, as the plan
+predicted.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v39 (gated in-generator; independently verified by
+verify_v39_iv.py / verify_v39_srte.py / verify_v39_holdout.py).
+Git freeze check: since the v38 coverage commit 134d614,
+only v39 files were created — no v1–v38 corpus file,
+generator, or the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v39: **train 82,625 + 522 = 83,147**;
+dev (incl. base) 3,622 + 26 = 3,648; holdouts 4,064 + 156
+(v39) = 4,220.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v39 every probed-GO class on the v37
+§1 map (rotation + headroom) has IV/SR/TE depth; RS profiles
+over the headroom classes are the v40 frontier. The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices. Token counts not computed (tokenizer
+file absent on this VM, same as v4–v38).
