@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "radius": [
+      {
+       "name": "GRP-CORE",
+       "server-private": [
+        {
+         "name": "10.0.0.1",
+         "timeout": 1001
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

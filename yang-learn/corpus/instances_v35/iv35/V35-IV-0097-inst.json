@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:server": {
+    "radius": {
+     "proxy": {
+      "session-identifier": {
+       "vsa": {
+        "vendor": 0
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:attribute": {
+    "list": [
+     {
+      "name": "ATTR-CORE",
+      "attribute": {
+       "type": [
+        {
+         "attr-name": "password",
+         "attr-value": "x",
+         "tag": 5
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 2000
+  }
+ }
+}

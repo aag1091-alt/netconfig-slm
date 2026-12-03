@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "radius": [
+      {
+       "name": "GRP-CORE",
+       "cache": {
+        "expiry-time": {
+         "expiry": 3600
+        }
+       }
+      }
+     ]
+    }
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 2000
+  }
+ }
+}

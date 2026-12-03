@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:attribute": {
+    "list": [
+     {
+      "name": "ATTR-CORE",
+      "attribute": {
+       "type": [
+        {
+         "attr-name": "password",
+         "attr-value": "y",
+         "tag": 5
+        },
+        {
+         "attr-name": "password",
+         "attr-value": "x",
+         "tag": 6
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}
