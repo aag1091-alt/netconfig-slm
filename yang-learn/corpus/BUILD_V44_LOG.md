@@ -42,3 +42,25 @@ Note: `gen_corpus_v44.py`, `verify_v44_holdout.py`,
 after the plan commit 2763ece and are committed with this
 batch (same as v20–v43); no v44 generation preceded the plan
 commit. No generator fixes were needed during bring-up.
+
+## Batch 2 — RS IS-IS rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v44.py rs_isis_rest`. Six authored
+profiles (P111–P116, plan §2), 4 rules each over the 22 v43 §1
+range classes (all 22 used across the 8 profiles), 15
+questions per rule. The plan's distinct-leaf-per-profile guard
+removed the v23 P32-style in-profile collision by construction
+(each profile targets at least four distinct leaves; pair
+rules count both leaves).
+
+- generated **360** records; prompt dedupe vs all prior files
+  + holdout-v44: **0 dropped**
+- final **360**: revised_schema 360; verdicts allowed 224 /
+  not_allowed 136; splits train 335 / dev 25 (group-ordered
+  quota 24)
+- independent verification `verify_v44_rs.py` (fresh code:
+  zero overlap vs prior files and holdout-v44, holdout-profile
+  exclusion, verdict re-evaluation by parsing the rule text
+  and tested value(s) back out of each prompt): **360
+  checked, 0 errors** (first run clean); holdout-v44
+  re-verified in the same session: **120 checked, 0 errors**
