@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT-TARGET",
+     "prematch": "match-any"
+    },
+    {
+     "name": "CM-HOLDOUT",
+     "prematch": "match-all",
+     "match": {
+      "class-map": [
+       "CM-HOLDOUT-TARGET"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
