@@ -66,3 +66,61 @@ forms, holdout-v36 was regenerated with `--force` (identical
 prompts, only the scenario-group prefix changed to `hrs36`;
 re-verified 120 / 0 errors) and batch 1 was amended before
 pushing. No data labels changed.
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation:
+  {tool: none}` (profile rules, not base schema; v23–v33
+  precedent)
+- prompt-collision dedupes: 0 (holdout 0 overlap, RS 0)
+- ambiguous-schema exclusions: none new; the plan §1
+  exclusions (duplicate-key classes, proxy client-list
+  repetitions, unqualified members, union-typed leaves, all
+  must/when facts) were excluded at plan time, never
+  generated
+- relabels: 0; padding: none
+- PM / PV / IV / SR / TE: not generated in this tranche —
+  RS depth only per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v36.py finalize` assembled the RS part (360) into
+`train_v36_additions.jsonl` (**335**) and
+`dev_v36_additions.jsonl` (**25**) and wrote
+`manifest_v36_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v35 set
++ v36 train/dev additions): **74,956 raw / 39,620 normalized —
+flat**, exactly as the plan predicted (of 154,052 / 68,248
+eligible; 74,956 raw = 97.3% of the 77,026-path 50% goal).
+Every RS rule-target leaf was already evidenced by v35; the
+tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v36 (gated in-generator; independently verified by
+verify_v36_rs.py / verify_v36_holdout.py). Git freeze check:
+since the v35 coverage commit de27e50, only v36 files were
+created — no v1–v35 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v36: **train 81,433 + 335 = 81,768**;
+dev (incl. base) 3,550 + 25 = 3,575; holdouts 3,660 + 120
+(v36) = 3,780.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. With v36 the AAA second subtree has full
+IV/SR/TE/RS depth and the AAA tree is mined out on the current
+probe map. Remaining frontiers need a fresh methodology call:
+second-pass depth in earlier families (e.g. the crypto
+rest-of-tree named in v28 §1 and the SNMP rest-of-tree named
+in v30 §1), cross-family compositions, or new arbitrable
+ground in other families' un-probed subtrees; the 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices. Token counts not computed (tokenizer
+file absent on this VM, same as v4–v35).
