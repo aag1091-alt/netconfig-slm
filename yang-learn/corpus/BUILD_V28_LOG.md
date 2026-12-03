@@ -154,3 +154,69 @@ in-generator with the v4 transparent-path applier.
   on-disk before/after file, independent apply-check):
   **136 checked, 0 errors**; holdout-v28 re-verified in the
   same run: **126 checked, 0 errors**
+
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (holdout 0, IV 0, SR/TE 0 — every intended
+  label confirmed by yangson; intended labels are dropped,
+  never relabeled, when yangson disagrees — none did)
+- prompt-collision dedupes: 0 in the final parts (the SR/TE
+  first run's 6 in-batch/cross-batch collisions were fixed
+  generator-side and regenerated, see Batch 3; holdout
+  generated first, every train prompt distinct by construction
+  — companion leaves and per-variant values)
+- ambiguous-schema exclusions: none new; both ATM
+  load-interval paths remain excluded by construction in the
+  PM generators (not touched by this depth tranche). The two
+  probe NO-GO classes (integer-form session-lifetime,
+  unqualified crypto children) were excluded at plan time,
+  never generated.
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — depth-only
+  scope per plan (PV NO_RENDERER; RS deferred to v29, needs
+  new declarative predicate design over crypto instances)
+
+## Finalize (2026-12-02)
+
+`gen_corpus_v28.py finalize` assembled the IV part (312) and
+the SR/TE part (136) into `train_v28_additions.jsonl` (**426**)
+and `dev_v28_additions.jsonl` (**22**) and wrote
+`manifest_v28_addendum.json`. By family: train = IV 300, SR 63,
+TE 63; dev = IV 12, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v27
+set + v28 train/dev additions): **74,943 → 74,945 raw** and
+**39,607 → 39,609 normalized** (of 154,052 / 68,248 eligible;
+74,945 raw = 97.3% of the 77,026-path 50% goal). The plan
+expected coverage to stay ~flat (the crypto leaves were
+already PM-evidenced); strict accounting in fact credits
++2 raw / +2 normalized — leaves whose first direct evidence
+is an IV/SR/TE record rather than a PM record (the v24
+pattern). The tranche's gain is depth, not breadth, either
+way.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v28 (gated in-generator; independently verified by
+verify_v28_iv.py / verify_v28_srte.py / verify_v28_holdout.py).
+Git freeze check: since the v27 coverage commit ef4b407, only
+v28 files were created — no v1–v27 corpus file, generator, or
+the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v28: **train 78,930 + 426 = 79,356**;
+dev (incl. base) 3,353 + 22 = 3,375; holdouts 2,868 + 126
+(v28) = 2,994.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. Remaining frontiers for later tranches: RS
+profiles over crypto (deferred from this tranche),
+IV/SR/TE/RS depth for SNMP, AAA (new yangson probes per
+family, plan-first), the 20,220 interface facts at the
+reserved lists (holdout-only by design), and the 2,300
+non-interface facts in the v5/v6 reserved hash slices (same
+caveat). Token counts not computed (tokenizer file absent on
+this VM, same as v4–v27).
