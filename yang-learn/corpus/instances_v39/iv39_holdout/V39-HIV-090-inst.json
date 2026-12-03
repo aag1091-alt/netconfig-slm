@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "security-association": {
+     "ecn": "propagate"
+    },
+    "df-bit": "copy"
+   }
+  }
+ }
+}

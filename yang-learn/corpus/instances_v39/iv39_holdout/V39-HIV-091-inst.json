@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "security-association": {
+     "replay": {
+      "window-size": "7777"
+     }
+    }
+   }
+  }
+ }
+}
