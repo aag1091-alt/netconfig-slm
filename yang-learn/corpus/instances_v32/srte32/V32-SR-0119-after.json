@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "radius": [
+      {
+       "name": "GRP-EDGE",
+       "deadtime": 60
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -138,3 +138,46 @@ valid values repeat across rounds, delay-start 1..2).
   zero overlap vs prior files and holdout-v32, holdout-marker
   exclusion, yangson re-validation of every on-disk instance
   file): **220 checked, 0 errors**
+
+
+## Batch 3 — SR/TE AAA (2026-12-03)
+
+Generator: `gen_corpus_v32.py srte_aaa`. Seventeen scenario
+templates (set max-sessions, set session-id, set accounting
+jitter maximum, set accounting update periodic, set
+authentication attempts login, set login display, set login
+success-track-conf-time, set common-criteria min-length, set
+radius deadtime, set radius mac-delimiter, set tacacsplus
+timeout, set tacacsplus pick-method, set route update-period,
+add common-criteria entry, remove common-criteria entry, add
+radius group entry, remove radius group entry) × 4 variants,
+each as a state_reconstruction + typed_edit pair, apply-checked
+in-generator with the v32 transparent-path applier (`_apply32`,
+plan/batch-1 note pattern from v30: the qualified direct-child
+leaf is resolved before assignment). The set-session-id
+scenarios carry a per-variant max-sessions companion value in
+both states (preserved by the edit): only two enum directions
+exist, so the companion keeps the four variants' prompts
+distinct by construction.
+
+- generated **136** records; yangson drops: **0** (every
+  before/after state valid, every pair apply-checked)
+- prompt dedupe: **0 dropped** after one generator fix — the
+  first run deduped 2 records: the train v2 set-login-display
+  scenario (number-failures → last-failure, single-leaf state)
+  produced prompts identical to the HOLDOUT variant's display
+  scenario, which shares that ordered pair. The holdout
+  variant's display pair is now (last-success → last-failure),
+  an ordered pair no train variant uses; holdout-v32 was
+  regenerated (96 records, 0 drops, 0 overlap) and re-verified
+  before this batch was regenerated — no record label changed
+  (the holdout's IV records are untouched by the fix; only its
+  two display-scenario SR/TE records changed)
+- final **136**: state_reconstruction 68 / typed_edit 68;
+  splits train 126 / dev 10 (group-ordered quota 10)
+- independent verification `verify_v32_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v32 and the IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **136 checked, 0 errors**; holdout-v32 re-verified in the
+  same session after its regeneration: **96 checked, 0 errors**

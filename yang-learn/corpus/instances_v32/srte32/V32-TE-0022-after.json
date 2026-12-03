@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "tacacsplus": [
+      {
+       "name": "GRP-CORE",
+       "timeout": 300
+      }
+     ]
+    }
+   }
+  }
+ }
+}
