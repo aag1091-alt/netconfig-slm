@@ -116,11 +116,14 @@ def make_ctx(i: int = 0, ho: bool = False) -> dict:
                 "comm": "COMM-HOLDOUT", "ip": "10.99.0.1",
                 "ip2": "10.99.0.2", "ctx": "CTX-HOLDOUT",
                 "pw": "pw-holdout", "pw2": "pw2-holdout"}
-    s = ("CORE", "EDGE", "CORE", "EDGE")[i]
+    s = ("CORE", "EDGE", "NORTH", "SOUTH")[i]
+    ips = {"CORE": ("10.1.1.1", "10.1.1.2"),
+           "EDGE": ("10.1.1.2", "10.1.1.1"),
+           "NORTH": ("10.2.2.1", "10.2.2.2"),
+           "SOUTH": ("10.2.2.2", "10.2.2.1")}
+    ip, ip2 = ips[s]
     return {"grp": f"GRP-{s}", "user": f"USER-{s}",
-            "comm": f"COMM-{s}",
-            "ip": "10.1.1.1" if s == "CORE" else "10.1.1.2",
-            "ip2": "10.1.1.2" if s == "CORE" else "10.1.1.1",
+            "comm": f"COMM-{s}", "ip": ip, "ip2": ip2,
             "ctx": f"CTX-{s}", "pw": f"pw-{s.lower()}",
             "pw2": f"pw2-{s.lower()}"}
 

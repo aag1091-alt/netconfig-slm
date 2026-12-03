@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:engineID": {
+    "remote-conf": {
+     "host-udp-list": [
+      {
+       "ip-address": "10.2.2.2",
+       "udp-port": [
+        {
+         "port-number": 162,
+         "engine-id": "8000000903001111111111"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

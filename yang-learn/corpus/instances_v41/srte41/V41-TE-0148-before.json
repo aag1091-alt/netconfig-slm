@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:host-config": {
+    "ip-community": [
+     {
+      "ip-address": "10.2.2.2",
+      "community-or-user": "COMM-SOUTH",
+      "security-level": "noauth"
+     }
+    ]
+   }
+  }
+ }
+}

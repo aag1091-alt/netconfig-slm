@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:user": {
+    "names": [
+     {
+      "username": "USER-SOUTH",
+      "grpname": "GRP-SOUTH"
+     },
+     {
+      "username": "USER-NEW-D",
+      "grpname": "GRP-SOUTH"
+     }
+    ]
+   }
+  }
+ }
+}
