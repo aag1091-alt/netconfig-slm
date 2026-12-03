@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT",
+     "prematch": "match-all",
+     "match": {
+      "service": [
+       {
+        "efp": 4002
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

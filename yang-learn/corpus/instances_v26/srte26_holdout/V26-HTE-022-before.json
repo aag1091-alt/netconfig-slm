@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-HOLDOUT",
+     "class": [
+      {
+       "name": "CM-HOLDOUT-KEEP"
+      },
+      {
+       "name": "CM-HOLDOUT"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

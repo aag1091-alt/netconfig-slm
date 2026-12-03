@@ -1,0 +1,82 @@
+# Corpus v26 build log — DEPTH tranche 24 (IV + SR/TE, policy)
+
+Plan: `yang-learn/CORPUS_V26_PLAN.md` (commit 4619b7f, before any
+v26 generation). Direction: Avinash's standing dataset-only
+direction (2026-11-30), clarified 2026-12-02 — generation runs
+freely; policy is the next depth frontier after IS-IS (v22 IV/SR/TE,
+v23 RS) and LISP (v24 IV/SR/TE, v25 RS). Method: pyang facts only;
+yangson verdicts only, scoped library unmodified (B1 stands,
+BGP/RIP PM-only); this tranche is IV + SR/TE only for
+`/native/policy` (PV NO_RENDERER, RS deferred per plan §3). $0
+spend, no training. Publishing: push + coverage Pages refresh
+authorized (2026-12-02); the slm.aag1091.com public-log clone is
+not touched (v23 run's execution-risk check; its v23–v26 rows stay
+pending).
+
+Baseline (line-counted 2026-12-02): train 78,298 (v1 1,047 + v2
+371 + v3 2,782 + v4 5,213 + v5 22,419 + v6 19,732 + v7 3,562 +
+v8 3,508 + v9 3,283 + v10 2,833 + v11 2,317 + v12 1,626 + v13
+1,280 + v14 1,244 + v15 1,244 + v16 1,231 + v17 1,217 + v18
+1,203 + v19 968 + v20 217 + v21 20 + v22 120 + v23 334 + v24
+192 + v25 335); dev (incl. base) 3,306; holdouts 250 (v3) + 223
+(v4) + 307 (v5) + 162 (v6) + 90 (v7) + 90 (v8) + 90 (v9) + 90
+(v10) + 90 (v11) + 90 (v12) + 90 (v13) + 90 (v14) + 90 (v15) +
+90 (v16) + 90 (v17) + 90 (v18) + 90 (v19) + 90 (v20) + 90 (v21)
++ 43 (v22) + 120 (v23) + 69 (v24) + 120 (v25) = 2,644.
+Coverage after v25: 74,936 raw / 39,600 normalized of 154,052 /
+68,248 eligible (97.3% of the 77,026-path 50% goal). This is a
+depth tranche over leaves already PM-evidenced in v5/v6, so
+coverage is expected to stay ~flat; the gain is IV/SR/TE depth
+on a previously PM-only family.
+
+Probes (plan §1, run pre-generation 2026-12-02, 98 instances,
+yangson via validate_instances.py): 39 GO classes — class-map
+prematch mandatory + prematch/type/protocol enumerations, name
+and description lengths, eleven match range/leaf-list classes
+(cos, dscp, precedence, fr-dlci, qos-group, traffic-class,
+discard-class, access-group index, sgt-name, service efp in LIST
+form, authorizing-method-priority equal, vlan value), four match
+enumeration/pattern classes (eap-type, day, session-type-name,
+client-type-list), ip-address-list and source MAC patterns, the
+match class-map leafref; policy-map type/protocol enumerations,
+description length, the optimized must, action-type and trust
+enumerations, bandwidth bits (deviation-narrowed range
+100..40000000, boundaries probed) and percent, priority level /
+percent / burst, fair-queue queue-limit, event class-number and
+execution-type. NO-GO: the bare queue-limit action (its must
+fires before the value range check) and the container form of
+match/service (a list) — both excluded, never relabeled.
+
+Reservations (plan §2, fixed before generation): holdout names
+CM-HOLDOUT / PM-HOLDOUT / CM-HOLDOUT-TARGET / CM-HOLDOUT-KEEP /
+PM-HOLDOUT-KEEP and per-class holdout value pools are disjoint
+from the train pools; train names are CM-CORE / CM-EDGE /
+PM-CORE / PM-EDGE. The generator asserts no holdout marker
+("HOLDOUT") appears in any train/dev record. Holdout-v26 is
+generated FIRST.
+
+
+## Batch 1 — Holdout-v26 (2026-12-02)
+
+Generator: `gen_corpus_v26.py holdout`. IV + SR/TE from reserved
+material only (plan §2): holdout names/values.
+
+- total **104**: instance_validity 78, state_reconstruction 13,
+  typed_edit 13 (13 policy scenarios × SR/TE pair)
+- yangson drops: 0 (IV 0, SR/TE 0 — every intended label
+  confirmed, every SR/TE pair apply-checked in-generator)
+- zero-overlap gate inside the generator (against all v1–v25
+  train/dev files, parts_v3–parts_v25, holdout-v3–v25, bench
+  v1) passed before writing: 0 dropped
+- independent verification: `verify_v26_holdout.py` (fresh code:
+  split field, train-name exclusion, zero overlap vs all prior
+  files, yangson re-validation of every on-disk
+  instance/before/after file, independent apply-check with a
+  keys-based list-selecting applier): **104 checked, 0 errors**
+  (first run clean)
+
+Note: `gen_corpus_v26.py`, `verify_v26_holdout.py`,
+`verify_v26_iv.py`, `verify_v26_srte.py` and
+`verify_v26_common.py` were written after the plan commit
+4619b7f and are committed with this batch (same as v20–v25); no
+v26 generation preceded the plan commit.

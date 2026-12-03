@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-HOLDOUT",
+     "type": "control",
+     "event": [
+      {
+       "event-type": "timer-expiry",
+       "class-number": [
+        {
+         "number": 42,
+         "class": "always",
+         "execution-type": "do-sometimes"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
