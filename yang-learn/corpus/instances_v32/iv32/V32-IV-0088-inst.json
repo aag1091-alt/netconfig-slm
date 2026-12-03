@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:memory": {
+    "threshold": {
+     "authentication": {
+      "reject": 10
+     }
+    }
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 2000
+  }
+ }
+}

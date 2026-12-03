@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:local": {
+    "authentication": {
+     "attempts": {
+      "max-fail": 1
+     }
+    }
+   }
+  }
+ }
+}

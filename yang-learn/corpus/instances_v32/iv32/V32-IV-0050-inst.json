@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:route": {
+    "download": {
+     "update-period": 1441
+    }
+   }
+  }
+ }
+}
