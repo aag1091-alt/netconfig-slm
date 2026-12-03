@@ -89,3 +89,59 @@ Generator: `gen_corpus_v31.py rs_snmp`. Profiles P63–P68
   exclusion, verdict re-evaluation from prompt text):
   **360 checked, 0 errors** (first run clean); holdout-v31
   re-verified in the same session: **120 checked, 0 errors**
+
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation: {tool:
+  none}` (profile rules, not base schema; v3–v5, v23, v25, v27,
+  v29 precedent)
+- prompt-collision dedupes: 0 (holdout 0 overlap, RS 0 — every
+  train prompt distinct by construction: distinct leaves per
+  profile, boundary-hugging value sets, scenario numbers)
+- ambiguous-schema exclusions: none new; the numeric-string
+  enumerations, pattern/length leaves, duplicate-key classes
+  and the v30 NO-GO classes were excluded at plan time, never
+  generated
+- relabels: 0; padding: none
+- PM / PV / IV / SR / TE: not generated in this tranche —
+  depth-only RS scope per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v31.py finalize` assembled the RS part (360) into
+`train_v31_additions.jsonl` (**335**) and
+`dev_v31_additions.jsonl` (**25**) and wrote
+`manifest_v31_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v30
+set + v31 train/dev additions): **74,950 raw / 39,614
+normalized — flat** (of 154,052 / 68,248 eligible; 74,950 raw
+= 97.3% of the 77,026-path 50% goal). Exactly as the plan
+expected: every RS rule-target leaf was already evidenced by
+v30 IV/SR/TE records. The tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v31 (gated in-generator; independently verified by
+verify_v31_rs.py / verify_v31_holdout.py). Git freeze check:
+since the v30 coverage commit 164743d, only v31 files were
+created — no v1–v30 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v31: **train 80,001 + 335 = 80,336**;
+dev (incl. base) 3,426 + 25 = 3,451; holdouts 3,210 + 120
+(v31) = 3,330.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. Remaining frontiers for later tranches:
+IV/SR/TE/RS depth for AAA (new yangson probes per family,
+plan-first), the 20,220 interface facts at the reserved lists
+(holdout-only by design), and the 2,300 non-interface facts
+in the v5/v6 reserved hash slices (same caveat). Token counts
+not computed (tokenizer file absent on this VM, same as
+v4–v30).
