@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ssl": {
+    "ssl-authorization": {
+     "policy": [
+      {
+       "name": "SSLAUTH-CORE",
+       "dpd-interval": {
+        "client": 4,
+        "server": 60
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

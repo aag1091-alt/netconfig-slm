@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ssl": {
+    "diagnose": {
+     "error": 0
+    },
+    "ssl-authorization": {
+     "policy": [
+      {
+       "name": "SSLAUTH-CORE",
+       "keepalive": 60
+      }
+     ]
+    }
+   }
+  }
+ }
+}

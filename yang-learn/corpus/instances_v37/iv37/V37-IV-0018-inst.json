@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "security-association": {
+     "lifetime": {
+      "seconds": "86401"
+     }
+    }
+   }
+  }
+ }
+}

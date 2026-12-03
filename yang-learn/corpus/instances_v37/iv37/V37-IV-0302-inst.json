@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:dynamic-map": [
+    {
+     "name": "DMAP-CORE",
+     "sequence": 10
+    },
+    {
+     "name": "DMAP-CORE",
+     "sequence": 20,
+     "set": {
+      "ip": {
+       "direction": "in"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

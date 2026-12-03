@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ssl": {
+    "ssl-profile": [
+     {
+      "name": "SSLPROF-EDGE"
+     },
+     {
+      "name": "SSLPROF-CORE",
+      "max-users": 100
+     }
+    ]
+   }
+  }
+ }
+}
