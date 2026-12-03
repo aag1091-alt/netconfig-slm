@@ -55,3 +55,21 @@ priority-and-weight weight) and the 2 enumeration classes.
   zero overlap vs prior files and holdout-v45, holdout-marker
   exclusion, yangson re-validation with expected node):
   **202 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE LISP rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v45.py srte_lisp_rest`. Paired
+state_reconstruction / typed_edit scenarios over the §1
+plain-container range classes: 12 set classes × 4 variants,
+6 add classes × 4 variants, 4 unset classes × 4 variants
+(88 scenarios).
+
+- generated **176** records; yangson drops **0**; prompt
+  dedupes **0**
+- final **176**: state_reconstruction 88 / typed_edit 88;
+  splits train 166 / dev 10
+- independent verification `verify_v45_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v45 and the IV part,
+  holdout-marker exclusion, yangson validity of every
+  before/after file, independent apply-check): **176 checked,
+  0 errors** (first run clean)
