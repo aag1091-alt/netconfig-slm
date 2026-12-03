@@ -1,0 +1,70 @@
+# Corpus v38 build log — DEPTH tranche 36 (RS, crypto rest-of-tree profiles)
+
+Plan: `yang-learn/CORPUS_V38_PLAN.md` (committed before
+generation, b07305e). RS profiles over the crypto rest-of-tree
+v37 added IV/SR/TE depth for (ipsec, isakmp, dynamic-map, ssl,
+pki, gdoi, map), deferred from v37 per its plan. Profiles
+P87–P92 train, P93/P94 holdout. Method: pyang facts only,
+profile predicates computed in-generator and re-evaluated
+independently per batch, fresh reserved holdout first with zero
+overlap, direct-to-main commits, no Co-Authored-By trailer,
+$0 spend, no training.
+
+Baseline: train 82,290 / dev 3,597 / holdouts 3,944; coverage
+74,965 raw / 39,629 normalized (97.3% of the 77,026 goal).
+
+## Batch 1 — Holdout-v38 (2026-12-03)
+
+Generator: `gen_corpus_v38.py holdout`. RS from reserved
+profiles only (plan §2): P93/P94, thresholds and question values
+disjoint from the train profiles by construction.
+
+- total **120**: revised_schema 120 (P93 60, P94 60)
+- prompt-collision dedupes: 0 — zero-overlap gate inside the
+  generator (against all v1–v37 train/dev files, parts_v3–
+  parts_v37, holdout-v3–v37, held_out_v3, bench v1) passed
+  before writing: 0 dropped
+- independent verification: `verify_v38_holdout.py` (fresh code:
+  split field, P93/P94-only reservation, zero overlap vs all
+  other files, verdict re-evaluation by parsing the rule text
+  and tested value(s) back out of each prompt):
+  **120 checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v38.py`, `verify_v38_holdout.py`,
+`verify_v38_rs.py` and `verify_v38_common.py` were written
+after the plan commit b07305e and are committed with this batch
+(same as v20–v37); no v38 generation preceded the plan commit.
+
+## Batch 2 — RS crypto rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v38.py rs_crypto_rest`. Six authored
+profiles (P87–P92, plan §2), 4 rules each over the v37 range
+classes, 15 questions per rule. The plan's
+distinct-leaf-per-profile guard removed the v23 P32-style
+in-profile collision by construction (each profile targets at
+least four distinct leaves; pair rules count both leaves).
+
+- generated **360** records; prompt dedupe vs all prior files
+  + holdout-v38: **0 dropped**
+- final **360**: revised_schema 360; verdicts allowed 223 /
+  not_allowed 137; splits train 335 / dev 25 (group-ordered
+  quota 24)
+- independent verification `verify_v38_rs.py` (fresh code:
+  zero overlap vs prior files and holdout-v38, holdout-profile
+  exclusion, verdict re-evaluation by parsing the rule text
+  and tested value(s) back out of each prompt):
+  **360 checked, 0 errors** (first run clean); holdout-v38
+  re-verified in the same session: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation:
+  {tool: none}` (profile rules, not base schema; v23–v36
+  precedent)
+- prompt-collision dedupes: 0 (holdout 0 overlap, RS 0)
+- ambiguous-schema exclusions: none new; the plan §1
+  exclusions (duplicate-key classes, union-typed leaves, all
+  must/when facts) were excluded at plan time, never generated
+- relabels: 0; padding: none
+- PM / PV / IV / SR / TE: not generated in this tranche —
+  RS depth only per plan (PV NO_RENDERER)
