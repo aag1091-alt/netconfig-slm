@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:user": {
+    "names": [
+     {
+      "username": "USER-SOUTH",
+      "grpname": "GRP-SOUTH",
+      "v3": {
+       "auth-config": {
+        "algorithm": "md5",
+        "password": "pw-south"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

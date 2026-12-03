@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:user": {
+    "names": [
+     {
+      "username": "USER-CORE",
+      "grpname": "GRP-CORE",
+      "v3": {
+       "auth-config": {
+        "sha-2": "512",
+        "password": "pw-core"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

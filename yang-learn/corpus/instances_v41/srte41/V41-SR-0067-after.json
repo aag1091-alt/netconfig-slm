@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:user": {
+    "names": [
+     {
+      "username": "USER-EDGE",
+      "grpname": "GRP-EDGE",
+      "v3": {
+       "auth-config": {
+        "sha-2": "384",
+        "password": "pw-edge"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

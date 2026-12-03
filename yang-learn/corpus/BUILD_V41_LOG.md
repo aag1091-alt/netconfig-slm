@@ -76,3 +76,29 @@ classes × 4 + 8 duplicate-key special classes × 4.
   zero overlap vs prior files and holdout-v41, holdout-marker
   exclusion, yangson re-validation of every instance):
   **264 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE SNMP rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v41.py srte_snmp_rest`. 22 templates
+(plan §3: 18 set templates + add/remove host-config entry +
+add/remove user entry) × 4 variants × SR/TE pair, over the
+transparent-path applier as the apply-check.
+
+- generated **176** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v41 + the IV part:
+  **0 dropped** (first generation run deduped 12 — three
+  templates (group context match, group list match-node,
+  user auth algorithm) repeated a variant's (name-context,
+  value-pair) combination at variants 2/3, so those scenarios'
+  prompts duplicated variants 0/1 exactly; variants 2/3 now
+  use NORTH/SOUTH name contexts, the batch was regenerated
+  before any commit, and the corrected run is clean —
+  disclosed here, no labels were relabeled)
+- final **176**: state_reconstruction 88, typed_edit 88;
+  splits train 166 / dev 10
+- independent verification `verify_v41_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v41 and the IV part,
+  holdout-marker exclusion, yangson validity of every
+  before/after state, independent apply-check): **176
+  checked, 0 errors** (first run clean); holdout-v41
+  re-verified in the same session: **140 checked, 0 errors**
