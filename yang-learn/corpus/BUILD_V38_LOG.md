@@ -68,3 +68,44 @@ least four distinct leaves; pair rules count both leaves).
 - relabels: 0; padding: none
 - PM / PV / IV / SR / TE: not generated in this tranche —
   RS depth only per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v38.py finalize` assembled the RS part (360) into
+`train_v38_additions.jsonl` (**335**) and
+`dev_v38_additions.jsonl` (**25**) and wrote
+`manifest_v38_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v37 set
++ v38 train/dev additions): **74,965 raw / 39,629 normalized —
+flat**, exactly as the plan predicted (of 154,052 / 68,248
+eligible; 74,965 raw = 97.3% of the 77,026-path 50% goal).
+Every RS rule-target leaf was already evidenced by v37; the
+tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v38 (gated in-generator; independently verified by
+verify_v38_rs.py / verify_v38_holdout.py). Git freeze check:
+since the v37 coverage commit ac5f101, only v38 files were
+created — no v1–v37 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v38: **train 82,290 + 335 = 82,625**;
+dev (incl. base) 3,597 + 25 = 3,622; holdouts 3,944 + 120
+(v38) = 4,064.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. With v38 the crypto rest-of-tree has full
+IV/SR/TE/RS depth. Remaining frontiers: the v37 §1 probed-GO
+headroom classes (second-pass depth in the same tree), the
+SNMP rest-of-tree named in v30 §1, cross-family compositions,
+or new arbitrable ground; the 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v37).
