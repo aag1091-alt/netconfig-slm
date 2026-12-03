@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "publication-delete-timer": 120
+   }
+  }
+ }
+}

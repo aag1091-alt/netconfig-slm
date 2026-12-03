@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "map-server": {
+     "session": {
+      "passive-open": "LS-CORE"
+     }
+    },
+    "locator-set": [
+     {
+      "name": "LS-CORE"
+     }
+    ]
+   }
+  }
+ }
+}

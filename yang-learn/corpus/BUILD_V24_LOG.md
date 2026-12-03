@@ -87,3 +87,30 @@ name a leaf inside the entry as their edited path (the v22
 precedent — list paths have no module mapping), for
 locator-set (locator-set/name) and remote-locator-set
 (ipv4-address/address).
+
+
+## Batch 2 — IV LISP (2026-12-02)
+
+Generator: `gen_corpus_v24.py iv_lisp`. The 21 probed classes
+(plan §1), each with matched valid controls, two rounds over
+the train name/value domains (round B range bads carry a
+domain-id companion so prompts stay distinct).
+
+- generated **114** records: invalid 55 / valid 59
+- by class: nine range classes (mtu, cache-limit, domain-id,
+  multihoming-id, period, publication-delete-timer,
+  warning-threshold, path-mtu max, decrement) 8 each = 72;
+  instance-list key range 6; lisp-list key range 4;
+  encapsulation enum 4; locator-down pattern 4; prefix
+  pattern 4; extranet must 4; address-family enum 3;
+  remote-locator-set address pattern 3; ddt root pattern 3;
+  passive-open must 3; first-packet-petr must 2; decrement
+  when-gate 2
+- yangson drops: **0** — every intended verdict confirmed,
+  every invalid rejected at the expected node
+- prompt dedupe vs all prior files + holdout-v24: 0 dropped
+- splits: train 98 / dev 16 (group-ordered quota 12)
+- independent verification `verify_v24_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v24, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **114 checked, 0 errors**
