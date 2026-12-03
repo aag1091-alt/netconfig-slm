@@ -1,0 +1,60 @@
+# Corpus v23 build log — DEPTH tranche 21 (RS, router IS-IS)
+
+Plan: `yang-learn/CORPUS_V23_PLAN.md` (committed before any v23
+generation). Direction: Avinash's standing dataset-only direction
+(2026-11-30), clarified 2026-12-02 — generation runs freely, IS-IS
+RS profiles first among the depth frontiers; training held, $0
+spend. Method: hand-authored deployment profiles P31–P36 (train)
+and P37/P38 (holdout), v3–v5 RS discipline; base-schema facts
+ONLY from pyang (wide load); RS verdicts from in-generator
+declarative predicates, independently re-evaluated by fresh
+checker code parsing each prompt. Scoped yangson library
+unmodified (B1 stands, BGP/RIP PM-only). PV skipped
+(NO_RENDERER).
+
+Baseline (line-counted 2026-12-02): train 77,437 (v1 1,047 + v2
+371 + v3 2,782 + v4 5,213 + v5 22,419 + v6 19,732 + v7 3,562 +
+v8 3,508 + v9 3,283 + v10 2,833 + v11 2,317 + v12 1,626 + v13
+1,280 + v14 1,244 + v15 1,244 + v16 1,231 + v17 1,217 + v18
+1,203 + v19 968 + v20 217 + v21 20 + v22 120); dev (incl. base)
+3,230; holdouts 250 (v3) + 223 (v4) + 307 (v5) + 162 (v6) + 90
+(v7) + 90 (v8) + 90 (v9) + 90 (v10) + 90 (v11) + 90 (v12) + 90
+(v13) + 90 (v14) + 90 (v15) + 90 (v16) + 90 (v17) + 90 (v18) +
+90 (v19) + 90 (v20) + 90 (v21) + 43 (v22) = 2,335.
+Coverage after v22: 74,934 raw / 39,598 normalized of 154,052 /
+68,248 eligible (97.3% of the 77,026-path 50% goal). This is a
+depth tranche over leaves already PM/IV/SR/TE-evidenced in
+v5/v6/v22, so coverage is expected to stay flat; the gain is RS
+depth on a previously RS-uncovered family.
+
+Reservations (plan §2, fixed before generation): holdout
+profiles P37/P38 are generated FIRST and never appear in any
+train/dev record (asserted in-generator); train profiles are
+P31–P36. All seven rule-target leaves were probed in the pyang
+wide-fact supply 2026-12-02 (plan §1); the NET tag leaf is NOT
+in the constrained supply, so no NET-value rule is authored.
+
+
+## Batch 1 — Holdout-v23 (2026-12-02)
+
+Generator: `gen_corpus_v23.py holdout`. RS profiles P37/P38
+only, from the reserved profile ids (plan §2).
+
+- total **120**: revised_schema 120 (P37 60, P38 60)
+- zero-overlap gate inside the generator (against all v1–v22
+  train/dev files, parts_v3–parts_v22, holdout-v3–v22, bench
+  v1) passed before writing: 0 dropped
+- independent verification: `verify_v23_holdout.py` (fresh code:
+  split field, P37/P38-only reservation, zero overlap vs all
+  other files incl. the v23 train part, verdict re-evaluation
+  by parsing rule text + tested value(s) out of each prompt):
+  **120 checked, 0 errors** (first run caught 15
+  could-not-re-evaluate on P37 rule (4) — a branch-ordering bug
+  in the new verifier's enum-equality path, fixed in
+  `verify_v23_common.py`; the holdout records themselves were
+  not touched)
+
+Note: `gen_corpus_v23.py`, `verify_v23_common.py`,
+`verify_v23_rs.py` and `verify_v23_holdout.py` were written
+after the plan commit and are committed with this batch (same
+as v20–v22); no v23 generation preceded the plan commit.
