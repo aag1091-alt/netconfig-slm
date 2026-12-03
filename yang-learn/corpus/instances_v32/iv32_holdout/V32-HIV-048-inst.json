@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:authorization": {
+    "commands": [
+     {
+      "level": 9,
+      "list-name": "CMD-HOLDOUT"
+     }
+    ]
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 4242
+  }
+ }
+}

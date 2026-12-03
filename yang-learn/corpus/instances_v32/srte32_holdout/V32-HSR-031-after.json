@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "radius": [
+      {
+       "name": "GRP-HOLDOUT-KEEP"
+      },
+      {
+       "name": "GRP-HOLDOUT-NEW",
+       "deadtime": 60
+      }
+     ]
+    }
+   }
+  }
+ }
+}
