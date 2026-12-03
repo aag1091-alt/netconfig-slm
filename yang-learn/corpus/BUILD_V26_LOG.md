@@ -80,3 +80,34 @@ Note: `gen_corpus_v26.py`, `verify_v26_holdout.py`,
 `verify_v26_common.py` were written after the plan commit
 4619b7f and are committed with this batch (same as v20–v25); no
 v26 generation preceded the plan commit.
+
+
+## Batch 2 — IV policy (2026-12-02)
+
+Generator: `gen_corpus_v26.py iv_policy`. The 39 probed classes
+(plan §1), each with matched valid controls, two rounds over the
+train name/value domains (round B bads carry a description
+companion so prompts stay distinct).
+
+- generated **215** records: invalid 106 / valid 109
+- by class: nineteen range classes (class-map cos, dscp,
+  precedence, fr-dlci, qos-group, traffic-class, discard-class,
+  access-group index, sgt-name, service efp,
+  authorizing-method-priority equal, vlan value; policy-map
+  bandwidth bits, bandwidth percent, priority level, priority
+  percent, priority burst, fair-queue queue-limit, event
+  class-number) 5–8 each = 135; twenty special classes (prematch
+  mandatory, prematch/type/protocol enumerations, name and
+  description lengths, eap-type, day, session-type-name,
+  client-type-list enumerations, ip-address-list and MAC
+  patterns, class-map leafref, policy-map type/protocol
+  enumerations, description length, optimized must, action-type
+  and trust enumerations, event execution-type) 4 each = 80
+- yangson drops: **0** — every intended verdict confirmed,
+  every invalid rejected at the expected node
+- prompt dedupe vs all prior files + holdout-v26: 0 dropped
+- splits: train 203 / dev 12 (group-ordered quota 12)
+- independent verification `verify_v26_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v26, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **215 checked, 0 errors**

@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "ip-address-list": [
+       "10.1.1.1"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "sgt-name": [
+       65520
+      ]
+     },
+     "description": "round-b companion"
+    }
+   ]
+  }
+ }
+}
