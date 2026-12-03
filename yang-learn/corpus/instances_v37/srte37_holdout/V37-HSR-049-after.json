@@ -1,0 +1,26 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:dynamic-map": [
+    {
+     "name": "DMAP-HOLDOUT-KEEP",
+     "sequence": 98,
+     "set": {
+      "ip": {
+       "direction": "in"
+      }
+     }
+    },
+    {
+     "name": "DMAP-HOLDOUT-NEW",
+     "sequence": 97,
+     "set": {
+      "reverse-route": {
+       "distance": 100
+      }
+     }
+    }
+   ]
+  }
+ }
+}

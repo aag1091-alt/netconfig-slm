@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "df-bit": "bogus",
+    "nat-transparency": "udp-encapsulation"
+   }
+  }
+ }
+}

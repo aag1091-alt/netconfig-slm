@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:dynamic-map": [
+    {
+     "name": "DMAP-HOLDOUT",
+     "sequence": 99,
+     "set": {
+      "pfs": {
+       "group": "group14"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
