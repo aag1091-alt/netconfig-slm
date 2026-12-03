@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ssl": {
+    "ssl-authorization": {
+     "policy": [
+      {
+       "name": "SSLAUTH-EDGE"
+      },
+      {
+       "name": "SSLAUTH-EDGE",
+       "keepalive": 60
+      }
+     ]
+    }
+   }
+  }
+ }
+}

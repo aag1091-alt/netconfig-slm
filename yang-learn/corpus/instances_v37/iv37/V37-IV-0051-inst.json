@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "policy": [
+     {
+      "number": 10,
+      "lifetime": 59,
+      "hash": "sha256"
+     }
+    ]
+   }
+  }
+ }
+}

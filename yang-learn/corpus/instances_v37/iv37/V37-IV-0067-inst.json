@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "client": {
+     "configuration": {
+      "group": [
+       {
+        "name": "IKEGRP-CORE",
+        "max-users": 0,
+        "route-metric": 100
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

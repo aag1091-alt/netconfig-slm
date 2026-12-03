@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "profile": [
+     {
+      "name": "IPSEC-EDGE"
+     },
+     {
+      "name": "IPSEC-EDGE",
+      "set": {
+       "pfs": {
+        "group": "group14"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

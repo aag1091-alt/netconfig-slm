@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-CORE",
+      "client": {
+       "transport-encrypt-key": "bogus"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

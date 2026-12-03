@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "optional": {
+     "retry": 86401
+    },
+    "fragmentation": "before-encryption"
+   }
+  }
+ }
+}

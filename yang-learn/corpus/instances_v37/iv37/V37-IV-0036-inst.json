@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "profile": [
+     {
+      "name": "IPSEC-CORE",
+      "set": {
+       "reverse-route": {
+        "distance": 256
+       },
+       "security-association": {
+        "dfbit": "clear"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

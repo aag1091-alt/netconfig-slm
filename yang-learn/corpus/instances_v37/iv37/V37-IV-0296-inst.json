@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-EDGE",
+      "client": {
+       "transport-encrypt-key": "pair-wise-key"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

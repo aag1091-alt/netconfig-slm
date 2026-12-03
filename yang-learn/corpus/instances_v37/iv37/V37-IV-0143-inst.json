@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ssl": {
+    "ssl-authorization": {
+     "policy": [
+      {
+       "name": "SSLAUTH-CORE",
+       "timeout": {
+        "session": 0
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

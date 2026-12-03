@@ -50,3 +50,20 @@ correction during bring-up: the map duplicate-key class's
 source path is the pair's `seq` key-leaf fact (the `name`
 key leaf has no wide pyang fact — it sits under choice
 variants), disclosed in the generator.
+
+## Batch 2 — IV crypto rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v37.py iv_crypto_rest`. The plan §1
+rotation: 30 range classes × 8 (two rounds over the train
+name/value domains; round B bads carry a companion leaf so
+prompts stay distinct) + 16 enum/pattern special classes × 4
++ 10 duplicate-key special classes × 4.
+
+- generated **336** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v37: **0 dropped**
+- final **336**: instance_validity 336; verdicts invalid 164 /
+  valid 172; splits train 324 / dev 12
+- independent verification `verify_v37_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v37, holdout-marker
+  exclusion, yangson re-validation of every instance):
+  **336 checked, 0 errors** (first run clean)

@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "optional": {
+     "retry": 59
+    }
+   }
+  }
+ }
+}

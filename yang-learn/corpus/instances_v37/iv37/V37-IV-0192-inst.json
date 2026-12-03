@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:pki": {
+    "token": {
+     "token-name": [
+      {
+       "name": "TOKEN-CORE",
+       "removal": {
+        "timeout": 120
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

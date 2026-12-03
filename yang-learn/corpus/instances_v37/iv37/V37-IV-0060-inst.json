@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "client": {
+     "configuration": {
+      "group": [
+       {
+        "name": "IKEGRP-CORE",
+        "dhcp": {
+         "timeout": 31
+        },
+        "route-metric": 100
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

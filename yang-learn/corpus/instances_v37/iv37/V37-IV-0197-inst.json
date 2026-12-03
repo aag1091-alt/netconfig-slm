@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-CORE",
+      "client": {
+       "recovery-check": {
+        "interval": 99
+       },
+       "transport-encrypt-key": "group-key"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

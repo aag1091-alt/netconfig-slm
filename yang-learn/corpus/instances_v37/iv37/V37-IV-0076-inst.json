@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "profile": [
+     {
+      "name": "ISAPROF-CORE",
+      "qos-group": 1024,
+      "keepalive": {
+       "number": 60
+      }
+     }
+    ]
+   }
+  }
+ }
+}

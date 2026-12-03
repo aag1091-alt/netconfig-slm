@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:pki": {
+    "trustpoint": [
+     {
+      "id": "TP-CORE",
+      "http-proxy": {
+       "port": 0
+      },
+      "hash": "sha256"
+     }
+    ]
+   }
+  }
+ }
+}

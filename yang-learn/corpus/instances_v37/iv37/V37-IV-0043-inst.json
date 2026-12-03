@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "keepalive": {
+     "number": 9
+    },
+    "identity": "hostname"
+   }
+  }
+ }
+}

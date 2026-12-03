@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:dynamic-map": [
+    {
+     "name": "DMAP-CORE",
+     "sequence": 65535
+    }
+   ]
+  }
+ }
+}

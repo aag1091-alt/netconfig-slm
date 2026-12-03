@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "security-association": {
+     "idle-time": 59
+    },
+    "fragmentation": "before-encryption"
+   }
+  }
+ }
+}

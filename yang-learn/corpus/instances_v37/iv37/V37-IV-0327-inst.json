@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:pki": {
+    "trustpoint": [
+     {
+      "id": "TP-EDGE"
+     },
+     {
+      "id": "TP-EDGE",
+      "hash": "sha256"
+     }
+    ]
+   }
+  }
+ }
+}
