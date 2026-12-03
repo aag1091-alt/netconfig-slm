@@ -1,0 +1,46 @@
+# Corpus v35 build log — DEPTH tranche 33 (IV + SR/TE, AAA second subtree)
+
+Plan: `yang-learn/CORPUS_V35_PLAN.md` (committed before generation,
+1e53812). The AAA subtrees v32 left un-probed (radius server /
+proxy / group server-private / cache / attribute-list), probed
+fresh 2026-12-03 (66 instances, two rounds — round 1's
+proxy-timer instances omitted the `timer` container level and
+failed RawMemberError; round 2 rebuilt them as `proxy/timer/…`
+and all 20 range classes + 4 duplicate-key classes arbitrated at
+the expected node). Method: pyang facts only, yangson verdicts
+only, fresh reserved holdout first with zero overlap, independent
+verification per batch, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training.
+
+Baseline: train 81,115 / dev 3,524 / holdouts 3,570; coverage
+74,955 raw / 39,619 normalized (97.3% of the 77,026 goal).
+
+## Batch 1 — Holdout-v35 (2026-12-03)
+
+Generator: `gen_corpus_v35.py holdout`. IV + SR/TE from reserved
+material only (plan §2): GRP-HOLDOUT / ATTR-HOLDOUT names,
+holdout server-private names 10.9.9.9 / 10.9.9.8, disjoint value
+pools + the holdout-only max-sessions 4242 companion on IV
+states. (One generator run was interrupted by a service restart
+after the instance files were written but before the holdout
+file; the batch was re-run cleanly — no partial artifacts were
+committed.)
+
+- total **90**: instance_validity 48, state_reconstruction 21,
+  typed_edit 21
+- yangson drops: 0 (IV 0, SR/TE 0 — every intended label
+  confirmed, every SR/TE pair apply-checked in-generator)
+- zero-overlap gate inside the generator (against all v1–v34
+  train/dev files, parts_v3–parts_v34, holdout-v3–v34, bench
+  v1) passed before writing: 0 dropped
+- independent verification: `verify_v35_holdout.py` (fresh code:
+  split field, train-name exclusion incl. ATTR-CORE/ATTR-EDGE and
+  the train server-private IPs, zero overlap vs all other files,
+  yangson re-validation, independent apply-check):
+  **90 checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v35.py`, `verify_v35_holdout.py`,
+`verify_v35_iv.py`, `verify_v35_srte.py` and
+`verify_v35_common.py` were written after the plan commit
+1e53812 and are committed with this batch (same as v20–v34);
+no v35 generation preceded the plan commit.

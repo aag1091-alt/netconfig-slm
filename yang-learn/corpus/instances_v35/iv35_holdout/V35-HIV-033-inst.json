@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "radius": [
+      {
+       "name": "GRP-HOLDOUT",
+       "server-private": [
+        {
+         "name": "10.9.9.9",
+         "timeout": 1002
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 4242
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:attribute": {
+    "list": [
+     {
+      "name": "ATTR-HOLDOUT"
+     },
+     {
+      "name": "ATTR-HOLDOUT"
+     }
+    ]
+   }
+  }
+ }
+}

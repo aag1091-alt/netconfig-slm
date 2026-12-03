@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "tacacsplus": [
+      {
+       "name": "GRP-HOLDOUT",
+       "server-private": [
+        {
+         "name": "10.9.9.8",
+         "port": 49
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
