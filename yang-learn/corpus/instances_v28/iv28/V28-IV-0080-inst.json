@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "cluster-options": {
+     "primary": {
+      "weight": {
+       "crypto-load": 101
+      }
+     }
+    },
+    "cookie-challenge": 7
+   }
+  }
+ }
+}

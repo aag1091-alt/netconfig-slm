@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "authorization": {
+     "policy": [
+      {
+       "policy-name": "POL-CORE",
+       "ipsec": {
+        "flow-limit": 50001
+       },
+       "banner": "round-b companion"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:call": {
+    "admission": {
+     "limit": {
+      "all": {
+       "in-negotiation-sa": 99999
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:call": {
+    "admission": {
+     "limit": {
+      "ipsec": {
+       "sa": -1
+      },
+      "ike": {
+       "sa": 777
+      }
+     }
+    }
+   }
+  }
+ }
+}

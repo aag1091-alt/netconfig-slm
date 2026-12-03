@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "redirect": {
+     "client": {
+      "max-redirects": 255
+     }
+    }
+   }
+  }
+ }
+}

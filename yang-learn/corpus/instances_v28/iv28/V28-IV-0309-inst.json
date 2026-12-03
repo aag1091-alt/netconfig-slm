@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "authorization": {
+     "policy": [
+      {
+       "policy-name": "POL-CORE"
+      },
+      {
+       "policy-name": "POL-CORE",
+       "dhcp": {
+        "timeout": 10
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
