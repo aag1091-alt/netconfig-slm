@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:common-criteria": [
+    {
+     "policy": "POL-HOLDOUT",
+     "special-case": 129
+    }
+   ],
+   "Cisco-IOS-XE-aaa:max-sessions": 4242
+  }
+ }
+}
