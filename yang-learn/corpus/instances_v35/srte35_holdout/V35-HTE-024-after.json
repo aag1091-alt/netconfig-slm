@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "radius": [
+      {
+       "name": "GRP-HOLDOUT",
+       "cache": {
+        "expiry-time": {
+         "expiry": 3600
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

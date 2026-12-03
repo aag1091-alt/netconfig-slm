@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:attribute": {
+    "list": [
+     {
+      "name": "ATTR-HOLDOUT",
+      "attribute": {
+       "type": [
+        {
+         "attr-name": "timeout",
+         "attr-value": "holdout-y",
+         "tag": 7
+        },
+        {
+         "attr-name": "password",
+         "attr-value": "holdout-x",
+         "tag": 7
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

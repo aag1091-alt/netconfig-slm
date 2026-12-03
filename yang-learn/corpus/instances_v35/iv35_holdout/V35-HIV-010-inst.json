@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:server": {
+    "radius": {
+     "proxy": {
+      "timer": {
+       "disconnect": {
+        "acct-stop": 4242
+       }
+      }
+     }
+    }
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 4242
+  }
+ }
+}
