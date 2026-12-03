@@ -1,0 +1,52 @@
+# Corpus v40 build log — DEPTH tranche 38 (RS, crypto headroom profiles)
+
+Plan: `yang-learn/CORPUS_V40_PLAN.md` (committed before
+generation, 4d7b1c9). RS profiles over the crypto headroom
+classes v39 added IV/SR/TE depth for, deferred from v39 per its
+plan. Profiles P95–P100 train, P101/P102 holdout. Method: pyang
+facts only, profile predicates computed in-generator and
+re-evaluated independently per batch, fresh reserved holdout
+first with zero overlap, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training.
+
+Baseline: train 83,147 / dev 3,648 / holdouts 4,220; coverage
+74,970 raw / 39,634 normalized (97.3% of the 77,026 goal).
+
+Pre-generation re-verification (plan §1): all 40 v39 headroom
+range paths re-checked in the wide pyang supply — every path
+present exactly once, type/range identical to the v39 §1
+yangson-probed values, must/when-free on every leaf. One path
+note: the trustpoint `crl/cache/extend` leaf's FULL schema path
+(the source-block convention, as in v38) is
+`/native/crypto/pki/trustpoint/crl/cache/cache-choice/extend/extend`
+— the transparent path elides the `cache-choice` segment; the
+generator constant carries the full path (the v39 `_src_for`
+mapping did the same). All other 33 rule-target paths are
+identical in full and transparent form.
+
+## Batch 1 — Holdout-v40 (2026-12-03)
+
+Generator: `gen_corpus_v40.py holdout`. RS from reserved
+profiles only (plan §2): P101/P102, thresholds and question
+values disjoint from the train profiles by construction.
+
+- total **120**: revised_schema 120 (P101 60, P102 60)
+- prompt-collision dedupes: 0 — zero-overlap gate inside the
+  generator (against all v1–v39 train/dev files, parts_v3–
+  parts_v39, holdout-v3–v39, held_out_v3, bench v1) passed
+  before writing: 0 dropped
+- independent verification: `verify_v40_holdout.py` (fresh
+  code: split field, P101/P102-only reservation, zero overlap
+  vs all other files, verdict re-evaluation by parsing the
+  rule text and tested value(s) back out of each prompt):
+  **120 checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v40.py`, `verify_v40_holdout.py`,
+`verify_v40_rs.py` and `verify_v40_common.py` were written
+after the plan commit 4d7b1c9 and are committed with this
+batch (same as v20–v39); no v40 generation preceded the plan
+commit. One generator fix before batch 1 wrote anything: the
+first holdout invocation failed on the `crl/cache/extend`
+source path (transparent vs full path, see above) before any
+record was written; the constant was corrected and the batch
+regenerated clean — no labels changed.
