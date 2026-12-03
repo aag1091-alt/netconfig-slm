@@ -716,7 +716,7 @@ def _special_cases(ctx_a, ctx_b, holdout=False):
              "trap-source CEM",
              lambda v, ctx: _tsrc("CEM", v))):
         pairs(cls, path, "/CEM}", noun, build,
-              [("bogus", "0/1/23"), ("1/2/3", "1/2/34")],
+              [("xyz", "9/8/76"), ("1/2/3", "1/2/34")],
               ("bogus", "0/1/23"),
               lambda bad, noun=noun: (
                   f"snmp-server {noun} must match the pattern "
