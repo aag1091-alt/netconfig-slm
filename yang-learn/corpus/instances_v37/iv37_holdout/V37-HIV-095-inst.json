@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "profile": [
+     {
+      "name": "IPSEC-HOLDOUT"
+     },
+     {
+      "name": "IPSEC-HOLDOUT",
+      "set": {
+       "pfs": {
+        "group": "group14"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

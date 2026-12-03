@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "client": {
+     "configuration": {
+      "group": [
+       {
+        "name": "IKEGRP-HOLDOUT"
+       },
+       {
+        "name": "IKEGRP-HOLDOUT",
+        "max-logins": 5
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

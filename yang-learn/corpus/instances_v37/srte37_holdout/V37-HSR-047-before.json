@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "profile": [
+     {
+      "name": "IPSEC-HOLDOUT-KEEP"
+     },
+     {
+      "name": "IPSEC-HOLDOUT",
+      "set": {
+       "security-policy": {
+        "limit": 4242
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

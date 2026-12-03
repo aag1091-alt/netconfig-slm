@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:dynamic-map": [
+    {
+     "name": "DMAP-HOLDOUT",
+     "sequence": 99,
+     "set": {
+      "security-association": {
+       "lifetime": {
+        "seconds": "500000"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

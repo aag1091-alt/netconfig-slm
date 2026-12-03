@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "profile": [
+     {
+      "name": "ISAPROF-HOLDOUT"
+     },
+     {
+      "name": "ISAPROF-HOLDOUT-KEEP",
+      "qos-group": 100
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-HOLDOUT",
+      "server": {
+       "local": {
+        "sa": {
+         "d3p": {
+          "window": {
+           "msec": 4242
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

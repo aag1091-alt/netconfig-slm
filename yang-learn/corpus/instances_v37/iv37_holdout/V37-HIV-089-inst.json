@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-HOLDOUT",
+      "identity": {
+       "address": {
+        "ipv4": "999.99.0.1"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

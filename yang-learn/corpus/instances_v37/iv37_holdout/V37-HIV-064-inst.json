@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "fragmentation": "before-encryption",
+    "df-bit": "copy"
+   }
+  }
+ }
+}

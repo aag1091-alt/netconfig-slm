@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:pki": {
+    "trustpoint": [
+     {
+      "id": "TP-HOLDOUT"
+     },
+     {
+      "id": "TP-HOLDOUT-KEEP",
+      "hash": "sha256"
+     }
+    ]
+   }
+  }
+ }
+}
