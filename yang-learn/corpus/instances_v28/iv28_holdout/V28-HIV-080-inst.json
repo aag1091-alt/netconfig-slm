@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "authorization": {
+     "policy": [
+      {
+       "policy-name": "POL-HOLDOUT",
+       "dns": {
+        "primary": "10.99.0.1",
+        "secondary": "10.99.0.2"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

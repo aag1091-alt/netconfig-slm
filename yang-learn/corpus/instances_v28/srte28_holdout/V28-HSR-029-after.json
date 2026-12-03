@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "authorization": {
+     "policy": [
+      {
+       "policy-name": "POL-HOLDOUT-KEEP"
+      },
+      {
+       "policy-name": "POL-HOLDOUT-NEW",
+       "dhcp": {
+        "timeout": 15
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
