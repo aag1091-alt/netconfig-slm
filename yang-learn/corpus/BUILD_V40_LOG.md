@@ -50,3 +50,24 @@ first holdout invocation failed on the `crl/cache/extend`
 source path (transparent vs full path, see above) before any
 record was written; the constant was corrected and the batch
 regenerated clean — no labels changed.
+
+## Batch 2 — RS crypto headroom (2026-12-03)
+
+Generator: `gen_corpus_v40.py rs_crypto_headroom`. Six
+authored profiles (P95–P100, plan §2), 4 rules each over the
+v39 headroom range classes, 15 questions per rule. The plan's
+distinct-leaf-per-profile guard removed the v23 P32-style
+in-profile collision by construction (each profile targets at
+least four distinct leaves; pair rules count both leaves).
+
+- generated **360** records; prompt dedupe vs all prior files
+  + holdout-v40: **0 dropped**
+- final **360**: revised_schema 360; verdicts allowed 221 /
+  not_allowed 139; splits train 335 / dev 25 (group-ordered
+  quota 24)
+- independent verification `verify_v40_rs.py` (fresh code:
+  zero overlap vs prior files and holdout-v40, holdout-profile
+  exclusion, verdict re-evaluation by parsing the rule text
+  and tested value(s) back out of each prompt): **360
+  checked, 0 errors** (first run clean); holdout-v40
+  re-verified in the same session: **120 checked, 0 errors**
