@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:source-interface": {
+    "informs": {
+     "Loopback": 3000000000
+    }
+   },
+   "Cisco-IOS-XE-snmp:packetsize": 1500
+  }
+ }
+}

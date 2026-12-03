@@ -51,3 +51,28 @@ source modules through the transparent→full path index
 choice segments, so the v30 direct-lookup form found no
 module for them; fixed before any record was written, no
 labels changed.
+
+## Batch 2 — IV SNMP rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v41.py iv_snmp_rest`. The plan §1
+rotation: 18 range classes × 8 (two rounds over the train
+name/value domains; round B bads carry a companion leaf so
+prompts stay distinct) + 22 enum/pattern/length special
+classes × 4 + 8 duplicate-key special classes × 4.
+
+- generated **264** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v41: **0 dropped**
+  (first generation run deduped 6 — the three CEM pattern
+  classes' first train pair reused the holdout pair's values
+  ("bogus" / "0/1/23") and source-interface states carry no
+  name to reserve, so the prompts were identical to
+  holdout-v41's; the train pair was changed to ("xyz" /
+  "9/8/76"), the batch was regenerated before any commit,
+  and the corrected run is clean — disclosed here, no labels
+  were relabeled, holdout-v41 untouched)
+- final **264**: instance_validity 264; verdicts invalid 132 /
+  valid 132; splits train 252 / dev 12
+- independent verification `verify_v41_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v41, holdout-marker
+  exclusion, yangson re-validation of every instance):
+  **264 checked, 0 errors** (first run clean)

@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:trap-source": {
+    "MFR": 0
+   }
+  }
+ }
+}

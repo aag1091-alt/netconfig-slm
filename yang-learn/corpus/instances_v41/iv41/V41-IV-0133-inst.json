@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:trap-source": {
+    "CEM-ACR": 256
+   },
+   "Cisco-IOS-XE-snmp:packetsize": 1500
+  }
+ }
+}

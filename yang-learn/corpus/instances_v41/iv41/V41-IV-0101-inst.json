@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:source-interface": {
+    "traps": {
+     "MFR": 2147483648
+    }
+   },
+   "Cisco-IOS-XE-snmp:packetsize": 1500
+  }
+ }
+}
