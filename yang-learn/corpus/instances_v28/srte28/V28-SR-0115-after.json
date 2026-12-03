@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "dpd-container": {
+     "dpd": 3600,
+     "dpd-query": "periodic"
+    }
+   }
+  }
+ }
+}

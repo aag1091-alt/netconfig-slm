@@ -118,3 +118,39 @@ valid controls, two rounds over the train name/value domains
   zero overlap vs prior files and holdout-v28, holdout-marker
   exclusion, yangson re-validation of every on-disk instance
   file): **312 checked, 0 errors**
+
+
+## Batch 3 — SR/TE crypto (2026-12-02)
+
+Generator: `gen_corpus_v28.py srte_crypto`. Seventeen scenario
+templates (set call ike sa, set cluster holdtime, set cluster
+port, set master overload-limit, set secondary hello, set dpd,
+set dpd-query, set fragmentation mtu, set cookie-challenge,
+set nat keepalive, set policy session-lifetime, set policy dhcp
+timeout, set policy ipv6 prefix, set policy dns primary, add
+policy entry, remove policy entry, unset policy
+session-lifetime) × 4 variants, each as a
+state_reconstruction + typed_edit pair, apply-checked
+in-generator with the v4 transparent-path applier.
+
+- generated **136** records; yangson drops: **0** (every
+  before/after state valid, every pair apply-checked)
+- prompt dedupe: **0 dropped** after one generator fix — the
+  first run deduped 6 records: the set-dpd-query scenarios for
+  variants v0/v2 and v1/v3 produced identical prompts (only two
+  dpd-query values exist, and the bare dpd-container states
+  carry nothing variant-specific; the v0 pair also collided
+  with the holdout-v28 pair, which was generated first). The
+  dpd-query states now also carry the variant's own dpd value
+  as a companion leaf, making every prompt distinct by
+  construction; regenerated with --force, no record label
+  changed (the holdout's own dpd-query records, generated
+  before the fix, are untouched and remain valid)
+- final **136**: state_reconstruction 68 / typed_edit 68;
+  splits train 126 / dev 10 (group-ordered quota 10)
+- independent verification `verify_v28_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v28 and the IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **136 checked, 0 errors**; holdout-v28 re-verified in the
+  same run: **126 checked, 0 errors**
