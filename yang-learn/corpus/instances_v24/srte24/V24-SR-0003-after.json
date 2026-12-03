@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "ddt": {
+     "cache-limit": 6000
+    }
+   }
+  }
+ }
+}

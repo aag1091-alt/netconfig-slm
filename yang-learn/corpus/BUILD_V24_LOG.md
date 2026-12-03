@@ -114,3 +114,29 @@ domain-id companion so prompts stay distinct).
   zero overlap vs prior files and holdout-v24, holdout-marker
   exclusion, yangson re-validation of every on-disk instance
   file): **114 checked, 0 errors**
+
+
+## Batch 3 — SR/TE LISP (2026-12-02)
+
+Generator: `gen_corpus_v24.py srte_lisp`. Thirteen scenario
+templates (set control-packet mtu, set ddt cache-limit, set
+domain-id, add other-xtr-probe period, set
+publication-delete-timer, add locator-set, remove locator-set,
+add remote-locator-set, set ipv4 encapsulation, add
+instance-list entry, unset domain-id, set passive-open with
+the locator-set present, add lisp-list entry) × 4 variants,
+each as a state_reconstruction + typed_edit pair, apply-checked
+in-generator with the v4 transparent-path applier.
+
+- generated **104** records; yangson drops: **0** (every
+  before/after state valid, every pair apply-checked)
+- prompt dedupe: **0 dropped** (companion domain-ids and
+  per-variant values keep every prompt distinct, incl. against
+  holdout-v24)
+- final **104**: state_reconstruction 52 / typed_edit 52;
+  splits train 94 / dev 10 (group-ordered quota 10)
+- independent verification `verify_v24_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v24 and the IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **104 checked, 0 errors**
