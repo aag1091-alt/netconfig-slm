@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:accounting": {
+    "commands": [
+     {
+      "level": 0,
+      "list-name": "CMD-CORE"
+     }
+    ]
+   }
+  }
+ }
+}

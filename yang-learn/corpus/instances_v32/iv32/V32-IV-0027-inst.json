@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:accounting": {
+    "delay-start": {
+     "extended-delay": 1
+    }
+   }
+  }
+ }
+}

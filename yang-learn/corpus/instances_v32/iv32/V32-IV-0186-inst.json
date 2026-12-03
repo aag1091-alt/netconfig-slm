@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:authorization": {
+    "commands": [
+     {
+      "level": 100,
+      "list-name": "CMD-CORE"
+     }
+    ]
+   }
+  }
+ }
+}

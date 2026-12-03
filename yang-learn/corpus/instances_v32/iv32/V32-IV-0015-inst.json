@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:accounting": {
+    "jitter": {
+     "maximum": 1000
+    }
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 2000
+  }
+ }
+}

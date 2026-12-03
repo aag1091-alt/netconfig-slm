@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:memory": {
+    "threshold": {
+     "accounting": {
+      "disable": 16
+     }
+    }
+   }
+  }
+ }
+}

@@ -101,3 +101,40 @@ pyang module map; they now use the key-leaf paths
 (`.../common-criteria/policy`, `.../radius/name`,
 `.../tacacsplus/name`), the v30 precedent (its dup records used
 the key leaf, e.g. community-config/name).
+
+
+## Batch 2 — IV AAA (2026-12-03)
+
+Generator: `gen_corpus_v32.py iv_aaa`. The 24 probed range
+classes plus 7 special classes (plan §1), each with matched
+valid controls, two rounds over the train name/value domains
+(round B bads and valids carry a companion leaf so prompts stay
+distinct — the companion also covers the one narrow range whose
+valid values repeat across rounds, delay-start 1..2).
+
+- generated **220** records: invalid 110 / valid 110
+- by class: twenty-four range classes (max-sessions,
+  accounting jitter maximum, accounting update periodic,
+  accounting delay-start extended-delay, authentication
+  attempts login, login success-track-conf-time, route download
+  update-period, dynamic-author port, local max-fail, memory
+  accounting disable, memory authentication reject,
+  common-criteria min-length / char-changes /
+  character-repetition / lower-case / upper-case /
+  numeric-count / lifetime day / lifetime hours, radius
+  deadtime, radius dscp acct, tacacsplus timeout, accounting
+  commands level, authorization commands level) = 192; seven
+  special classes (session-id, login display, tacacsplus
+  pick-method and radius mac-delimiter enumerations, and the
+  common-criteria / radius / tacacsplus duplicate-key classes)
+  4 each = 28
+- yangson drops: **0** — every intended verdict confirmed,
+  every invalid rejected at the expected node
+- prompt dedupe vs all prior files + holdout-v32: 0 dropped
+- splits: train 204 / dev 16 (group-ordered quota 12 — whole
+  groups to dev until the quota is met; two 8-record range
+  groups landed in dev)
+- independent verification `verify_v32_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v32, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **220 checked, 0 errors**
