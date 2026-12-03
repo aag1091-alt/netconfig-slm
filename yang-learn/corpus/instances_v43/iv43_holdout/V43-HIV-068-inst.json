@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "area-password": {
+     "encrypt": "6"
+    },
+    "priority": 7
+   }
+  }
+ }
+}

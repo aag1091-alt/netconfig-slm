@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "net": [
+     {
+      "tag": "49.0098.1000.0000.9801.00"
+     }
+    ],
+    "fast-reroute": {
+     "ti-lfa": {
+      "level-1": {
+       "maximum-metric": 54321
+      }
+     }
+    }
+   }
+  }
+ }
+}
