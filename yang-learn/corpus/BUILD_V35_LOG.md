@@ -93,3 +93,62 @@ attribute-type lists).
   on-disk before/after file, independent apply-check):
   **168 checked, 0 errors** (first run clean); holdout-v35
   re-verified in the same session: **90 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches (holdout 0, IV 0, SR/TE 0
+  — every intended label confirmed)
+- prompt-collision dedupes: 0 (holdout 0 overlap, IV 0, SR/TE 0)
+- ambiguous-schema exclusions: none new; the v32 NO-GO classes
+  (unqualified members, union-typed leaves as arbitrated values,
+  all must/when facts) were excluded at plan time, never
+  generated; the proxy client-list repetitions of the same
+  leaves were disclosed as not generated in plan §1
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — IV/SR/TE depth
+  only per plan (PV NO_RENDERER; RS not in this tranche)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v35.py finalize` assembled the IV part (176) and
+the SR/TE part (168) into `train_v35_additions.jsonl` (**318**)
+and `dev_v35_additions.jsonl` (**26**) and wrote
+`manifest_v35_addendum.json`. By family: train = IV 160, SR 79,
+TE 79; dev = IV 16, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v34 set
++ v35 train/dev additions): **74,955 → 74,956 raw / 39,619 →
+39,620 normalized** (of 154,052 / 68,248 eligible; 74,956 raw =
+97.3% of the 77,026-path 50% goal). The single new
+direct-evidence leaf is `/native/aaa/attribute/list/name` — the
+attribute list key, first evidenced by the v35 attribute-list
+states; every other leaf in the tranche was already evidenced.
+The tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v35 (gated in-generator; independently verified by
+verify_v35_iv.py / verify_v35_srte.py / verify_v35_holdout.py).
+Git freeze check: since the v34 coverage commit 2d68cf0, only
+v35 files were created — no v1–v34 corpus file, generator, or
+the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v35: **train 81,115 + 318 = 81,433**;
+dev (incl. base) 3,524 + 26 = 3,550; holdouts 3,570 + 90
+(v35) = 3,660.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. With v35 the AAA tree's arbitrable range ground
+is close to mined out on the current probe map (remaining: the
+proxy client-list repetitions, method-list choice nests, and
+must/when ground — all excluded by the standing method).
+Remaining frontiers need a fresh methodology call: second-pass
+depth in earlier families, cross-family compositions, or new
+arbitrable ground in other families' un-probed subtrees; the
+20,220 interface facts at the reserved lists stay holdout-only
+by design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices. Token counts not computed (tokenizer file
+absent on this VM, same as v4–v34).
