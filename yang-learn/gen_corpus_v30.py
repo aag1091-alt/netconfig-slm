@@ -1143,7 +1143,7 @@ TRAIN_VARIANTS = [
      "ospfmax": (0, 300),
      "engine": ("8000000903001111111111",
                 "8000000903002222222222"),
-     "perm": ("ro", "rw"), "enc": ("6", "0")},
+     "perm": ("rw", "ro"), "enc": ("6", "0")},
     {"comm": COMM_EDGE, "comm_keep": COMM_CORE,
      "new_comm": "COMM-NEW-D",
      "view_keep": ("VIEW-KEEP-D", "systemMib"),
@@ -1156,7 +1156,7 @@ TRAIN_VARIANTS = [
      "ospfmax": (300, 10),
      "engine": ("8000000903002222222222",
                 "8000000903001111111111"),
-     "perm": ("rw", "ro"), "enc": ("0", "6")},
+     "perm": ("ro", "rw"), "enc": ("0", "6")},
 ]
 
 HOLDOUT_VARIANTS = [

@@ -132,3 +132,40 @@ valid controls, two rounds over the train name/value domains
   zero overlap vs prior files and holdout-v30, holdout-marker
   exclusion, yangson re-validation of every on-disk instance
   file): **200 checked, 0 errors**
+
+
+## Batch 3 — SR/TE SNMP (2026-12-03)
+
+Generator: `gen_corpus_v30.py srte_snmp`. Seventeen scenario
+templates (set packetsize, set queue-length, set ip dscp, set
+ip precedence, set manager session-timeout, set trap timeout,
+set subagent cache timeout, set subagent fetch count, set
+traps atm pvc interval, set traps errdisable notification-rate,
+set traps ospf max-traps, set engineID local, set community
+permission, set community encryption, add community entry,
+remove community entry, add view entry) × 4 variants, each as
+a state_reconstruction + typed_edit pair, apply-checked
+in-generator with the v30 transparent-path applier (`_apply30`,
+plan/batch-1 note).
+
+- generated **136** records; yangson drops: **0** (every
+  before/after state valid, every pair apply-checked)
+- prompt dedupe: **0 dropped** after one generator fix — the
+  first run deduped 8 records: the set-community-permission
+  scenarios for variants v0/v2 and v1/v3 produced identical
+  prompts (both pairs shared the same community and the same
+  ro→rw / rw→ro direction, and the remove-community scenarios
+  inherited the same collision via the removed entry's
+  permission). The v2/v3 permission pairs are now flipped
+  (v2 rw→ro on COMM-CORE, v3 ro→rw on COMM-EDGE), making every
+  prompt distinct by construction; regenerated with --force,
+  no record label changed (the holdout's own scenarios,
+  generated before the fix, are untouched and remain valid)
+- final **136**: state_reconstruction 68 / typed_edit 68;
+  splits train 126 / dev 10 (group-ordered quota 10)
+- independent verification `verify_v30_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v30 and the IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **136 checked, 0 errors**; holdout-v30 re-verified in the
+  same session: **96 checked, 0 errors**
