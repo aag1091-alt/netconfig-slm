@@ -69,3 +69,23 @@ Note: `gen_corpus_v31.py`, `verify_v31_holdout.py`,
 `verify_v31_rs.py` and `verify_v31_common.py` were written after
 the plan commit 157750c and are committed with this batch (same
 as v20–v30); no v31 generation preceded the plan commit.
+
+
+## Batch 2 — RS SNMP (2026-12-03)
+
+Generator: `gen_corpus_v31.py rs_snmp`. Profiles P63–P68
+(plan §2), 4 rules × 15 questions each.
+
+- generated **360** records: allowed 225 / not_allowed 135
+- prompt dedupe vs all prior files + holdout-v31: **0 dropped**
+  — the plan's distinct-leaf-per-profile guard removed the v23
+  P32-style in-profile collision by construction (every profile
+  targets at least four distinct leaves; the two pair rules use
+  digit-free short nouns so both values stay extractable)
+- splits: train 335 / dev 25 (group-ordered quota 24, the
+  v23/v25/v27/v29 RS precedent)
+- independent verification `verify_v31_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v31, holdout-profile
+  exclusion, verdict re-evaluation from prompt text):
+  **360 checked, 0 errors** (first run clean); holdout-v31
+  re-verified in the same session: **120 checked, 0 errors**
