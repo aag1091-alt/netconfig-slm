@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:manager": {
+    "session-timeout": 4242
+   }
+  }
+ }
+}

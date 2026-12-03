@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:view": [
+    {
+     "name": "VIEW-HOLDOUT",
+     "mib": "ifMib"
+    },
+    {
+     "name": "VIEW-HOLDOUT",
+     "mib": "ifMib",
+     "inc-exl": "included"
+    }
+   ]
+  }
+ }
+}

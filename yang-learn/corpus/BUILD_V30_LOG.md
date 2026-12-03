@@ -1,0 +1,99 @@
+# Corpus v30 build log — DEPTH tranche 28 (IV + SR/TE, SNMP)
+
+Plan: `yang-learn/CORPUS_V30_PLAN.md` (commit 2395808, before any
+v30 generation). Direction: Avinash's standing dataset-only
+direction (2026-11-30), clarified 2026-12-02 — generation runs
+freely; SNMP is the next depth frontier after IS-IS (v22
+IV/SR/TE, v23 RS), LISP (v24 IV/SR/TE, v25 RS), policy (v26
+IV/SR/TE, v27 RS) and crypto (v28 IV/SR/TE, v29 RS). Method:
+pyang facts only; yangson verdicts only, scoped library
+unmodified (B1 stands, BGP/RIP PM-only); this tranche is IV +
+SR/TE only for `/native/snmp-server` (PV NO_RENDERER, RS
+deferred per plan §3). $0 spend, no training. Publishing: push +
+coverage Pages refresh authorized (2026-12-02); the
+slm.aag1091.com public-log clone is not touched.
+
+Baseline (line-counted 2026-12-03): train 79,691 (v1 1,047 + v2
+371 + v3 2,782 + v4 5,213 + v5 22,419 + v6 19,732 + v7 3,562 +
+v8 3,508 + v9 3,283 + v10 2,833 + v11 2,317 + v12 1,626 + v13
+1,280 + v14 1,244 + v15 1,244 + v16 1,231 + v17 1,217 + v18
+1,203 + v19 968 + v20 217 + v21 20 + v22 120 + v23 334 + v24
+192 + v25 335 + v26 297 + v27 335 + v28 426 + v29 335); dev
+(incl. base) 3,400; holdouts 250 (v3) + 223 (v4) + 307 (v5) +
+162 (v6) + 90 (v7) + 90 (v8) + 90 (v9) + 90 (v10) + 90 (v11) +
+90 (v12) + 90 (v13) + 90 (v14) + 90 (v15) + 90 (v16) + 90 (v17)
++ 90 (v18) + 90 (v19) + 90 (v20) + 90 (v21) + 43 (v22) + 120
+(v23) + 69 (v24) + 120 (v25) + 104 (v26) + 120 (v27) + 126
+(v28) + 120 (v29) = 3,114.
+Coverage after v29: 74,945 raw / 39,609 normalized of 154,052 /
+68,248 eligible (97.3% of the 77,026-path 50% goal). This is a
+depth tranche over leaves already PM-evidenced in v5/v6, so
+coverage is expected to stay ~flat; the gain is IV/SR/TE depth
+on a previously PM-only family.
+
+Probes (plan §1, run pre-generation 2026-12-03, 97 instances,
+yangson via validate_instances.py): 19 range classes
+(packetsize, queue-length, ip dscp/precedence, manager
+session-timeout, trap timeout, subagent cache/datastage
+timeout, subagent fetch count; traps atm pvc interval /
+fail-interval, atm subif count/interval, errdisable
+notification-rate, port-security trap-rate, ospf + ospfv3
+rate-limit max-traps/window-size — the last two under
+containers qualified with their own modules), 5 enumerations
+(community permission, community encryption and traps
+mibversion in STRING form only, view inc-exl, file-transfer
+protocol), engineID local pattern+length, community view/ipv6
+lengths, and 4 duplicate-key rejections (community-config,
+view, context, file-transfer protocol). NO-GO: unqualified
+snmp-server children (RawMemberError), numeric enumerations in
+integer form (RawTypeError), traps paths without the
+enable-choice segment, traps bgp suboptions (RawTypeError
+"expected empty value"), allow/vrf must-gate (VRF_DEF_MUST
+pattern) — all excluded at plan time, never relabeled.
+
+Reservations (plan §2, fixed before generation): holdout names
+COMM-HOLDOUT / COMM-HOLDOUT-KEEP, VIEW-HOLDOUT, CTX-HOLDOUT and
+per-class holdout value pools are disjoint from the train pools
+(train names COMM-CORE / COMM-EDGE, VIEW-CORE / VIEW-EDGE,
+CTX-CORE / CTX-EDGE). The generator asserts no holdout marker
+("HOLDOUT") appears in any train/dev record. Holdout-v30 is
+generated FIRST.
+
+
+## Batch 1 — Holdout-v30 (2026-12-03)
+
+Generator: `gen_corpus_v30.py holdout`. IV + SR/TE from reserved
+material only (plan §2): holdout names/values.
+
+- total **96**: instance_validity 62, state_reconstruction 17,
+  typed_edit 17 (17 SNMP scenarios × SR/TE pair)
+- yangson drops: 0 (IV 0, SR/TE 0 — every intended label
+  confirmed, every SR/TE pair apply-checked in-generator)
+- zero-overlap gate inside the generator (against all v1–v29
+  train/dev files, parts_v3–parts_v29, holdout-v3–v29, bench
+  v1) passed before writing: 0 dropped
+- independent verification: `verify_v30_holdout.py` (fresh code:
+  split field, train-name exclusion, zero overlap vs all prior
+  files, yangson re-validation of every on-disk
+  instance/before/after file, independent apply-check with a
+  keys-based list-selecting applier): **96 checked, 0 errors**
+  (first run clean)
+
+Note: `gen_corpus_v30.py`, `verify_v30_holdout.py`,
+`verify_v30_iv.py`, `verify_v30_srte.py` and
+`verify_v30_common.py` were written after the plan commit
+2395808 and are committed with this batch (same as v20–v29); no
+v30 generation preceded the plan commit. Two generator fixes
+during this batch, both from the first holdout run (6 drops,
+regenerated clean; no record label changed): (1) the expected
+nodes for the two top-level qualified leaves are
+`packetsize}` / `queue-length}` — yangson renders the rejection
+detail with the qualified member name
+(`Cisco-IOS-XE-snmp:packetsize}`), so the v28-style
+`/packetsize}` string never matches; (2) the SR/TE apply-check
+uses a local applier (`_apply30`): V4.apply_edit's walk
+tolerates qualified keys but its final leaf assignment does
+not, so set packetsize / set queue-length created an
+unqualified duplicate key and failed the apply-check — the
+local applier resolves the existing qualified leaf key first,
+and the independent verifier's applier carries the same fix.

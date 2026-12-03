@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:file-transfer": {
+    "access-group-with-protocol": [
+     {
+      "protocol": "bogus",
+      "access-group": "ACL-HOLDOUT"
+     }
+    ]
+   }
+  }
+ }
+}
