@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-HOLDOUT",
+      "server": {
+       "local": {
+        "sa": {
+         "ipsec": [
+          {
+           "sequence": 99,
+           "replay": {
+            "time": {
+             "window-size": 50
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

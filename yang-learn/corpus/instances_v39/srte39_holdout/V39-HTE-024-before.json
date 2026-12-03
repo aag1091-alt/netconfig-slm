@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "profile": [
+     {
+      "name": "ISAPROF-HOLDOUT",
+      "virtual-template-option": {
+       "virtual-template-number": 242
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-HOLDOUT",
+      "server": {
+       "local": {
+        "rekey": {
+         "lifetime": {
+          "days": 32
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,49 @@
+# Corpus v39 build log — DEPTH tranche 37 (IV + SR/TE, crypto headroom)
+
+Plan: `yang-learn/CORPUS_V39_PLAN.md` (committed before
+generation, 3d831c6). IV + SR/TE depth over the probed-GO
+headroom classes the v37 plan (§1) arbitrated but left out of
+the v37 rotation (the v34 AAA-headroom precedent, applied to
+crypto); RS deferred to v40 (v37→v38 pattern). Method: pyang
+facts only, yangson verdicts only, fresh reserved holdout first
+with zero overlap, independent verification per batch,
+direct-to-main commits, no Co-Authored-By trailer, $0 spend,
+no training.
+
+Baseline: train 82,625 / dev 3,622 / holdouts 4,064; coverage
+74,965 raw / 39,629 normalized (97.3% of the 77,026 goal).
+
+Pre-generation probes (plan §1): 218 yangson instances over all
+54 candidate classes (40 range + 14 enum/pattern), 0 failures —
+every bad value rejected at the expected node, every valid
+value accepted. One builder-map addition was required: the
+gdoi replay-time leaf lives inside the `sa/ipsec` list (key
+`sequence`, ctx field `gdseq`).
+
+## Batch 1 — Holdout-v39 (2026-12-03)
+
+Generator: `gen_corpus_v39.py holdout`. IV + SR/TE from
+reserved material only (plan §2): -HOLDOUT names, policy
+number 99, dynamic-map sequence 99, map seq 99, gdoi sa
+sequence 99, disjoint value pools; nameless top-level enum
+classes use a third bogus string plus the unused member or a
+companion leaf (v37 mechanism).
+
+- total **156**: instance_validity 108, state_reconstruction
+  24, typed_edit 24
+- yangson drops: 0 (IV 0, SR/TE 0 — every intended label
+  confirmed, every SR/TE pair apply-checked in-generator)
+- zero-overlap gate inside the generator (against all v1–v38
+  train/dev files, parts_v3–parts_v38, holdout-v3–v38, bench
+  v1) passed before writing: 0 dropped
+- independent verification: `verify_v39_holdout.py` (fresh
+  code: split field, train-name exclusion, zero overlap vs
+  all other files, yangson re-validation of every instance,
+  independent apply-check): **156 checked, 0 errors** (first
+  run clean)
+
+Note: `gen_corpus_v39.py`, `verify_v39_holdout.py`,
+`verify_v39_iv.py`, `verify_v39_srte.py` and
+`verify_v39_common.py` were written after the plan commit
+3d831c6 and are committed with this batch (same as v20–v38);
+no v39 generation preceded the plan commit.
