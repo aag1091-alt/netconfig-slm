@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "service": {
+     "ipv6": {
+      "etr": {
+       "map-cache-ttl": 59
+      }
+     }
+    },
+    "domain-id": 100
+   }
+  }
+ }
+}
