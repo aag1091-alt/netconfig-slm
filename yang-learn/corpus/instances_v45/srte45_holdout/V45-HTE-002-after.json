@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 9800,
+    "ipv4": {
+     "path-mtu-discovery": {
+      "min": 2100
+     }
+    }
+   }
+  }
+ }
+}
