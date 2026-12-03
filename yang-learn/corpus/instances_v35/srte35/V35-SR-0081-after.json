@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:attribute": {
+    "list": [
+     {
+      "name": "ATTR-EDGE",
+      "attribute": {
+       "type": [
+        {
+         "attr-name": "timeout",
+         "attr-value": "y",
+         "tag": 10
+        },
+        {
+         "attr-name": "password",
+         "attr-value": "z",
+         "tag": 7
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

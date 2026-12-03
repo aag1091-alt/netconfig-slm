@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:attribute": {
+    "list": [
+     {
+      "name": "ATTR-CORE",
+      "attribute": {
+       "type": [
+        {
+         "attr-name": "timeout",
+         "attr-value": "w",
+         "tag": 7
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

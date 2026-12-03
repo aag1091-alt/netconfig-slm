@@ -65,3 +65,31 @@ tacacsplus server-private, attribute type, attribute list) × 4.
   overlap vs prior files and holdout-v35, holdout-marker
   exclusion, yangson re-validation of every on-disk instance
   file): **176 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE AAA second subtree (2026-12-03)
+
+Generator: `gen_corpus_v35.py srte_aaa2`. Twenty-one scenario
+templates (set dscp auth, set dynamic-author tls port, set proxy
+timer acct-stop / reauth-fail / ip-address / reconnect / request
+/ roaming, set session-identifier attribute / vsa type / vsa
+vendor, set radius cache expiry, set tacacsplus cache expiry,
+set radius server-private acct-port / timeout, set tacacsplus
+server-private port, set attribute type tag, add radius
+server-private entry, remove radius server-private entry, add
+attribute type entry, remove attribute type entry) × 4 variants,
+each as a state_reconstruction + typed_edit pair, apply-checked
+in-generator with the v32 transparent-path applier (`_apply35`,
+keys-based selection extended to the nested server-private /
+attribute-type lists).
+
+- generated **168** records; yangson drops: **0** (every
+  before/after state valid, every pair apply-checked)
+- prompt dedupe: 0 dropped
+- final **168**: state_reconstruction 84 / typed_edit 84;
+  splits train 158 / dev 10 (group-ordered quota 10)
+- independent verification `verify_v35_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v35 and the IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **168 checked, 0 errors** (first run clean); holdout-v35
+  re-verified in the same session: **90 checked, 0 errors**

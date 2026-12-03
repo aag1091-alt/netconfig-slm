@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:group": {
+    "server": {
+     "tacacsplus": [
+      {
+       "name": "GRP-CORE",
+       "server-private": [
+        {
+         "name": "10.0.0.2",
+         "port": 100
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
