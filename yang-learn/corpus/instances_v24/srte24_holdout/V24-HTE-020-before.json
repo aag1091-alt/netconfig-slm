@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 9900,
+    "instance-container": {
+     "instance-list": [
+      {
+       "instance-id": 8887
+      }
+     ]
+    }
+   }
+  }
+ }
+}

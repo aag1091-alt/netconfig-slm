@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 9900
+   },
+   "Cisco-IOS-XE-lisp:lisp-list": [
+    {
+     "lisp": 8888
+    },
+    {
+     "lisp": 4242
+    }
+   ]
+  }
+ }
+}

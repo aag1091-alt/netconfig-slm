@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 9900,
+    "locator-set": [
+     {
+      "name": "LS-HOLDOUT"
+     }
+    ],
+    "map-server": {
+     "session": {
+      "passive-open": "LS-HOLDOUT"
+     }
+    }
+   }
+  }
+ }
+}
