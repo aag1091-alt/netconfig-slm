@@ -44,3 +44,24 @@ Note: `gen_corpus_v35.py`, `verify_v35_holdout.py`,
 `verify_v35_common.py` were written after the plan commit
 1e53812 and are committed with this batch (same as v20–v34);
 no v35 generation preceded the plan commit.
+
+## Batch 2 — IV AAA second subtree (2026-12-03)
+
+Generator: `gen_corpus_v35.py iv_aaa2`. The 20 §1 range classes,
+two rounds each over the train name/value domains (round B bads
+carry the max-sessions 2000 companion so prompts stay distinct,
+the v32 mechanism), matched valid controls throughout, plus the
+4 duplicate-key special classes (radius server-private,
+tacacsplus server-private, attribute type, attribute list) × 4.
+
+- generated **176** records: invalid 88 / valid 88 (8 per range
+  class, 4 per duplicate-key class)
+- yangson drops: **0** — every intended verdict confirmed, every
+  invalid rejected at the expected node
+- prompt dedupe vs all prior files + holdout-v35: 0 dropped
+- splits: train 160 / dev 16 (group-ordered quota 12 — whole
+  groups to dev until the quota is met)
+- independent verification `verify_v35_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v35, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **176 checked, 0 errors** (first run clean)

@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:server": {
+    "radius": {
+     "proxy": {
+      "timer": {
+       "ip-address": 3600
+      }
+     }
+    }
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 2000
+  }
+ }
+}
