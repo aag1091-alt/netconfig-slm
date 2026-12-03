@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "remote-locator-set": [
+     {
+      "name": "RLS-CORE",
+      "ipv4-address": [
+       {
+        "address": "10.2.2.2"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

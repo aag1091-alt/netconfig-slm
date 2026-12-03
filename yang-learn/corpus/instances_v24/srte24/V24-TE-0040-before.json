@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 200,
+    "locator-set": [
+     {
+      "name": "LS-CORE"
+     },
+     {
+      "name": "LS-EDGE"
+     }
+    ]
+   }
+  }
+ }
+}

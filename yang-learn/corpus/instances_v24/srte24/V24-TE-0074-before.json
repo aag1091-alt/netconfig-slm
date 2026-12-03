@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 300,
+    "multihoming-id": 7
+   }
+  }
+ }
+}
