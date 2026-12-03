@@ -72,3 +72,23 @@ Note: `gen_corpus_v25.py`, `verify_v25_holdout.py`,
 `verify_v25_rs.py` and `verify_v25_common.py` were written after
 the plan commit dd4a895 and are committed with this batch (same
 as v23/v24); no v25 generation preceded the plan commit.
+
+
+## Batch 2 — RS LISP (2026-12-02)
+
+Generator: `gen_corpus_v25.py rs_lisp`. Profiles P39–P44
+(plan §2), each 4 rules × 15 questions over four distinct
+leaves.
+
+- generated **360** records; prompt dedupe vs all prior files
+  + holdout-v25: **0 dropped** (the plan's distinct-leaf guard
+  removed the v23 P32-style in-profile collision by
+  construction)
+- final **360**: revised_schema 360; verdicts allowed 219 /
+  not_allowed 141; splits train 335 / dev 25 (group-ordered
+  quota 24, v23 precedent)
+- independent verification `verify_v25_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v25, holdout-profile
+  exclusion, verdict re-evaluation from prompt text):
+  **360 checked, 0 errors**; holdout-v25 re-verified in the
+  same run: **120 checked, 0 errors**
