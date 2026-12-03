@@ -86,3 +86,64 @@ v4 transparent-path applier as the apply-check.
   before/after state, independent apply-check): **208
   checked, 0 errors** (first run clean); holdout-v37
   re-verified in the same session: **164 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 in the committed batches (the 3
+  pre-commit holdout drops from the first generation run
+  were a disclosed value-pool error, corrected and
+  regenerated before commit — batch 1 note)
+- prompt-collision dedupes: 0 (holdout 0 overlap, IV 0,
+  SR/TE 0)
+- ambiguous-schema exclusions: none new; the plan §1
+  exclusions (union-typed leaves as arbitrated values,
+  must/when-bearing facts, unqualified members, the
+  crypto-map subtree with no simple classes, the pki
+  server duplicate-key class whose list is max-elements 1)
+  were excluded at plan time, never generated
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — IV/SR/TE
+  depth only per plan (PV NO_RENDERER; RS deferred to v38)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v37.py finalize` assembled the IV part (336)
+and SR/TE part (208) into `train_v37_additions.jsonl`
+(**522**) and `dev_v37_additions.jsonl` (**22**) and wrote
+`manifest_v37_addendum.json`. By family: train = IV 324,
+SR 99, TE 99; dev = IV 12, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v36
+set + v37 train/dev additions): **74,965 raw / 39,629
+normalized** (of 154,052 / 68,248 eligible; 74,965 raw =
+97.3% of the 77,026-path 50% goal) — **+9/+9** over v36's
+74,956 / 39,620: a handful of rest-of-tree leaves are first
+evidenced by IV/SR/TE instance states rather than PM
+records; the tranche's gain is depth, not breadth, as the
+plan predicted.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v37 (gated in-generator; independently verified by
+verify_v37_iv.py / verify_v37_srte.py / verify_v37_holdout.py).
+Git freeze check: since the v36 coverage commit 1bbf967,
+only v37 files were created — no v1–v36 corpus file,
+generator, or the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries
+predate this build and are unrelated).
+
+Corpus totals after v37: **train 81,768 + 522 = 82,290**;
+dev (incl. base) 3,575 + 22 = 3,597; holdouts 3,780 + 164
+(v37) = 3,944.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v37 the crypto tree's named
+rest-of-tree subtrees have IV/SR/TE depth; RS profiles over
+them are the v38 frontier, alongside the probed-GO headroom
+classes listed in the plan §1 (second-pass depth in this
+same tree). The 20,220 interface facts at the reserved
+lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this
+VM, same as v4–v36).
