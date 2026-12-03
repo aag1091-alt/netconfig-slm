@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 200,
+    "service": {
+     "ipv4": {
+      "itr": {
+       "nmr-ttl": 1
+      }
+     }
+    }
+   }
+  }
+ }
+}

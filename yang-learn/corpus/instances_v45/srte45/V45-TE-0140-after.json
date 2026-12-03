@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 400,
+    "platform": {
+     "resource-usage": {
+      "local-host": 25
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 300,
+    "service": {
+     "ipv4": {
+      "site-registration": {
+       "warning-threshold": 1
+      }
+     }
+    }
+   }
+  }
+ }
+}
