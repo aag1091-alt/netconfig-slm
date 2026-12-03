@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-CORE",
+      "client": {
+       "status": {
+        "active-sa": {
+         "track": 1001
+        }
+       },
+       "transport-encrypt-key": "group-key"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

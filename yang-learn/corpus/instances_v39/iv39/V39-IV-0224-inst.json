@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:pki": {
+    "trustpoint": [
+     {
+      "id": "TP-CORE",
+      "enrollment": {
+       "retry": {
+        "period": 61
+       }
+      },
+      "hash": "sha256"
+     }
+    ]
+   }
+  }
+ }
+}

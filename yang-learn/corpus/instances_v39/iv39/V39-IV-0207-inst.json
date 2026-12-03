@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:pki": {
+    "crl": {
+     "download": {
+      "schedule": {
+       "retries": {
+        "interval": 14
+       }
+      }
+     },
+     "cache": {
+      "size": 1024
+     }
+    }
+   }
+  }
+ }
+}
