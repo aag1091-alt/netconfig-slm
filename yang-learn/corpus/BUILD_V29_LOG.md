@@ -66,3 +66,23 @@ Note: `gen_corpus_v29.py`, `verify_v29_holdout.py`,
 `verify_v29_rs.py` and `verify_v29_common.py` were written after
 the plan commit 69d1845 and are committed with this batch (same
 as v20–v28); no v29 generation preceded the plan commit.
+
+
+## Batch 2 — RS crypto (2026-12-02)
+
+Generator: `gen_corpus_v29.py rs_crypto`. Profiles P55–P60
+(plan §2), 4 rules × 15 questions each.
+
+- generated **360** records: allowed 225 / not_allowed 135
+- prompt dedupe vs all prior files + holdout-v29: **0 dropped**
+  — the plan's distinct-leaf-per-profile guard removed the v23
+  P32-style in-profile collision by construction (every profile
+  targets at least four distinct leaves; the two pair rules use
+  digit-free short nouns so both values stay extractable)
+- splits: train 335 / dev 25 (group-ordered quota 24, the
+  v23/v25/v27 RS precedent)
+- independent verification `verify_v29_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v29, holdout-profile
+  exclusion, verdict re-evaluation from prompt text):
+  **360 checked, 0 errors** (first run clean); holdout-v29
+  re-verified in the same session: **120 checked, 0 errors**
