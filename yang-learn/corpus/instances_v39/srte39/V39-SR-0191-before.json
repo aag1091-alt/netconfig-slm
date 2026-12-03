@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-EDGE",
+      "server": {
+       "local": {
+        "sa": {
+         "ipsec": [
+          {
+           "sequence": 40,
+           "replay": {
+            "time": {
+             "window-size": 100
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
