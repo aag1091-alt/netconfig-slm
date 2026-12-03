@@ -95,3 +95,61 @@ leaves.
   exclusion, verdict re-evaluation from prompt text):
   **360 checked, 0 errors**; holdout-v27 re-verified in the
   same run: **120 checked, 0 errors**
+
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation: {tool:
+  none}` (profile rules, not base schema; v3–v5, v23, v25
+  precedent)
+- prompt-collision dedupes: 0 (holdout 0, RS 0 — holdout
+  generated first; the distinct-leaf profile design removed the
+  v23 in-profile collision class by construction)
+- ambiguous-schema exclusions: none new; both ATM load-interval
+  paths remain excluded by construction in the PM generators
+  (not touched by this depth tranche). The plan-time exclusions
+  (bare queue-limit action, container-form match/service,
+  match/vlan/value union leaf, priority/level 1..2) were never
+  generated.
+- relabels: 0; padding: none
+- PM / IV / SR/TE / PV: not generated in this tranche —
+  depth-only RS scope per plan (PV NO_RENDERER; policy IV/SR/TE
+  were v26)
+
+## Finalize (2026-12-02)
+
+`gen_corpus_v27.py finalize` assembled the RS part (360) into
+`train_v27_additions.jsonl` (**335**) and
+`dev_v27_additions.jsonl` (**25**) and wrote
+`manifest_v27_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v26 set
++ v27 train/dev additions): **74,943 raw / 39,607 normalized —
+flat**, exactly as the plan expected (every RS rule-target leaf
+was already evidenced by v26; of 154,052 / 68,248 eligible;
+74,943 raw = 97.3% of the 77,026-path 50% goal). The tranche's
+gain is RS depth on policy, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v27 (gated in-generator; independently verified by
+verify_v27_rs.py / verify_v27_holdout.py). Git freeze check:
+since the v26 coverage commit eba6f49, only v27 files were
+created — no v1–v26 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v27: **train 78,595 + 335 = 78,930**;
+dev (incl. base) 3,328 + 25 = 3,353; holdouts 2,748 + 120
+(v27) = 2,868.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. Remaining frontiers for later tranches:
+IV/SR/TE/RS depth for crypto, SNMP, AAA (new yangson probes per
+family, plan-first), the 20,220 interface facts at the reserved
+lists (holdout-only by design), and the 2,300 non-interface
+facts in the v5/v6 reserved hash slices (same caveat). Token
+counts not computed (tokenizer file absent on this VM, same as
+v4–v26).
