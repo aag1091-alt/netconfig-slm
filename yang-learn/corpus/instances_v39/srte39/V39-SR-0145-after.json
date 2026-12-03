@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:pki": {
+    "server": [
+     {
+      "name": "PKISRV-CORE",
+      "lifetime": {
+       "hours": 6
+      }
+     }
+    ]
+   }
+  }
+ }
+}

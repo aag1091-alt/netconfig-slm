@@ -63,3 +63,39 @@ prompts stay distinct) + 14 enum/pattern special classes × 4.
   zero overlap vs prior files and holdout-v39, holdout-marker
   exclusion, yangson re-validation of every instance):
   **356 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE crypto headroom (2026-12-03)
+
+Generator: `gen_corpus_v39.py srte_crypto_headroom`. 24 set
+templates (plan §3) × 4 variants × SR/TE pair, over the v4
+transparent-path applier as the apply-check.
+
+- generated **192** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v39 + the IV part:
+  **0 dropped**
+- final **192**: state_reconstruction 96, typed_edit 96;
+  splits train 182 / dev 10
+- independent verification `verify_v39_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v39 and the IV part,
+  holdout-marker exclusion, yangson validity of every
+  before/after state, independent apply-check): **192
+  checked, 0 errors** (first run clean); holdout-v39
+  re-verified in the same session: **156 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches (holdout 0, IV 0,
+  SR/TE 0 — every intended label confirmed)
+- prompt-collision dedupes: 0 (holdout 0 overlap, IV 0,
+  SR/TE 0)
+- ambiguous-schema exclusions: none new; the plan §1 NO-GO
+  classes (union-typed leaves as arbitrated values,
+  choice-variant duplicate facts, leaf-list identifier facts,
+  the ipsec top-level lifetime/days fact whose pyang range
+  has no establishable upper bound, must/when-bearing facts,
+  unqualified members, the crypto-map subtree, the pki
+  server duplicate-key class) were excluded at plan time,
+  never generated
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — IV/SR/TE
+  depth only per plan (PV NO_RENDERER; RS deferred to v40)

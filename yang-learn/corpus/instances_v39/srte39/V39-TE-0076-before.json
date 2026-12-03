@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "client": {
+     "configuration": {
+      "group": [
+       {
+        "name": "IKEGRP-EDGE",
+        "configuration": {
+         "version": 1000
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
