@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-EDGE",
+     "prematch": "match-all"
+    },
+    {
+     "name": "CM-NEW-A",
+     "prematch": "match-any"
+    }
+   ]
+  }
+ }
+}

@@ -1180,15 +1180,18 @@ def _policy_scenarios(variants):
                     [V4._edit(P_CM, "add_entry", P_CM,
                               {"name": ncm}, {P_CM: {"name": ncm}},
                               new=new_entry)], P_PREMATCH))
-        # remove_cm
+        # remove_cm (removed entry carries the variant's cos so
+        # v0/v2 and v1/v3 prompts stay distinct — the plain entry
+        # repeats across those variant pairs)
+        rm_cm_entry = _cm(cm, match={"cos": [var["cos"][0]]})
         out.append(("pol_remove_cm", v,
                     f"Remove the class-map {cm}. Change nothing "
                     f"else.",
-                    _policy_state(cm_entries=[_cm(cmk), _cm(cm)]),
+                    _policy_state(cm_entries=[_cm(cmk), rm_cm_entry]),
                     _policy_state(cm_entries=[_cm(cmk)]),
                     [V4._edit(P_CM, "remove_entry", P_CM,
                               {"name": cm}, {P_CM: {"name": cm}},
-                              old=_cm(cm))], P_PREMATCH))
+                              old=rm_cm_entry)], P_PREMATCH))
         # set_pm_type
         old, new = var["pmtype"]
         out.append(("pol_set_pm_type", v,
@@ -1247,20 +1250,23 @@ def _policy_scenarios(variants):
                               {P_PM: {"name": pm},
                                P_PM_CLASS: {"name": ncm}},
                               new={"name": ncm})], P_PM_CLASS_NAME))
-        # remove_pm_class
+        # remove_pm_class (removed entry carries the variant's
+        # trust action, same distinctness reason as remove_cm)
+        rm_cls_entry = {"name": cm, "action-list": [
+            {"action-type": "trust", "trust": var["trust"][0]}]}
         out.append(("pol_remove_pm_class", v,
                     f"Remove the class {cm} from policy-map {pm}. "
                     f"Change nothing else.",
                     _pm_state({"name": pm,
                                "class": [{"name": cmk},
-                                         {"name": cm}]}),
+                                         rm_cls_entry]}),
                     _pm_state({"name": pm,
                                "class": [{"name": cmk}]}),
                     [V4._edit(P_PM_CLASS, "remove_entry", P_PM_CLASS,
                               {"name": cm},
                               {P_PM: {"name": pm},
                                P_PM_CLASS: {"name": cm}},
-                              old={"name": cm})], P_PM_CLASS_NAME))
+                              old=rm_cls_entry)], P_PM_CLASS_NAME))
         # add_pm (pre-existing entry in-state)
         npm = var["new_pm"]
         new_pm_entry = {"name": npm, "type": "queueing"}

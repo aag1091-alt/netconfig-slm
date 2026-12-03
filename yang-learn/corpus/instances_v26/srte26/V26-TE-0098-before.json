@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-EDGE",
+     "class": [
+      {
+       "name": "CM-CORE"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
