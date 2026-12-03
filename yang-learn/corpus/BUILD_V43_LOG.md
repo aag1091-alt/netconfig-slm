@@ -53,6 +53,23 @@ enumeration class.
   exclusion, yangson re-validation with expected node):
   **180 checked, 0 errors** (first run clean)
 
+## Batch 3 — SR/TE IS-IS rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v43.py srte_isis_rest`. Paired
+state_reconstruction / typed_edit scenarios over the §1 range
+classes: 12 set classes × 4 variants, 6 add classes × 4
+variants, 4 unset classes × 4 variants (88 scenarios).
+
+- generated **176** records; yangson drops **0**; prompt
+  dedupes **0**
+- final **176**: state_reconstruction 88 / typed_edit 88;
+  splits train 166 / dev 10
+- independent verification `verify_v43_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v43 and the IV part,
+  holdout-NET exclusion, yangson validity of every before/after
+  file, independent apply-check): **176 checked, 0 errors**
+  (first run clean)
+
 Note: `gen_corpus_v43.py`, `verify_v43_holdout.py`,
 `verify_v43_iv.py`, `verify_v43_srte.py` and
 `verify_v43_common.py` were written after the plan commit

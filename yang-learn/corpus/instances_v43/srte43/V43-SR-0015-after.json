@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "net": [
+     {
+      "tag": "49.0001.1921.6800.1001.00"
+     }
+    ],
+    "uloop-ribupdate": {
+     "microloop": {
+      "avoidance": {
+       "rib-update-delay": 10000
+      }
+     }
+    }
+   }
+  }
+ }
+}

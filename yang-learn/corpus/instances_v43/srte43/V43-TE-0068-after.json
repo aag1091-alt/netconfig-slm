@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "net": [
+     {
+      "tag": "49.0001.1921.6800.1002.00"
+     }
+    ],
+    "mpls": {
+     "traffic-eng": {
+      "scanner": {
+       "interval": 1
+      }
+     }
+    }
+   }
+  }
+ }
+}
