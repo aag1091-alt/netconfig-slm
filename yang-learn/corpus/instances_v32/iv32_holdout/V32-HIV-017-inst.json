@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:local": {
+    "authentication": {
+     "attempts": {
+      "max-fail": 65537
+     }
+    }
+   },
+   "Cisco-IOS-XE-aaa:max-sessions": 4242
+  }
+ }
+}

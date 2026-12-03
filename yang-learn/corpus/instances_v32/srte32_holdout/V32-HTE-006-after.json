@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:accounting": {
+    "jitter": {
+     "maximum": 8888
+    }
+   }
+  }
+ }
+}

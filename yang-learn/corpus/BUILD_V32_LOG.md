@@ -1,0 +1,103 @@
+# Corpus v32 build log — DEPTH tranche 30 (IV + SR/TE, AAA)
+
+Plan: `yang-learn/CORPUS_V32_PLAN.md` (commit 57444a0, before any
+v32 generation). Direction: Avinash's standing dataset-only
+direction (2026-11-30), clarified 2026-12-02 — generation runs
+freely; AAA is the next depth frontier after IS-IS (v22
+IV/SR/TE, v23 RS), LISP (v24 IV/SR/TE, v25 RS), policy (v26
+IV/SR/TE, v27 RS), crypto (v28 IV/SR/TE, v29 RS) and SNMP (v30
+IV/SR/TE, v31 RS). Method: pyang facts only; yangson verdicts
+only, scoped library unmodified (B1 stands, BGP/RIP PM-only);
+this tranche is IV + SR/TE only for `/native/aaa` (PV
+NO_RENDERER, RS deferred per plan §3). $0 spend, no training.
+Publishing: push + coverage Pages refresh authorized
+(2026-12-02); the slm.aag1091.com public-log clone is not
+touched.
+
+Baseline (line-counted 2026-12-03): train 80,336 (v1 1,047 + v2
+371 + v3 2,782 + v4 5,213 + v5 22,419 + v6 19,732 + v7 3,562 +
+v8 3,508 + v9 3,283 + v10 2,833 + v11 2,317 + v12 1,626 + v13
+1,280 + v14 1,244 + v15 1,244 + v16 1,231 + v17 1,217 + v18
+1,203 + v19 968 + v20 217 + v21 20 + v22 120 + v23 334 + v24
+192 + v25 335 + v26 297 + v27 335 + v28 426 + v29 335 + v30
+310 + v31 335); dev (incl. base) 3,451; holdouts 250 (v3) +
+223 (v4) + 307 (v5) + 162 (v6) + 90 (v7) + 90 (v8) + 90 (v9) +
+90 (v10) + 90 (v11) + 90 (v12) + 90 (v13) + 90 (v14) + 90 (v15)
++ 90 (v16) + 90 (v17) + 90 (v18) + 90 (v19) + 90 (v20) + 90
+(v21) + 43 (v22) + 120 (v23) + 69 (v24) + 120 (v25) + 104 (v26)
++ 120 (v27) + 126 (v28) + 120 (v29) + 96 (v30) + 120 (v31)
+= 3,330.
+Coverage after v31: 74,950 raw / 39,614 normalized of 154,052 /
+68,248 eligible (97.3% of the 77,026-path 50% goal). This is a
+depth tranche over leaves already PM-evidenced in v5/v6, so
+coverage is expected to stay ~flat; the gain is IV/SR/TE depth
+on a previously PM-only family.
+
+Probes (plan §1, run pre-generation 2026-12-03, 107 instances in
+three rounds, yangson via validate_instances.py): round 1
+established the encoding — the `aaa` container key is
+unqualified, every DIRECT child of `aaa` is a qualified
+`Cisco-IOS-XE-aaa:` member, descendants below that level are
+unqualified (unqualified children and the qualified-container
+form both fail with RawMemberError). Rounds 2–3 arbitrated 36
+GO classes: 29 range classes (max-sessions; accounting jitter
+maximum / update periodic / delay-start extended-delay;
+authentication attempts login; login success-track-conf-time;
+route download update-period; dynamic-author port; local
+max-fail; memory threshold accounting disable / authentication
+reject; eight common-criteria leaves incl. lifetime day/hours;
+radius deadtime / dscp acct; tacacsplus timeout; accounting
+and authorization commands level), 4 enumerations (session-id,
+login display, tacacsplus pick-method, radius mac-delimiter)
+and 3 duplicate-key rejections (common-criteria, radius group,
+tacacsplus group). The IV rotation uses 24 of the range
+classes; five probed-GO common-criteria classes (special-case,
+lifetime minutes/month/seconds/year) are disclosed headroom,
+not generated. NO-GO: unqualified members, union-typed
+group/cache leaves (no clean invalid form), all must/when
+facts — excluded at plan time, never relabeled.
+
+Reservations (plan §2, fixed before generation): holdout names
+POL-HOLDOUT / POL-HOLDOUT-KEEP, GRP-HOLDOUT / GRP-HOLDOUT-KEEP,
+CMD-HOLDOUT and per-class holdout value pools are disjoint from
+the train pools (train names POL-CORE / POL-EDGE, GRP-CORE /
+GRP-EDGE, CMD-CORE / CMD-EDGE). The generator asserts no
+holdout marker ("HOLDOUT") appears in any train/dev record.
+Where a range is too narrow for disjoint valid values
+(extended-delay, character-repetition), holdout states carry
+the holdout-only companion leaf max-sessions 4242 (plan §2).
+Holdout-v32 is generated FIRST.
+
+
+## Batch 1 — Holdout-v32 (2026-12-03)
+
+Generator: `gen_corpus_v32.py holdout`. IV + SR/TE from reserved
+material only (plan §2): holdout names/values.
+
+- total **96**: instance_validity 62, state_reconstruction 17,
+  typed_edit 17 (17 AAA scenarios × SR/TE pair)
+- yangson drops: 0 (IV 0, SR/TE 0 — every intended label
+  confirmed, every SR/TE pair apply-checked in-generator)
+- zero-overlap gate inside the generator (against all v1–v31
+  train/dev files, parts_v3–parts_v31, holdout-v3–v31, bench
+  v1) passed before writing: 0 dropped
+- independent verification: `verify_v32_holdout.py` (fresh code:
+  split field, train-name exclusion, zero overlap vs all prior
+  files, yangson re-validation of every on-disk
+  instance/before/after file, independent apply-check with a
+  keys-based list-selecting applier): **96 checked, 0 errors**
+  (first run clean)
+
+Note: `gen_corpus_v32.py`, `verify_v32_holdout.py`,
+`verify_v32_iv.py`, `verify_v32_srte.py` and
+`verify_v32_common.py` were written after the plan commit
+57444a0 and are committed with this batch (same as v20–v31); no
+v32 generation preceded the plan commit. One generator fix
+during this batch, before the first successful run (no record
+label changed): the duplicate-key IV records first pointed
+their provenance path at the LIST path
+(`/native/aaa/common-criteria`), which has no entry in the
+pyang module map; they now use the key-leaf paths
+(`.../common-criteria/policy`, `.../radius/name`,
+`.../tacacsplus/name`), the v30 precedent (its dup records used
+the key leaf, e.g. community-config/name).

@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:authentication": {
+    "attempts": {
+     "login": 3
+    }
+   }
+  }
+ }
+}
