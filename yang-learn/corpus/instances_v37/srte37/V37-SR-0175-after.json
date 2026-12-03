@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:map": {
+    "ipv6": {
+     "map-seq": {
+      "map": [
+       {
+        "name": "MAP-EDGE",
+        "seq": 40,
+        "set": {
+         "reverse-route": {
+          "distance": 100
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

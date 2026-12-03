@@ -1,0 +1,26 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:dynamic-map": [
+    {
+     "name": "DMAP-EDGE",
+     "sequence": 20,
+     "set": {
+      "ip": {
+       "direction": "in"
+      }
+     }
+    },
+    {
+     "name": "DMAP-NEW-A",
+     "sequence": 50,
+     "set": {
+      "reverse-route": {
+       "distance": 100
+      }
+     }
+    }
+   ]
+  }
+ }
+}
