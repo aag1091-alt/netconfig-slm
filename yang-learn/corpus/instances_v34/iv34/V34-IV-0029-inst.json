@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:common-criteria": [
+    {
+     "policy": "POL-EDGE",
+     "lifetime": {
+      "minutes": 60
+     }
+    }
+   ],
+   "Cisco-IOS-XE-aaa:session-id": "common"
+  }
+ }
+}

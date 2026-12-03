@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:common-criteria": [
+    {
+     "policy": "POL-EDGE",
+     "special-case": 128
+    }
+   ],
+   "Cisco-IOS-XE-aaa:session-id": "common"
+  }
+ }
+}

@@ -36,3 +36,22 @@ Note: `gen_corpus_v34.py`, `verify_v34_holdout.py`,
 `verify_v34_common.py` were written after the plan commit
 beb2952 and are committed with this batch (same as v20–v33);
 no v34 generation preceded the plan commit.
+
+## Batch 2 — IV AAA headroom (2026-12-03)
+
+Generator: `gen_corpus_v34.py iv_aaa`. The five §1 classes, four
+rounds each (POL-CORE and POL-EDGE contexts, with and without a
+companion leaf — max-sessions 2000 / session-id common — so
+repeated bad values stay distinct, the v32 round-B mechanism).
+
+- generated **80** records: invalid 40 / valid 40 (16 per class)
+- yangson drops: **0** — every intended verdict confirmed,
+  every invalid rejected at the expected node
+- prompt dedupe vs all prior files + holdout-v34: 0 dropped
+- splits: train 64 / dev 16 (group-ordered quota 8 — whole
+  groups to dev until the quota is met; two 8-record groups
+  landed in dev, the v32 pattern)
+- independent verification `verify_v34_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v34, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **80 checked, 0 errors** (first run clean)
