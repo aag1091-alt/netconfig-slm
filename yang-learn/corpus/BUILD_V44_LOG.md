@@ -64,3 +64,62 @@ rules count both leaves).
   and tested value(s) back out of each prompt): **360
   checked, 0 errors** (first run clean); holdout-v44
   re-verified in the same session: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0 overlap, RS 0)
+- yangson drops: n/a — RS records carry no yangson arbitration
+  (profile predicates over pyang facts, v23–v42 precedent);
+  every verdict independently re-evaluated, 0 errors
+- ambiguous-schema exclusions: none new; the v43 enumeration
+  class was excluded from RS targeting at plan time (plan §1),
+  never generated
+- relabels: 0; padding: none
+- PM / PV / IV / SR / TE: not generated in this tranche —
+  RS depth only per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v44.py finalize` assembled the RS part (360) into
+`train_v44_additions.jsonl` (**335**) and
+`dev_v44_additions.jsonl` (**25**) and wrote
+`manifest_v44_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v43
+set + v44 train/dev additions): **74,976 raw / 39,640
+normalized** (of 154,052 / 68,248 eligible; 74,976 raw =
+97.3% of the 77,026-path 50% goal) — **flat** vs v43, as the
+plan predicted: every RS rule-target leaf was already
+evidenced by v43; the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v44 (gated in-generator; independently verified by
+verify_v44_rs.py / verify_v44_holdout.py). Git freeze check:
+since the v43 coverage commit f0bc32b, only v44 files were
+created — no v1–v43 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v44: **train 84,565 + 335 = 84,900**;
+dev (incl. base) 3,746 + 25 = 3,771; holdouts 4,700 + 120
+(v44) = 4,820.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v44 the IS-IS rest-of-tree has full
+IV/SR/TE/RS depth on the v43 probe map. Next frontiers:
+second passes for the remaining first-pass families (LISP
+rest-of-tree, policy rest-of-tree), cross-family compositions,
+or new arbitrable ground. The 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices. Token
+counts not computed (tokenizer file absent on this VM, same
+as v4–v43).
+
+Note: `gen_corpus_v44.py`, `verify_v44_holdout.py`,
+`verify_v44_rs.py` and `verify_v44_common.py` were written
+after the plan commit 2763ece and are committed with batch 1
+(same as v20–v43); no v44 generation preceded the plan
+commit. No generator fixes were needed during bring-up.
