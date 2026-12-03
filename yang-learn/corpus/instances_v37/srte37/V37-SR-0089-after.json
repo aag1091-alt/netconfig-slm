@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:dynamic-map": [
+    {
+     "name": "DMAP-CORE",
+     "sequence": 10,
+     "set": {
+      "security-association": {
+       "idle-time-container": {
+        "idle-time": 7200
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

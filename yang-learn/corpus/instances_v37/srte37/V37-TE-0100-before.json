@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:dynamic-map": [
+    {
+     "name": "DMAP-EDGE",
+     "sequence": 20,
+     "set": {
+      "security-association": {
+       "lifetime": {
+        "seconds": "7200"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

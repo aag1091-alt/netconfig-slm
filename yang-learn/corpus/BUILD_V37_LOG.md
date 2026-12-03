@@ -67,3 +67,22 @@ prompts stay distinct) + 16 enum/pattern special classes × 4
   zero overlap vs prior files and holdout-v37, holdout-marker
   exclusion, yangson re-validation of every instance):
   **336 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE crypto rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v37.py srte_crypto_rest`. 26 templates
+(plan §3: 22 set templates + add/remove ipsec profile +
+add/remove dynamic-map) × 4 variants × SR/TE pair, over the
+v4 transparent-path applier as the apply-check.
+
+- generated **208** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v37 + the IV part:
+  **0 dropped**
+- final **208**: state_reconstruction 104, typed_edit 104;
+  splits train 198 / dev 10
+- independent verification `verify_v37_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v37 and the IV part,
+  holdout-marker exclusion, yangson validity of every
+  before/after state, independent apply-check): **208
+  checked, 0 errors** (first run clean); holdout-v37
+  re-verified in the same session: **164 checked, 0 errors**

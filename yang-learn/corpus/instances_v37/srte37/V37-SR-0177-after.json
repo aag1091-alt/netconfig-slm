@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "profile": [
+     {
+      "name": "IPSEC-EDGE"
+     },
+     {
+      "name": "IPSEC-NEW-A",
+      "set": {
+       "security-policy": {
+        "limit": 1000
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
