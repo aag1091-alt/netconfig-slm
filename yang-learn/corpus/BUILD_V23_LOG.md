@@ -84,3 +84,60 @@ Generator: `gen_corpus_v23.py rs_isis`. Six authored profiles
   zero overlap vs prior files and holdout-v23, P31–P36-only,
   verdict re-evaluation from prompt text, completion/verdict
   agreement): **359 checked, 0 errors**
+
+
+## Drops summary (whole build)
+
+- predicate drops: 0 (RS carries no yangson arbitration; every
+  generated verdict was confirmed by independent re-evaluation)
+- prompt-collision dedupes: 1 (batch 2, detailed there: the
+  P32 rule (1)/(4) identical-prompt label conflict) — reported,
+  not padded
+- ambiguous-schema exclusions: none new; both ATM load-interval
+  paths remain excluded by construction in the PM generators
+  (not touched by this depth tranche)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS-only
+  depth scope per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-02)
+
+`gen_corpus_v23.py finalize` assembled the RS part (359) into
+`train_v23_additions.jsonl` (**334**) and
+`dev_v23_additions.jsonl` (**25**) and wrote
+`manifest_v23_addendum.json`. By family: train = RS 334;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v22 set
++ v23 train/dev additions): **74,934 raw / 39,598 normalized —
+unchanged** (of 154,052 / 68,248 eligible; 74,934 raw = 97.3%
+of the 77,026-path 50% goal). The before-run reproduces v22's
+published after-numbers exactly, and the plan expected coverage
+to stay flat: every RS rule-target leaf was already directly
+evidenced by v22 IV/SR/TE train records. The tranche's gain is
+RS depth on IS-IS, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v23 (gated in-generator; independently verified by
+verify_v23_rs.py / verify_v23_holdout.py). Git freeze check:
+since the v22 finalize commit c585aa5 (and the Dec 2 coverage
+generator commit fffa120), only v23 files were created in the
+corpus tree — no v1–v22 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v23: **train 77,437 + 334 = 77,771**;
+dev (incl. base) 3,230 + 25 = 3,255; holdouts 2,335 + 120
+(v23) = 2,455.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. Remaining frontiers for later tranches:
+IV/SR/TE/RS depth for the other families PM-covered in v5–v21
+(new yangson probes per family, plan-first — next per the
+standing order: LISP, then policy, crypto, SNMP, AAA), the
+20,220 interface facts at the reserved lists (holdout-only by
+design), and the 2,300 non-interface facts in the v5/v6
+reserved hash slices (same caveat). Token counts not computed
+(tokenizer file absent on this VM, same as v4–v22).
