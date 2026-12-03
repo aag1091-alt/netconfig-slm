@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:gdoi": {
+    "group": [
+     {
+      "name": "GDOI-CORE",
+      "server": {
+       "local": {
+        "identifier": {
+         "range": {
+          "lowest": 128
+         }
+        }
+       }
+      },
+      "client": {
+       "transport-encrypt-key": "group-key"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "profile": [
+     {
+      "name": "IPSEC-EDGE",
+      "set": {
+       "security-association": {
+        "dfbit": "always"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

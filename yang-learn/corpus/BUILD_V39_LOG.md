@@ -47,3 +47,19 @@ Note: `gen_corpus_v39.py`, `verify_v39_holdout.py`,
 `verify_v39_common.py` were written after the plan commit
 3d831c6 and are committed with this batch (same as v20–v38);
 no v39 generation preceded the plan commit.
+
+## Batch 2 — IV crypto headroom (2026-12-03)
+
+Generator: `gen_corpus_v39.py iv_crypto_headroom`. The plan §1
+rotation: 40 range classes (two rounds over the train
+name/value domains; round B bads carry a companion leaf so
+prompts stay distinct) + 14 enum/pattern special classes × 4.
+
+- generated **356** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v39: **0 dropped**
+- final **356**: instance_validity 356; verdicts invalid 168 /
+  valid 188; splits train 340 / dev 16
+- independent verification `verify_v39_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v39, holdout-marker
+  exclusion, yangson re-validation of every instance):
+  **356 checked, 0 errors** (first run clean)

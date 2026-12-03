@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ipsec": {
+    "profile": [
+     {
+      "name": "IPSEC-EDGE",
+      "set": {
+       "security-association": {
+        "replay": {
+         "window-size": "8888"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

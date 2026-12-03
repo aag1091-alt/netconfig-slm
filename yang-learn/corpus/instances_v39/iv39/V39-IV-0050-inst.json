@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "keepalive": {
+     "retry-number": 61
+    },
+    "identity": "hostname"
+   }
+  }
+ }
+}
