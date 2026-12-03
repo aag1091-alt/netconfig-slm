@@ -1,0 +1,8 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:packetsize": 483,
+   "Cisco-IOS-XE-snmp:queue-length": 777
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:community-config": [
+    {
+     "name": "COMM-EDGE",
+     "permission": "write"
+    }
+   ]
+  }
+ }
+}

@@ -97,3 +97,38 @@ not, so set packetsize / set queue-length created an
 unqualified duplicate key and failed the apply-check — the
 local applier resolves the existing qualified leaf key first,
 and the independent verifier's applier carries the same fix.
+
+
+## Batch 2 — IV SNMP (2026-12-03)
+
+Generator: `gen_corpus_v30.py iv_snmp`. The 19 probed range
+classes plus 12 special classes (plan §1), each with matched
+valid controls, two rounds over the train name/value domains
+(round B bads carry a companion leaf so prompts stay distinct).
+
+- generated **200** records: invalid 100 / valid 100
+- by class: nineteen range classes (packetsize, queue-length,
+  ip dscp, ip precedence, manager session-timeout, trap
+  timeout, subagent cache timeout, subagent datastage timeout,
+  subagent fetch count, traps atm pvc interval, traps atm pvc
+  fail-interval, traps atm subif count, traps atm subif
+  interval, traps errdisable notification-rate, traps
+  port-security trap-rate, traps ospf max-traps, traps ospf
+  window-size, traps ospfv3 max-traps, traps ospfv3
+  window-size) = 152; twelve special classes (community
+  permission and encryption enumerations, view inc-exl
+  enumeration, file-transfer protocol enumeration, traps
+  mibversion enumeration, engineID local pattern/length,
+  community view length, community ipv6 length, and the
+  community / view / context / file-transfer duplicate-key
+  classes) 4 each = 48
+- yangson drops: **0** — every intended verdict confirmed,
+  every invalid rejected at the expected node
+- prompt dedupe vs all prior files + holdout-v30: 0 dropped
+- splits: train 184 / dev 16 (group-ordered quota 12 — whole
+  groups to dev until the quota is met; two 8-record range
+  groups landed in dev)
+- independent verification `verify_v30_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v30, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **200 checked, 0 errors**

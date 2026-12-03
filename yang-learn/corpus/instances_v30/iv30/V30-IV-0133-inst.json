@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:enable": {
+    "enable-choice": {
+     "traps": {
+      "Cisco-IOS-XE-ospf:ospf-config": {
+       "rate-limit": {
+        "window-size": 1
+       }
+      }
+     }
+    }
+   },
+   "Cisco-IOS-XE-snmp:packetsize": 1500
+  }
+ }
+}

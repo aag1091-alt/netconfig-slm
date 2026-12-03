@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp-server": {
+   "Cisco-IOS-XE-snmp:view": [
+    {
+     "name": "VIEW-CORE",
+     "mib": "ifMib",
+     "inc-exl": "bogus"
+    }
+   ]
+  }
+ }
+}
