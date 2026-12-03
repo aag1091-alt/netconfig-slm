@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "other-xtr-probe": {
+     "period": 60
+    }
+   }
+  }
+ }
+}

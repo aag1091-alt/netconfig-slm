@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "locator-set": [
+     {
+      "name": "LS-CORE",
+      "ip-address": [
+       {
+        "ip": "10.10.0.1",
+        "priority-and-weight": {
+         "track-peers": [
+          null
+         ],
+         "decrement": 0
+        }
+       }
+      ]
+     }
+    ],
+    "domain-id": 100
+   }
+  }
+ }
+}
