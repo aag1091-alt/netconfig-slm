@@ -75,3 +75,23 @@ Note: `gen_corpus_v27.py`, `verify_v27_holdout.py`,
 `verify_v27_rs.py` and `verify_v27_common.py` were written after
 the plan commit 6e57e72 and are committed with this batch (same
 as v23/v25); no v27 generation preceded the plan commit.
+
+
+## Batch 2 — RS policy (2026-12-02)
+
+Generator: `gen_corpus_v27.py rs_policy`. Profiles P47–P52
+(plan §2), each 4 rules × 15 questions over four distinct
+leaves.
+
+- generated **360** records; prompt dedupe vs all prior files
+  + holdout-v27: **0 dropped** (the plan's distinct-leaf guard
+  removed the v23 P32-style in-profile collision by
+  construction)
+- final **360**: revised_schema 360; verdicts allowed 229 /
+  not_allowed 131; splits train 335 / dev 25 (group-ordered
+  quota 24, v23/v25 precedent)
+- independent verification `verify_v27_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v27, holdout-profile
+  exclusion, verdict re-evaluation from prompt text):
+  **360 checked, 0 errors**; holdout-v27 re-verified in the
+  same run: **120 checked, 0 errors**
