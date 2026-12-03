@@ -38,3 +38,20 @@ the train pools and from v24's reservations.
   other files, yangson re-validation of every instance / before /
   after file, independent apply-check): **111 checked,
   0 errors** (first run clean)
+
+## Batch 2 — IV LISP rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v45.py iv_lisp_rest`. The 22 §1
+plain-container range classes (two rounds: boundary bads/valids
+plain, then bads with a domain-id companion + mid valids), the
+3 list-bearing range classes (site-id, RLS ipv4 weight, LS
+priority-and-weight weight) and the 2 enumeration classes.
+
+- generated **202** records; yangson drops **0**; prompt
+  dedupes **0**
+- final **202**: instance_validity 202 (invalid 98 / valid 104);
+  splits train 186 / dev 16
+- independent verification `verify_v45_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v45, holdout-marker
+  exclusion, yangson re-validation with expected node):
+  **202 checked, 0 errors** (first run clean)

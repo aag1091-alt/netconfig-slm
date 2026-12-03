@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "platform": {
+     "resource-usage": {
+      "warning": 0
+     }
+    },
+    "domain-id": 100
+   }
+  }
+ }
+}

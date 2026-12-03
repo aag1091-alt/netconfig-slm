@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "service": {
+     "ipv4": {
+      "map-cache-persistent": {
+       "interval": 0
+      }
+     }
+    },
+    "domain-id": 100
+   }
+  }
+ }
+}

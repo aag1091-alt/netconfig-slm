@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "ipv6": {
+     "path-mtu-discovery": {
+      "min": 65536
+     }
+    },
+    "domain-id": 100
+   }
+  }
+ }
+}

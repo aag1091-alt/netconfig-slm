@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "service": {
+     "ethernet": {
+      "map-cache-limit": {
+       "max-map-cache-entries": -1
+      }
+     }
+    },
+    "domain-id": 100
+   }
+  }
+ }
+}
