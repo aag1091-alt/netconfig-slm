@@ -2,7 +2,7 @@
  "Cisco-IOS-XE-native:native": {
   "aaa": {
    "Cisco-IOS-XE-aaa:login": {
-    "display": "number-failures"
+    "display": "last-success"
    }
   }
  }
