@@ -70,6 +70,55 @@ variants, 4 unset classes × 4 variants (88 scenarios).
   file, independent apply-check): **176 checked, 0 errors**
   (first run clean)
 
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0, IV 0, SR/TE 0)
+- yangson drops: 0 across all batches
+- ambiguous-schema exclusions: none new; the §1 list forms
+  were excluded at plan time (probed NO-GO), never generated
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — IV/SR/TE depth
+  only per plan (PV NO_RENDERER; RS deferred to v44)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v43.py finalize` assembled the IV part (180) and
+the SR/TE part (176) into `train_v43_additions.jsonl` (**330**)
+and `dev_v43_additions.jsonl` (**26**) and wrote
+`manifest_v43_addendum.json`. By family: train = IV 164 +
+SR 83 + TE 83; dev = IV 16 + SR 5 + TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v42
+set + v43 train/dev additions): **74,976 raw / 39,640
+normalized** (of 154,052 / 68,248 eligible; 74,976 raw =
+97.3% of the 77,026-path 50% goal) — **+3 / +3** vs v42, the
+v24/v28/v30 pattern: a handful of leaves first evidenced by
+IV/SR/TE records; the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v43 (gated in-generator; independently verified by
+verify_v43_iv.py / verify_v43_srte.py). Git freeze check:
+since the v42 coverage commit 832f1e3, only v43 files were
+created — no v1–v42 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v43: **train 84,235 + 330 = 84,565**;
+dev (incl. base) 3,720 + 26 = 3,746; holdouts 4,600 + 100
+(v43) = 4,700.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v43 the IS-IS rest-of-tree has
+IV/SR/TE depth on the §1 probe map. Next frontiers: RS
+profiles over the IS-IS rest-of-tree (v44), second passes for
+LISP / policy, cross-family compositions, or new arbitrable
+ground. The 20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts in
+the v5/v6 reserved hash slices. Token counts not computed
+(tokenizer file absent on this VM, same as v4–v42).
+
 Note: `gen_corpus_v43.py`, `verify_v43_holdout.py`,
 `verify_v43_iv.py`, `verify_v43_srte.py` and
 `verify_v43_common.py` were written after the plan commit
