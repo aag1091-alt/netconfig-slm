@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "fast-reroute": {
+     "tie-break": {
+      "level-1": {
+       "downstream": 0
+      }
+     }
+    }
+   }
+  }
+ }
+}

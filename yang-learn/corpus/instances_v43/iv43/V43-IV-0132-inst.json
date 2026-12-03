@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "redistribute": {
+     "maximum-prefix": {
+      "threshold-value": 100
+     }
+    }
+   }
+  }
+ }
+}

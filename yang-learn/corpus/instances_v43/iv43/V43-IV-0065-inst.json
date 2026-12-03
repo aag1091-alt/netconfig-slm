@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "distance": {
+     "ip-distance": {
+      "number": 0
+     }
+    }
+   }
+  }
+ }
+}

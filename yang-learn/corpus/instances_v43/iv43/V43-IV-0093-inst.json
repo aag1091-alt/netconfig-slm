@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "skeptical": {
+     "interval": 1441
+    },
+    "net": [
+     {
+      "tag": "49.0001.1921.6800.1001.00"
+     }
+    ]
+   }
+  }
+ }
+}

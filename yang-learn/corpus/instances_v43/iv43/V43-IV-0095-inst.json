@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "skeptical": {
+     "interval": 60
+    }
+   }
+  }
+ }
+}

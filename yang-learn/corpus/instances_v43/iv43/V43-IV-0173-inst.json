@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "distribute": {
+     "link-state": {
+      "link-state-only-levels": {
+       "levels": "level-1",
+       "throttle": 4
+      }
+     }
+    },
+    "net": [
+     {
+      "tag": "49.0001.1921.6800.1001.00"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-isis:isis": {
+    "adjacency": {
+     "stagger": {
+      "init-number": 1
+     }
+    },
+    "net": [
+     {
+      "tag": "49.0001.1921.6800.1001.00"
+     }
+    ]
+   }
+  }
+ }
+}
