@@ -66,3 +66,32 @@ matched train-context cases per class.
   yangson re-validation of every instance file against the
   intended verdict + expected node): **680 checked, 0 errors**
   (first run clean)
+
+## Batch 3 — SR/TE l2vpn (2026-12-04)
+
+Generator: `gen_corpus_v63.py srte_l2vpn`. Paired
+state_reconstruction / typed_edit over the 56 eligible §1
+classes, op rotation set/add/unset by class index, 4 variants
+each.
+
+- generated **448** records; yangson drops **0** (all before and
+  after states accepted; apply-check passed in-generator)
+- prompt dedupes **60** (cross-variant collisions —
+  context-invariant classes share states across contexts, the
+  v61 pattern)
+- final **388**: state_reconstruction 194 / typed_edit 194;
+  splits train 362 / dev 26
+- independent verification `verify_v63_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v63 and the IV part, no
+  holdout marker, yangson re-validation of every before/after
+  file, independent apply-check): **388 checked, 0 errors**
+  (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches (holdout 0, IV 0, SR/TE 0)
+- prompt-collision dedupes: holdout 0, IV 124 (within-batch
+  context-invariant duplicates, batch 2 note), SR/TE 60
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v64 (plan §5); PM breadth exhausted at v21, PV NO_RENDERER
