@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "remote-locator-set": [
+     {
+      "name": "S-CORE",
+      "ipv4-address": [
+       {
+        "address": "10.2.2.2",
+        "instance-id": 16777214
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

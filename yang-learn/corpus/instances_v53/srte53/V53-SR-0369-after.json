@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "service": {
+     "ethernet": {
+      "itr": {
+       "nmr-ttl": 1
+      }
+     }
+    }
+   }
+  }
+ }
+}

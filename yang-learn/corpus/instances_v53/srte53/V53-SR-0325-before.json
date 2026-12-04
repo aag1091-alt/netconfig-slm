@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "locator-set": [
+     {
+      "name": "S-CORE",
+      "IPv6-interface": [
+       {
+        "name": "S-CORE",
+        "priority-and-weight": {}
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

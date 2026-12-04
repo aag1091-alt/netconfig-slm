@@ -66,3 +66,22 @@ domain-id companion + remaining valids, the v45 pattern).
   zero overlap vs prior files and holdout-v53, holdout-marker
   exclusion, yangson re-validation with expected node):
   **1,524 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE LISP unprobed ground (2026-12-03)
+
+Generator: `gen_corpus_v53.py srte_lisp_unprobed`. Paired
+state_reconstruction / typed_edit scenarios over the 77 §1
+plain classes: op rotation set/add/unset by class index
+(26/26/25) × 4 variants over the train value pools and
+variant key-dummy contexts (308 scenarios).
+
+- generated **616** records; yangson drops **0**; prompt
+  dedupes **6** (repeated pool values across variants on
+  narrow-pool classes — dropped, not relabeled)
+- final **610**: state_reconstruction 305, typed_edit 305;
+  splits train 584 / dev 26
+- independent verification `verify_v53_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v53 and the IV part,
+  holdout-marker exclusion, yangson validity of every
+  before/after file, independent apply-check): **610
+  checked, 0 errors** (first run clean)
