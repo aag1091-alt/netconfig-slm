@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "extranet": [
+     {
+      "ext-name": "S-EDGE",
+      "eid-record-provider": [
+       {
+        "instance-id": 400,
+        "distance": {}
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "instance-container": {
+     "instance-list": [
+      {
+       "instance-id": 400,
+       "service": {
+        "ethernet": {
+         "default": {
+          "site-registration": {
+           "limit": 2
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
