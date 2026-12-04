@@ -1,0 +1,30 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "application": {
+       "sip-conf": {
+        "sip": {
+         "vendor-conf": {
+          "vendor": {
+           "vendor-name-version-list": [
+            {
+             "vendor-str-name": "bogus-value",
+             "version": "v1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-CORE",
+     "pppoe": {
+      "service": [
+       {
+        "name": "svc2"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

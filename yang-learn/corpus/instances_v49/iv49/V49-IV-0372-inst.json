@@ -1,0 +1,31 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-CORE",
+     "event": [
+      {
+       "event-type": "session-started",
+       "class-number": [
+        {
+         "number": 10,
+         "action-number": [
+          {
+           "number": 10,
+           "activate": {
+            "service-template-config": {
+             "precedence": 127
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

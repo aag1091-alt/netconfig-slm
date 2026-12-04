@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "ip": {
+        "rtp": [
+         {
+          "port1": 1999,
+          "port2": 2001
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
