@@ -46,3 +46,22 @@ Note: `gen_corpus_v52.py`, `verify_v52_holdout.py`,
 after the plan commit b525df5 and are committed with this
 batch (same as v20–v51); no v52 generation preceded the plan
 commit. No generator fixes were needed during bring-up.
+
+## Batch 2 — SR/TE policy headroom (2026-12-03)
+
+Generator: `gen_corpus_v52.py srte_policy_headroom`. The 26
+plan §1 classes, each with its §1 op (set 9 / add 9 / unset 8)
+× 4 variants over the v49 SR/TE value pools and variant
+contexts (104 scenarios).
+
+- generated **208** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v52: **0 dropped**
+- final **208**: state_reconstruction 104, typed_edit 104;
+  splits train 182 / dev 26 (group-ordered quota 26 — exactly
+  the plan §3 expectation)
+- independent verification `verify_v52_srte.py` (fresh code:
+  zero overlap vs prior files and holdout-v52, HOLDOUT52-marker
+  exclusion, yangson validity of every on-disk before/after
+  file, independent apply-check): **208 checked, 0 errors**
+  (first run clean); holdout-v52 re-verified in the same
+  session: **52 checked, 0 errors**

@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-EDGE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "discard-class": [
+        6
+       ]
+      }
+     },
+     "description": "round-b companion"
+    }
+   ]
+  }
+ }
+}
