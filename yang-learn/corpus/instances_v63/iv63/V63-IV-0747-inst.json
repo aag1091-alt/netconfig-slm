@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:xconnect": {
+    "context": [
+     {
+      "xc-name": "EXP63B",
+      "xc-Mode-config-xconnect": {
+       "member": {
+        "ipv4": [
+         {
+          "ipv4": "10.2.2.2",
+          "config-ipv4": [
+           {
+            "mem-vcid": 4294967294
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

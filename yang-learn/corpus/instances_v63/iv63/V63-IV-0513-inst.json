@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:evpn_cont": {
+    "l2-profile": {
+     "evpn": {
+      "profile": {
+       "default": {
+        "evi-id": 65535
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
