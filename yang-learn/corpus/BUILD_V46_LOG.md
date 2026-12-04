@@ -64,3 +64,62 @@ rules count both leaves).
   and tested value(s) back out of each prompt): **360
   checked, 0 errors** (first run clean); holdout-v46
   re-verified in the same session: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0 overlap, RS 0)
+- yangson drops: n/a — RS records carry no yangson arbitration
+  (profile predicates over pyang facts, v23–v44 precedent);
+  every verdict independently re-evaluated, 0 errors
+- ambiguous-schema exclusions: none new; the two v45 §1
+  enumeration classes were excluded from RS targeting at plan
+  time (plan §1), never generated
+- relabels: 0; padding: none
+- PM / PV / IV / SR / TE: not generated in this tranche —
+  RS depth only per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v46.py finalize` assembled the RS part (360) into
+`train_v46_additions.jsonl` (**335**) and
+`dev_v46_additions.jsonl` (**25**) and wrote
+`manifest_v46_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v45
+set + v46 train/dev additions): **74,981 raw / 39,645
+normalized** (of 154,052 / 68,248 eligible; 74,981 raw =
+97.3% of the 77,026-path 50% goal) — **flat** vs v45, as the
+plan predicted: every RS rule-target leaf was already
+evidenced by v45; the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v46 (gated in-generator; independently verified by
+verify_v46_rs.py / verify_v46_holdout.py). Git freeze check:
+since the v45 coverage commit 1496ee0, only v46 files were
+created — no v1–v45 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md
+and outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v46: **train 85,252 + 335 = 85,587**;
+dev (incl. base) 3,797 + 25 = 3,822; holdouts 4,931 + 120
+(v46) = 5,051.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v46 the LISP rest-of-tree has full
+IV/SR/TE/RS depth on the v45 probe map. Next frontiers:
+second pass for the remaining first-pass family (policy
+rest-of-tree), cross-family compositions, or new arbitrable
+ground. The 20,220 interface facts at the reserved
+lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices. Token
+counts not computed (tokenizer file absent on this VM, same
+as v4–v45).
+
+Note: `gen_corpus_v46.py`, `verify_v46_holdout.py`,
+`verify_v46_rs.py` and `verify_v46_common.py` were written
+after the plan commit 64cf4b3 and are committed with batch 1
+(same as v20–v45); no v46 generation preceded the plan
+commit. No generator fixes were needed during bring-up.
