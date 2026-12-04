@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "fast-reroute": {
+        "per-prefix": {
+         "remote-lfa": {
+          "area": [
+           {
+            "area-id": 1,
+            "maximum-cost": 8388607
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

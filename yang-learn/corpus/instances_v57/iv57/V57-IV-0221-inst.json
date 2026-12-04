@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "distribute-list": {
+        "access-list": {
+         "access-list-out-protocols": [
+          {
+           "out": "out",
+           "ospf": [
+            {
+             "process-id": 65536
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

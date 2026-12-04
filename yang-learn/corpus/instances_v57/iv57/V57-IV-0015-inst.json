@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "affinity-map": {
+        "affinity": [
+         {
+          "name": "S-CORE",
+          "bit-position": 256
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

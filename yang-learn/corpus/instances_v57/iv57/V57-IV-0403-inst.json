@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "max-lsa": {
+        "max-lsa-options": {
+         "ignore-count": 32767
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

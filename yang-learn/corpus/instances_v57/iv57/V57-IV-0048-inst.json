@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "area": [
+        {
+         "area-id": 1,
+         "sham-link": [
+          {
+           "source": "10.2.2.2",
+           "dest": "10.2.2.2",
+           "cost": 65535
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

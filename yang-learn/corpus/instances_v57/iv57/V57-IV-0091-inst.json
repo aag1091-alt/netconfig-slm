@@ -1,0 +1,30 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "area": [
+        {
+         "area-id": 1,
+         "virtual-link": [
+          {
+           "id": "10.2.2.2",
+           "message-digest-key": [
+            {
+             "id": 256
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

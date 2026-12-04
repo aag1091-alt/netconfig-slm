@@ -46,3 +46,19 @@ Note: `gen_corpus_v57.py`, `verify_v57_holdout.py`,
 `verify_v57_common.py` were written after the plan text and
 committed with the plan commit 76856b5 (same as v20–v56
 practice); no v57 generation preceded that commit.
+
+## Batch 2 — IV router-OSPF rest-of-tree (2026-12-04)
+
+Generator: `gen_corpus_v57.py iv_router_ospf_rest`. The 165
+plan §1 classes, two rounds (process id 1 / 2).
+
+- generated **1,221** records; yangson drops **0**; prompt
+  dedupes **0**
+- final **1,221**: instance_validity 1,221 (invalid 558 /
+  valid 663); splits train 1,187 / dev 34
+- independent verification `verify_v57_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v57, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **1,221 checked, 0 errors** (first run clean; the
+  first invocation was interrupted by a service restart and
+  re-run — the checker is read-only)

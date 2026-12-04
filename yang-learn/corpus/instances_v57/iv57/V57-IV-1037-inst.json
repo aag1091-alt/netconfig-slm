@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "redistribute": {
+        "vrf": [
+         {
+          "vrf-name": "global",
+          "ospf": [
+           {
+            "process-id": 1,
+            "metric-type": "bogus-value"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
