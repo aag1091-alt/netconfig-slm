@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT47",
+     "prematch": "match-all",
+     "match": {
+      "authorization-failure": [
+       "not-real"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
