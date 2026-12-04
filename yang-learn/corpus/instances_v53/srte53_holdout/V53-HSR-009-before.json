@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "extranet": [
+     {
+      "ext-name": "S-RES53",
+      "eid-record-provider": [
+       {
+        "instance-id": 5300,
+        "distance": {}
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

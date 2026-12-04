@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "instance-container": {
+     "instance-list": [
+      {
+       "instance-id": 5300,
+       "service": {
+        "ipv6": {
+         "site-registration": {
+          "warning-threshold": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
