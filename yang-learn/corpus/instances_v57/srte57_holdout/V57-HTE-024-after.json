@@ -1,0 +1,26 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 5700,
+       "area": [
+        {
+         "area-id": 1,
+         "virtual-link": [
+          {
+           "id": "10.98.0.1",
+           "retransmit-interval": {}
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
