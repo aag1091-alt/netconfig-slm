@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 2,
+     "auto-cost": {
+      "reference-bandwidth": 2147484
+     }
+    }
+   ]
+  }
+ }
+}

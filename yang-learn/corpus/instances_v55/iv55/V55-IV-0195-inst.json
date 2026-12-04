@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 2,
+     "address-family": {
+      "ipv4": {
+       "unicast": {
+        "redistribute": {
+         "application": [
+          {
+           "name": "S-CORE",
+           "redist-options": {
+            "tag": -1
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

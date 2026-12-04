@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 2,
+     "timers": {
+      "throttle": {
+       "spf": {
+        "delay": 599999
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
