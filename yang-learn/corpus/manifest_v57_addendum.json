@@ -1,0 +1,61 @@
+{
+ "corpus": "v57 additions (tranche 55, DEPTH, IV + SR/TE, router OSPF rest-of-tree only; train/dev only; benchmark v1, corpora v1-v56 and holdouts v3-v56 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v57.py",
+ "plan": "yang-learn/CORPUS_V57_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V57_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 2185,
+   "by_family": {
+    "instance_validity": 1187,
+    "state_reconstruction": 499,
+    "typed_edit": 499
+   },
+   "by_part": {
+    "iv_router_ospf_rest": 1187,
+    "srte_router_ospf_rest": 998
+   }
+  },
+  "dev_additions": {
+   "total": 60,
+   "by_family": {
+    "instance_validity": 34,
+    "state_reconstruction": 13,
+    "typed_edit": 13
+   },
+   "by_part": {
+    "iv_router_ospf_rest": 34,
+    "srte_router_ospf_rest": 26
+   }
+  }
+ },
+ "held_out_v57": {
+  "total": 608,
+  "by_family": {
+   "instance_validity": 330,
+   "state_reconstruction": 139,
+   "typed_edit": 139
+  },
+  "file": "holdout_v57.jsonl",
+  "overlap": "zero prompts shared with any v1-v57 train/dev file, holdout-v3..v56 or benchmark v1 (gated in-generator; independently verified by verify_v57_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v57_raw": 75047,
+  "before_v57_normalized": 39711,
+  "with_v57_additions_raw": 75047,
+  "with_v57_additions_normalized": 39711,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v56): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v57_holdout.py, verify_v57_iv.py, verify_v57_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp and Cisco-IOS-XE-ip (probed 2026-12-04 for v55: EIGRP / NHRP / ip-arp / ip-sla stay PM-only for instance depth). Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v57: OSPF rest-of-tree RS profiles are deferred to v58 (plan \u00a75)."
+ ]
+}

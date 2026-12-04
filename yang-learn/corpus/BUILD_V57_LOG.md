@@ -80,3 +80,57 @@ classes (set/add/unset rotation, 4 variants each).
   holdout-marker exclusion, yangson re-validation of every
   on-disk before/after file, independent apply-check):
   **1,024 checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: holdout SR/TE 2, IV 0, SR/TE 8 — all
+  before-state invalids, dropped never relabeled
+- prompt-collision dedupes: holdout 0, IV 0, SR/TE 88
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v58 (plan §5); PM breadth exhausted at v21, PV
+  NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v57.py finalize` assembled the parts (IV 1,221 +
+SR/TE 1,024) into `train_v57_additions.jsonl` (**2,185**) and
+`dev_v57_additions.jsonl` (**60**) and wrote
+`manifest_v57_addendum.json`. By family: train = IV 1,187 /
+SR 499 / TE 499; dev = IV 34 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v56
+set + v57 train/dev additions): **75,047 raw / 39,711
+normalized** (of 154,052 / 68,248 eligible; 75,047 raw =
+97.4% of the 77,026-path 50% goal) — **flat vs v56**, exactly
+as planned: every target leaf was already PM-evidenced.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v57 (gated in-generator; independently verified by
+verify_v57_holdout.py / verify_v57_iv.py / verify_v57_srte.py,
+all 0 errors). Git freeze check: since the v56 coverage commit
+a855153, only the v57 plan, generator, verifiers and v57 files
+were created — no v1–v56 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v57: **train 93,502 + 2,185 = 95,687**;
+dev (incl. base) 4,127 + 60 = 4,187; holdouts 7,481 + 608
+(v57) = 8,089.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v55 for
+EIGRP, NHRP and Cisco-IOS-XE-ip), VRF_DEF_MUST, NO_RENDERER
+for PV on the new families. MILESTONE: with v57 the
+router-ospf rest-of-tree has IV/SR/TE depth over all 165
+yangson-arbitrable classes probed in plan §1 (337 candidates,
+172 NO-GO excluded at plan time). Next frontier: RS profiles
+over the v57 range classes (v58), then cross-family
+compositions or new arbitrable ground. The 20,220 interface
+facts at the reserved lists stay holdout-only by design, as
+do the 2,300 non-interface facts in the v5/v6 reserved hash
+slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v56).
