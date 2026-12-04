@@ -1,0 +1,31 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT49",
+     "prematch": "match-all",
+     "match": {
+      "application": {
+       "sip-conf": {
+        "sip": {
+         "vendor-conf": {
+          "vendor": {
+           "vendor-name-version-source-list": [
+            {
+             "vendor-name": "Axis",
+             "version": "v1",
+             "source": "not-a-real-value"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
