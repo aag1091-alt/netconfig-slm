@@ -98,3 +98,60 @@ changed): distinct pool values for the mac/oui classes and a
 per-variant class-number companion (10/10/20/30) for the
 policy-map event scenarios; regenerated, 0 dedupes, verified
 clean above.
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all committed batches (the one
+  bring-up drop — the holdout ipv6 "999::1" value — was fixed
+  in the pool and regenerated before any train generation,
+  disclosed in batch 1)
+- prompt-collision dedupes: 0 in the committed batches (the
+  first SR/TE run's 24 dedupes were fixed generator-side and
+  regenerated, disclosed in batch 3)
+- ambiguous-schema exclusions: the 3 NO-GO probe classes and
+  the mac-address-list colon form were excluded at plan time
+  (plan §1), never generated
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — RS deferred
+  to v48 per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v47.py finalize` assembled the IV part (241) and
+the SR/TE part (208) into `train_v47_additions.jsonl` (**422**)
+and `dev_v47_additions.jsonl` (**27**) and wrote
+`manifest_v47_addendum.json`. By family: train = IV 224,
+SR 99, TE 99; dev = IV 17, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v46
+set + v47 train/dev additions): **74,981 → 74,982 raw /
+39,645 → 39,646 normalized** (of 154,052 / 68,248 eligible;
+74,982 raw = 97.3% of the 77,026-path 50% goal) — +1/+1, one
+rest-of-tree leaf first directly evidenced by a v47 record;
+the tranche's gain is depth, not breadth, as the plan
+predicted.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v47 (gated in-generator; independently verified by
+verify_v47_iv.py / verify_v47_srte.py / verify_v47_holdout.py).
+Git freeze check: since the v46 coverage commit 56135fb, only
+v47 files were created — no v1–v46 corpus file, generator, or
+the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v47: **train 85,587 + 422 = 86,009**;
+dev (incl. base) 3,822 + 27 = 3,849; holdouts 5,051 + 114
+(v47) = 5,165.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v47 the policy rest-of-tree has
+IV/SR/TE depth on the v47 probe map. Next frontier: RS
+profiles over the policy rest-of-tree classes (v48), then
+cross-family compositions or new arbitrable ground. The
+20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts
+in the v5/v6 reserved hash slices. Token counts not
+computed (tokenizer file absent on this VM, same as v4–v46).
