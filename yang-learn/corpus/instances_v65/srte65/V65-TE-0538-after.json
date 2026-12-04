@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "reoptimize": {
+     "timers": {
+      "delay": {
+       "cleanup": 0
+      }
+     }
+    }
+   }
+  }
+ }
+}

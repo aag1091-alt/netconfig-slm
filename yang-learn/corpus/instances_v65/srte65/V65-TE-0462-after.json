@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "EXP65A",
+       "mpls-te-mode-config-lsp-attr": {
+        "pce": {
+         "disjoint-path": {
+          "group-id": 2
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

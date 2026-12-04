@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "discovery": {
+      "hello": {
+       "holdtime": 32768
+      }
+     }
+    }
+   }
+  }
+ }
+}

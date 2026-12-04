@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "ds-te": {
+     "te-classes": {
+      "te-class": [
+       {
+        "te-idx": 1,
+        "class-type": {
+         "priority": 0
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

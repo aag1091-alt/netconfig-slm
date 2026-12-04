@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "auto-tunnel": {
+     "primary": {
+      "tunnel-num": {
+       "min-max": {
+        "min": 32767
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

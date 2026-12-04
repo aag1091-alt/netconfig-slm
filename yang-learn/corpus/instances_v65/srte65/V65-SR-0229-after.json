@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:prefix-map": {
+    "access-list": 128
+   }
+  }
+ }
+}
