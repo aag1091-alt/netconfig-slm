@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "application": {
+        "telepresence-control-conf": {
+         "telepresence-control": {
+          "vendor-conf": {
+           "vendor": {
+            "vendor-name-version-list": [
+             {
+              "vendor-str-name": "bogus-value",
+              "version": "v1"
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

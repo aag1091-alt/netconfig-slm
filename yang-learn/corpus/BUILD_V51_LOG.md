@@ -44,3 +44,21 @@ templates (the 12 headroom families share the sip shapes
 exactly); every derived path was re-checked in the wide pyang
 supply (present, type identical, must/when-free) before
 generation.
+
+## Batch 2 — IV policy application headroom (2026-12-03)
+
+Generator: `gen_corpus_v51.py iv_policy_headroom`. The 144
+plan §1 classes, each 1 bad + 1 valid over the train
+name/value domains (the v49 application sizing).
+
+- generated **288** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v51: **0 dropped**
+- final **288**: instance_validity 288 (invalid 144 / valid
+  144); splits train 272 / dev 16 (group-ordered quota 16 —
+  exactly the plan §3 expectation)
+- independent verification `verify_v51_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v51, HOLDOUT51-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file against the intended verdict + expected node): **288
+  checked, 0 errors** (first run clean); holdout-v51
+  re-verified in the same session: **288 checked, 0 errors**

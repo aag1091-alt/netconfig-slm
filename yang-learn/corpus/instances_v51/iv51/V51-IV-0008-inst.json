@@ -1,0 +1,31 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "application": {
+       "citrix-conf": {
+        "citrix": {
+         "vendor-conf": {
+          "vendor": {
+           "vendor-name-version-source-list": [
+            {
+             "vendor-name": "Axis",
+             "version": "v1",
+             "source": "cli"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
