@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-CORE",
+     "type": "control",
+     "event": [
+      {
+       "event-type": "session-started",
+       "match-type": "bogus",
+       "class-number": [
+        {
+         "number": 10,
+         "class": "always"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

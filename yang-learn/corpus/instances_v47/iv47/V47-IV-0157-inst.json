@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "port-type-list": [
+       "bogus"
+      ]
+     },
+     "description": "round-b companion"
+    }
+   ]
+  }
+ }
+}
