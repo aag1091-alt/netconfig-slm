@@ -47,3 +47,60 @@ P175–P180 (plan §2), 4 rules × 15 questions each.
   exclusion, verdict re-evaluation by parsing the rule text and
   tested value(s) back out of every prompt): **360 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS — no yangson arbitration, plan method)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE depth over this ground was v61; RS was deferred to
+  here per the v61 plan §5; PM breadth exhausted at v21, PV
+  NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v62.py finalize` assembled the RS part (360) into
+`train_v62_additions.jsonl` (**335**) and
+`dev_v62_additions.jsonl` (**25**) and wrote
+`manifest_v62_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v61
+set + v62 train/dev additions): **75,060 raw / 39,724
+normalized** (of 154,052 / 68,248 eligible; 75,060 raw =
+97.4% of the 77,026-path 50% goal) — **flat vs v61**, exactly
+as planned: every RS rule-target leaf was already evidenced
+by v61.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v62 (gated in-generator; independently verified by
+verify_v62_holdout.py / verify_v62_rs.py, all 0 errors). Git
+freeze check: since the v61 coverage commit 6ea0b8a, only the
+v62 plan, generator, verifiers and v62 files were created — no
+v1–v61 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md and
+outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v62: **train 100,106 + 335 = 100,441**;
+dev (incl. base) 4,348 + 25 = 4,373; holdouts 9,275 + 120
+(v62) = 9,395.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v62 the parameter-map tree has full
+IV/SR/TE/RS depth over all 88 yangson-arbitrable classes
+probed in v61 plan §1 (101 candidates, 13 NO-GO excluded at
+plan time); RS covers 34 of the range classes (representative
+noun-distinct subset, the standing RS pattern). Next
+frontiers: the other subtrees probed in v61 plan §1 (l2vpn
+120 GO, mpls 106 GO, segment-routing 76 GO, cts 32 GO,
+object-group 43 GO), cross-family compositions, or new
+arbitrable ground. The 20,220 interface facts at the reserved
+lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v61).
