@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "site": [
+     {
+      "sname": "S-RES53",
+      "eid-record": {
+       "instance-id-cfg": [
+        {
+         "id": 3,
+         "prefix": "10.0.0.0/24"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

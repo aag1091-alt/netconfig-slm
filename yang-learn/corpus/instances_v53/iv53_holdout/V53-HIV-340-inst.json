@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "site": [
+     {
+      "sname": "S-RES53",
+      "allow-locator-default-etr": [
+       {
+        "instance-id": 5300,
+        "address-family": "ipv4"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
