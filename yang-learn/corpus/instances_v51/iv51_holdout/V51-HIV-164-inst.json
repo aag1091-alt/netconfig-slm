@@ -1,0 +1,33 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT51",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "application": {
+        "telepresence-data-conf": {
+         "telepresence-data": {
+          "vendor-conf": {
+           "vendor": {
+            "vendor-name-version-source-list": [
+             {
+              "vendor-name": "Axis",
+              "version": "v1",
+              "source": "msp"
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

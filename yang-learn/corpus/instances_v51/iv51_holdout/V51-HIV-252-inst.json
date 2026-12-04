@@ -1,0 +1,30 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT51",
+     "prematch": "match-all",
+     "match": {
+      "application": {
+       "wyze-zero-client-conf": {
+        "wyze-zero-client": {
+         "version-conf": {
+          "version": {
+           "version-name-source-list": [
+            {
+             "version-str-name": "v1",
+             "source": "msp"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

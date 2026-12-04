@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT51",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "application": {
+        "telepresence-control-conf": {
+         "telepresence-control": {
+          "vendor-conf": {
+           "vendor": {
+            "vendor-name-source-list": [
+             {
+              "vendor-str-name": "Panasonic",
+              "source": "cli"
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT51",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "application": {
+        "surveillance-distribution-conf": {
+         "surveillance-distribution": {
+          "version-conf": {
+           "version": {
+            "version-name-source-list": [
+             {
+              "version-str-name": "v1",
+              "source": "not-a-real-value"
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

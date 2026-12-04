@@ -1,0 +1,30 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT51",
+     "prematch": "match-all",
+     "match": {
+      "application": {
+       "ip-camera-conf": {
+        "ip-camera": {
+         "vendor-conf": {
+          "vendor": {
+           "vendor-name-source-list": [
+            {
+             "vendor-str-name": "not-a-real-value",
+             "source": "cli"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
