@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "HOLD59EXP",
+     "default": {
+      "collect": {
+       "connection": {
+        "delay": {
+         "response": {
+          "to-server": {
+           "histogram": "all"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
