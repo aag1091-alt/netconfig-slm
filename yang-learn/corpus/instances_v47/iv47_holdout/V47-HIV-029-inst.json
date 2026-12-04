@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT47",
+     "prematch": "match-all",
+     "match": {
+      "ip": {
+       "rtp": [
+        {
+         "port1": 1500,
+         "port2": 3000
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
