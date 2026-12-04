@@ -74,3 +74,60 @@ each.
   overlap vs prior files, holdout-v67 and the IV part, yangson
   re-validation of every before/after file, independent
   apply-check): **174 checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: holdout SR/TE 2 (one pair), IV 0, SR/TE 8
+  (four pairs) — all `before:invalid` on one eligible class,
+  dropped never relabeled
+- prompt-collision dedupes: holdout 0, IV 100 (within-batch
+  context-invariant duplicates, batch 2 note), SR/TE 18
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v68 (plan §5); PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v67.py finalize` assembled the IV + SR/TE parts
+(714) into `train_v67_additions.jsonl` (**658**) and
+`dev_v67_additions.jsonl` (**56**) and wrote
+`manifest_v67_addendum.json`. By family: train = IV 510,
+SR 74, TE 74; dev = IV 30, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v66
+set + v67 train/dev additions): **75,073 raw / 39,737
+normalized** (of 154,052 / 68,248 eligible; 75,073 raw =
+97.4% of the 77,026-path 50% goal) — **+1/+1 vs v66**: one
+segment-routing leaf first directly evidenced by IV/SR/TE
+records (depth tranches usually stay flat; the measured gain is
+reported as computed).
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v67 (gated in-generator; independently verified by
+verify_v67_holdout.py / verify_v67_iv.py / verify_v67_srte.py,
+all 0 errors). Git freeze check: since the v66 coverage commit
+f06b5d3, only the v67 plan, generator, verifiers and v67 files
+were created — no v1–v66 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_
+SCOPE.md and outputs/ entries predate this build and are
+unrelated).
+
+Corpus totals after v67: **train 103,330 + 658 = 103,988**;
+dev (incl. base) 4,537 + 56 = 4,593; holdouts 10,345 + 200
+(v67) = 10,545.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61/v63/v65
+for EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v67 the segment-routing tree has IV/SR/TE depth
+over all 76 yangson-arbitrable classes probed in plan §1 (77
+candidates, 0 pre-excluded, 1 NO-GO excluded at plan time).
+Next frontiers: RS profiles over the v67 range classes (v68),
+then the other subtrees probed in v61 plan §1 (cts 32 GO,
+object-group 43 GO), cross-family compositions, or new
+arbitrable ground. The 20,220 interface facts at the reserved
+lists stay holdout-only by design, as do the 2,300 non-interface
+facts in the v5/v6 reserved hash slices. Token counts not
+computed (tokenizer file absent on this VM, same as v4–v66).
