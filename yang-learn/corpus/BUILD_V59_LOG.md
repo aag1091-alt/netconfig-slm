@@ -87,3 +87,60 @@ classes (set/add/unset rotation, 4 variants each).
   holdout-marker exclusion, yangson re-validation of every
   on-disk before/after file, independent apply-check):
   **1,190 checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: holdout 0, IV 0, SR/TE 0
+- prompt-collision dedupes: holdout 0, IV 16, SR/TE 18 — all
+  from the no-list file-export/default classes and cross-variant
+  collisions, reported not padded
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v60 (plan §5); PM breadth exhausted at v21, PV
+  NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v59.py finalize` assembled the parts (IV 1,366 +
+SR/TE 1,190) into `train_v59_additions.jsonl` (**2,503**) and
+`dev_v59_additions.jsonl` (**53**) and wrote
+`manifest_v59_addendum.json`. By family: train = IV 1,339 /
+SR 582 / TE 582; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v58
+set + v59 train/dev additions): **75,056 raw / 39,720
+normalized** (of 154,052 / 68,248 eligible; 75,056 raw =
+97.4% of the 77,026-path 50% goal) — **+9/+9 vs v58**: nine
+flow leaves first directly evidenced by IV/SR/TE records (the
+v24/v28/v30 pattern — a depth tranche whose target leaves were
+mostly, not entirely, PM-evidenced).
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v59 (gated in-generator; independently verified by
+verify_v59_holdout.py / verify_v59_iv.py / verify_v59_srte.py,
+all 0 errors). Git freeze check: since the v58 coverage commit
+aef91e9, only the v59 plan, generator, verifiers and v59 files
+were created — no v1–v58 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v59: **train 96,022 + 2,503 = 98,525**;
+dev (incl. base) 4,212 + 53 = 4,265; holdouts 8,209 + 618
+(v59) = 8,827.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v55 for
+EIGRP, NHRP and Cisco-IOS-XE-ip), VRF_DEF_MUST, NO_RENDERER
+for PV on the new families. MILESTONE: with v59 the flow
+rest-of-tree has IV/SR/TE depth over all 158 yangson-arbitrable
+classes probed in plan §1 (158 candidates, 0 NO-GO excluded at
+plan time — the first tranche with a fully-GO probe). Next
+frontier: RS profiles over the v59 range classes (v60), then
+cross-family compositions or new arbitrable ground. The
+20,220 interface facts at the reserved lists stay holdout-only
+by design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v58).
