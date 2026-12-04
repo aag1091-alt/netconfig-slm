@@ -85,3 +85,62 @@ variant key-dummy contexts (308 scenarios).
   holdout-marker exclusion, yangson validity of every
   before/after file, independent apply-check): **610
   checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 7 (holdout 0, IV 1, SR/TE 6)
+- yangson drops: 0 across all batches (holdout IV/SR/TE 0,
+  IV 0, SR/TE 0) — every probed class arbitrated as intended
+  at generation time as well; apply-checks passed on every
+  SR/TE record
+- NO-GO at plan time: none — all 181 probed candidates were
+  GO (plan §1); the 104 key-target / choice-case classes stay
+  IV-only by the v49 §3 filter, disclosed in the plan, never
+  padded into SR/TE
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — IV/SR/TE
+  depth only per plan (PV NO_RENDERER; RS deferred to v54)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v53.py finalize` assembled the IV part (1,524)
+and the SR/TE part (610) into `train_v53_additions.jsonl`
+(**2,077**) and `dev_v53_additions.jsonl` (**57**) and wrote
+`manifest_v53_addendum.json`. By family: train = IV 1,493 +
+SR 292 + TE 292; dev = IV 31 + SR 13 + TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v52
+set + v53 train/dev additions): **75,034 raw / 39,698
+normalized** (of 154,052 / 68,248 eligible; 75,034 raw =
+97.4% of the 77,026-path 50% goal) — **+21 / +21** vs v52:
+21 leaves first directly evidenced by the v53 IV/SR/TE
+records (deep route-import / instance-list leaves the PM
+breadth had evidenced only at coarser granularity); the rest
+of the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v53 (gated in-generator; independently verified by
+verify_v53_iv.py / verify_v53_srte.py). Git freeze check:
+since the v52 coverage commit 0a0c64b, only v53 files were
+created — no v1–v52 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v53: **train 87,571 + 2,077 = 89,648**;
+dev (incl. base) 3,967 + 57 = 4,024; holdouts 5,881 + 516
+(v53) = 6,397.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families. With v53 the LISP tree's probed arbitrable
+ground is fully covered on IV/SR/TE (v24 + v45 + v53); the
+remaining LISP facts are must/when/union/pattern classes
+outside the IV filter. Next frontiers: RS profiles over the
+v53 range classes (v54), cross-family compositions, or new
+arbitrable ground. The 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v52).
