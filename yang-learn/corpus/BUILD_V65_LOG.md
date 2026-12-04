@@ -77,3 +77,61 @@ each.
   overlap vs prior files, holdout-v65 and the IV part, yangson
   re-validation of every before/after file, independent
   apply-check): **528 checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: holdout SR/TE 2 (one pair), IV 0, SR/TE 8
+  (four pairs) — all `after:invalid` on one eligible class,
+  dropped never relabeled
+- prompt-collision dedupes: holdout 0, IV 150 (within-batch
+  context-invariant duplicates, batch 2 note), SR/TE 56
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v66 (plan §5); PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v65.py finalize` assembled the IV + SR/TE parts
+(1,265) into `train_v65_additions.jsonl` (**1,211**) and
+`dev_v65_additions.jsonl` (**54**) and wrote
+`manifest_v65_addendum.json`. By family: train = IV 709,
+SR 251, TE 251; dev = IV 28, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v64
+set + v65 train/dev additions): **75,072 raw / 39,736
+normalized** (of 154,052 / 68,248 eligible; 75,072 raw =
+97.4% of the 77,026-path 50% goal) — **+5/+5 vs v64**: five
+mpls leaves first directly evidenced by IV/SR/TE records
+(depth tranches usually stay flat; the measured gain is
+reported as computed).
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v65 (gated in-generator; independently verified by
+verify_v65_holdout.py / verify_v65_iv.py / verify_v65_srte.py,
+all 0 errors). Git freeze check: since the v64 coverage commit
+20d43fd, only the v65 plan, generator, verifiers and v65 files
+were created — no v1–v64 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_
+SCOPE.md and outputs/ entries predate this build and are
+unrelated).
+
+Corpus totals after v65: **train 101,784 + 1,211 = 102,995**;
+dev (incl. base) 4,458 + 54 = 4,512; holdouts 9,867 + 358
+(v65) = 10,225.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61/v63
+for EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v65 the mpls tree has IV/SR/TE depth over
+all 106 yangson-arbitrable classes probed in plan §1 (116
+candidates, 2 pre-excluded, 8 NO-GO excluded at plan time).
+Next frontiers: RS profiles over the v65 range classes
+(v66), then the other subtrees probed in v61 plan §1
+(segment-routing 76 GO, cts 32 GO, object-group 43 GO),
+cross-family compositions, or new arbitrable ground. The
+20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts
+in the v5/v6 reserved hash slices. Token counts not computed
+(tokenizer file absent on this VM, same as v4–v64).
