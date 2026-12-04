@@ -65,3 +65,62 @@ contexts (104 scenarios).
   file, independent apply-check): **208 checked, 0 errors**
   (first run clean); holdout-v52 re-verified in the same
   session: **52 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0 overlap, SR/TE 0)
+- yangson drops: 0 across all batches (holdout SR/TE 0,
+  SR/TE 0) — every probed class arbitrated as intended at
+  generation time as well; apply-checks passed on every record
+- NO-GO at plan time: none new in this tranche — all 26
+  classes probed apply-clean pre-generation (plan §1); the
+  v49 key/choice/precedence classes stay IV-only, the v49
+  isg-class NO-GO and the police/* must/when subtrees stay
+  excluded, never generated
+- relabels: 0; padding: none
+- PM / PV / IV / RS: not generated in this tranche — SR/TE
+  depth only per plan (PV NO_RENDERER; IV already complete
+  for these classes in v49; RS completed over the v49 range
+  classes in v50)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v52.py finalize` assembled the SR/TE part (208)
+into `train_v52_additions.jsonl` (**182**) and
+`dev_v52_additions.jsonl` (**26**) and wrote
+`manifest_v52_addendum.json`. By family: train = SR 91,
+TE 91; dev = SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v51
+set + v52 train/dev additions): **75,013 raw / 39,677
+normalized** (of 154,052 / 68,248 eligible; 75,013 raw =
+97.4% of the 77,026-path 50% goal) — **flat** vs v51, as the
+plan predicted: every SR/TE target leaf was already evidenced
+by v49 IV records; the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v52 (gated in-generator; independently verified by
+verify_v52_srte.py / verify_v52_holdout.py). Git freeze check:
+since the v51 coverage commit 3eb0d68, only v52 files were
+created — no v1–v51 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v52: **train 87,389 + 182 = 87,571**;
+dev (incl. base) 3,941 + 26 = 3,967; holdouts 5,829 + 52
+(v52) = 5,881.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the v49 isg-class NO-GO is the same class
+of blocker), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. With v52 every plain v49 class has SR/TE depth and
+the policy tree's probed arbitrable ground is fully covered
+on every family (IV v49/v51, SR/TE v49/v52, RS v50). Next
+frontiers: cross-family compositions, or new arbitrable
+ground (new probes into unprobed subtrees). The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices. Token counts not computed (tokenizer
+file absent on this VM, same as v4–v51).
