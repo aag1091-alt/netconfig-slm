@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 3,
+       "fast-reroute": {
+        "per-prefix": {
+         "enable": {
+          "area-prefix-priority": [
+           {
+            "area": 1,
+            "prefix-priority": "low"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

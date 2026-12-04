@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "microloop": {
+        "avoidance": {
+         "rib-update-delay": 300000
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

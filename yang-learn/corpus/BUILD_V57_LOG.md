@@ -62,3 +62,21 @@ plan §1 classes, two rounds (process id 1 / 2).
   file): **1,221 checked, 0 errors** (first run clean; the
   first invocation was interrupted by a service restart and
   re-run — the checker is read-only)
+
+## Batch 3 — SR/TE router-OSPF rest-of-tree (2026-12-04)
+
+Generator: `gen_corpus_v57.py srte_router_ospf_rest`. Paired
+state_reconstruction / typed_edit over the 140 plan §1 plain
+classes (set/add/unset rotation, 4 variants each).
+
+- generated **1,120** records; yangson drops **8** (4 pairs,
+  before-state invalid — one class's scenarios, dropped never
+  relabeled); prompt dedupes **88** (scenario prompts colliding
+  across variants/classes, the v55 SR/TE pattern)
+- final **1,024**: state_reconstruction 512, typed_edit 512;
+  splits train 998 / dev 26
+- independent verification `verify_v57_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v57 and the v57 IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **1,024 checked, 0 errors** (first run clean)

@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "redistribute": {
+        "bgp": [
+         {
+          "as": 1,
+          "metric": 8388607
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
