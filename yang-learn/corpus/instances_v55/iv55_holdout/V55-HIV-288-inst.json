@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 5500,
+     "address-family": {
+      "ipv6": {
+       "unicast": {
+        "redistribute": {
+         "isis": {
+          "isis-area": [
+           {
+            "name": "S-RES55",
+            "redist-options": {
+             "metric": 2
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
