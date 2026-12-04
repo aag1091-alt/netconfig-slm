@@ -66,3 +66,27 @@ same bads + remaining valids, so prompts stay distinct).
   zero overlap vs prior files and holdout-v55, holdout-marker
   exclusion, yangson re-validation of every on-disk instance
   file): **1,729 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE OSPFv3 rest-of-tree (2026-12-04)
+
+Generator: `gen_corpus_v55.py srte_ospfv3_rest`. Paired
+state_reconstruction / typed_edit records over the 200 SR/TE-
+eligible §1 classes (set / add / unset rotation by class index,
+4 variants per class, v53 pattern; the 22 key-target /
+choice-case classes are IV-only here).
+
+- generated **1,600** records (200 classes × 4 variants × 2;
+  record ids run to V55-TE-1600); yangson drops + prompt
+  dedupes **92 combined** (the generating hourly run ended
+  after writing the part file but before its per-stage report
+  was logged, so the drop/dedupe split is not recoverable; the
+  kept set below is what was independently verified — no
+  records were regenerated)
+- final **1,508**: state_reconstruction 754, typed_edit 754;
+  splits train 1,482 / dev 26
+- independent verification `verify_v55_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v55 and the v55 IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **1,508 checked, 0 errors** (run 2026-12-04 by the next hourly
+  self-check, in the project venv)
