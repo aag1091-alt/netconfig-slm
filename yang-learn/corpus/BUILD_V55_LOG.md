@@ -90,3 +90,59 @@ choice-case classes are IV-only here).
   on-disk before/after file, independent apply-check):
   **1,508 checked, 0 errors** (run 2026-12-04 by the next hourly
   self-check, in the project venv)
+
+## Drops summary (whole build)
+
+- yangson drops: IV 0, holdout 0; SR/TE 92 combined with
+  prompt dedupes (per-stage split unrecoverable — see batch 3)
+- prompt-collision dedupes: holdout 0, IV 0
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v56 per plan §5, PM breadth exhausted at v21, PV
+  NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v55.py finalize` assembled the IV part (1,729)
+and the SR/TE part (1,508) into `train_v55_additions.jsonl`
+(**3,184**) and `dev_v55_additions.jsonl` (**53**) and wrote
+`manifest_v55_addendum.json`. By family: train = IV 1,702 /
+SR 741 / TE 741; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v54
+set + v55 train/dev additions): **75,047 raw / 39,711
+normalized** (of 154,052 / 68,248 eligible; 75,047 raw =
+97.4% of the 77,026-path 50% goal) — **+13 / +13 vs v54**:
+depth over the OSPFv3 tree mostly re-evidences known leaves;
+the +13 are leaves first directly evidenced by v55's
+IV/SR/TE instance shapes.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v55 (gated in-generator; independently verified by
+verify_v55_holdout.py / verify_v55_iv.py / verify_v55_srte.py,
+all 0 errors). Git freeze check: since the v54 coverage
+commit 6936a78, only the v55 plan and v55 files were created —
+no v1–v54 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md and
+outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v55: **train 89,983 + 3,184 = 93,167**;
+dev (incl. base) 4,049 + 53 = 4,102; holdouts 6,517 + 844
+(v55) = 7,361.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence now documented for
+EIGRP, NHRP and Cisco-IOS-XE-ip, so those stay PM-only for
+instance depth), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. MILESTONE: with v55 the OSPFv3 rest-of-tree has
+IV/SR/TE depth over all 222 yangson-arbitrable classes probed
+in plan §1 (589 candidates, 367 NO-GO excluded at plan time).
+Next frontiers: RS profiles over the v55 range classes
+(v56, the v53→v54 pattern), then the router-ospf
+rest-of-tree probe remainder (166 GO classes, plan §1) or
+cross-family compositions. The 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v54).
