@@ -1,0 +1,26 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:vfi": {
+    "context": [
+     {
+      "vfi-nm": "HOLD63VPN",
+      "member": {
+       "ipv4": [
+        {
+         "ipv4": "10.99.0.1",
+         "config-mem-vcid": [
+          {
+           "mem-vcid": 1,
+           "encapsulation": "mpls"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

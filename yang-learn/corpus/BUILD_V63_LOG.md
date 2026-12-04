@@ -1,0 +1,47 @@
+# Corpus v63 build log — DEPTH tranche 61 (IV + SR/TE, l2vpn tree)
+
+Plan: `yang-learn/CORPUS_V63_PLAN.md` (commit f7cc438, committed
+BEFORE any v63 generation). IV + SR/TE only for
+`/native/l2vpn` (Cisco-IOS-XE-l2vpn: EVPN / VFI / xconnect /
+pseudowire / SD-WAN); RS deferred to v64 (the v61→v62 pattern).
+Method: pyang facts only, yangson verdicts only, fresh reserved
+holdout first with zero overlap, independent verification per
+batch, plan committed before generating, direct-to-main
+commits, no Co-Authored-By trailer, $0 spend, no training.
+
+Baseline: train 100,441 / dev 4,373 / holdouts 9,395; coverage
+75,060 raw / 39,724 normalized (97.4% of the 77,026 goal).
+
+Probe (plan §1, pre-generation, 2026-12-04): 137 candidates
+under the §1 filter; 1 pre-excluded (multi-interval range,
+identifier-type); 136 probed with 477 yangson instances —
+120 GO / 16 NO-GO (all 16 kept 0 probe cases: the 12-class
+SD-WAN subtree + 4 EVPN VPWS service-instance-id classes).
+Counts reproduce the v61 plan §1 l2vpn probe exactly.
+
+## Batch 1 — Holdout-v63 (2026-12-04)
+
+Generator: `gen_corpus_v63.py holdout`. IV + SR/TE from the
+plan §2 reservations only (name HOLD63VPN, pid 6300, ip
+10.99.0.1, disjoint holdout value pools).
+
+- total **352**: instance_validity 240, state_reconstruction 56,
+  typed_edit 56
+- yangson drops: IV 0, SR/TE 0 — every probed-GO class arbitrated
+  as intended in generation as in the probe
+- prompt-overlap dedupes: **0** — zero-overlap gate inside the
+  generator (against all v1–v62 train/dev files, parts_v3–v62,
+  holdout-v3–v62, held_out_v3, bench v1) passed before writing
+- independent verification: `verify_v63_holdout.py` (fresh code:
+  split field, reservation — a holdout token (HOLD63VPN name /
+  10.99.0.1 ip / 6300 pid) on every context-variant record, the
+  62 context-invariant classes waived per plan §2, zero overlap
+  vs all other files, yangson re-validation of every instance
+  file, independent apply-check for SR/TE): **352 checked,
+  0 errors** (first run clean)
+
+Note: `gen_corpus_v63.py`, `verify_v63_holdout.py`,
+`verify_v63_iv.py`, `verify_v63_srte.py` and
+`verify_v63_common.py` were written after the plan commit
+f7cc438 and are committed with this batch (same as v20–v62
+practice); no v63 generation preceded the plan commit.

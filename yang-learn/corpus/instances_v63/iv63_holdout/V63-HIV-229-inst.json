@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:xconnect": {
+    "context": [
+     {
+      "xc-name": "HOLD63VPN",
+      "xc-Mode-config-xconnect": {
+       "member": {
+        "pseudowire": [
+         {
+          "pseudowire-number": 1,
+          "pseudowire-group-priority": {
+           "priority": -2
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
