@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "on-demand": [
+     {
+      "color": 1,
+      "performance-measurement": {
+       "delay-measurement-config": {
+        "reverse-path": {
+         "label": 1048574
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

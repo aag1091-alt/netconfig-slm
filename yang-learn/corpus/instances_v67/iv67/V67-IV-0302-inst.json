@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "affinity-map": {
+     "name": [
+      {
+       "color-name": "EXP67B",
+       "bit-position": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

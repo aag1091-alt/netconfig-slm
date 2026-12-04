@@ -37,3 +37,20 @@ Note: `gen_corpus_v67.py`, `verify_v67_holdout.py`,
 `verify_v67_common.py` were written after the plan commit
 9168cdc and are committed with this batch (same as v20–v66
 practice); no v67 generation preceded the plan commit.
+
+## Batch 2 — IV segment-routing (2026-12-04)
+
+Generator: `gen_corpus_v67.py iv_segrout`. All 76 §1 classes,
+matched train-context cases per class.
+
+- generated **640** records; yangson drops **0**
+- prompt dedupes **100** — all within-batch: the 49
+  context-invariant classes produce identical states under both
+  train contexts, so their second-context cases dedupe away
+  (the v65 pattern, 150 dedupes there)
+- final **540**: instance_validity 540 (invalid 189 / valid 351);
+  splits train 510 / dev 30
+- independent verification `verify_v67_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v67, yangson re-validation
+  of every instance file): **540 checked, 0 errors** (first run
+  clean)

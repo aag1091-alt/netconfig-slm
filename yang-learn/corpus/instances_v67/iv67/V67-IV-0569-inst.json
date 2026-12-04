@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "policy": [
+     {
+      "name": "EXP67B",
+      "candidate-paths": {
+       "preference": [
+        {
+         "preference": 1,
+         "explicit": {
+          "segment-list": [
+           {
+            "name": "EXP67B",
+            "weight": 0
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

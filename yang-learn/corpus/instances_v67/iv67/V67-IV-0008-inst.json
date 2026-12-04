@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:mpls": {
+    "connected-prefix-sid-map": {
+     "address-family": {
+      "ipv4-algorithm": {
+       "ipv4": {
+        "algorithm": [
+         {
+          "flex-algo-number": 129
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

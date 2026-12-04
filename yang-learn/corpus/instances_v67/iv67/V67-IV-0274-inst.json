@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:srv6": {
+    "explicit-sids": {
+     "sid": [
+      {
+       "address": "2001:db8::1",
+       "behavior": {
+        "behavior-type": "bogus-value"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

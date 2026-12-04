@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "policy": [
+     {
+      "name": "EXP67A",
+      "candidate-paths": {
+       "preference": [
+        {
+         "preference": 1,
+         "constraints": {
+          "segments": {
+           "dataplane": "bogus-value"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}
