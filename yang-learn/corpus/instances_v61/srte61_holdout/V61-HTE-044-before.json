@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect-vrf": [
+     {
+      "name": "HOLD61MAP",
+      "max-incomplete": {
+       "tcp": 3
+      }
+     }
+    ]
+   }
+  }
+ }
+}

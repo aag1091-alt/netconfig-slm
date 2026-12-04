@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:cws-tunnel": {
+     "global": {
+      "whitelist": {
+       "download": {
+        "interval": 3
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

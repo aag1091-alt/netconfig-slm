@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect-zone": [
+     {
+      "name": "HOLD61MAP",
+      "threat-detection": {
+       "rate": {
+        "fw-drop": {
+         "average-threshold": 4294967293
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
