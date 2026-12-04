@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "EXP59A",
+     "default": {
+      "match": {
+       "ipv4": {
+        "destination": {
+         "prefix": {
+          "minimum-mask": 33
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
