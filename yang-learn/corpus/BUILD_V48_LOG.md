@@ -40,3 +40,38 @@ Note: `gen_corpus_v48.py`, `verify_v48_holdout.py`,
 after the plan commit ae7d262 and are committed with this
 batch (same as v20–v47); no v48 generation preceded the plan
 commit. No generator fixes were needed during bring-up.
+
+## Batch 2 — RS policy rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v48.py rs_policy_rest`. Six authored
+profiles (P127–P132, plan §2), 4 rules each over the 22 v47 §1
+range classes (all 22 used across the 8 profiles), 15
+questions per rule. The plan's distinct-leaf-per-profile guard
+removed the v23 P32-style in-profile collision by construction
+(each profile targets at least four distinct leaves; pair
+rules count both leaves).
+
+- generated **360** records; prompt dedupe vs all prior files
+  + holdout-v48: **0 dropped**
+- final **360**: revised_schema 360; verdicts allowed 232 /
+  not_allowed 128; splits train 335 / dev 25 (group-ordered
+  quota 24)
+- independent verification `verify_v48_rs.py` (fresh code:
+  zero overlap vs prior files and holdout-v48, holdout-profile
+  exclusion, verdict re-evaluation by parsing the rule text
+  and tested value(s) back out of each prompt): **360
+  checked, 0 errors** (first run clean); holdout-v48
+  re-verified in the same session: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0 overlap, RS 0)
+- yangson drops: n/a — RS records carry no yangson arbitration
+  (profile predicates over pyang facts, v23–v46 precedent);
+  every verdict independently re-evaluated, 0 errors
+- ambiguous-schema exclusions: none new; the v47 §1
+  enumeration / pattern / length / union classes were excluded
+  from RS targeting at plan time (plan §1), never generated
+- relabels: 0; padding: none
+- PM / PV / IV / SR / TE: not generated in this tranche —
+  RS depth only per plan (PV NO_RENDERER)
