@@ -75,3 +75,45 @@ rules count both leaves).
 - relabels: 0; padding: none
 - PM / PV / IV / SR / TE: not generated in this tranche —
   RS depth only per plan (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v48.py finalize` assembled the RS part (360) into
+`train_v48_additions.jsonl` (**335**) and
+`dev_v48_additions.jsonl` (**25**) and wrote
+`manifest_v48_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v47
+set + v48 train/dev additions): **74,982 raw / 39,646
+normalized** (of 154,052 / 68,248 eligible; 74,982 raw =
+97.3% of the 77,026-path 50% goal) — **flat** vs v47, as the
+plan predicted: every RS rule-target leaf was already
+evidenced by v47; the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v48 (gated in-generator; independently verified by
+verify_v48_rs.py / verify_v48_holdout.py). Git freeze check:
+since the v47 coverage commit 695a02c, only v48 files were
+created — no v1–v47 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v48: **train 86,009 + 335 = 86,344**;
+dev (incl. base) 3,849 + 25 = 3,874; holdouts 5,165 + 120
+(v48) = 5,285.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. With v48 the policy rest-of-tree has full
+IV/SR/TE/RS depth on the v47 probe map, and every family in
+the standing order has a complete second pass. Next
+frontiers: cross-family compositions or new arbitrable
+ground (e.g. the ~272 unprobed policy candidates noted in
+v47 §1, or rest-of-tree probes in other trees). The
+20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts
+in the v5/v6 reserved hash slices. Token counts not
+computed (tokenizer file absent on this VM, same as v4–v47).
