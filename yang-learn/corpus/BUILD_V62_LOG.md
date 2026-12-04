@@ -32,3 +32,18 @@ Note: `gen_corpus_v62.py`, `verify_v62_holdout.py`,
 `verify_v62_rs.py` and `verify_v62_common.py` were written after
 the plan commit 22b2a30 and are committed with this batch (same
 as v20–v61 practice); no v62 generation preceded the plan commit.
+
+## Batch 2 — RS parameter-map (2026-12-04)
+
+Generator: `gen_corpus_v62.py rs_pmap`. Profiles
+P175–P180 (plan §2), 4 rules × 15 questions each.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 224 / not_allowed
+  136); splits train 335 / dev 25 — exactly the plan's
+  group-quota prediction
+- independent verification `verify_v62_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v62, holdout-profile
+  exclusion, verdict re-evaluation by parsing the rule text and
+  tested value(s) back out of every prompt): **360 checked,
+  0 errors** (first run clean)
