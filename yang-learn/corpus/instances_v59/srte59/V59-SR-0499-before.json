@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:exporter": [
+    {
+     "name": "EXP59B",
+     "option": {
+      "utd-file-type-table": {
+       "timeout": 86400
+      }
+     }
+    }
+   ]
+  }
+ }
+}

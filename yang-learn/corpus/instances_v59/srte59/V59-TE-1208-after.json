@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "EXP59C",
+     "type": "performance-monitor"
+    }
+   ]
+  }
+ }
+}

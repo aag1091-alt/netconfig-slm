@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:exporter": [
+    {
+     "name": "EXP59C",
+     "option": {
+      "eve-process-table": {}
+     }
+    }
+   ]
+  }
+ }
+}

@@ -69,3 +69,21 @@ classes, two rounds (list name EXP59A / EXP59B).
   first generation invocation was interrupted by a service
   restart before writing anything and was re-run — the part
   file did not exist at the restart check)
+
+## Batch 3 — SR/TE flow rest-of-tree (2026-12-04)
+
+Generator: `gen_corpus_v59.py srte_flow_rest`. Paired
+state_reconstruction / typed_edit over the 151 plan §1 plain
+classes (set/add/unset rotation, 4 variants each).
+
+- generated **1,208** records; yangson drops **0**; prompt
+  dedupes **18** (scenario prompts colliding across variants —
+  the no-list file-export/default classes' variants share
+  states, the v57 SR/TE pattern)
+- final **1,190**: state_reconstruction 595, typed_edit 595;
+  splits train 1,164 / dev 26
+- independent verification `verify_v59_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v59 and the v59 IV part,
+  holdout-marker exclusion, yangson re-validation of every
+  on-disk before/after file, independent apply-check):
+  **1,190 checked, 0 errors** (first run clean)
