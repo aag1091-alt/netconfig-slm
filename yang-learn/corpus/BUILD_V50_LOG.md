@@ -75,3 +75,45 @@ rules count both leaves).
 - PM / PV / IV / SR / TE: not generated in this tranche —
   RS depth only per plan (PV NO_RENDERER)
 
+## Finalize (2026-12-03)
+
+`gen_corpus_v50.py finalize` assembled the RS part (360) into
+`train_v50_additions.jsonl` (**335**) and
+`dev_v50_additions.jsonl` (**25**) and wrote
+`manifest_v50_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v49
+set + v50 train/dev additions): **74,994 raw / 39,658
+normalized** (of 154,052 / 68,248 eligible; 74,994 raw =
+97.3% of the 77,026-path 50% goal) — **flat** vs v49, as the
+plan predicted: every RS rule-target leaf was already
+evidenced by v49; the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v50 (gated in-generator; independently verified by
+verify_v50_rs.py / verify_v50_holdout.py). Git freeze check:
+since the v49 coverage commit 8e8426a, only v50 files were
+created — no v1–v49 corpus file, generator, or the scoped
+library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v50: **train 86,782 + 335 = 87,117**;
+dev (incl. base) 3,900 + 25 = 3,925; holdouts 5,421 + 120
+(v50) = 5,541.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the v49 isg-class NO-GO is the same class
+of blocker), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. With v50 the policy new ground has full
+IV/SR/TE/RS depth on the v49 probe map. Next frontiers: the
+144 probed-GO application headroom classes from v49 §1,
+SR/TE over the remaining 27 eligible plain v49 classes,
+cross-family compositions, or new arbitrable ground. The
+20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts
+in the v5/v6 reserved hash slices. Token counts not
+computed (tokenizer file absent on this VM, same as v4–v49).
+
