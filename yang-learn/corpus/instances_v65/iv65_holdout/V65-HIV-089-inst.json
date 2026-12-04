@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:oam": {
+    "echo": {
+     "revision": "not-a-real-value"
+    }
+   }
+  }
+ }
+}

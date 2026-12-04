@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "router-id": {
+      "vrf": [
+       {
+        "vrf-name": "HOLD65VPN",
+        "interface": {
+         "Loopback": -2
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

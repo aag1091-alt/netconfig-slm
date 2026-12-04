@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "path-option": {
+     "list": {
+      "name": [
+       {
+        "pol-name": "HOLD65VPN",
+        "path-option": [
+         {
+          "po-num": 1,
+          "explicit": {
+           "identifier": {}
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
