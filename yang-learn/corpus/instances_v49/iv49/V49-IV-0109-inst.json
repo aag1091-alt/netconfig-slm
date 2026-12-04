@@ -1,0 +1,33 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "application": {
+        "rtsp-conf": {
+         "rtsp": {
+          "vendor-conf": {
+           "vendor": {
+            "vendor-name-version-source-list": [
+             {
+              "vendor-name": "bogus-value",
+              "version": "v1",
+              "source": "cli"
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

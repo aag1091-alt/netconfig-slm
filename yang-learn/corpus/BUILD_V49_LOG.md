@@ -49,3 +49,22 @@ Note: `gen_corpus_v49.py`, `verify_v49_holdout.py`,
 `verify_v49_common.py` were written after the plan commit
 b2737ca and are committed with this batch (same as v20–v48);
 no v49 generation preceded the plan commit.
+
+## Batch 2 — IV policy new ground (2026-12-03)
+
+Generator: `gen_corpus_v49.py iv_policy_new`. The 97 plan §1
+generation classes, each with matched valid controls over the
+train name/value domains (non-application classes: two rounds,
+round-B bads carry a description companion; application
+classes: 1 bad + 1 valid at the CORE domain, per the sizing
+note above).
+
+- generated **376** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v49: **0 dropped**
+- final **376**: instance_validity 376 (invalid 192 / valid
+  184); splits train 360 / dev 16 (group-ordered quota 16)
+- independent verification `verify_v49_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v49, HOLDOUT49-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file against the intended verdict + expected node):
+  **376 checked, 0 errors** (first run clean)

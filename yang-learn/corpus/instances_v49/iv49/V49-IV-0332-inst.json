@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "no-match": {
+      "current-method-priority": {
+       "lt": [
+        0
+       ]
+      }
+     },
+     "description": "round-b companion"
+    }
+   ]
+  }
+ }
+}

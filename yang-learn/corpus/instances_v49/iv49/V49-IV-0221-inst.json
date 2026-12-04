@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "packet-tag": {
+        "packet-tag": [
+         {
+          "pak-type": 4,
+          "pak-value": 100,
+          "pak-mask": 255
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

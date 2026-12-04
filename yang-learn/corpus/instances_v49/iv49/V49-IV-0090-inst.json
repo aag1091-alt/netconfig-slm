@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "application": {
+        "h323-conf": {
+         "h323": {
+          "vendor-conf": {
+           "vendor": {
+            "vendor-name-source-list": [
+             {
+              "vendor-str-name": "Axis",
+              "source": "cli"
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
