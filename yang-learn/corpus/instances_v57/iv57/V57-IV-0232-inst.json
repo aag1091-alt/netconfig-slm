@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "distribute-list": {
+        "prefix-list": {
+         "prefix-list-in-interface": [
+          {
+           "in": "in",
+           "interface": "S-CORE"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

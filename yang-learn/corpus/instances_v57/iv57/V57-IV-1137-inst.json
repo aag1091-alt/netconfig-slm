@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "summary-address": [
+        {
+         "ip": "10.2.2.2",
+         "mask": "10.2.2.2",
+         "nssa-only-tag": {
+          "tag": 4294967294
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

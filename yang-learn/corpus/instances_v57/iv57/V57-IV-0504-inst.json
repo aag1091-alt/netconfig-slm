@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "neighbor": [
+        {
+         "ip": "10.2.2.2",
+         "cost": 65536
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
