@@ -94,3 +94,60 @@ per plan §3.
   on-disk before/after file, independent apply-check):
   **88 checked, 0 errors** (first run clean); holdout-v49
   re-verified in the same session: **136 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- prompt-collision dedupes: 0 (holdout 0 overlap, IV 0, SR/TE 0)
+- yangson drops: 0 across all batches (IV 0, SR/TE 0,
+  holdout IV/SR/TE 0) — every probed-GO class arbitrated as
+  intended at generation time as well
+- NO-GO at plan time: the 9 isg-class candidates
+  (Cisco-IOS-XE-isg absent from the scoped library) and the
+  police/* subtrees (must/when on every candidate leaf) —
+  never generated
+- relabels: 0; padding: none
+- PM / PV / RS: not generated in this tranche — RS profiles
+  over the v49 classes are deferred to v50 per plan §5
+  (PV NO_RENDERER)
+
+## Finalize (2026-12-03)
+
+`gen_corpus_v49.py finalize` assembled the IV (376) and SR/TE
+(88) parts into `train_v49_additions.jsonl` (**438**) and
+`dev_v49_additions.jsonl` (**26**) and wrote
+`manifest_v49_addendum.json`. By family: train = IV 360,
+SR 39, TE 39; dev = IV 16, SR 5, TE 5.
+
+Strict coverage (v3_coverage.py accounting, file set = v48
+set + v49 train/dev additions): **74,994 raw / 39,658
+normalized** (of 154,052 / 68,248 eligible; 74,994 raw =
+97.3% of the 77,026-path 50% goal) — **+12 / +12** vs v48:
+twelve leaves (deep application / not / no-match forms) are
+first directly evidenced by v49 instance records; the rest of
+the tranche's gain is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v49 (gated in-generator; independently verified by
+verify_v49_iv.py / verify_v49_srte.py / verify_v49_holdout.py).
+Git freeze check: since the v48 coverage commit 1dedf08, only
+v49 files were created — no v1–v48 corpus file, generator, or
+the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v49: **train 86,344 + 438 = 86,782**;
+dev (incl. base) 3,874 + 26 = 3,900; holdouts 5,285 + 136
+(v49) = 5,421.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the isg-class NO-GO is the same class of
+blocker), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. With v49 the policy tree's remaining arbitrable
+ground is the 144 probed-GO application headroom classes and
+SR/TE over the remaining 27 eligible plain classes. Next:
+RS profiles over the v49 classes (v50), then that headroom.
+The 20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts
+in the v5/v6 reserved hash slices. Token counts not
+computed (tokenizer file absent on this VM, same as v4–v48).
