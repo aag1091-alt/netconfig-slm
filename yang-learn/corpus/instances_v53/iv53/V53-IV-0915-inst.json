@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "locator-down": {
+     "IPv6-interface-new": {
+      "Loopback": 2147483647
+     }
+    }
+   }
+  }
+ }
+}

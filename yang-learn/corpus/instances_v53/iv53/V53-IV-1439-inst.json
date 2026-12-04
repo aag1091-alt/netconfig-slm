@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "site": [
+     {
+      "sname": "S-CORE",
+      "allow-locator-service-etr": [
+       {
+        "instance-id": 16777214,
+        "address-family": "ipv4"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

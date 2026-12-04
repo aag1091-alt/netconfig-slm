@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "instance-container": {
+     "instance-list": [
+      {
+       "instance-id": 100,
+       "map-server": {
+        "site-registration": {
+         "warning-threshold": 50
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

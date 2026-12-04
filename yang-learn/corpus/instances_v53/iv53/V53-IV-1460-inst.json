@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "site": [
+     {
+      "sname": "S-CORE",
+      "eid-prefix": {
+       "inst-id-any-mac": {
+        "instance-id-cfg": [
+         {
+          "id": 8388607
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

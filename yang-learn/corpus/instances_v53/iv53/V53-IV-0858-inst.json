@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "ipv6": {
+     "source-locator": {
+      "Loopback": -1
+     }
+    }
+   }
+  }
+ }
+}

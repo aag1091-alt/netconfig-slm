@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "ipv6": {
+     "source-locator": {
+      "MFR": 2147483648
+     }
+    }
+   }
+  }
+ }
+}

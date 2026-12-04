@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "service": {
+     "ethernet": {
+      "site-registration": {
+       "limit": 4294967296
+      }
+     }
+    }
+   }
+  }
+ }
+}

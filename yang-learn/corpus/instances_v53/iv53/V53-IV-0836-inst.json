@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "ipv4": {
+     "source-locator": {
+      "Loopback": 2147483648
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "locator-down": {
+     "IPv4-interface-new": {
+      "MFR": 2147483648
+     }
+    }
+   }
+  }
+ }
+}

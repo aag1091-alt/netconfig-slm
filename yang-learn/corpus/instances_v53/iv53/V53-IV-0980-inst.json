@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "service": {
+     "ethernet": {
+      "database-mapping": {
+       "limit": {
+        "warning-threshold": 101
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "instance-container": {
+     "instance-list": [
+      {
+       "instance-id": 100,
+       "default": {
+        "service": {
+         "ipv6": {
+          "route-import": {
+           "map-cache": {
+            "eigrp": [
+             {
+              "id": 0
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "extranet": [
+     {
+      "ext-name": "S-CORE",
+      "eid-record-subscriber": [
+       {
+        "instance-id": 100,
+        "service-insertion": {
+         "service-id": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

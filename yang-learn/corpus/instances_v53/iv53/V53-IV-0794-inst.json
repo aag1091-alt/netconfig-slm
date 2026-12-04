@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "instance-container": {
+     "instance-list": [
+      {
+       "instance-id": 100,
+       "service": {
+        "ipv6": {
+         "route-import": {
+          "prefix-list-proto": [
+           {
+            "prefix-list": "S-CORE",
+            "protocol": "bgp"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
