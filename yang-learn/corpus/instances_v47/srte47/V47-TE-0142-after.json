@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "oui-list": [
+       "1122.3344.5566"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

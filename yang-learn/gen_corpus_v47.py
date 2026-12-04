@@ -163,10 +163,14 @@ def _ev_pm(name, ev_entry) -> dict:
                       "event": [ev_entry]})
 
 
-def _an_pm(name, an) -> dict:
+def _cn(ctx) -> int:
+    return ctx.get("cn", 10)
+
+
+def _an_pm(name, an, cn=10) -> dict:
     return _ev_pm(name, {
         "event-type": "session-started",
-        "class-number": [{"number": 10, "class": "always",
+        "class-number": [{"number": cn, "class": "always",
                           "action-number": [an]}]})
 
 
@@ -267,34 +271,34 @@ B_NMEAP = _nm(lambda v: {"eap-type": [v]})
 def _b_evtype(v, ctx):
     return _ev_pm(ctx["pm"], {
         "event-type": v,
-        "class-number": [{"number": 10, "class": "always"}]})
+        "class-number": [{"number": _cn(ctx), "class": "always"}]})
 
 
 def _b_evmt(v, ctx):
     return _ev_pm(ctx["pm"], {
         "event-type": "session-started", "match-type": v,
-        "class-number": [{"number": 10, "class": "always"}]})
+        "class-number": [{"number": _cn(ctx), "class": "always"}]})
 
 
 B_EVTYPE = _b_evtype
 B_EVMT = _b_evmt
-B_ANNUM = lambda v, ctx: _an_pm(ctx["pm"], {"number": v})  # noqa: E731
+B_ANNUM = lambda v, ctx: _an_pm(ctx["pm"], {"number": v}, _cn(ctx))  # noqa: E731
 B_ANRETRIES = lambda v, ctx: _an_pm(ctx["pm"], _using(  # noqa: E731
-    {"method": "dot1x", "retries": v}))
+    {"method": "dot1x", "retries": v}), _cn(ctx))
 B_ANRTIME = lambda v, ctx: _an_pm(ctx["pm"], _using(  # noqa: E731
-    {"method": "dot1x", "retry-time": v}))
+    {"method": "dot1x", "retry-time": v}), _cn(ctx))
 B_ANPRIO = lambda v, ctx: _an_pm(ctx["pm"], _using(  # noqa: E731
-    {"method": "dot1x", "priority": v}))
+    {"method": "dot1x", "priority": v}), _cn(ctx))
 B_ANMETHOD = lambda v, ctx: _an_pm(ctx["pm"], _using(  # noqa: E731
-    {"method": v}))
+    {"method": v}), _cn(ctx))
 B_ANRESTART = lambda v, ctx: _an_pm(ctx["pm"], {  # noqa: E731
-    "number": 1, "authentication-restart": v})
+    "number": 1, "authentication-restart": v}, _cn(ctx))
 B_ANSETTIMER = lambda v, ctx: _an_pm(ctx["pm"], {  # noqa: E731
-    "number": 1, "set-timer": {"value": v}})
+    "number": 1, "set-timer": {"value": v}}, _cn(ctx))
 B_ANSETDOM = lambda v, ctx: _an_pm(ctx["pm"], {  # noqa: E731
-    "number": 1, "set-domain": v})
+    "number": 1, "set-domain": v}, _cn(ctx))
 B_ANTERM = lambda v, ctx: _an_pm(ctx["pm"], {  # noqa: E731
-    "number": 1, "terminate-config": v})
+    "number": 1, "terminate-config": v}, _cn(ctx))
 
 
 def _comp_cm(state):
@@ -679,12 +683,12 @@ SET_POOLS = [
     ("policy47_cm_cmp_eq_range", [100, 200, 1, 254, 42]),
     ("policy47_cm_destmac_pattern",
      ["00:11:22:33:44:55", "aa:bb:cc:dd:ee:ff",
-      "00:11:22:33:44:55", "aa:bb:cc:dd:ee:ff",
+      "11:22:33:44:55:66", "22:33:44:55:66:77",
       "00:11:22:33:44:55"]),
     ("policy47_cm_ip_dscp_union", [46, 34, 0, 63, 10]),
     ("policy47_cm_maclist_pattern",
-     ["0011.2233.4455", "aabb.ccdd.eeff", "0011.2233.4455",
-      "aabb.ccdd.eeff", "0011.2233.4455"]),
+     ["0011.2233.4455", "aabb.ccdd.eeff", "1122.3344.5566",
+      "2233.4455.6677", "0011.2233.4455"]),
     ("policy47_cm_mpls_topmost_range", [5, 3, 0, 7, 1]),
     ("policy47_cm_pkt_len_max_range", [500, 1000, 1, 2000, 250]),
     ("policy47_cm_pkt_len_min_range", [100, 500, 1, 2000, 50]),
@@ -705,8 +709,8 @@ ADD_POOLS = [
      ["2001:db8::1", "fe80::1", "2001:db8::2", "fe80::2",
       "2001:db8::3"]),
     ("policy47_cm_oui_pattern",
-     ["0011.2233.4455", "aabb.ccdd.eeff", "0011.2233.4455",
-      "aabb.ccdd.eeff", "0011.2233.4455"]),
+     ["0011.2233.4455", "aabb.ccdd.eeff", "1122.3344.5566",
+      "2233.4455.6677", "0011.2233.4455"]),
     ("policy47_cm_pkt_len_max_range", [600, 1100, 2, 1999, 350]),
     ("policy47_cm_nm_eap_enum",
      ["peap", "tls", "leap", "md5", "fast"]),
@@ -763,14 +767,15 @@ def _unset_after(cls, ctx):
     if cls == "policy47_pm_event_matchtype_enum":
         return _ev_pm(ctx["pm"], {
             "event-type": "session-started",
-            "class-number": [{"number": 10, "class": "always"}]})
+            "class-number": [{"number": _cn(ctx),
+                              "class": "always"}]})
     raise ValueError(cls)
 
 VARIANT_CTXS = [
     {"cm": CM_CORE, "pm": PM_CORE},
     {"cm": CM_EDGE, "pm": PM_EDGE},
-    {"cm": CM_CORE, "pm": PM_CORE},
-    {"cm": CM_EDGE, "pm": PM_EDGE},
+    {"cm": CM_CORE, "pm": PM_CORE, "cn": 20},
+    {"cm": CM_EDGE, "pm": PM_EDGE, "cn": 30},
 ]
 
 
@@ -789,7 +794,7 @@ def _scenarios_for(ctx, idx_pairs, add_vals, unset_vals, variant):
             keys = {P_PM: {"name": ctx["pm"]}}
             if "/class-number/" in path:
                 keys[P_EV] = {"event-type": "session-started"}
-                keys[P_CN] = {"number": 10}
+                keys[P_CN] = {"number": _cn(ctx)}
                 keys[P_AN] = {"number": 1}
                 target_list, target_key = P_AN, {"number": 1}
             else:
@@ -812,7 +817,8 @@ def _scenarios_for(ctx, idx_pairs, add_vals, unset_vals, variant):
         if path.startswith(P_PM):
             before = _ev_pm(ctx["pm"], {
                 "event-type": "session-started",
-                "class-number": [{"number": 10, "class": "always"}]})
+                "class-number": [{"number": _cn(ctx),
+                                  "class": "always"}]})
             keys = {P_PM: {"name": ctx["pm"]},
                     P_EV: {"event-type": "session-started"}}
             target_list, target_key = P_EV, \

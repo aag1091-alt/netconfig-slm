@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-EDGE",
+     "prematch": "match-all",
+     "match": {
+      "port-type-list": [
+       "l3-port"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
