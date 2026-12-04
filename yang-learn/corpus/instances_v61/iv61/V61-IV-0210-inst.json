@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect-global": {
+     "max-incomplete": {
+      "half-open-sessions": {
+       "aggressive-aging": {
+        "low-percent": 1
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

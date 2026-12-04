@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect": [
+     {
+      "name": "EXP61B",
+      "dns-timeout": 0
+     }
+    ]
+   }
+  }
+ }
+}

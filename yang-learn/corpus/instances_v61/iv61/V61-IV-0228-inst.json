@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect-global": {
+     "max-incomplete": {
+      "icmp": 1
+     }
+    }
+   }
+  }
+ }
+}

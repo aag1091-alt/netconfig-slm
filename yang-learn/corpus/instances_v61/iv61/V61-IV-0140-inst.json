@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect-global-deprecate": {
+     "inspect": {
+      "global": {
+       "per-box": {
+        "max-incomplete": {
+         "udp": 0
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
