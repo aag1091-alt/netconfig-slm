@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "service": {
+     "ipv4": {
+      "use-petr-config": {
+       "use-petr": [
+        {
+         "locator-address": "10.2.2.2",
+         "priority": {
+          "priority-value": -1
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

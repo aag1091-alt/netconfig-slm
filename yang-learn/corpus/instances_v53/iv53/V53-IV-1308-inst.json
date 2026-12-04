@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "service": {
+     "ipv6": {
+      "etr": {
+       "map-server": [
+        {
+         "ip-addr": "10.2.2.2",
+         "key": {
+          "key-7": {
+           "domain-id": 4294967039
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

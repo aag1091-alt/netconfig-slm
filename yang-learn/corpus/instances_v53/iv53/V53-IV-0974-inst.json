@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "remote-locator-set": [
+     {
+      "name": "S-CORE",
+      "ipv6-address": [
+       {
+        "address": "2001:db8::1",
+        "weight": -1
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

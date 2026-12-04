@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "default": {
+     "site": [
+      {
+       "sname": "S-CORE",
+       "default": {
+        "allow-locator-default-etr": [
+         {
+          "instance-id": -1,
+          "address-family": "ipv4"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

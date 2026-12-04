@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "service": {
+     "ethernet": {
+      "etr": {
+       "map-server": [
+        {
+         "ip-addr": "10.2.2.2",
+         "key": {
+          "key-pwd": {
+           "domain-id": 4294967039
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "site": [
+     {
+      "sname": "S-CORE",
+      "eid-prefix": {
+       "prefixes": [
+        {
+         "prefix": "10.0.0.0/24",
+         "route-tag-options": {
+          "route-tag": 1
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

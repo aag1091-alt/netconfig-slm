@@ -49,3 +49,20 @@ Note: `gen_corpus_v53.py`, `verify_v53_holdout.py`,
 `verify_v53_common.py` were written after the plan commit
 db06a19 and are committed with this batch (same as v20–v52);
 no v53 generation preceded the plan commit.
+
+## Batch 2 — IV LISP unprobed ground (2026-12-03)
+
+Generator: `gen_corpus_v53.py iv_lisp_unprobed`. All 181 §1
+classes, two rounds over the train domains (round A: boundary
+bads + first valids plain; round B: bads with a top-level
+domain-id companion + remaining valids, the v45 pattern).
+
+- generated **1,525** records; yangson drops **0**; prompt
+  dedupes **1** (one prompt collided with an earlier file /
+  internal duplicate — dropped, not relabeled)
+- final **1,524**: instance_validity 1,524 (invalid 676 /
+  valid 848); splits train 1,493 / dev 31
+- independent verification `verify_v53_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v53, holdout-marker
+  exclusion, yangson re-validation with expected node):
+  **1,524 checked, 0 errors** (first run clean)

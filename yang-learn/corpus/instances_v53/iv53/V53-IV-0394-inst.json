@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "instance-container": {
+     "instance-list": [
+      {
+       "instance-id": 100,
+       "other-xtr-probe": {
+        "period": 901
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
