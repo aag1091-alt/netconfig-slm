@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "pcc": {
+     "profile": [
+      {
+       "id": 2,
+       "performance-measurement": {
+        "delay-measurement": {
+         "reverse-path": {
+          "label": 1048574
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

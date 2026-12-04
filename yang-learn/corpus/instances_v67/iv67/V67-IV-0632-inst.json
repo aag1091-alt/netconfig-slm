@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "segment-list": [
+     {
+      "name": "EXP67B",
+      "index": [
+       {
+        "index": 1,
+        "mpls": {
+         "label": 15
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

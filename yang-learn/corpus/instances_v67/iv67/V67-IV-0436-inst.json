@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "pcc": {
+     "pce": {
+      "pce-ipv4-list": [
+       {
+        "address": "10.2.2.2",
+        "preference": 128
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

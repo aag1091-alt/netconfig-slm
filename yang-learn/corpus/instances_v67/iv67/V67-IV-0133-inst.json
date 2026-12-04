@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:mpls": {
+    "local-block": {
+     "range-start": 524295
+    }
+   }
+  }
+ }
+}
