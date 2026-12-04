@@ -65,3 +65,36 @@ companion so prompts stay distinct).
   exclusion, yangson re-validation of every on-disk instance
   file against the intended verdict + expected node):
   **241 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE policy rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v47.py srte_policy_rest`. Paired
+state_reconstruction / typed_edit records over the
+transparent-path applier: set scenarios over 16 classes, add
+scenarios over 6, unset scenarios over 4 (26 templates × 4
+variants = 104 scenarios). The list-keyed classes (rtp
+port1/port2, join-time-of-day, packet-tag) and the event-type /
+action-number key classes are IV-only, per plan §3.
+
+- generated **208** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v47 + the IV part:
+  **0 dropped** (after the generator fix below)
+- final **208**: state_reconstruction 104 / typed_edit 104;
+  splits train 198 / dev 10 (group-ordered quota 10)
+- independent verification `verify_v47_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v47 and the IV part,
+  HOLDOUT47-marker exclusion, yangson validity of every
+  before/after file, independent apply-check): **208 checked,
+  0 errors**; holdout-v47 re-verified in the same session:
+  **114 checked, 0 errors**
+
+Generator fix disclosed (the v26 SR/TE precedent): the first
+SR/TE run deduped 24 records — six templates (set/add/unset
+event-match-type, set destination-mac, set mac-address-list,
+add oui-list) repeated their v0/v1 prompts at v2/v3 because
+the string value pools cycled and the variant contexts repeat
+the train names. Fixed generator-side only (no labels
+changed): distinct pool values for the mac/oui classes and a
+per-variant class-number companion (10/10/20/30) for the
+policy-map event scenarios; regenerated, 0 dedupes, verified
+clean above.

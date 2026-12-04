@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-EDGE",
+     "type": "control",
+     "event": [
+      {
+       "event-type": "session-started",
+       "match-type": "match-first",
+       "class-number": [
+        {
+         "number": 10,
+         "class": "always"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
