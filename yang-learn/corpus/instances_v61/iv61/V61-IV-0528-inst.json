@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect": [
+     {
+      "name": "EXP61B",
+      "sessions": {
+       "rate": {
+        "low": {
+         "value": 2147483648
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

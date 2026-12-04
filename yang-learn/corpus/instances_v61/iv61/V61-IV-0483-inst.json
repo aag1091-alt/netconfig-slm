@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect": [
+     {
+      "name": "EXP61B",
+      "sessions": {
+       "maximum": 2147483648
+      }
+     }
+    ]
+   }
+  }
+ }
+}

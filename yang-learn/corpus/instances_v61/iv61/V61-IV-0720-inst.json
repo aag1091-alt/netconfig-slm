@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:webauth-global": {
+     "webauth": {
+      "global": {
+       "timeout": {
+        "init-state": {
+         "sec": 3932100
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

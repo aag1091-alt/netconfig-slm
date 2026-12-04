@@ -46,3 +46,24 @@ Note: `gen_corpus_v61.py`, `verify_v61_holdout.py`,
 `verify_v61_common.py` were written after the plan commit
 2771db6 and are committed with this batch (same as v20–v60
 practice); no v61 generation preceded the plan commit.
+
+## Batch 2 — IV parameter-map (2026-12-04)
+
+Generator: `gen_corpus_v61.py iv_pmap_rest`. All 88 §1 classes,
+matched train-context cases per class.
+
+- generated **770** records; yangson drops **0**
+- prompt dedupes **70** — all within-batch: the 35
+  no-list-ancestor classes carry no context dummy, so their two
+  boundary-bad cases are identical under both train contexts
+  (35 classes × 2 bads = 70, dropped by the dedupe gate exactly
+  as designed; no collision with holdout-v61 or any prior file —
+  the independent verifier's zero-overlap check below covers the
+  kept records)
+- final **700**: instance_validity 700 (invalid 272 / valid 428);
+  splits train 668 / dev 32
+- independent verification `verify_v61_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v61, no holdout marker,
+  yangson re-validation of every instance file against the
+  intended verdict + expected node): **700 checked, 0 errors**
+  (first run clean)
