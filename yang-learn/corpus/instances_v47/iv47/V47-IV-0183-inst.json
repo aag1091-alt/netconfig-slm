@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:policy-map": [
+    {
+     "name": "PM-CORE",
+     "type": "control",
+     "event": [
+      {
+       "event-type": "bogus-event",
+       "class-number": [
+        {
+         "number": 10,
+         "class": "always"
+        }
+       ]
+      }
+     ],
+     "description": "round-b companion"
+    }
+   ]
+  }
+ }
+}

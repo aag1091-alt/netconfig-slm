@@ -48,3 +48,20 @@ Note: `gen_corpus_v47.py`, `verify_v47_holdout.py`,
 `verify_v47_common.py` were written after the plan commit
 e127d6d and are committed with this batch (same as v20–v46);
 no v47 generation preceded the plan commit.
+
+## Batch 2 — IV policy rest-of-tree (2026-12-03)
+
+Generator: `gen_corpus_v47.py iv_policy_rest`. The 43 plan §1
+classes, each with matched valid controls, two rounds over the
+train name/value domains (round B bads carry a description
+companion so prompts stay distinct).
+
+- generated **241** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v47: **0 dropped**
+- final **241**: instance_validity 241 (invalid 132 / valid
+  109); splits train 224 / dev 17 (group-ordered quota 16)
+- independent verification `verify_v47_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v47, HOLDOUT47-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file against the intended verdict + expected node):
+  **241 checked, 0 errors** (first run clean)

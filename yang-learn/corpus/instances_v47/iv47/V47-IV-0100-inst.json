@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "ipv6-address-list": [
+       "not-an-ipv6"
+      ]
+     },
+     "description": "round-b companion"
+    }
+   ]
+  }
+ }
+}

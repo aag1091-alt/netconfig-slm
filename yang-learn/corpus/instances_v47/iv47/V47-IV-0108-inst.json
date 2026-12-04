@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "join-time-of-day": [
+       {
+        "start-time": "12:30",
+        "end-time": "99:99"
+       }
+      ]
+     },
+     "description": "round-b companion"
+    }
+   ]
+  }
+ }
+}
