@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "on-demand": [
+     {
+      "color": 1,
+      "candidate-paths": {
+       "preference": [
+        {
+         "preference": 1,
+         "constraints": {
+          "bandwidth": 1
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

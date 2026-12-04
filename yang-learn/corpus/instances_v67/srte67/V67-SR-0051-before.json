@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:srv6": {
+    "sid": {
+     "holdtime": 60
+    }
+   }
+  }
+ }
+}
