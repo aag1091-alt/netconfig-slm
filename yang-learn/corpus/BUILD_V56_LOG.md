@@ -47,3 +47,57 @@ P151–P156 (plan §2), 4 rules × 15 questions each.
   exclusion, verdict re-evaluation by parsing the rule text and
   tested value(s) back out of every prompt): **360 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS — no yangson arbitration, plan method)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  depth over this ground was v55; RS was deferred to here per
+  the v55 plan §5; PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v56.py finalize` assembled the RS part (360) into
+`train_v56_additions.jsonl` (**335**) and
+`dev_v56_additions.jsonl` (**25**) and wrote
+`manifest_v56_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v55
+set + v56 train/dev additions): **75,047 raw / 39,711
+normalized** (of 154,052 / 68,248 eligible; 75,047 raw =
+97.4% of the 77,026-path 50% goal) — **flat vs v55**, exactly
+as planned: every RS rule-target leaf was already evidenced
+by v55.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v56 (gated in-generator; independently verified by
+verify_v56_holdout.py / verify_v56_rs.py, all 0 errors). Git
+freeze check: since the v55 coverage commit e8d7d67, only the
+v56 plan and v56 files were created — no v1–v55 corpus file,
+generator, or the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md and outputs/ entries predate
+this build and are unrelated).
+
+Corpus totals after v56: **train 93,167 + 335 = 93,502**;
+dev (incl. base) 4,102 + 25 = 4,127; holdouts 7,361 + 120
+(v56) = 7,481.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v55 for
+EIGRP, NHRP and Cisco-IOS-XE-ip), VRF_DEF_MUST, NO_RENDERER
+for PV on the new families. MILESTONE: with v56 the OSPFv3
+rest-of-tree has full IV/SR/TE/RS depth over all 222
+yangson-arbitrable classes probed in v55 plan §1 (589
+candidates, 367 NO-GO excluded at plan time); RS covers 34 of
+the 168 range classes (representative noun-distinct subset,
+the standing RS pattern). Next frontiers: the router-ospf
+rest-of-tree probe remainder (166 GO classes, v55 plan §1) or
+cross-family compositions. The 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v55).
