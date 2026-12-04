@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "max-metric": {
+        "router-lsa": {
+         "external-lsa": {
+          "metric": 8388607
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

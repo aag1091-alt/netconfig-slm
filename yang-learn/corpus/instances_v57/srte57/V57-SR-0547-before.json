@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "redistribute": {
+        "lisp": {
+         "tag": 4294967295
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
