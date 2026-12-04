@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:webauth-global": {
+     "webauth": {
+      "global": {
+       "watch-list": {
+        "dynamic-expiry-timeout": 1
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

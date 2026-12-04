@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect-vrf": [
+     {
+      "name": "EXP61C",
+      "session": {}
+     }
+    ]
+   }
+  }
+ }
+}

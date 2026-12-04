@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:subscriber": {
+     "attribute-to-service": [
+      {
+       "name": "EXP61C",
+       "map-number": [
+        {
+         "number": 1,
+         "map": {
+          "mac-address": {}
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

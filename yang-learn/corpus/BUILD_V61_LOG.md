@@ -67,3 +67,22 @@ matched train-context cases per class.
   yangson re-validation of every instance file against the
   intended verdict + expected node): **700 checked, 0 errors**
   (first run clean)
+
+## Batch 3 — SR/TE parameter-map (2026-12-04)
+
+Generator: `gen_corpus_v61.py srte_pmap_rest`. Paired
+state_reconstruction / typed_edit over the 76 eligible §1
+classes, op rotation set/add/unset by class index, 4 variants
+each.
+
+- generated **608** records; yangson drops **0** (all before and
+  after states accepted; apply-check passed in-generator)
+- prompt dedupes **4** (cross-variant collisions — no-list
+  classes share states across contexts, the v59 pattern)
+- final **604**: state_reconstruction 302 / typed_edit 302;
+  splits train 578 / dev 26
+- independent verification `verify_v61_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v61 and the IV part, no
+  holdout marker, yangson re-validation of every before/after
+  file, independent apply-check): **604 checked, 0 errors**
+  (first run clean)
