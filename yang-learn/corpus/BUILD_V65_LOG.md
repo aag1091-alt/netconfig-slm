@@ -57,3 +57,23 @@ matched train-context cases per class.
   overlap vs prior files and holdout-v65, yangson re-validation
   of every instance file): **737 checked, 0 errors** (first run
   clean)
+
+## Batch 3 — SR/TE mpls (2026-12-04)
+
+Generator: `gen_corpus_v65.py srte_mpls`. Paired
+state_reconstruction / typed_edit over the 74 eligible §1
+classes, op rotation set/add/unset by class index, 4 variants
+each.
+
+- generated **592** records; yangson drops **8** (4 SR/TE pairs,
+  all `after:invalid` — the after-state of one eligible class's
+  variants yangson rejects; dropped, never relabeled — the same
+  class lost its holdout pair in batch 1)
+- prompt dedupes **56** (context-invariant classes repeat states
+  across variant contexts, the batch-2 pattern)
+- final **528**: state_reconstruction 264 / typed_edit 264;
+  splits train 502 / dev 26
+- independent verification `verify_v65_srte.py` (fresh code: zero
+  overlap vs prior files, holdout-v65 and the IV part, yangson
+  re-validation of every before/after file, independent
+  apply-check): **528 checked, 0 errors** (first run clean)

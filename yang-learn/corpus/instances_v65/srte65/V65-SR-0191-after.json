@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "vrf": {
+      "vrf": [
+       {
+        "vrf-name": "EXP65C",
+        "password": {
+         "fallback": {}
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

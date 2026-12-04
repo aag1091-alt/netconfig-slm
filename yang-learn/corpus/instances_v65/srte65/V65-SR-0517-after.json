@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "path-selection": {
+     "tiebreaker": "random"
+    }
+   }
+  }
+ }
+}

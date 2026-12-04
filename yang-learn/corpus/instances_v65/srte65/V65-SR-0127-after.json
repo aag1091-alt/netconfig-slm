@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "holdtime": 2147482
+    }
+   }
+  }
+ }
+}
