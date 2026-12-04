@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:evpn_cont": {
+    "l2-profile-service-type": {
+     "evpn": {
+      "profile": {
+       "profile-name-list": [
+        {
+         "name": "EXP63B",
+         "vlan-aware": {
+          "multicast": {
+           "advertise": "sync-only"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

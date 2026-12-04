@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:evpn_cont": {
+    "l2-profile": {
+     "evpn": {
+      "profile": {
+       "profile-name-list": [
+        {
+         "name": "EXP63B",
+         "evi-base": 32767
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

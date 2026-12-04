@@ -45,3 +45,24 @@ Note: `gen_corpus_v63.py`, `verify_v63_holdout.py`,
 `verify_v63_common.py` were written after the plan commit
 f7cc438 and are committed with this batch (same as v20–v62
 practice); no v63 generation preceded the plan commit.
+
+## Batch 2 — IV l2vpn (2026-12-04)
+
+Generator: `gen_corpus_v63.py iv_l2vpn`. All 120 §1 classes,
+matched train-context cases per class.
+
+- generated **804** records; yangson drops **0**
+- prompt dedupes **124** — all within-batch: the 62
+  context-invariant classes (plan §2) carry no distinguishing
+  context dummy, so their two boundary-bad cases are identical
+  under both train contexts (62 classes × 2 bads = 124, dropped
+  by the dedupe gate exactly as designed; no collision with
+  holdout-v63 or any prior file — the independent verifier's
+  zero-overlap check below covers the kept records)
+- final **680**: instance_validity 680 (invalid 276 / valid 404);
+  splits train 646 / dev 34
+- independent verification `verify_v63_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v63, no holdout marker,
+  yangson re-validation of every instance file against the
+  intended verdict + expected node): **680 checked, 0 errors**
+  (first run clean)

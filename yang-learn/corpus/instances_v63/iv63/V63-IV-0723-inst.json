@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:xconnect": {
+    "context": [
+     {
+      "xc-name": "EXP63B",
+      "xc-Mode-config-xconnect": {
+       "member": {
+        "interface": [
+         {
+          "interface": "EXP63B",
+          "service-instance-config": [
+           {
+            "service-instance-id": 1,
+            "priority": 17
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
