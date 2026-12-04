@@ -415,22 +415,16 @@ SET_RELS = [
     "class-map/no-match/day",
     "class-map/match/not/cos",
     "class-map/match/not/ip/dscp",
-    "class-map/match/not/fr-dlci",
-    "class-map/match/not/qos-group",
     "class-map/no-match/mac-address-list",
 ]
 ADD_RELS = [
     "class-map/no-match/ipv6-address-list",
     "class-map/match/not/identity/source/user",
     "class-map/match/not/traffic-class",
-    "class-map/no-match/port-type-list",
-    "class-map/match/not/vlan/value",
 ]
 UNSET_RELS = [
     "class-map/no-match/current-method-priority/eq",
     "class-map/match/not/mpls/experimental/topmost",
-    "class-map/match/not/packet/length/min",
-    "class-map/match/not/source-address/mac",
 ]
 VARIANT_CTXS = [
     {"cm": CM_CORE, "pm": PM_CORE},

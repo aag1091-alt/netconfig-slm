@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "no-match": {
+      "mac-address-list": [
+       "1122.3344.5566"
+      ]
+     },
+     "description": "round-b companion"
+    }
+   ]
+  }
+ }
+}
