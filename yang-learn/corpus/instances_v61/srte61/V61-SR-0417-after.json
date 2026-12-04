@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect": [
+     {
+      "name": "EXP61A",
+      "tcp": {
+       "idle-time": {
+        "timeout": 1
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

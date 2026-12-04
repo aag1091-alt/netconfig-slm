@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect": [
+     {
+      "name": "EXP61A",
+      "udp": {
+       "half-open": {
+        "idle-time": {
+         "timeout": 1
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

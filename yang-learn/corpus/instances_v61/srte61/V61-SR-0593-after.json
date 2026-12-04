@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:webauth": [
+     {
+      "name": "EXP61A",
+      "timeout": {
+       "fin-wait": {}
+      }
+     }
+    ]
+   }
+  }
+ }
+}

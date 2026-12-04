@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:subscriber": {
+     "attribute-to-service": [
+      {
+       "name": "EXP61A",
+       "map-number": [
+        {
+         "number": 1,
+         "map": {
+          "username": {
+           "filter-type": "not-eq"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
