@@ -32,3 +32,18 @@ Note: `gen_corpus_v60.py`, `verify_v60_holdout.py`,
 `verify_v60_rs.py` and `verify_v60_common.py` were written after
 the plan commit d321dea and are committed with this batch (same
 as v20–v59 practice); no v60 generation preceded the plan commit.
+
+## Batch 2 — RS flow rest-of-tree (2026-12-04)
+
+Generator: `gen_corpus_v60.py rs_flow_rest`. Profiles
+P167–P172 (plan §2), 4 rules × 15 questions each.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 226 / not_allowed
+  134); splits train 335 / dev 25 — exactly the plan's
+  group-quota prediction
+- independent verification `verify_v60_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v60, holdout-profile
+  exclusion, verdict re-evaluation by parsing the rule text and
+  tested value(s) back out of every prompt): **360 checked,
+  0 errors** (first run clean)
