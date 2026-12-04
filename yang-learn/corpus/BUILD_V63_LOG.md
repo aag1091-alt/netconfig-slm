@@ -95,3 +95,50 @@ each.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v64 (plan §5); PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v63.py finalize` assembled the IV + SR/TE parts
+(1,068) into `train_v63_additions.jsonl` (**1,008**) and
+`dev_v63_additions.jsonl` (**60**) and wrote
+`manifest_v63_addendum.json`. By family: train = IV 646,
+SR 181, TE 181; dev = IV 34, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v62
+set + v63 train/dev additions): **75,067 raw / 39,731
+normalized** (of 154,052 / 68,248 eligible; 75,067 raw =
+97.4% of the 77,026-path 50% goal) — **+7/+7 vs v62**: seven
+l2vpn leaves first directly evidenced by IV/SR/TE records
+(depth tranches usually stay flat; the measured gain is
+reported as computed).
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v63 (gated in-generator; independently verified by
+verify_v63_holdout.py / verify_v63_iv.py / verify_v63_srte.py,
+all 0 errors). Git freeze check: since the v62 coverage commit
+3bc732c, only the v63 plan, generator, verifiers and v63 files
+were created — no v1–v62 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_
+SCOPE.md and outputs/ entries predate this build and are
+unrelated).
+
+Corpus totals after v63: **train 100,441 + 1,008 = 101,449**;
+dev (incl. base) 4,373 + 60 = 4,433; holdouts 9,395 + 352
+(v63) = 9,747.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v55/v61
+for EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v63 the l2vpn tree has IV/SR/TE depth over
+all 120 yangson-arbitrable classes probed in plan §1 (137
+candidates, 1 pre-excluded, 16 NO-GO excluded at plan time).
+Next frontiers: RS profiles over the v63 range classes
+(v64), then the other subtrees probed in v61 plan §1 (mpls
+106 GO, segment-routing 76 GO, cts 32 GO, object-group 43
+GO), cross-family compositions, or new arbitrable ground.
+The 20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts
+in the v5/v6 reserved hash slices. Token counts not computed
+(tokenizer file absent on this VM, same as v4–v62).
