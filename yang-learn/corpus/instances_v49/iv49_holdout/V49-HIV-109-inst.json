@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT49",
+     "prematch": "match-all",
+     "no-match": {
+      "join-time-of-day": [
+       {
+        "start-time": "12:30",
+        "end-time": "88:88"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
