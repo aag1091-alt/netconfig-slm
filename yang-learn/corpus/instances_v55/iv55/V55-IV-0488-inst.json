@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 2,
+     "address-family": {
+      "ipv4": {
+       "unicast": {
+        "redistribute": {
+         "ospf": [
+          {
+           "id": 2,
+           "match": {
+            "internal": {
+             "metric": 16777215
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

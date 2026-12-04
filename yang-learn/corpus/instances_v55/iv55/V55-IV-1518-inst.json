@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 2,
+     "area-config": [
+      {
+       "area-id": 1,
+       "authentication": {
+        "ipsec": {
+         "md5": {
+          "encrypt-type": "bogus-value"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

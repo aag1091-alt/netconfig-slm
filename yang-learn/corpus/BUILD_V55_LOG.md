@@ -48,3 +48,21 @@ Note: `gen_corpus_v55.py`, `verify_v55_holdout.py`,
 `verify_v55_common.py` were written after the plan commit
 68e961c and are committed with this batch (same as v20–v54);
 no v55 generation preceded the plan commit.
+
+## Batch 2 — IV OSPFv3 rest-of-tree (2026-12-04)
+
+Generator: `gen_corpus_v55.py iv_ospfv3_rest`. All 222 §1
+classes, two rounds over the train domains (round A process
+id 1: boundary bads + first valids; round B process id 2: the
+same bads + remaining valids, so prompts stay distinct).
+
+- generated **1,729** records; yangson drops **0**; prompt
+  dedupes **0**
+- final **1,729**: instance_validity 1,729 (invalid 780 /
+  valid 949 — exactly the class arithmetic: 168 range classes
+  × 4 bads + 54 enumeration classes × 2 bads = 780); splits
+  train 1,702 / dev 27
+- independent verification `verify_v55_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v55, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **1,729 checked, 0 errors** (first run clean)

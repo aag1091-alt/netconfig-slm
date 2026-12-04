@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 2,
+     "address-family": {
+      "ipv6": {
+       "unicast": {
+        "area-config": [
+         {
+          "area-id": 1,
+          "range": [
+           {
+            "ip": "2001:db8::/32",
+            "cost": 16777215
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

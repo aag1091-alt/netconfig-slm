@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 1,
+     "address-family": {
+      "ipv6": {
+       "unicast": {
+        "redistribute": {
+         "lisp-config": {
+          "redist-options": {
+           "tag": 4294967296
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
