@@ -1,0 +1,48 @@
+# Corpus v57 build log — DEPTH tranche 55 (IV + SR/TE, router OSPF rest-of-tree)
+
+Plan: `yang-learn/CORPUS_V57_PLAN.md` (commit 76856b5, committed
+BEFORE any v57 generation). IV + SR/TE only for
+`/native/router/router-ospf` rest-of-tree (Cisco-IOS-XE-ospf);
+RS deferred to v58 (the v55→v56 pattern). Method: pyang facts
+only, yangson verdicts only, fresh reserved holdout first with
+zero overlap, independent verification per batch, direct-to-main
+commits, no Co-Authored-By trailer, $0 spend, no training.
+
+Baseline: train 93,502 / dev 4,127 / holdouts 7,481; coverage
+75,047 raw / 39,711 normalized (97.4% of the 77,026 goal).
+
+Probe (plan §1, run pre-generation 2026-12-04): 337 candidates
+(the v55 §1 filter, minus the one v4-used class
+area/default-cost), 1,228 yangson instances → **165 GO / 172
+NO-GO** (NO-GO first-failure: 148 SemanticError, 12
+RawTypeError, 12 RawMemberError; the whole process-id-vrf
+subtree fails on its mutual-exclusion must). SR/TE-eligible
+140; IV-only 25 (18 key-target, 7 choice/case). Reconciles
+exactly with the v55 §1 side probe (338 candidates incl. the
+v4-used class → 166 GO / 141 eligible).
+
+## Batch 1 — Holdout-v57 (2026-12-04)
+
+Generator: `gen_corpus_v57.py holdout`. IV + SR/TE from the
+RES57 reservations only (plan §2): process id 5700, area-id
+10.98.0.1, disjoint value pools.
+
+- total **608**: instance_validity 330, state_reconstruction
+  139, typed_edit 139
+- yangson drops: IV 0; SR/TE 2 (one pair, V57-HSR-003 /
+  V57-HTE-004, before-state invalid — dropped, never relabeled)
+- prompt-overlap dedupes: **0** — zero-overlap gate inside the
+  generator (against all v1–v56 train/dev files, parts_v3–v56,
+  holdout-v3–v56, held_out_v3, bench v1) passed before writing
+- independent verification: `verify_v57_holdout.py` (fresh code:
+  split field, reservation — process id 5700 on every record,
+  train-marker exclusion, zero overlap vs all other files,
+  yangson re-validation of every on-disk instance/before/after
+  file, independent apply-check): **608 checked, 0 errors**
+  (first run clean)
+
+Note: `gen_corpus_v57.py`, `verify_v57_holdout.py`,
+`verify_v57_iv.py`, `verify_v57_srte.py` and
+`verify_v57_common.py` were written after the plan text and
+committed with the plan commit 76856b5 (same as v20–v56
+practice); no v57 generation preceded that commit.

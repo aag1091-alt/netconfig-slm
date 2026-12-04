@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 5700,
+       "distance": {
+        "distance": 3
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
