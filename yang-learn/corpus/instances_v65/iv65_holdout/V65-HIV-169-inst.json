@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "HOLD65VPN",
+       "mpls-te-mode-config-lsp-attr": {
+        "path-selection": {
+         "metric": "not-a-real-value"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "logging": {
+      "password": {
+       "configuration": {
+        "rate-limit": -1
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "auto-tunnel": {
+     "primary": {
+      "config": {
+       "unnumbered-interface": {
+        "MFR": -2
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

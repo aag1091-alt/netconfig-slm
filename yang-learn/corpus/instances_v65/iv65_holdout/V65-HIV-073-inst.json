@@ -1,0 +1,34 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "vrf": {
+      "vrf": [
+       {
+        "vrf-name": "HOLD65VPN",
+        "password": {
+         "option": {
+          "seq-num": [
+           {
+            "seq-num": 1,
+            "for": {
+             "LINE": [
+              {
+               "acl-name": "HOLD65VPN",
+               "encryption-type": -2
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

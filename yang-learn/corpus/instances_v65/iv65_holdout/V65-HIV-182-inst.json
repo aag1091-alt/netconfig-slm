@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "path-option": {
+     "list": {
+      "identifier": [
+       {
+        "pol-num": 1,
+        "path-option": [
+         {
+          "po-num": 3
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
