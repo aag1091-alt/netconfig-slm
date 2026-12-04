@@ -32,3 +32,18 @@ Note: `gen_corpus_v56.py`, `verify_v56_holdout.py`,
 `verify_v56_rs.py` and `verify_v56_common.py` were written after
 the plan commit 7f147ee and are committed with this batch (same
 as v20–v55); no v56 generation preceded the plan commit.
+
+## Batch 2 — RS OSPFv3 rest-of-tree (2026-12-04)
+
+Generator: `gen_corpus_v56.py rs_ospfv3_rest`. Profiles
+P151–P156 (plan §2), 4 rules × 15 questions each.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 225 / not_allowed
+  135); splits train 335 / dev 25 — exactly the plan's
+  group-quota prediction
+- independent verification `verify_v56_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v56, holdout-profile
+  exclusion, verdict re-evaluation by parsing the rule text and
+  tested value(s) back out of every prompt): **360 checked,
+  0 errors** (first run clean)
