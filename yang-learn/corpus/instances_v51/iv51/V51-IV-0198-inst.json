@@ -1,0 +1,30 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "application": {
+       "vmware-view-conf": {
+        "vmware-view": {
+         "vendor-conf": {
+          "vendor": {
+           "vendor-name-version-list": [
+            {
+             "vendor-str-name": "Axis",
+             "version": "v1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

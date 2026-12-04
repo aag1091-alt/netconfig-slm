@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "application": {
+        "wyze-zero-client-conf": {
+         "wyze-zero-client": {
+          "version-conf": {
+           "version": {
+            "version-name-source-list": [
+             {
+              "version-str-name": "v1",
+              "source": "bogus-value"
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

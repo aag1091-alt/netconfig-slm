@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "application": {
+        "vmware-view-conf": {
+         "vmware-view": {
+          "vendor-conf": {
+           "vendor": {
+            "vendor-name-source-list": [
+             {
+              "vendor-str-name": "bogus-value",
+              "source": "cli"
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

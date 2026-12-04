@@ -1,0 +1,30 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "application": {
+       "xmpp-client-conf": {
+        "xmpp-client": {
+         "vendor-conf": {
+          "vendor": {
+           "vendor-name-source-list": [
+            {
+             "vendor-str-name": "Axis",
+             "source": "bogus-value"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
