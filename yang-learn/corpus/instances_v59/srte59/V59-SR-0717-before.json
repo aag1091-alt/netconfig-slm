@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:monitor": [
+    {
+     "name": "EXP59A",
+     "cache": {
+      "timeout": {
+       "inactive": 302400
+      }
+     }
+    }
+   ]
+  }
+ }
+}

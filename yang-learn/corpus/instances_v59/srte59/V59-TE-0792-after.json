@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "EXP59C",
+     "collect": {
+      "ipv4": {
+       "destination": {
+        "mask": {}
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

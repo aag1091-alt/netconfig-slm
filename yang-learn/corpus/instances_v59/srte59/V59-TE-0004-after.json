@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:exporter": [
+    {
+     "name": "EXP59B",
+     "dscp": 31
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:exporter": [
+    {
+     "name": "EXP59A",
+     "option": {
+      "sub-application-table": {
+       "export-spread": 43200
+      }
+     }
+    }
+   ]
+  }
+ }
+}
