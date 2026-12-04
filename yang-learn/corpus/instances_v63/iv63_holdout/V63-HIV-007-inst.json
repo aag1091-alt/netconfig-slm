@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:evpn_cont": {
+    "evpn-ethernet-segment": {
+     "evpn": {
+      "ethernet-segment": [
+       {
+        "es-value": 1,
+        "df-election": {
+         "wait-time": -1
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

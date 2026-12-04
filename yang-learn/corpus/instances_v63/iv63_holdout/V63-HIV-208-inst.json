@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn": {
+   "Cisco-IOS-XE-l2vpn:vfi": {
+    "context": [
+     {
+      "vfi-nm": "HOLD63VPN",
+      "member": {
+       "pseudowire": [
+        {
+         "pseudowire-number": 1,
+         "encapsulation": "mpls"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}
