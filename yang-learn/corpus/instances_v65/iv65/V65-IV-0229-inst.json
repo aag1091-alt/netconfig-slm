@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "password": {
+      "option": {
+       "seq-num": [
+        {
+         "seq-num": 32768
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

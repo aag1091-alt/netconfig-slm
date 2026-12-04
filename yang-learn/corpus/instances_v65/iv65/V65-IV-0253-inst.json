@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "router-id": {
+      "interface": {
+       "Loopback": 0
+      }
+     }
+    }
+   }
+  }
+ }
+}

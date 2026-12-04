@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "password": {
+      "option": {
+       "seq-num": [
+        {
+         "seq-num": 1,
+         "for": {
+          "LINE": [
+           {
+            "acl-name": "EXP65B",
+            "encryption-type": -1
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

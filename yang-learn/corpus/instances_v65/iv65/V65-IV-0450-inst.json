@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "auto-tunnel": {
+     "backup": {
+      "timers": {
+       "removal": {
+        "unused": {
+         "duration": 0
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

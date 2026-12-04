@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "session": {
+     "protection": {
+      "for": {
+       "duration": {
+        "holdup-time": 30
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

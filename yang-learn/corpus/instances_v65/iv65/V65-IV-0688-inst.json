@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "EXP65A",
+       "mpls-te-mode-config-lsp-attr": {
+        "bandwidth": {
+         "sub-pool": 1
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

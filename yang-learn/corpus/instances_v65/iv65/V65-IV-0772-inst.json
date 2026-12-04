@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "path-option": {
+     "list": {
+      "name": [
+       {
+        "pol-name": "EXP65A",
+        "path-option": [
+         {
+          "po-num": 1,
+          "explicit": {
+           "identifier": {
+            "pnum": 65536
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

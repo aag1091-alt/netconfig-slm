@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "neighbor": {
+      "vrf": {
+       "vrf": [
+        {
+         "vrf-name": "EXP65B",
+         "neighbor-content": [
+          {
+           "address": "10.2.2.2",
+           "targeted": {
+            "protocol": "bogus-value"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
