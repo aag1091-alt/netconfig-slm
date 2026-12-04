@@ -32,3 +32,28 @@ Note: `gen_corpus_v66.py`, `verify_v66_holdout.py`,
 `verify_v66_rs.py` and `verify_v66_common.py` were written after
 the plan commit 57d0b12 and are committed with this batch (same
 as v20–v65 practice); no v66 generation preceded the plan commit.
+
+## Batch 2 — RS mpls (2026-12-04)
+
+Generator: `gen_corpus_v66.py rs_mpls`. Profiles
+P191–P196 (plan §2), 4 rules × 15 questions each.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 220 / not_allowed
+  140); splits train 335 / dev 25 — exactly the plan's
+  group-quota prediction
+- independent verification `verify_v66_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v66, holdout-profile
+  exclusion, verdict re-evaluation by parsing the rule text and
+  tested value(s) back out of every prompt): **360 checked,
+  0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS — no yangson arbitration, plan method)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE depth over this ground was v65; RS was deferred to
+  here per the v65 plan §5; PM breadth exhausted at v21, PV
+  NO_RENDERER
