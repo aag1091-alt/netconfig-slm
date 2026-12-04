@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect-zone": [
+     {
+      "name": "HOLD61MAP",
+      "max-destination": -1
+     }
+    ]
+   }
+  }
+ }
+}

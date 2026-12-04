@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "parameter-map": {
+   "type": {
+    "Cisco-IOS-XE-policy:inspect": [
+     {
+      "name": "HOLD61MAP",
+      "tcp": {
+       "finwait-time": {
+        "timeout": 3
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
