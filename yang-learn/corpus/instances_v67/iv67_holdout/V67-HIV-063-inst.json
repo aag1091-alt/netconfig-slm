@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:srv6": {
+    "locators": {
+     "locator": [
+      {
+       "name": "HOLD67SR",
+       "algorithm": 126
+      }
+     ]
+    }
+   }
+  }
+ }
+}

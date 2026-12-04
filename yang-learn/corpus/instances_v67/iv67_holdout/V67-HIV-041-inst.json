@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:mpls": {
+    "mapping-server": {
+     "prefix-sid-map": {
+      "address-family": {
+       "ipv4-strict-spf": {
+        "ipv4": {
+         "strict-spf": {
+          "prefixes": [
+           {
+            "ipprefix": "10.0.0.0/24",
+            "absolute": {
+             "range": -1
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
