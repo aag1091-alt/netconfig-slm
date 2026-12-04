@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:mpls": {
+    "connected-prefix-sid-map": {
+     "address-family": {
+      "ipv4": {
+       "prefixes": [
+        {
+         "ipprefix": "10.0.0.0/24",
+         "index": {
+          "range-start": 2
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

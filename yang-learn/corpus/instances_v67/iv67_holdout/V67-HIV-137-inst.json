@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "policy": [
+     {
+      "name": "HOLD67SR",
+      "candidate-paths": {
+       "preference": [
+        {
+         "preference": 1,
+         "per-flow": {
+          "forward-class": {
+           "value": [
+            {
+             "forward-class-value": -2
+            }
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

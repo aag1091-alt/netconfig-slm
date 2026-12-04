@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "policy": [
+     {
+      "name": "HOLD67SR",
+      "autoroute": {
+       "metric": {
+        "constant": -1
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
