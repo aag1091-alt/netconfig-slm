@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "neighbor": {
+      "neighbor-content": [
+       {
+        "address": "10.2.2.2",
+        "targeted": {
+         "protocol": "ldp"
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

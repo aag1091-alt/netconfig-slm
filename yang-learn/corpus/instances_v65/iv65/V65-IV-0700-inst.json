@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "EXP65B",
+       "mpls-te-mode-config-lsp-attr": {
+        "bfd-reverse-path": {
+         "binding-label": 1048576
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

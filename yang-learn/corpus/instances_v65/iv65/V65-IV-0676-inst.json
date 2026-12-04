@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "EXP65B",
+       "mpls-te-mode-config-lsp-attr": {
+        "auto-bw": {
+         "overflow-limit": {
+          "overflow-threshold": 98
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

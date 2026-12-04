@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "discovery": {
+      "targeted-hello": {
+       "interval": 65536
+      }
+     }
+    }
+   }
+  }
+ }
+}

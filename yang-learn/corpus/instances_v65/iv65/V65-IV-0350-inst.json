@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "session": {
+     "protection": {
+      "vrf": {
+       "vrf": [
+        {
+         "vrf-name": "EXP65A",
+         "duration": {
+          "holdup-time": 29
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

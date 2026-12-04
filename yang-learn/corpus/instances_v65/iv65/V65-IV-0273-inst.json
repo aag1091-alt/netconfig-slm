@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:ldp": {
+    "enable2": {
+     "router-id": {
+      "vrf": [
+       {
+        "vrf-name": "EXP65B",
+        "interface": {
+         "CEM-ACR": -1
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -40,3 +40,20 @@ Note: `gen_corpus_v65.py`, `verify_v65_holdout.py`,
 `verify_v65_common.py` were written after the plan commit
 50daabe and are committed with this batch (same as v20–v64
 practice); no v65 generation preceded the plan commit.
+
+## Batch 2 — IV mpls (2026-12-04)
+
+Generator: `gen_corpus_v65.py iv_mpls`. All 106 §1 classes,
+matched train-context cases per class.
+
+- generated **887** records; yangson drops **0**
+- prompt dedupes **150** — all within-batch: the 73
+  context-invariant classes produce identical states under both
+  train contexts, so their second-context cases dedupe away
+  (the v63 pattern, 124 dedupes there)
+- final **737**: instance_validity 737 (invalid 257 / valid 480);
+  splits train 709 / dev 28
+- independent verification `verify_v65_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v65, yangson re-validation
+  of every instance file): **737 checked, 0 errors** (first run
+  clean)
