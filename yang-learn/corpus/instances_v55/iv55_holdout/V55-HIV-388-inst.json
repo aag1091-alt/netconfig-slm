@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 5500,
+     "address-family": {
+      "ipv6": {
+       "unicast": {
+        "timers": {
+         "throttle": {
+          "spf": {
+           "delay": 3
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

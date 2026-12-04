@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 5500,
+     "address-family": {
+      "ipv6": {
+       "unicast": {
+        "redistribute": {
+         "rip": [
+          {
+           "id": "S-RES55",
+           "redist-options": {
+            "tag": 2
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
