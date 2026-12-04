@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-HOLDOUT52",
+     "prematch": "match-all",
+     "no-match": {
+      "oui-list": [
+       "2233.4455.6677"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
