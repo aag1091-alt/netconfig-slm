@@ -68,3 +68,29 @@ note above).
   exclusion, yangson re-validation of every on-disk instance
   file against the intended verdict + expected node):
   **376 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE policy new ground (2026-12-03)
+
+Generator: `gen_corpus_v49.py srte_policy_new`. Paired
+state_reconstruction / typed_edit records over the
+transparent-path applier: set scenarios over 6 classes, add
+over 3, unset over 2 (11 templates × 4 variants = 44
+scenarios; the template set was trimmed from the 38 eligible
+plain classes so the tranche stays comparable to v47, and the
+remaining eligible classes stay SR/TE headroom). The
+list-keyed classes (application keys, join-time-of-day, rtp,
+packet-tag, pppoe name), the choice-form access-group index
+classes and the event activate precedence class are IV-only,
+per plan §3.
+
+- generated **88** records; yangson drops **0**; prompt
+  dedupe vs all prior files + holdout-v49 + the IV part:
+  **0 dropped**
+- final **88**: state_reconstruction 44, typed_edit 44;
+  splits train 78 / dev 10 (group-ordered quota 10)
+- independent verification `verify_v49_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v49 and the IV part,
+  HOLDOUT49-marker exclusion, yangson validity of every
+  on-disk before/after file, independent apply-check):
+  **88 checked, 0 errors** (first run clean); holdout-v49
+  re-verified in the same session: **136 checked, 0 errors**
