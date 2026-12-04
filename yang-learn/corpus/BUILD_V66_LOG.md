@@ -57,3 +57,49 @@ P191–P196 (plan §2), 4 rules × 15 questions each.
   IV/SR/TE depth over this ground was v65; RS was deferred to
   here per the v65 plan §5; PM breadth exhausted at v21, PV
   NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v66.py finalize` assembled the RS part (360) into
+`train_v66_additions.jsonl` (**335**) and
+`dev_v66_additions.jsonl` (**25**) and wrote
+`manifest_v66_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v65
+set + v66 train/dev additions): **75,072 raw / 39,736
+normalized** (of 154,052 / 68,248 eligible; 75,072 raw =
+97.4% of the 77,026-path 50% goal) — **flat vs v65**, exactly
+as planned: every RS rule-target leaf was already evidenced
+by v65.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v66 (gated in-generator; independently verified by
+verify_v66_holdout.py / verify_v66_rs.py, all 0 errors). Git
+freeze check: since the v65 coverage commit 8c3b614, only the
+v66 plan, generator, verifiers and v66 files were created — no
+v1–v65 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md and
+outputs/ entries predate this build and are unrelated).
+
+Corpus totals after v66: **train 102,995 + 335 = 103,330**;
+dev (incl. base) 4,512 + 25 = 4,537; holdouts 10,225 + 120
+(v66) = 10,345.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61/v65
+for EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v66 the mpls tree has full IV/SR/TE/RS
+depth over all 106 yangson-arbitrable classes probed in v65
+plan §1 (116 candidates, 2 pre-excluded, 8 NO-GO excluded at
+plan time); RS covers 34 of the range classes
+(representative noun-distinct subset, the standing RS
+pattern). Next frontiers: the other subtrees probed in v61
+plan §1 (segment-routing 76 GO, cts 32 GO, object-group 43 GO),
+cross-family compositions, or new arbitrable ground. The
+20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts
+in the v5/v6 reserved hash slices. Token counts not computed
+(tokenizer file absent on this VM, same as v4–v65).
