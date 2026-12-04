@@ -86,3 +86,60 @@ each.
   holdout marker, yangson re-validation of every before/after
   file, independent apply-check): **604 checked, 0 errors**
   (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches (holdout 0, IV 0, SR/TE 0)
+- prompt-collision dedupes: holdout 0, IV 70 (within-batch
+  no-list duplicates, batch 2 note), SR/TE 4
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v62 (plan §5); PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v61.py finalize` assembled the IV + SR/TE parts
+(1,304) into `train_v61_additions.jsonl` (**1,246**) and
+`dev_v61_additions.jsonl` (**58**) and wrote
+`manifest_v61_addendum.json`. By family: train = IV 668,
+SR 289, TE 289; dev = IV 32, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v60
+set + v61 train/dev additions): **75,060 raw / 39,724
+normalized** (of 154,052 / 68,248 eligible; 75,060 raw =
+97.4% of the 77,026-path 50% goal) — **+4/+4 vs v60**: four
+parameter-map leaves first directly evidenced by IV/SR/TE
+records (depth tranches usually stay flat; the measured gain
+is reported as computed).
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v61 (gated in-generator; independently verified by
+verify_v61_holdout.py / verify_v61_iv.py / verify_v61_srte.py,
+all 0 errors). Git freeze check: since the v60 coverage commit
+bd1a1a7, only the v61 plan, generator, verifiers and v61 files
+were created — no v1–v60 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_
+SCOPE.md and outputs/ entries predate this build and are
+unrelated).
+
+Corpus totals after v61: **train 98,860 + 1,246 = 100,106**
+(crosses 100k train records); dev (incl. base) 4,290 + 58 =
+4,348; holdouts 8,947 + 328 (v61) = 9,275.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v55 for
+EIGRP, NHRP and Cisco-IOS-XE-ip, and in the v61 probe for
+Cisco-IOS-XE-umbrella), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families. MILESTONE: with v61 the parameter-map tree
+has IV/SR/TE depth over all 88 yangson-arbitrable classes
+probed in plan §1 (101 candidates, 13 NO-GO excluded at plan
+time). Next frontiers: RS profiles over the v61 range classes
+(v62), then the other subtrees probed in plan §1 (l2vpn 120
+GO, mpls 106 GO, segment-routing 76 GO, cts 32 GO,
+object-group 43 GO), cross-family compositions, or new
+arbitrable ground. The 20,220 interface facts at the reserved
+lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v60).
