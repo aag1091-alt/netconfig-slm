@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "EXP59B",
+     "default": {
+      "match": {
+       "ipv6": {
+        "section": {
+         "header": {
+          "size": 0
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

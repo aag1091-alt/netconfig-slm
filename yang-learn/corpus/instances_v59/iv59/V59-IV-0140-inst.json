@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:exporter": [
+    {
+     "name": "EXP59B",
+     "option": {
+      "cts-sgt-table": {
+       "timeout": 86399
+      }
+     }
+    }
+   ]
+  }
+ }
+}

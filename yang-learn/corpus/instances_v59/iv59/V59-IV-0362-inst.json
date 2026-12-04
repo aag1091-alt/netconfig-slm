@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:exporter": [
+    {
+     "name": "EXP59B",
+     "option": {
+      "multi-tenant-vpn-table": {
+       "export-spread": 86401
+      }
+     }
+    }
+   ]
+  }
+ }
+}

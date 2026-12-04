@@ -49,3 +49,23 @@ Note: `gen_corpus_v59.py`, `verify_v59_holdout.py`,
 `verify_v59_common.py` were written after the plan text and
 committed with the plan commit 6b9364a (same as v20–v58
 practice); no v59 generation preceded that commit.
+
+## Batch 2 — IV flow rest-of-tree (2026-12-04)
+
+Generator: `gen_corpus_v59.py iv_flow_rest`. The 158 plan §1
+classes, two rounds (list name EXP59A / EXP59B).
+
+- generated **1,382** records; yangson drops **0**; prompt
+  dedupes **16** (the eight no-list file-export/default classes
+  carry no context dummy, so their round-B bad-value prompts
+  duplicate round A exactly and dedupe out — the plan §2
+  no-list behaviour, reported not padded)
+- final **1,366**: instance_validity 1,366 (invalid 595 /
+  valid 771); splits train 1,339 / dev 27
+- independent verification `verify_v59_iv.py` (fresh code:
+  zero overlap vs prior files and holdout-v59, holdout-marker
+  exclusion, yangson re-validation of every on-disk instance
+  file): **1,366 checked, 0 errors** (first run clean; the
+  first generation invocation was interrupted by a service
+  restart before writing anything and was re-run — the part
+  file did not exist at the restart check)
