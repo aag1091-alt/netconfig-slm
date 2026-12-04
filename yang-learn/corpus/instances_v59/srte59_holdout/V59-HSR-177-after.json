@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:monitor": [
+    {
+     "name": "HOLD59EXP",
+     "cache": {
+      "timeout": {
+       "active": 3
+      }
+     }
+    }
+   ]
+  }
+ }
+}

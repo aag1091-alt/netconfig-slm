@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "HOLD59EXP",
+     "match": {
+      "ipv6": {
+       "source": {
+        "prefix": {}
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

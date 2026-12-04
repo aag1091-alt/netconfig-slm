@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:exporter": [
+    {
+     "name": "HOLD59EXP",
+     "source": {
+      "MFR": -2
+     }
+    }
+   ]
+  }
+ }
+}

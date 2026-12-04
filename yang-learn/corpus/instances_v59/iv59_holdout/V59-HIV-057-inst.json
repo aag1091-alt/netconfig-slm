@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:exporter": [
+    {
+     "name": "HOLD59EXP",
+     "option": {
+      "fw-end-flow-reason-table": {
+       "export-spread": -1
+      }
+     }
+    }
+   ]
+  }
+ }
+}
