@@ -37,3 +37,18 @@ commit. A pre-generation check additionally verified all 480
 profile question values lie inside their leaves' base schema
 ranges and that the 34 chosen leaves are pairwise disjoint
 across profiles.
+
+## Batch 2 — RS monitor (2026-12-04)
+
+Generator: `gen_corpus_v73.py rs_monitor`. Profiles P215–P220,
+4 rules × 15 questions each.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 223 / not_allowed
+  137); splits train 335 / dev 25 (exactly the plan's
+  group-ordered quota prediction)
+- independent verification `verify_v73_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v73, no holdout profile,
+  every verdict re-evaluated from prompt text): **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS part landed: **120 checked, 0 errors**
