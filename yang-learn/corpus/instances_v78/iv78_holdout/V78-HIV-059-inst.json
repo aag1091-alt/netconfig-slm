@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "switch": [
+    {
+     "switch-number": 1,
+     "network-module": [
+      {
+       "network-module": "not-a-real-value"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

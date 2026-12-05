@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "HOLD78DM",
+    "vrf": [
+     {
+      "name": "HOLD78DM",
+      "master": {
+       "transit": 3
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

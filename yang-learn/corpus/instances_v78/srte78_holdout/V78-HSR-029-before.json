@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "HOLD78DM",
+    "vrf": [
+     {
+      "name": "HOLD78DM",
+      "master": {
+       "load-balance": {
+        "advanced": {
+         "match": {
+          "dscp": [
+           {
+            "value": 1,
+            "policy": "best-effort"
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

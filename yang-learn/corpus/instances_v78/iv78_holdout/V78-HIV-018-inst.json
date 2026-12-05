@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "HOLD78DM",
+    "vrf": [
+     {
+      "name": "HOLD78DM",
+      "master": {
+       "advanced": {
+        "smart-probes": {
+         "source-port": 3
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

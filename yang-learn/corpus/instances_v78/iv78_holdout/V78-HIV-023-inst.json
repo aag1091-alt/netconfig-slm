@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "HOLD78DM",
+    "vrf": [
+     {
+      "name": "HOLD78DM",
+      "master": {
+       "advanced": {
+        "threshold-variance": -2
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

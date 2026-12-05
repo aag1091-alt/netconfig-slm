@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "HOLD78DM",
+    "vrf": [
+     {
+      "name": "HOLD78DM",
+      "border": {
+       "advanced": {
+        "monitor-cache-percent": 98
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

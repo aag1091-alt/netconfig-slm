@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "uplink": {
+    "mode": "not-a-real-value"
+   }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "switch": [
+    {
+     "switch-number": 1,
+     "network-module": [
+      {
+       "network-module": "C9350-NM-8Y",
+       "mode": [
+        {
+         "mode": "not-a-real-value"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
