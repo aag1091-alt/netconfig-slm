@@ -84,3 +84,58 @@ each (72 scenarios).
   no holdout marker, yangson re-validation of every before/after
   file, independent apply-check): **142 checked, 0 errors**
   (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: holdout 0, IV 0, SR/TE 0
+- prompt-collision dedupes: holdout 0, IV 0, SR/TE 2 (1 internal
+  variant duplicate — radius/filter/match set pair cycling under
+  the repeated EXP74A context, SR+TE pair — batch 3)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v75 (plan §5), PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v74.py finalize` assembled the IV part (240) and the
+SR/TE part (142) into `train_v74_additions.jsonl` (**328**) and
+`dev_v74_additions.jsonl` (**54**) and wrote
+`manifest_v74_addendum.json`. By family: train = IV 212, SR 58,
+TE 58; dev = IV 28, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v73 set +
+v74 train/dev additions): **75,081 raw / 39,745 normalized**
+(of 154,052 / 68,248 eligible; 75,081 raw = 97.4% of the
+77,026-path 50% goal) — **flat vs v73**, as planned: every v74
+target leaf was already evidenced by PM breadth (v5/v6); the
+tranche is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v74 (gated in-generator; independently verified by
+verify_v74_holdout.py / verify_v74_iv.py / verify_v74_srte.py,
+all 0 errors). Git freeze check: since the v73 coverage commit
+9276eefc, only the v74 plan, generator, verifiers and v74 files
+were created — no v1–v73 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md,
+outputs/ and yang-learn/tinker-* entries predate or are unrelated
+to this build).
+
+Corpus totals after v74: **train 106,789 + 328 = 107,117**;
+dev (incl. base) 4,808 + 54 = 4,862; holdouts 11,405 + 100
+(v74) = 11,505.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, and in
+the v72 plan inventory for most other never-probed subtrees),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v74 the radius and tacacs trees have IV/SR/TE
+depth over all 32 yangson-arbitrable classes probed in plan §1
+(the 1 NO-GO class — radius policy-name req-type — stays
+excluded). Next frontiers: RS profiles over the v74 range
+classes (v75), cross-family compositions, or new arbitrable
+ground. The 20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts in
+the v5/v6 reserved hash slices. Token counts not computed
+(tokenizer file absent on this VM, same as v4–v73).
