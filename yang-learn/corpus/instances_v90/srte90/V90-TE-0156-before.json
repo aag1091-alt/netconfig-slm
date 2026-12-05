@@ -1,0 +1,5 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:l2protocol-tunnel": {}
+ }
+}

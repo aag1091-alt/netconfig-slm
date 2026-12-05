@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-device-sensor:device-sensor": {
+   "tlv": {}
+  }
+ }
+}

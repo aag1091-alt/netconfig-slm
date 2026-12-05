@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "sampler": [
+   {
+    "name": "EXP90C",
+    "Cisco-IOS-XE-flow:mode": {
+     "random": {}
+    }
+   }
+  ]
+ }
+}

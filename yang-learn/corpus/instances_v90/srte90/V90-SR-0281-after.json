@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs-server": {
+   "Cisco-IOS-XE-aaa:key": {}
+  }
+ }
+}

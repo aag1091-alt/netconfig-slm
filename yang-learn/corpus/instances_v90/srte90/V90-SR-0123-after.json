@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "key": {
+   "Cisco-IOS-XE-crypto:chain": [
+    {
+     "name": "EXP90B",
+     "key": [
+      {
+       "id": "EXP90B",
+       "key-string": {
+        "encryption": "7"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

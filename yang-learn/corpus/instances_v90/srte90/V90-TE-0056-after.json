@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "eap": {
+   "method": {
+    "fast": {
+     "profile": [
+      {
+       "name": "EXP90C",
+       "local-key": {
+        "type": "7"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

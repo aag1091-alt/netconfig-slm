@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "transport-map": {
+   "type": {
+    "persistent": {
+     "persistent-type-name": [
+      {
+       "tm-name": "EXP90A"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
