@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "sampler": [
+   {
+    "name": "EXP90B",
+    "Cisco-IOS-XE-flow:mode": {
+     "hash": {
+      "out-of": 32768
+     }
+    }
+   }
+  ]
+ }
+}

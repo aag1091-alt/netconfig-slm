@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "subscriber-config": {
+   "policy": {
+    "recording": {
+     "rules-limit": {
+      "rules": {
+       "limit": 99
+      }
+     }
+    }
+   }
+  }
+ }
+}

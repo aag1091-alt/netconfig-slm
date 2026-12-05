@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "network-clock": {
+   "input-source-list": [
+    {
+     "priority": 1,
+     "interface": {
+      "Loopback": 0
+     }
+    }
+   ]
+  }
+ }
+}

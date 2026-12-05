@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "stack-power": {
+   "switch": [
+    {
+     "switch-id": 7
+    }
+   ]
+  }
+ }
+}

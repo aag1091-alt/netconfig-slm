@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:hw-switch": {
+   "switch": {
+    "switch-number": [
+     {
+      "switch-number": 8
+     }
+    ]
+   }
+  }
+ }
+}

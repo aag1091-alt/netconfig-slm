@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2vpn-config": {
+   "Cisco-IOS-XE-l2vpn:connect": [
+    {
+     "name": "EXP90B",
+     "connect-config": {
+      "source-interface": {
+       "source-service-instance-id": {
+        "destination-interface": {
+         "destination-service-instance-id": 2
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

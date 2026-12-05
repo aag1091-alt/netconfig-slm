@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "time-range": [
+   {
+    "word": "EXP90A",
+    "absolute": {
+     "start": {
+      "year": 2036
+     }
+    }
+   }
+  ]
+ }
+}

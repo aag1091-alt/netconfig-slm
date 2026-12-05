@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-sanet:authentication": {
+   "critical": {
+    "recovery": {
+     "delay": 0
+    }
+   }
+  }
+ }
+}

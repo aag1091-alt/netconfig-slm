@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "subscriber-config": {
+   "redundancy": {
+    "bulk": {
+     "limit": {
+      "time": 3000
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "macro": {
+   "auto": {
+    "Cisco-IOS-XE-switch:execute": [
+     {
+      "trigger-event": "EXP90B",
+      "builtin": {
+       "smart-port-configuration": "CISCO_IP_CAMERA_AUTO_SMARTPORT"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

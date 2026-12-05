@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:rep": {
+   "admin": {
+    "vlan": [
+     {
+      "name": 4093
+     }
+    ]
+   }
+  }
+ }
+}

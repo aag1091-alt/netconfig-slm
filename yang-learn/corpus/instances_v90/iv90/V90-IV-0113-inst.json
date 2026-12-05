@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "fabric": {
+   "switching-mode": {
+    "allow": {
+     "truncated": {
+      "threshold": 9
+     }
+    }
+   }
+  }
+ }
+}

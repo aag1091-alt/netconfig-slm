@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:switch": [
+   {
+    "number": 1,
+    "provision": "ws-c3750x-24p"
+   }
+  ]
+ }
+}

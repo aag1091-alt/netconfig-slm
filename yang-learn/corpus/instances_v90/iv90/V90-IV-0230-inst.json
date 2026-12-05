@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "macro": {
+   "auto": {
+    "Cisco-IOS-XE-switch:execute": [
+     {
+      "trigger-event": "EXP90A",
+      "builtin": {
+       "smart-port-configuration": "CISCO_DMP_AUTO_SMARTPORT"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
