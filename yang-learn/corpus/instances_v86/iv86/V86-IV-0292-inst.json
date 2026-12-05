@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "service": {
+   "heartbeat": {
+    "interrupt-interval": 59
+   }
+  }
+ }
+}

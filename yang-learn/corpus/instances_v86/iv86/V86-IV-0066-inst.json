@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "memory": {
+   "free": {
+    "low-watermark": {
+     "IO": 2
+    }
+   }
+  }
+ }
+}

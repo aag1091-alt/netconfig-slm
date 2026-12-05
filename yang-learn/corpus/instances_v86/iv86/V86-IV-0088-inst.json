@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "memory": {
+   "statistics": {
+    "history": {
+     "table": 12
+    }
+   }
+  }
+ }
+}

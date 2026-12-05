@@ -42,3 +42,26 @@ cc7ee3ed and are committed with this batch (same as v20–v85
 practice); no v86 generation preceded the plan commit. No
 generator bring-up fixes were needed — the holdout invocation
 ran clean on the first attempt.
+
+## Batch 2 — IV archive+exception+memory+process+scheduler+service (2026-12-05)
+
+Generator: `gen_corpus_v86.py iv_sys`. The 36 §1 GO classes,
+each with matched train-context cases (plan §3 batch 2).
+
+- generated **319** records
+- yangson drops **0**
+- prompt dedupes **72** — all 36 GO classes are context-invariant
+  (direct state comparison at bring-up), so the two train
+  contexts produce identical prompts for repeated values: the
+  two boundary bads repeat across contexts for each of the 35
+  range classes (70), the enumeration class's bad repeats (1),
+  and its first-member valid case duplicates holdout-v86, which
+  was generated first and wins (1; the plan §2 disclosed
+  consequence). Duplicates removed by the gate, reported, never
+  padded (the v78 pattern)
+- final **247**: invalid 71 / valid 176; splits train 219 /
+  dev 28
+- independent verification `verify_v86_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v86, no holdout marker,
+  yangson re-validation of every instance file): **247 checked,
+  0 errors** (first run clean)

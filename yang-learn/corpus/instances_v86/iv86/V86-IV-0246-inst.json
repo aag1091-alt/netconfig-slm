@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "scheduler": {
+   "allocate": {
+    "process-time": 101
+   }
+  }
+ }
+}
