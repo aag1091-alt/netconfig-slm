@@ -57,3 +57,69 @@ Generator: `gen_corpus_v89.py rs_sys`. Profiles P279–P284
   verdict re-evaluation from prompt text): **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: 120 checked, 0 errors
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation: {tool: none}`
+  (profile rules, not base schema; v23–v87 precedent)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  errdisable+pnp+system+mac+service-template+mac-address-table+
+  username depth was v88; PM breadth exhausted at v21,
+  PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v89.py finalize` assembled the RS part (360) into
+`train_v89_additions.jsonl` (**335**) and
+`dev_v89_additions.jsonl` (**25**) and wrote
+`manifest_v89_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v88 set +
+v89 train/dev additions): **75,104 raw / 39,768 normalized**
+(of 154,052 / 68,248 eligible; 75,104 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v88**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v88, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v89 (gated in-generator; independently verified by
+verify_v89_holdout.py / verify_v89_rs.py, all 0 errors; holdout
+re-verified after the train part landed: 120 checked, 0 errors).
+Git freeze check: since the v88 coverage commit b7d9bdcb, only
+the v89 plan, generator, verifiers and v89 files were created —
+no v1–v88 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/
+and yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v89: **train 112,638 + 335 = 112,973**;
+dev (incl. base) 5,392 + 25 = 5,417; holdouts 13,307 + 120
+(v89) = 13,427.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, in the
+v72 plan inventory for most other never-probed subtrees, in the
+v76 plan §1 for Cisco-IOS-XE-mdns-gateway, in the v78 plan §1
+for Cisco-IOS-XE-track, in the v80 plan §1 for the three direct
+radius-server leaves, in the v84 plan §1 for the five snmp
+pimstdmib period classes, in the v86 plan §1 for all 19
+buffers candidates, and in the v88 plan §1 for the four mac
+NO-GO classes and the two system mmode NO-GO classes),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v89 the errdisable, pnp, system, mac,
+service-template, mac-address-table and username trees have
+full IV/SR/TE/RS depth over the v88 probe map (RS over 25 of
+the 36 range classes; the remaining 11 range classes and the
+enumeration classes keep their v88 depth only). Next
+frontiers: cross-family compositions, or further new
+arbitrable ground (71 further GO classes in smaller subtrees
+remain from the v88 §1 probe). The 20,220 interface facts at
+the reserved lists stay holdout-only by design, as do the
+2,300 non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v88).
