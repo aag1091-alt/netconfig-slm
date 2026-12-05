@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:v6-service": [
+    {
+     "name": "HOLD71OG",
+     "udp-conf": {
+      "udp": {
+       "udp-src-port-list-op": {
+        "source": [
+         {
+          "operator": "not-a-real-value",
+          "udp-port": "biff"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:service": [
+    {
+     "name": "HOLD71OG",
+     "tcp-conf": {
+      "tcp": {
+       "tcp-src-dst-port-list-dst-op": {
+        "source": [
+         {
+          "tcp-src-port": "bgp",
+          "dst-operator": "not-a-real-value",
+          "tcp-dst-port": "bgp"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
