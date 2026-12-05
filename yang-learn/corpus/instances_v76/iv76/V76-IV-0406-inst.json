@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "vlan": {
+   "Cisco-IOS-XE-vlan:configuration": [
+    {
+     "vlan-id": 1,
+     "member": {
+      "vni": 16777214
+     }
+    }
+   ]
+  }
+ }
+}

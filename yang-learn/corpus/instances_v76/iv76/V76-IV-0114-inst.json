@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-cef:cef": {
+   "table": {
+    "consistency-check": {
+     "ipv6": {
+      "type": {
+       "scan-ios-rib": {
+        "scan-opt": {
+         "count": 10001
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
