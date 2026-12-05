@@ -94,3 +94,73 @@ index, 4 variants each (plan §3 batch 3).
   yangson re-validation + independent apply-check): **292
   checked, 0 errors** (first run clean); holdout re-verified
   after the train parts landed: 166 checked, 0 errors
+
+## Drops summary (whole build)
+
+- yangson drops: **0 across all three batches** — every GO class
+  in this tranche is a plain `leaf` (no leaf-list), so neither
+  the v78 citation-shape drops nor any apply-mismatch occurred
+- prompt-collision dedupes: holdout 0, IV 44, SR/TE 4 (all
+  context-invariant duplicates across the train contexts, plus
+  the enumeration first-member valids identical to holdout-v84
+  records, removed train-side per plan §2; reported per batch,
+  never padded)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS
+  snmp/login/identity/user-name profiles are deferred to v85
+  (plan §5); PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v84.py finalize` assembled the IV + SR/TE parts
+(627) into `train_v84_additions.jsonl` (**567**) and
+`dev_v84_additions.jsonl` (**60**) and wrote
+`manifest_v84_addendum.json`. By family: train = IV 301 / SR 133
+/ TE 133; dev = IV 34 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v83 set +
+v84 train/dev additions): **75,098 raw / 39,762 normalized**
+(of 154,052 / 68,248 eligible; 75,098 raw = 97.5% of the
+77,026-path 50% goal) — **+2/+2 vs v83**, the usual depth
+pattern: a handful of leaves first directly evidenced by
+IV/SR/TE records, the rest already PM-evidenced.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v84 (gated in-generator; independently verified by
+verify_v84_holdout.py / verify_v84_iv.py / verify_v84_srte.py,
+all 0 errors; holdout re-verified after the train parts landed:
+166 checked, 0 errors). Git freeze check: since the v83 coverage
+commit 834c6b33, only the v84 plan, generator, verifiers and v84
+files were created — no v1–v83 corpus file, generator, or the
+scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/ and
+yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v84: **train 110,436 + 567 = 111,003**;
+dev (incl. base) 5,172 + 60 = 5,232; holdouts 12,611 + 166
+(v84) = 12,777.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, in the
+v72 plan inventory for most other never-probed subtrees, in the
+v76 plan §1 for Cisco-IOS-XE-mdns-gateway, in the v78 plan §1
+for Cisco-IOS-XE-track, and in the v80 plan §1 for the three
+direct radius-server leaves; the v84 plan §1 adds the five snmp
+pimstdmib period classes failing on the
+Cisco-IOS-XE-multicast:pimstdmib member), VRF_DEF_MUST,
+NO_RENDERER for PV on the new families.
+MILESTONE: with v84 the snmp, login, identity and user-name
+trees have IV/SR/TE depth over all 46 yangson-arbitrable
+classes probed in §1 (37 with SR/TE; the 2 key-target identity
+direction classes and the 7 choice/case user-name guest-user
+classes keep IV only). Next frontiers: RS profiles over the
+v84 range classes (v85, the v82→v83 pattern), cross-family
+compositions, or further new arbitrable ground (the rest of the
+v78 §1 inventory supply). The 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v83).
