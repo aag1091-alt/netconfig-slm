@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "system": {
+   "Cisco-IOS-XE-switch:ignore": {
+    "startupconfig": {
+     "switch": {
+      "number": 2
+     }
+    }
+   }
+  }
+ }
+}

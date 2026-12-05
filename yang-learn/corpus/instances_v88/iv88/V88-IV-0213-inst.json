@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-pnp:pnp": {
+   "startup-vlan": 1
+  }
+ }
+}

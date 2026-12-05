@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "username": [
+   {
+    "name": "EXP88A",
+    "Cisco-IOS-XE-aaa:common-criteria-policy": {
+     "password": {
+      "encryption": "0"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:service-template": [
+   {
+    "word": "EXP88B",
+    "redirect": {
+     "url": {
+      "match": {
+       "action": "bogus-value"
+      }
+     }
+    }
+   }
+  ]
+ }
+}
