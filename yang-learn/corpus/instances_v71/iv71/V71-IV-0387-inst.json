@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:v6-service": [
+    {
+     "name": "EXP71A",
+     "tcp-conf": {
+      "tcp": {
+       "tcp-src-dst-port-list-op": {
+        "source": [
+         {
+          "src-operator": "eq",
+          "tcp-src-port": "bgp",
+          "dst-operator": "bogus-value",
+          "tcp-dst-port": "bgp"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

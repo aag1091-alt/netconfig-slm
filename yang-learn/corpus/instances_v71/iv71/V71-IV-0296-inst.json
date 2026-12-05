@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:service": [
+    {
+     "name": "EXP71B",
+     "tcp-conf": {
+      "tcp": {
+       "tcp-src-dst-range-port-list-op": {
+        "source": [
+         {
+          "operator": "lt",
+          "tcp-src-port": "bgp",
+          "tcp-dst-min-port": "bgp",
+          "tcp-dst-max-port": "bgp"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

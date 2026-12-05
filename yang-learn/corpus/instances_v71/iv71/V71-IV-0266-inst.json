@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:knob": [
+    {
+     "knob_option": "expand-v6-ace-for-pd"
+    }
+   ]
+  }
+ }
+}

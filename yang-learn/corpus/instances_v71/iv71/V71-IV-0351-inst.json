@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:service": [
+    {
+     "name": "EXP71B",
+     "udp-conf": {
+      "udp": {
+       "udp-port-list-op": [
+        {
+         "operator": "lt",
+         "udp-port": "biff"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

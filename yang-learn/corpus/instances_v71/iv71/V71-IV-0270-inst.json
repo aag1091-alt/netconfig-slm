@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:service": [
+    {
+     "name": "EXP71B",
+     "tcp-conf": {
+      "tcp": {
+       "tcp-port-list-op": [
+        {
+         "operator": "bogus-value",
+         "tcp-port": "bgp"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
