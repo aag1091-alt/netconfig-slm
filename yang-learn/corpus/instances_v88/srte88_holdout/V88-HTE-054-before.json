@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:service-template": [
+   {
+    "word": "HOLD88SYS",
+    "redirect": {
+     "url": {
+      "match": {
+       "action": "one-time-redirect"
+      }
+     }
+    }
+   }
+  ]
+ }
+}
