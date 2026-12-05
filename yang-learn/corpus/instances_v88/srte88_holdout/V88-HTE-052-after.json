@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:service-template": [
+   {
+    "word": "HOLD88SYS",
+    "linksec": {
+     "policy": "must-not-secure"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:service-template": [
+   {
+    "word": "HOLD88SYS",
+    "absolute-timer": 3
+   }
+  ]
+ }
+}
