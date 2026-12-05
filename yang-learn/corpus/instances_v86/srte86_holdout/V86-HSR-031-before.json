@@ -1,0 +1,36 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "process": {
+   "cpu": {
+    "threshold": {
+     "type": {
+      "process": {
+       "rising": {
+        "cpu-range": [
+         {
+          "cpu-range": 1,
+          "interval": {
+           "cpu-range": [
+            {
+             "cpu-range": 5,
+             "falling": {
+              "cpu-range": [
+               {
+                "cpu-range": 1,
+                "interval": 7
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
