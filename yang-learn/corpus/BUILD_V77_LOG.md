@@ -35,3 +35,20 @@ invocation failed before any record was written because the
 section replacement had dropped the generic `_rs_records` helper
 from the v75 template; the helper was restored verbatim, no
 labels changed.
+
+## Batch 2 — RS cef+device-tracking+vlan (2026-12-05)
+
+Generator: `gen_corpus_v77.py rs_cefvlan`. Authored profiles
+P231–P236 (plan §2), each rule a declarative predicate over one
+v76-ground range leaf; all 24 train rules are globally
+leaf-disjoint.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 229 / not_allowed
+  131); splits train 335 / dev 25 (exactly the plan's quota-24
+  prediction)
+- independent verification `verify_v77_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v77, every verdict
+  re-evaluated from the prompt text): **360 checked, 0 errors**
+  (first run clean); holdout re-verified after the train part
+  landed: 120 checked, 0 errors
