@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "archive": {
+   "log": {
+    "config": {
+     "logging": {
+      "size": 1000
+     }
+    }
+   }
+  }
+ }
+}

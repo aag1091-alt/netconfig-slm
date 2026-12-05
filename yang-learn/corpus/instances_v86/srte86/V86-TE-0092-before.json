@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "process": {
+   "cpu": {
+    "extended": {
+     "history": 720
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "archive": {
+   "log": {
+    "config": {
+     "notify": {
+      "syslog": {
+       "contenttype": "plaintext"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "archive": {
+   "maximum": 7
+  }
+ }
+}
