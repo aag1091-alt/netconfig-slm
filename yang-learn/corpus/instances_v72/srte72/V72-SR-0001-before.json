@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "drop": {
+    "match": {
+     "ip": [
+      {
+       "id": "EXP72A",
+       "interval": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

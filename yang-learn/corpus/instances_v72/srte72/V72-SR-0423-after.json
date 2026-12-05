@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "session": [
+    {
+     "id": 3,
+     "filter": {
+      "packet-type": {
+       "direction": "tx"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

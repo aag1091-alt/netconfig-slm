@@ -65,3 +65,25 @@ members).
   overlap vs prior files and holdout-v72, no holdout marker,
   yangson re-validation of every instance file): **552 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE monitor (2026-12-04)
+
+Generator: `gen_corpus_v72.py srte_monitor`. Paired
+state_reconstruction / typed_edit over the 71 §1 eligible
+classes, op rotation set/add/unset by class index, 4 variants
+each (284 scenarios).
+
+- generated **568** records; yangson drops **0** (validate4 with
+  the v4 transparent-path apply-check); prompt dedupes **16** —
+  all accounted for by direct scenario comparison: 3 scenarios
+  duplicate an earlier variant of the same class (small valid
+  pools cycle the same value pair under the repeated EXP72A
+  variant context) and 5 scenarios duplicate a holdout-v72
+  scenario (context-invariant classes whose reserved holdout pool
+  coincides with a train value), each costing its SR+TE pair
+- final **552**: state_reconstruction 276, typed_edit 276;
+  splits train 526 / dev 26
+- independent verification `verify_v72_srte.py` (fresh code: zero
+  overlap vs prior files and holdout-v72, no holdout marker,
+  yangson re-validation of every before/after file, independent
+  apply-check): **552 checked, 0 errors** (first run clean)

@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "session": [
+    {
+     "id": 1,
+     "destination": {
+      "interface": [
+       {
+        "name": "EXP72A",
+        "encapsulation": "dot1q"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

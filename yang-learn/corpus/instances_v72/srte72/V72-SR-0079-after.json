@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "event-trace": {
+    "Cisco-IOS-XE-crypto:crypto": {
+     "ipsec": {
+      "error": {
+       "stacktrace": {
+        "depth": 15
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
