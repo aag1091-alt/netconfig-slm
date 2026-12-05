@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "application": {
+    "redundancy": {
+     "protocol": [
+      {
+       "id": 2,
+       "timers": {
+        "hellotime": {
+         "hellotime-config": {
+          "hellotime-value": 2
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "switch": [
+    {
+     "switch-number": 9
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "application": {
+    "redundancy": {
+     "protocol": [
+      {
+       "id": 1,
+       "timers": {
+        "hellotime": {
+         "msec": {
+          "msec-value": 249
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

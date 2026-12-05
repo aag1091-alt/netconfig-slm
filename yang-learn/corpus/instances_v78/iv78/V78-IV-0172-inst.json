@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "breakout-cnfg": {
+    "range": {
+     "start-endport": [
+      {
+       "start-port": 64,
+       "end-port": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

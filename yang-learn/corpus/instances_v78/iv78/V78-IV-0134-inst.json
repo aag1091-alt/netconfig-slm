@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "breakout-cnfg": {
+    "module": [
+     {
+      "module-number": 32
+     }
+    ]
+   }
+  }
+ }
+}

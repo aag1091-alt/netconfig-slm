@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "EXP78A",
+    "vrf": [
+     {
+      "name": "EXP78A",
+      "master": {
+       "load-balance": {
+        "advanced": {
+         "match": {
+          "dscp": [
+           {
+            "value": 1,
+            "policy": "bulk-data"
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

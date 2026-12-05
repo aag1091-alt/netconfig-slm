@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "application": {
+    "redundancy": {
+     "protocol": [
+      {
+       "id": 2,
+       "authentication": {
+        "md5": {
+         "key-string": {
+          "timeout": 32766
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

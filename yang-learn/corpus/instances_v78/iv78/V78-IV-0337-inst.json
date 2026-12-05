@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "application": {
+    "redundancy": {
+     "protocol": [
+      {
+       "id": 1,
+       "authentication": {
+        "text": {
+         "encrypt": "6"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

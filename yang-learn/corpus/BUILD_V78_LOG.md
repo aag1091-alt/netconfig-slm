@@ -49,3 +49,29 @@ superseded 7600-pid holdout file was deleted, never committed,
 and no record from it survives (the regenerated holdout's drops
 and counts above are the final ones; they are identical in shape
 because the pid only enters key-dummy contexts).
+
+## Batch 2 — IV domain+hw-module+redundancy (2026-12-05)
+
+Generator: `gen_corpus_v78.py iv_dhr`. The 51 §1 GO classes, each
+with matched train-context cases (plan §3 batch 2).
+
+- generated **398** records
+- yangson drops **4** (all node-mismatch, all one class:
+  `/native/redundancy/application/redundancy/group/vpn` bad
+  values −1 and 65536 in both train contexts — vpn is a leaf-list
+  and yangson's rejection does not cite the target leaf in the
+  form validate4 requires; dropped, never relabeled. The class's
+  valid cases survive, and the same class produced the batch-1
+  holdout drops — it is the one class where yangson's citation
+  shape, not the intended verdict, fails the gate)
+- prompt dedupes **43** (the context-invariant classes — most
+  hw-module key-target classes and the single-member enumeration
+  classes — produce identical prompts across the two train
+  contexts for repeated values; duplicates removed by the gate,
+  reported, never padded)
+- final **351**: invalid 138 / valid 213; splits train 319 /
+  dev 32
+- independent verification `verify_v78_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v78, no holdout marker,
+  yangson re-validation of every instance file): **351 checked,
+  0 errors** (first run clean)

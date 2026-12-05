@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "EXP78B",
+    "vrf": [
+     {
+      "name": "EXP78B",
+      "border": {
+       "advanced": {
+        "monitor-cache-percent": 2
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
