@@ -67,3 +67,55 @@ Generator: `gen_corpus_v85.py rs_sliu`. Profiles P263–P268
 - IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
   snmp+login+identity+user-name depth was v84; PM breadth
   exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v85.py finalize` assembled the RS part (360) into
+`train_v85_additions.jsonl` (**335**) and
+`dev_v85_additions.jsonl` (**25**) and wrote
+`manifest_v85_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v84 set +
+v85 train/dev additions): **75,098 raw / 39,762 normalized**
+(of 154,052 / 68,248 eligible; 75,098 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v84**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v84, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v85 (gated in-generator; independently verified by
+verify_v85_holdout.py / verify_v85_rs.py, all 0 errors; holdout
+re-verified after the train part landed: 120 checked, 0 errors).
+Git freeze check: since the v84 coverage commit a5dda886, only
+the v85 plan, generator, verifiers and v85 files were created —
+no v1–v84 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/
+and yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v85: **train 111,003 + 335 = 111,338**;
+dev (incl. base) 5,232 + 25 = 5,257; holdouts 12,777 + 120
+(v85) = 12,897.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, in the
+v72 plan inventory for most other never-probed subtrees, in the
+v76 plan §1 for Cisco-IOS-XE-mdns-gateway, in the v78 plan §1
+for Cisco-IOS-XE-track, in the v80 plan §1 for the three direct
+radius-server leaves, and in the v84 plan §1 for the five snmp
+pimstdmib period classes), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families.
+MILESTONE: with v85 the snmp, login, identity and user-name
+trees have full IV/SR/TE/RS depth over the v84 probe map (RS
+over 25 of the 37 range classes; the remaining 12 range classes
+and the 9 enumeration classes keep their v84 depth only). Next
+frontiers: cross-family compositions, or further new arbitrable
+ground (the rest of the v78 §1 inventory supply). The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v84).
