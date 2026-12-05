@@ -49,3 +49,28 @@ c4f28526 and are committed with this batch (same as v20–v81
 practice); no v82 generation preceded the plan commit. No
 generator bring-up fixes were needed — the holdout invocation
 ran clean on the first attempt.
+
+## Batch 2 — IV clock (2026-12-05)
+
+Generator: `gen_corpus_v82.py iv_clk`. The 14 §1 GO classes, each
+with matched train-context cases (plan §3 batch 2).
+
+- generated **146** records
+- yangson drops **0** — as the plan anticipated, there is no
+  leaf-list class in this tranche, so the v78 citation-shape drop
+  pattern does not occur
+- prompt dedupes **28** (all 14 classes are context-invariant —
+  no clock chain contains a list — so the repeated bad values
+  across the two train contexts produce identical prompts:
+  22 context duplicates; plus the 6 enumeration first-member
+  valid cases whose prompts are identical to the holdout-v82
+  records generated first, removed train-side per the plan §2
+  disclosure; duplicates removed by the gate, reported, never
+  padded)
+- final **118**: invalid 22 / valid 96; splits train 104 /
+  dev 14 (quota 8; the dev total is set by the v4 group-ordered
+  granularity — whole per-class groups)
+- independent verification `verify_v82_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v82, no holdout marker,
+  yangson re-validation of every instance file): **118 checked,
+  0 errors** (first run clean)
