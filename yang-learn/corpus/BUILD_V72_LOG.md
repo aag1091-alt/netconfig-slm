@@ -87,3 +87,62 @@ each (284 scenarios).
   overlap vs prior files and holdout-v72, no holdout marker,
   yangson re-validation of every before/after file, independent
   apply-check): **552 checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: holdout 0, IV 0, SR/TE 0
+- prompt-collision dedupes: holdout 0, IV 105 (98 second-context
+  bad cases of context-identical classes + 6 enumeration
+  first-member valids duplicating holdout-v72 + 1 header-type
+  fallback case — batch 2), SR/TE 16 (3 internal variant
+  duplicates + 5 holdout-scenario duplicates, SR+TE pairs —
+  batch 3)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v73 (plan §5), PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v72.py finalize` assembled the IV part (552) and the
+SR/TE part (552) into `train_v72_additions.jsonl` (**1,048**) and
+`dev_v72_additions.jsonl` (**56**) and wrote
+`manifest_v72_addendum.json`. By family: train = IV 522, SR 263,
+TE 263; dev = IV 30, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v71 set +
+v72 train/dev additions): **75,081 raw / 39,745 normalized**
+(of 154,052 / 68,248 eligible; 75,081 raw = 97.4% of the
+77,026-path 50% goal) — **+2/+2 vs v71**: two monitor leaves
+first directly evidenced by v72 records; the rest of the tranche
+is depth over leaves already PM-evidenced, as planned.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v72 (gated in-generator; independently verified by
+verify_v72_holdout.py / verify_v72_iv.py / verify_v72_srte.py,
+all 0 errors). Git freeze check: since the v71 coverage commit
+0b2358b1, only the v72 plan, generator, verifiers and v72 files
+were created — no v1–v71 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md,
+outputs/ and yang-learn/tinker-* entries predate or are unrelated
+to this build).
+
+Corpus totals after v72: **train 105,406 + 1,048 = 106,454**;
+dev (incl. base) 4,727 + 56 = 4,783; holdouts 10,987 + 298
+(v72) = 11,285.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, and in
+the v72 plan inventory for most other never-probed subtrees),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v72 the monitor tree has IV/SR/TE depth over all
+78 yangson-arbitrable classes probed in plan §1 — the first
+subtree built from the post-v71 new-ground inventory. Next
+frontiers: RS profiles over the v72 range classes (v73), then
+radius (21 GO) + tacacs (11 GO) depth from the same inventory,
+cross-family compositions, or new arbitrable ground. The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices. Token counts not computed (tokenizer file
+absent on this VM, same as v4–v71).
