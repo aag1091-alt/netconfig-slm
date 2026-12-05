@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "vlan": {
+   "Cisco-IOS-XE-vlan:filter": [
+    {
+     "word": "HOLD76VC",
+     "vlan-lists": [
+      3
+     ]
+    }
+   ]
+  }
+ }
+}

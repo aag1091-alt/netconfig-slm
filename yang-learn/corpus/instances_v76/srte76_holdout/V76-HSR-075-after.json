@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "vlan": {
+   "Cisco-IOS-XE-vlan:configuration": [
+    {
+     "vlan-id": 1,
+     "member": {
+      "evpn-instance": {
+       "vni": 4098
+      }
+     }
+    }
+   ]
+  }
+ }
+}
