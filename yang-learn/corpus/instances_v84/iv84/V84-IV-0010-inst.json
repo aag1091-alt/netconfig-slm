@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "identity": {
+   "policy": [
+    {
+     "name": "EXP84A",
+     "inactivity-timer": -1
+    }
+   ]
+  }
+ }
+}

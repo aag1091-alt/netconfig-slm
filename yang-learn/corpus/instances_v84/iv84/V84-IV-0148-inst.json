@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "login": {
+   "password-reuse-interval": 365
+  }
+ }
+}

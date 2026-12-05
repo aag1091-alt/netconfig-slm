@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp": {
+   "Cisco-IOS-XE-snmp:mib": {
+    "expression": {
+     "owner": {
+      "owner-name-list": [
+       {
+        "owner-name": "EXP84B",
+        "name": "EXP84B",
+        "value": {
+         "type": "octetstring"
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
