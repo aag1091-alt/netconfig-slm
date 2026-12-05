@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "errdisable": {
+   "flap-setting": {
+    "cause": {
+     "pagp-flap": {
+      "max-flaps": 50
+     }
+    }
+   }
+  }
+ }
+}

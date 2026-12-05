@@ -73,3 +73,24 @@ each with matched train-context cases (plan §3 batch 2).
   overlap vs prior files and holdout-v88, no holdout marker,
   yangson re-validation of every instance file): **304 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE errdisable+pnp+system+mac+service-template+mac-address-table+username (2026-12-05)
+
+Generator: `gen_corpus_v88.py srte_sys`. Paired SR/TE over the
+40 §1 eligible classes, op rotation set/add/unset by class
+index, 4 variants each (plan §3 batch 3).
+
+- generated **320** records (160 pairs)
+- yangson/apply drops **0**
+- prompt dedupes **6** (context-invariant variant/holdout
+  collisions — variants differing only in train context can
+  collide for the 26 context-invariant classes; removed by the
+  gate, reported, never padded)
+- final **314**: state_reconstruction 157 / typed_edit 157;
+  splits train 288 / dev 26
+- independent verification `verify_v88_srte.py` (fresh code:
+  zero overlap vs prior files and holdout-v88, no holdout
+  marker, yangson re-validation + independent apply-check):
+  **314 checked, 0 errors** (first run clean); holdout
+  re-verified after the train parts landed: 164 checked,
+  0 errors

@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "system": {
+   "Cisco-IOS-XE-switch:mtu": {
+    "size": 5358
+   }
+  }
+ }
+}
