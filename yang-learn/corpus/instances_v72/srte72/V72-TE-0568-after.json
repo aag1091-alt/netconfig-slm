@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "session": [
+    {
+     "id": 3,
+     "type": {
+      "local": {
+       "source": {
+        "vlan": [
+         {
+          "vlan1": 1,
+          "direction": "both"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

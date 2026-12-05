@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "event-trace": {
+    "Cisco-IOS-XE-isis:isis": {
+     "sr-trace": {
+      "sr": {}
+     }
+    }
+   }
+  }
+ }
+}
