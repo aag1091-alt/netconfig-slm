@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "id": "EXP80A",
+      "bind": {
+       "bind-pass": {
+        "pass-type": "7"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

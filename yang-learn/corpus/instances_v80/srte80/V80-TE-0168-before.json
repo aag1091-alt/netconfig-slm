@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "radius-server": {
+   "Cisco-IOS-XE-aaa:cache": {
+    "expiry-time": {
+     "options-value": {
+      "time-value": "minutes"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "id": "EXP80C"
+     }
+    ]
+   }
+  }
+ }
+}

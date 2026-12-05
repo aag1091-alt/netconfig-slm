@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-sanet:access-session": {
+   "limit": {
+    "profiles": {
+     "profile": [
+      {
+       "name": "EXP80A",
+       "data-limit": {}
+      }
+     ]
+    }
+   }
+  }
+ }
+}
