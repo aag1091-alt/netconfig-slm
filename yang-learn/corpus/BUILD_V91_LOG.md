@@ -40,3 +40,19 @@ the plan commit f279319f and are committed with this batch (same
 as v20–v90 practice); no v91 generation preceded the plan commit.
 No generator bring-up fixes were needed — the holdout invocation
 ran clean on the first attempt.
+
+## Batch 2 — RS tail trees (2026-12-05)
+
+Generator: `gen_corpus_v91.py rs_tail`. Profiles P287–P292
+(plan §2).
+
+- generated **360** records (6 profiles × 4 rules × 15)
+- prompt dedupes **0**
+- final **360**: revised_schema 360; verdicts allowed 220 /
+  not_allowed 140; splits train 335 / dev 25 (quota 24, exactly
+  the planned split)
+- independent verification `verify_v91_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v91, no holdout profile,
+  verdict re-evaluation from prompt text): **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: 120 checked, 0 errors
