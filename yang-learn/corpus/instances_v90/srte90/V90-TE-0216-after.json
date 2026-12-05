@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "port-channel": {
+   "Cisco-IOS-XE-ethernet:load-balance": {}
+  }
+ }
+}

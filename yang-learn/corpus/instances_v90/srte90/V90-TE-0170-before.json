@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2tp-class": [
+   {
+    "name": "EXP90A",
+    "Cisco-IOS-XE-l2vpn:password": {
+     "encryption": "0"
+    }
+   }
+  ]
+ }
+}

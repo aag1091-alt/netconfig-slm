@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2": {
+   "Cisco-IOS-XE-l2vpn:vfi": [
+    {
+     "name": "EXP90B",
+     "neighbor": [
+      {
+       "router-id": "10.2.2.3",
+       "encapsulation": "l2tpv3"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

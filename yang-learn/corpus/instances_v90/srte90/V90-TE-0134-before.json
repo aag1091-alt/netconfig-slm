@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2": {
+   "Cisco-IOS-XE-l2vpn:vfi": [
+    {
+     "name": "EXP90A"
+    }
+   ]
+  }
+ }
+}

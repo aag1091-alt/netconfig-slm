@@ -78,3 +78,36 @@ split across two contexts; enumeration: bad + all members).
   overlap vs prior files and holdout-v90, no holdout marker,
   yangson re-validation of every instance file): **497 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE tail trees (2026-12-05)
+
+Generator: `gen_corpus_v90.py srte_tail`. Paired
+state_reconstruction / typed_edit over the 38 eligible classes
+(plan §1), op rotation set/add/unset by class index, 4 variants
+each.
+
+- generated **304** records (38 classes × 4 variants × 2)
+- yangson drops **0** (validate4 with the v4 transparent-path
+  applier)
+- prompt dedupes **46** — the disclosed pattern: variants v0/v2
+  share train context A, so for context-invariant classes with
+  small value pools the repeated scenarios are identical and are
+  removed by the dedupe gate, never padded
+- final **258**: state_reconstruction 129 / typed_edit 129;
+  splits train 232 / dev 26 (quota 26)
+- independent verification `verify_v90_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v90 and the IV part, no
+  holdout marker, yangson validity of every before/after file,
+  independent apply-check): **258 checked, 0 errors** (first run
+  clean)
+
+## Drops summary (whole build)
+
+- yangson drops: IV 0, SR/TE 0, holdout 0
+- prompt-collision dedupes: holdout 0, IV 98, SR/TE 46 (all the
+  disclosed context-invariance / shared-context patterns above,
+  reported not padded)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS tail-tree
+  profiles are deferred to v91; PM breadth exhausted at v21,
+  PV NO_RENDERER
