@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:sxp": {
+    "speaker": {
+     "hold-time": 32767
+    }
+   }
+  }
+ }
+}

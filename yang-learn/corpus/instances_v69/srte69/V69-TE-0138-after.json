@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:sxp": {
+    "connection": {
+     "peer": {
+      "ipv4-no-vrf": [
+       {
+        "ipv4": "10.2.2.2"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

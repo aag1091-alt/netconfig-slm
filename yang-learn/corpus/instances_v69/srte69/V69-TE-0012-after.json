@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:credentials": {
+    "type": "6"
+   }
+  }
+ }
+}

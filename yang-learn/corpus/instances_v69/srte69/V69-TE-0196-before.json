@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:sxp": {
+    "listener": {
+     "hold-time": {
+      "min-time": 65534
+     }
+    }
+   }
+  }
+ }
+}
