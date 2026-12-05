@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server": [
+    {
+     "id": "EXP80B",
+     "transport": {
+      "port": 2
+     }
+    }
+   ]
+  }
+ }
+}

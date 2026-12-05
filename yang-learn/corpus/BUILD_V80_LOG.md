@@ -41,3 +41,23 @@ f0b82b31 and are committed with this batch (same as v20–v79
 practice); no v80 generation preceded the plan commit. No
 generator bring-up fixes were needed — the holdout invocation
 ran clean on the first attempt.
+
+## Batch 2 — IV radius-server+ldap+access-session (2026-12-05)
+
+Generator: `gen_corpus_v80.py iv_rla`. The 33 §1 GO classes, each
+with matched train-context cases (plan §3 batch 2).
+
+- generated **285** records
+- yangson drops **0** — as the plan anticipated, there is no
+  leaf-list class in this tranche, so the v78 citation-shape drop
+  pattern does not occur
+- prompt dedupes **40** (the context-invariant classes — the 16
+  CTX_INVARIANT_PATHS classes of batch 1 — produce identical
+  prompts across the two train contexts for repeated values;
+  duplicates removed by the gate, reported, never padded)
+- final **245**: invalid 79 / valid 166; splits train 218 /
+  dev 27
+- independent verification `verify_v80_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v80, no holdout marker,
+  yangson re-validation of every instance file): **245 checked,
+  0 errors** (first run clean)

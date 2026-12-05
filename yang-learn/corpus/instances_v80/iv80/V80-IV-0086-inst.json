@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:attribute-map": [
+    {
+     "name": "EXP80A",
+     "map": {
+      "type": [
+       {
+        "attr-value": "EXP80A",
+        "attr-type": "aggregation-aaa"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
