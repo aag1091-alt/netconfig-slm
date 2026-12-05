@@ -1,0 +1,61 @@
+{
+ "corpus": "v74 additions (tranche 72, DEPTH, IV + SR/TE, radius + tacacs trees only; train/dev only; benchmark v1, corpora v1-v73 and holdouts v3-v73 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v74.py",
+ "plan": "yang-learn/CORPUS_V74_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V74_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 328,
+   "by_family": {
+    "instance_validity": 212,
+    "state_reconstruction": 58,
+    "typed_edit": 58
+   },
+   "by_part": {
+    "iv_radtac": 212,
+    "srte_radtac": 116
+   }
+  },
+  "dev_additions": {
+   "total": 54,
+   "by_family": {
+    "instance_validity": 28,
+    "state_reconstruction": 13,
+    "typed_edit": 13
+   },
+   "by_part": {
+    "iv_radtac": 28,
+    "srte_radtac": 26
+   }
+  }
+ },
+ "held_out_v74": {
+  "total": 100,
+  "by_family": {
+   "instance_validity": 64,
+   "state_reconstruction": 18,
+   "typed_edit": 18
+  },
+  "file": "holdout_v74.jsonl",
+  "overlap": "zero prompts shared with any v1-v74 train/dev file, holdout-v3..v73 or benchmark v1 (gated in-generator; independently verified by verify_v74_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v74_raw": 75081,
+  "before_v74_normalized": 39745,
+  "with_v74_additions_raw": 75081,
+  "with_v74_additions_normalized": 39745,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v73): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v74_holdout.py, verify_v74_iv.py, verify_v74_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella (probed 2026-12-04: EIGRP / NHRP / ip-arp / ip-sla stay PM-only for instance depth). The v74 fresh probe additionally found the radius policy-name req-type class NO-GO with minimal chain states (plan section 1: the policy-name list entry requires the sibling leaf name). Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v74: radius/tacacs RS profiles are deferred to v75 (plan \u00a75)."
+ ]
+}
