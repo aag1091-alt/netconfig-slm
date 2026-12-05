@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-cef:cef": {
+   "table": {
+    "consistency-check": {
+     "ipv6": {
+      "auto-repair": {}
+     }
+    }
+   }
+  }
+ }
+}

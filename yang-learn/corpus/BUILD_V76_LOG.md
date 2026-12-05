@@ -66,3 +66,26 @@ across two contexts; enumeration: bad + all members).
   overlap vs prior files and holdout-v76, no holdout marker, every
   verdict re-evaluated against the on-disk instance files):
   **357 checked, 0 errors** (first run clean)
+
+## Batch 3 — SR/TE cef+device-tracking+vlan (2026-12-04)
+
+Generator: `gen_corpus_v76.py srte_vdtc`. Paired
+state_reconstruction / typed_edit over the 43 eligible classes,
+op rotation set/add/unset by class index, 4 variants each.
+
+- generated **344** records; yangson drops **8** (all
+  apply-mismatch, all four scenario pairs of the
+  `/native/vlan/filter/vlan-lists` leaf-list class — the
+  transparent applier does not reproduce leaf-list edits; same
+  disclosed shape as the holdout pair drop, never relabeled)
+- prompt dedupes **24** (variant collisions on context-invariant
+  classes with small value pools, incl. the single-member
+  pref-limit enumerations — counted, not padded)
+- final **312**: state_reconstruction 156 / typed_edit 156;
+  splits train 286 / dev 26
+- independent verification `verify_v76_srte.py` (fresh code: zero
+  overlap vs prior files, holdout-v76 and the IV part, no holdout
+  marker, yangson validity of every before/after file,
+  independent apply-check): **312 checked, 0 errors** (first run
+  clean); holdout re-verified after both train parts landed in
+  the finalize cross-check below
