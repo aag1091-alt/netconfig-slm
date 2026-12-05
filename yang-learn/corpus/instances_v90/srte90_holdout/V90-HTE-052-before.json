@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "macro": {
+   "auto": {
+    "Cisco-IOS-XE-switch:execute": [
+     {
+      "trigger-event": "HOLD90TAIL",
+      "builtin": {}
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "facility-alarm": {
+   "exceed-action": "not-a-real-value"
+  }
+ }
+}

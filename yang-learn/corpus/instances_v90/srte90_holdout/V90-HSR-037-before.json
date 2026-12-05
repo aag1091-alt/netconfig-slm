@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "l2": {
+   "Cisco-IOS-XE-l2vpn:vfi": [
+    {
+     "name": "HOLD90TAIL",
+     "neighbor": [
+      {
+       "router-id": "10.90.0.1",
+       "encapsulation": "l2tpv3"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

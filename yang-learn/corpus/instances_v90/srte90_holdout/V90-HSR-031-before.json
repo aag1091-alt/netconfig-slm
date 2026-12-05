@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "key": {
+   "Cisco-IOS-XE-crypto:chain": [
+    {
+     "name": "HOLD90TAIL",
+     "key": [
+      {
+       "id": "HOLD90TAIL",
+       "key-string": {
+        "encryption": "0"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

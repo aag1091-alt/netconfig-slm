@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "sampler": [
+   {
+    "name": "HOLD90TAIL",
+    "Cisco-IOS-XE-flow:mode": {
+     "hash": {}
+    }
+   }
+  ]
+ }
+}
