@@ -30,3 +30,15 @@ Note: `gen_corpus_v68.py`, `verify_v68_holdout.py`,
 the plan commit 1381263 and are committed with this batch (same
 as v20–v67 practice); no v68 generation preceded the plan
 commit.
+
+## Batch 2 — RS segment-routing (2026-12-04)
+
+Generator: `gen_corpus_v68.py rs_segrout`. Profiles P199–P204,
+4 rules × 15 questions each.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 223 / not_allowed
+  137); splits train 335 / dev 25
+- independent verification `verify_v68_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v68, verdict re-evaluation
+  from prompt text): **360 checked, 0 errors** (first run clean)
