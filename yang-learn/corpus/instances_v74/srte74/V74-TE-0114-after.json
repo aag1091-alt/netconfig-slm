@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "name": "EXP74A"
+     }
+    ]
+   }
+  }
+ }
+}
