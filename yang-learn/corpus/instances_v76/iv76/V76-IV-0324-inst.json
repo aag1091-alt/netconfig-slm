@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "device-tracking": {
+   "Cisco-IOS-XE-device-tracking:policy": [
+    {
+     "word": "EXP76A",
+     "tracking": {
+      "enable-tracking": {
+       "reachable-lifetime": {
+        "seconds": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

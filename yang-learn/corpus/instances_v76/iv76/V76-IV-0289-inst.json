@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "device-tracking": {
+   "Cisco-IOS-XE-device-tracking:policy": [
+    {
+     "word": "EXP76A",
+     "limit": {
+      "address-count-config": {
+       "address-count": 0
+      }
+     }
+    }
+   ]
+  }
+ }
+}

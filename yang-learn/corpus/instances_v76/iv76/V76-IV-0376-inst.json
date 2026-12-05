@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "vlan": {
+   "Cisco-IOS-XE-vlan:access-map": [
+    {
+     "name": "EXP76B",
+     "value": 65536
+    }
+   ]
+  }
+ }
+}

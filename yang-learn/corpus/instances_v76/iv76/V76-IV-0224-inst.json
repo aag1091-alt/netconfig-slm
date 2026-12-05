@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "device-tracking": {
+   "Cisco-IOS-XE-device-tracking:binding": {
+    "reachable-lifetime": {
+     "down-lifetime": {
+      "seconds": 2
+     }
+    }
+   }
+  }
+ }
+}

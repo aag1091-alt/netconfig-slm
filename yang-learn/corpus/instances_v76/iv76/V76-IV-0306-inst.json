@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "device-tracking": {
+   "Cisco-IOS-XE-device-tracking:policy": [
+    {
+     "word": "EXP76B",
+     "limit": {
+      "address-count-config": {
+       "ipv4-per-mac": {
+        "address-count": 999
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -46,3 +46,23 @@ Note: `gen_corpus_v76.py`, `verify_v76_holdout.py`,
 `verify_v76_common.py` were written after the plan commit 1203cace
 and are committed with this batch (same as v20–v75 practice); no
 v76 generation preceded the plan commit.
+
+## Batch 2 — IV cef+device-tracking+vlan (2026-12-04)
+
+Generator: `gen_corpus_v76.py iv_vdtc`. All 54 GO classes, matched
+train-context cases (range: both boundary bads + valids split
+across two contexts; enumeration: bad + all members).
+
+- generated **445** records; yangson drops **4** (all
+  node-mismatch, all the `/native/vlan/filter/vlan-lists`
+  leaf-list bad cases — same shape as the holdout drop, reported
+  never relabeled)
+- prompt dedupes **84** — for the 43 context-invariant classes the
+  two train contexts build identical states, so the duplicated
+  bad-value cases collapse under dedupe (counted, not padded)
+- final **357**: instance_validity 357 (invalid 116 / valid 241);
+  splits train 325 / dev 32
+- independent verification `verify_v76_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v76, no holdout marker, every
+  verdict re-evaluated against the on-disk instance files):
+  **357 checked, 0 errors** (first run clean)
