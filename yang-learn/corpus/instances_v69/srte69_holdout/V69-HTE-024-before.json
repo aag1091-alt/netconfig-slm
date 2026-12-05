@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:server": {
+    "load-balance": {
+     "method": {
+      "least-outstanding": {
+       "batch-size": 3
+      }
+     }
+    }
+   }
+  }
+ }
+}

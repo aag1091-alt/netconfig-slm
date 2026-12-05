@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:server": {
+    "test": {
+     "server": [
+      {
+       "ip": "10.99.0.1",
+       "idle-time": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}
