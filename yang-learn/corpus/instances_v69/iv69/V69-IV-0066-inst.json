@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:role-based": {
+    "enforcement": {
+     "logging-interval": 86399
+    }
+   }
+  }
+ }
+}

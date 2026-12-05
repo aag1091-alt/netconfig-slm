@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:sxp": {
+    "listener": {
+     "delete-hold-down": 65534
+    }
+   }
+  }
+ }
+}

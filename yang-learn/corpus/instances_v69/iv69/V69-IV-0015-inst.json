@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:critical-authentication": {
+    "default": {
+     "peer-sgt": {
+      "range": [
+       {
+        "range": 2
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

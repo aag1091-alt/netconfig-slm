@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:role-based": {
+    "permissions": {
+     "from": {
+      "range": [
+       {
+        "range": 1,
+        "to": {
+         "range": [
+          {
+           "range": 32759
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
