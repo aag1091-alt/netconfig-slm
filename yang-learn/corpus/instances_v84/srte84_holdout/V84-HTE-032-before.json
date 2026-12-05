@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "login": {
+   "on-success": {
+    "log": {
+     "every": 3
+    }
+   }
+  }
+ }
+}

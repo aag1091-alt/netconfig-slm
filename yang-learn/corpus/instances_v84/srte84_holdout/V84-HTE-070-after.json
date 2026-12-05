@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "user-name": [
+   {
+    "name": "HOLD84SN",
+    "password": {
+     "encryption": "0"
+    }
+   }
+  ]
+ }
+}

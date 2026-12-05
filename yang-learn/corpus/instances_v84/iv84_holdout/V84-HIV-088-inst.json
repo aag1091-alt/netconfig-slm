@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "user-name": [
+   {
+    "name": "HOLD84SN",
+    "type": {
+     "network-user": {
+      "guest-user": {
+       "lifetime": {
+        "second": 2
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}
