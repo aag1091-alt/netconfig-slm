@@ -102,3 +102,80 @@ index, 4 variants each (plan §3 batch 3).
   yangson re-validation + independent apply-check): **192
   checked, 0 errors** (first run clean); holdout re-verified
   after the train parts landed: 153 checked, 0 errors
+
+## Drops summary (whole build)
+
+- yangson drops: holdout 3 (IV 1 node-mismatch + 1 SR/TE pair
+  apply-mismatch), IV 4 (node-mismatch), SR/TE 8 (4 pairs
+  apply-mismatch) — **every drop is the single class
+  `/native/redundancy/application/redundancy/group/vpn`** (a
+  leaf-list: yangson's invalid citations do not name the target
+  leaf in the required form, and the transparent applier cannot
+  reconstruct its add edits). The class's 5 valid IV train
+  records and 1 valid IV holdout record survive; it has no
+  invalid-IV and no SR/TE records. No relabels anywhere.
+- prompt-collision dedupes: holdout 0, IV 43, SR/TE 16 (all
+  context-invariant / single-member-enumeration duplicates,
+  reported per batch, never padded)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS profiles over
+  this ground are deferred to v79; PM breadth exhausted at v21,
+  PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v78.py finalize` assembled the IV + SR/TE parts
+(351 + 192 = 543) into `train_v78_additions.jsonl` (**485**) and
+`dev_v78_additions.jsonl` (**58**) and wrote
+`manifest_v78_addendum.json`. By family: train = IV 319 +
+SR 83 + TE 83; dev = IV 32 + SR 13 + TE 13 (per-part split
+counts in the manifest).
+
+Strict coverage (v3_coverage.py accounting, file set = v77 set +
+v78 train/dev additions): **75,092 raw / 39,756 normalized**
+(of 154,052 / 68,248 eligible; 75,092 raw = 97.5% of the
+77,026-path 50% goal) — **+7/+7 vs v77**: seven leaves first
+directly evidenced by IV/SR/TE records in the new trees; the
+rest of the tranche is depth over already-evidenced leaves, as
+planned.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v78 (gated in-generator; independently verified by
+verify_v78_holdout.py / verify_v78_iv.py / verify_v78_srte.py,
+all 0 errors; holdout re-verified after the train parts landed:
+153 checked, 0 errors).
+Git freeze check: since the v77 coverage commit aca7d165, only
+the v78 plan, generator, verifiers and v78 files were created —
+no v1–v77 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/
+and yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v78: **train 108,398 + 485 = 108,883**;
+dev (incl. base) 4,970 + 58 = 5,028; holdouts 11,936 + 153
+(v78) = 12,089.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, in the
+v72 plan inventory for most other never-probed subtrees, in the
+v76 plan §1 for Cisco-IOS-XE-mdns-gateway, and in the v78 plan
+§1 for Cisco-IOS-XE-track), VRF_DEF_MUST, NO_RENDERER for PV on
+the new families.
+MILESTONE: with v78 the domain, hw-module and redundancy trees
+have IV/SR/TE depth over all 51 yangson-arbitrable classes from
+the fresh §1 probe (the redundancy group/vpn leaf-list class
+keeps valid-IV records only, per the drops summary). The §1
+inventory also leaves 234 further GO classes in smaller
+never-covered subtrees (radius-server 14, clock 14, login 13,
+identity 12, snmp 11, access-session 10, user-name 10, ldap 9
+and others) probed and inventoried for later tranches.
+Next frontier: RS profiles over the v78 ground in v79 (the
+v76→v77 pattern), then cross-family compositions or further
+new arbitrable ground from the §1 inventory. The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v77).
