@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "vlan": {
+   "Cisco-IOS-XE-vlan:access-log": {
+    "threshold": 2
+   }
+  }
+ }
+}
