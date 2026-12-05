@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:role-based": {
+    "sgt-map-vlan-list": {
+     "sgt-map": [
+      {
+       "vlan-list": "all",
+       "sgt": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}
