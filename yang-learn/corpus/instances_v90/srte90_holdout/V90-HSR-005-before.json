@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-arp:arp": {
+   "arp-entry": [
+    {
+     "ip": "10.90.0.1",
+     "arp-type": "ARPA"
+    }
+   ]
+  }
+ }
+}

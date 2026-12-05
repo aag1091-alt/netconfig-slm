@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:stack-mac": {
+   "persistent": {
+    "timer": 58
+   }
+  }
+ }
+}

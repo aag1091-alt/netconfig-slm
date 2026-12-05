@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:energywise": {
+   "domain": [
+    {
+     "word": "HOLD90TAIL",
+     "security": {
+      "shared-secret": {
+       "zero": [
+        {
+         "word": "HOLD90TAIL",
+         "protocol": {
+          "udp": {
+           "port": -1
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "fhrp": {
+   "version": {
+    "vrrp": "v3"
+   }
+  }
+ }
+}

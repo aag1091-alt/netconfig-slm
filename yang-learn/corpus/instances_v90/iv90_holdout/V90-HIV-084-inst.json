@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:network-policy-v2": {
+   "profile-v2": [
+    {
+     "profile-id": 3
+    }
+   ]
+  }
+ }
+}
