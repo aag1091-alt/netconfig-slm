@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "drop": {
+    "match": {
+     "ip": [
+      {
+       "id": "HOLD72MN"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

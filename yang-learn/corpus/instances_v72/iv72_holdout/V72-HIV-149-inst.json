@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "session": [
+    {
+     "id": 1,
+     "type": {
+      "local": {
+       "filter": {
+        "vlan": [
+         {
+          "vlan1": -1
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

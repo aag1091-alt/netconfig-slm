@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "event-trace": {
+    "tunnel": {
+     "tunnel-options": {
+      "stacktrace": {
+       "depth": 3
+      }
+     }
+    }
+   }
+  }
+ }
+}
