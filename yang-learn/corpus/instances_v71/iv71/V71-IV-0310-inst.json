@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:service": [
+    {
+     "name": "EXP71B",
+     "tcp-udp": {
+      "tcp-udp-port-list-op": [
+       {
+        "operator": "bogus-value",
+        "tcp-udp-port": "discard"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

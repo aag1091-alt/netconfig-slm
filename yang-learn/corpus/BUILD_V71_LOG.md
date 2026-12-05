@@ -35,3 +35,24 @@ Note: `gen_corpus_v71.py`, `verify_v71_holdout.py`,
 `verify_v71_iv.py` and `verify_v71_common.py` were written after
 the plan commit a28da4db and are committed with this batch (same
 as v20–v70 practice); no v71 generation preceded the plan commit.
+
+## Batch 2 — IV object-group (2026-12-04)
+
+Generator: `gen_corpus_v71.py iv_og`. The 42 §1 GO classes, each
+with matched train-context cases (enumeration: bad + all
+members, split across two contexts per the v69 pattern — the
+250-member country enumeration alone contributes 252 cases).
+
+- generated **461** records; yangson drops **0**; prompt
+  dedupes **2** — both are the plan §2 knob collisions: the knob
+  class is context-invariant (its only list is keyed by the
+  target leaf itself), so its second-context bad case duplicates
+  the first, and its first-member valid case duplicates
+  holdout-v71 (holdout was generated first and wins)
+- final **459**: instance_validity 459 (invalid 83 / valid 376);
+  splits train 429 / dev 30 (group-ordered quota 26; the country
+  class is subgrouped per plan §1)
+- independent verification `verify_v71_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v71, no holdout marker,
+  yangson re-validation of every instance file): **459 checked,
+  0 errors** (first run clean)

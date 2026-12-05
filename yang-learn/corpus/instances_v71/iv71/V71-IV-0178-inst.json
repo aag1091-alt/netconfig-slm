@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:geo": [
+    {
+     "name": "EXP71B",
+     "countries": [
+      {
+       "country": "NIU"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

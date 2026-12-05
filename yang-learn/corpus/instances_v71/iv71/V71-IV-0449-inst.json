@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "object-group": {
+   "Cisco-IOS-XE-object-group:v6-service": [
+    {
+     "name": "EXP71A",
+     "udp-conf": {
+      "udp": {
+       "udp-src-dst-range-port-list-op": {
+        "source": [
+         {
+          "operator": "gt",
+          "udp-src-port": "biff",
+          "udp-dst-min-port": "biff",
+          "udp-dst-max-port": "biff"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
