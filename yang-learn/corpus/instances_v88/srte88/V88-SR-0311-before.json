@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "username": [
+   {
+    "name": "EXP88C",
+    "privilege": 1
+   }
+  ]
+ }
+}

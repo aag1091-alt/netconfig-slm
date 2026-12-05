@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mac": {
+   "address-table": {
+    "notification": {
+     "threshold": {
+      "limit": {
+       "interval": 121
+      }
+     }
+    }
+   }
+  }
+ }
+}

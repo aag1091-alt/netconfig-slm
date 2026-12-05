@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "system": {
+   "Cisco-IOS-XE-switch:disable": {
+    "password": {
+     "recovery": {
+      "switch": {
+       "number": 1
+      }
+     }
+    }
+   }
+  }
+ }
+}
