@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "notification-timer": 30000
+  }
+ }
+}

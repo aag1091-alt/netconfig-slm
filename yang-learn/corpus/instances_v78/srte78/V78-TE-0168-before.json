@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "application": {
+    "redundancy": {
+     "group": [
+      {
+       "id": 1,
+       "tloc-change": {
+        "increase-preference": 2
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

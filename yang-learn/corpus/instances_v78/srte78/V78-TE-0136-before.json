@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "uplink": {}
+  }
+ }
+}
