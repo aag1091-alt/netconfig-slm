@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "id": "HOLD80RS",
+      "bind": {
+       "bind-pass": {
+        "pass-type": "0"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

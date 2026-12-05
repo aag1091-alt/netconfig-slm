@@ -1,0 +1,43 @@
+# Corpus v80 build log — DEPTH tranche 78 (IV + SR/TE, radius-server + ldap + access-session trees)
+
+Plan: `yang-learn/CORPUS_V80_PLAN.md` (commit f0b82b31, committed
+BEFORE any v80 generation). Further new arbitrable ground from
+the v78 §1 inventory: fresh inventory probe of the next three
+trees in the standing priority order (36 candidates, 33 GO /
+3 NO-GO; clock probed 14/14 GO in the same session but NOT added —
+the first three trees yield 33 GO, above the ~30 threshold — and
+deferred whole to a later tranche). Method: pyang facts only,
+yangson verdicts only against the unmodified scoped library,
+fresh reserved holdout first with zero overlap, independent
+verification per batch, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training.
+
+Baseline: train 109,218 / dev 5,053 / holdouts 12,209; coverage
+75,092 raw / 39,756 normalized (97.5% of the 77,026 goal).
+
+## Batch 1 — Holdout-v80 (2026-12-05)
+
+Generator: `gen_corpus_v80.py holdout`. Reservations only (plan
+§2: HOLD80RS, pid 8000, ip 10.98.0.1 + disjoint holdout value
+pools), generated BEFORE any train part.
+
+- generated **130**: IV 66 + SR/TE 64 (32 pairs)
+- yangson drops **0**; prompt-overlap dedupes **0** — zero-overlap
+  gate inside the generator (against all v1–v79 train/dev files,
+  parts, holdouts, bench v1) passed before writing
+- final **130**: instance_validity 66, state_reconstruction 32,
+  typed_edit 32
+- independent verification: `verify_v80_holdout.py` (fresh code:
+  split field, reservation tokens — with the 16 context-invariant
+  classes enumerated as CTX_INVARIANT_PATHS, computed by direct
+  state comparison under both contexts — zero overlap vs all
+  other files, yangson re-validation of every instance file,
+  SR/TE apply-check): **130 checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v80.py`, `verify_v80_holdout.py`,
+`verify_v80_iv.py`, `verify_v80_srte.py` and
+`verify_v80_common.py` were written after the plan commit
+f0b82b31 and are committed with this batch (same as v20–v79
+practice); no v80 generation preceded the plan commit. No
+generator bring-up fixes were needed — the holdout invocation
+ran clean on the first attempt.

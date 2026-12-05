@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "radius-server": {
+   "Cisco-IOS-XE-aaa:dscp": {
+    "auth": 61
+   }
+  }
+ }
+}

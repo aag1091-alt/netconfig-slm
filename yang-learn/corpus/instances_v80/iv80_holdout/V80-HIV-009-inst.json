@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-sanet:access-session": {
+   "interface-template": {
+    "sticky": {
+     "timer": -1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server": [
+    {
+     "id": "HOLD80RS",
+     "bind": {
+      "pass-type": "not-a-real-value"
+     }
+    }
+   ]
+  }
+ }
+}

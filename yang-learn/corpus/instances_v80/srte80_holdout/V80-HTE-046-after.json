@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "radius-server": {
+   "Cisco-IOS-XE-aaa:dead-criteria": {
+    "tries": 3
+   }
+  }
+ }
+}

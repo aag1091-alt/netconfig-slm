@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:attribute-map": [
+    {
+     "name": "HOLD80RS",
+     "map": {
+      "type": [
+       {
+        "attr-value": "HOLD80RS",
+        "attr-type": "aggregation-aaa"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
