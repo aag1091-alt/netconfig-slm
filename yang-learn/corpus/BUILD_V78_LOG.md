@@ -75,3 +75,30 @@ with matched train-context cases (plan §3 batch 2).
   overlap vs prior files and holdout-v78, no holdout marker,
   yangson re-validation of every instance file): **351 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE domain+hw-module+redundancy (2026-12-05)
+
+Generator: `gen_corpus_v78.py srte_dhr`. Paired SR/TE over the
+27 §1 eligible classes, op rotation set/add/unset by class
+index, 4 variants each (plan §3 batch 3).
+
+- generated **216** records (108 pairs)
+- yangson/apply drops **8** (4 pairs, all apply-mismatch, all
+  one class: `/native/redundancy/application/redundancy/group/
+  vpn`, "add" op, all 4 variants — vpn is a leaf-list and the
+  transparent applier's reconstruction of the add edit does not
+  reproduce the after-state; dropped as pairs, never relabeled.
+  Together with batches 1–2, the vpn class keeps only its valid
+  IV records; every invalid-IV and SR/TE record for it was
+  dropped by the gates, disclosed here, not padded around)
+- prompt dedupes **16** (single-member enumeration classes —
+  domain mitigation-mode {aggressive} and hw-module uplink mode
+  {shared-backplane} — produce degenerate set variants whose
+  prompts collide across contexts; removed by the gate)
+- final **192**: state_reconstruction 96 / typed_edit 96;
+  splits train 166 / dev 26
+- independent verification `verify_v78_srte.py` (fresh code:
+  zero overlap vs prior files and holdout-v78, no holdout marker,
+  yangson re-validation + independent apply-check): **192
+  checked, 0 errors** (first run clean); holdout re-verified
+  after the train parts landed: 153 checked, 0 errors

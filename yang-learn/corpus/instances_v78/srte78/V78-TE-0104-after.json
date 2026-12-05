@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "EXP78C",
+    "vrf": [
+     {
+      "name": "EXP78C",
+      "master": {
+       "advanced": {
+        "traffic-class-ageout-timer": {
+         "interval": 65534
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
