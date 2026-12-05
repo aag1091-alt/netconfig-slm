@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "memory": {
+   "chunk": {
+    "siblings": {
+     "threshold": 3
+    }
+   }
+  }
+ }
+}

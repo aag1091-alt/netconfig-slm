@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "scheduler": {
+   "interval": 2147483647
+  }
+ }
+}

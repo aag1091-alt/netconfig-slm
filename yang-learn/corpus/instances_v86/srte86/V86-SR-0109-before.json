@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "process": {
+   "cpu": {
+    "statistics": {
+     "limit": {
+      "entry-percentage": {}
+     }
+    }
+   }
+  }
+ }
+}
