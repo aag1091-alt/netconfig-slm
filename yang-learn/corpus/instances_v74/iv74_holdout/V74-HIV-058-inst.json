@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "name": "HOLD74RT",
+      "timeout": 3
+     }
+    ]
+   }
+  }
+ }
+}
