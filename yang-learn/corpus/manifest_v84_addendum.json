@@ -1,5 +1,5 @@
 {
- "corpus": "v84 additions (tranche 78, DEPTH, IV + SR/TE, snmp + login + identity + user-name trees only; train/dev only; benchmark v1, corpora v1-v83 and holdouts v3-v83 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "corpus": "v84 additions (tranche 82, DEPTH, IV + SR/TE, snmp + login + identity + user-name trees only; train/dev only; benchmark v1, corpora v1-v83 and holdouts v3-v83 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
  "generator": "gen_corpus_v84.py",
  "plan": "yang-learn/CORPUS_V84_PLAN.md",
  "build_log": "yang-learn/corpus/BUILD_V84_LOG.md",
