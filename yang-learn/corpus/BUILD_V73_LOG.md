@@ -52,3 +52,58 @@ Generator: `gen_corpus_v73.py rs_monitor`. Profiles P215–P220,
   every verdict re-evaluated from prompt text): **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS records carry no yangson arbitration)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE monitor depth was v72; PM breadth exhausted at v21,
+  PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v73.py finalize` assembled the RS part (360) into
+`train_v73_additions.jsonl` (**335**) and
+`dev_v73_additions.jsonl` (**25**) and wrote
+`manifest_v73_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v72 set +
+v73 train/dev additions): **75,081 raw / 39,745 normalized**
+(of 154,052 / 68,248 eligible; 75,081 raw = 97.4% of the
+77,026-path 50% goal) — **flat vs v72**, as planned: every RS
+rule-target leaf was already evidenced by v72.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v73 (gated in-generator; independently verified by
+verify_v73_holdout.py / verify_v73_rs.py, all 0 errors). Git
+freeze check: since the v72 coverage commit 05d88bbe, only the
+v73 plan, generator, verifiers and v73 files were created — no
+v1–v72 corpus file, generator, or the scoped library was touched
+(the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/ and
+yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v73: **train 106,454 + 335 = 106,789**;
+dev (incl. base) 4,783 + 25 = 4,808; holdouts 11,285 + 120
+(v73) = 11,405.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, and in
+the v72 plan inventory for most other never-probed subtrees),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v73 the monitor tree has full IV/SR/TE/RS depth
+over all 78 yangson-arbitrable classes probed in v72 plan §1
+(RS over 34 of the 68 range classes; the remaining range classes
+keep IV/SR/TE depth only). Next frontiers: radius (21 GO) +
+tacacs (11 GO) IV/SR/TE depth from the v72 plan's probe
+inventory, then RS over that ground, cross-family compositions,
+or new arbitrable ground. The 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices. Token
+counts not computed (tokenizer file absent on this VM, same as
+v4–v72).
