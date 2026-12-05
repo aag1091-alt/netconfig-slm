@@ -86,3 +86,74 @@ index, 4 variants each (plan §3 batch 3).
   **210 checked, 0 errors** (first run clean); holdout
   re-verified after the train parts landed: 126 checked,
   0 errors
+
+## Drops summary (whole build)
+
+- yangson drops: holdout 0, IV 0, SR/TE 0 — every GO class
+  arbitrated exactly as intended in every batch
+- prompt-collision dedupes: holdout 0, IV 72, SR/TE 6 (all
+  context-invariant duplicates — every GO class in these trees
+  is context-invariant, so repeated values across the two train
+  contexts and across the variant context rotation collide;
+  reported per batch, never padded)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS profiles over
+  this ground are deferred to v87; PM breadth exhausted at v21,
+  PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v86.py finalize` assembled the IV + SR/TE parts
+(247 + 210 = 457) into `train_v86_additions.jsonl` (**403**) and
+`dev_v86_additions.jsonl` (**54**) and wrote
+`manifest_v86_addendum.json`. By family: train = IV 219 +
+SR 92 + TE 92; dev = IV 28 + SR 13 + TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v85 set +
+v86 train/dev additions): **75,100 raw / 39,764 normalized**
+(of 154,052 / 68,248 eligible; 75,100 raw = 97.5% of the
+77,026-path 50% goal) — **+2/+2 vs v85**: two leaves first
+directly evidenced by IV/SR/TE records in the new trees; the
+rest of the tranche is depth over already-evidenced leaves, as
+planned.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v86 (gated in-generator; independently verified by
+verify_v86_holdout.py / verify_v86_iv.py / verify_v86_srte.py,
+all 0 errors; holdout re-verified after the train parts landed:
+126 checked, 0 errors).
+Git freeze check: since the v85 coverage commit 2680f933, only
+the v86 plan, generator, verifiers and v86 files were created —
+no v1–v85 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/
+and yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v86: **train 111,338 + 403 = 111,741**;
+dev (incl. base) 5,257 + 54 = 5,311; holdouts 12,897 + 126
+(v86) = 13,023.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, in the
+v72 plan inventory for most other never-probed subtrees, in the
+v76 plan §1 for Cisco-IOS-XE-mdns-gateway, in the v78 plan §1
+for Cisco-IOS-XE-track, in the v80 plan §1 for the three direct
+radius-server leaves, in the v84 plan §1 for the five snmp
+pimstdmib period classes, and in the v86 plan §1 for all 19
+buffers candidates), VRF_DEF_MUST, NO_RENDERER for PV on the
+new families.
+MILESTONE: with v86 the archive, exception, memory, process,
+scheduler and service trees have full IV/SR/TE depth over the
+v86 probe map (27 of the 36 GO classes with SR/TE; the 9
+key-target process cpu-threshold classes keep IV only), and
+the buffers tree is closed as NO-GO on the current probe map.
+Next frontiers: RS profiles over the v86 range classes (v87),
+cross-family compositions, or further new arbitrable ground
+(the rest of the v78 §1 inventory supply). The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v85).
