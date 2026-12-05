@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "radius-server": {
+   "Cisco-IOS-XE-aaa:host": [
+    {
+     "id": "10.2.2.3",
+     "acct-port": 65535
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "radius-server": {
+   "Cisco-IOS-XE-aaa:load-balance": {
+    "method": {
+     "least-outstanding": {}
+    }
+   }
+  }
+ }
+}

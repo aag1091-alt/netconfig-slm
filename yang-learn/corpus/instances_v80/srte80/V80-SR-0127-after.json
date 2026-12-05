@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server": [
+    {
+     "id": "EXP80C",
+     "deadtime": 1439
+    }
+   ]
+  }
+ }
+}
