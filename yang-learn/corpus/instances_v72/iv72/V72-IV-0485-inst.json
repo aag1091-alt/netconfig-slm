@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "session": [
+    {
+     "id": 66
+    }
+   ]
+  }
+ }
+}

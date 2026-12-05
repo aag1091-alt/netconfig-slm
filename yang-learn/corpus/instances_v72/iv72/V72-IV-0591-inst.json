@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "session": [
+    {
+     "id": 2,
+     "type": {
+      "erspan-source": {
+       "filter": {
+        "sgt": -1
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

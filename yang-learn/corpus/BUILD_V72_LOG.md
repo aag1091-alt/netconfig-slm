@@ -41,3 +41,27 @@ Note: `gen_corpus_v72.py`, `verify_v72_holdout.py`,
 `verify_v72_common.py` were written after the plan commit 891d2001
 and are committed with this batch (same as v20–v71 practice); no
 v72 generation preceded the plan commit.
+
+## Batch 2 — IV monitor (2026-12-04)
+
+Generator: `gen_corpus_v72.py iv_monitor`. The 78 §1 GO classes,
+each with matched train-context cases (range: both boundary bads
++ valids split across two contexts; enumeration: bad + all
+members).
+
+- generated **657** records; yangson drops **0**; prompt dedupes
+  **105** — all accounted for by direct state comparison: 98 are
+  the second-context bad cases of the 49 classes whose chain
+  states are identical under EXP72A/EXP72B (the monitor tree is
+  mostly list-free, so the two train contexts coincide); 6 are
+  first-member valid cases of context-invariant enumeration
+  classes duplicating holdout-v72 (holdout generated first and
+  wins — the v71 pattern); 1 is the `header-type` class (range
+  2..3, empty reserved holdout pool, holdout falls back to the
+  first train valid, state context-invariant). No padding.
+- final **552**: instance_validity 552 (invalid 194 / valid 358);
+  splits train 522 / dev 30
+- independent verification `verify_v72_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v72, no holdout marker,
+  yangson re-validation of every instance file): **552 checked,
+  0 errors** (first run clean)

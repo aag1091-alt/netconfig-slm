@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "session": [
+    {
+     "id": 2,
+     "type": {
+      "erspan-source": {
+       "destination": {
+        "ip": {
+         "ttl": 254
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
