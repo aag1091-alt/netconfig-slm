@@ -74,3 +74,23 @@ with matched train-context cases (plan §3 batch 2).
   overlap vs prior files and holdout-v82, no holdout marker,
   yangson re-validation of every instance file): **118 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE clock (2026-12-05)
+
+Generator: `gen_corpus_v82.py srte_clk`. Paired SR/TE over the
+2 §1 eligible classes (timezone hours — set; timezone minutes —
+add, by the op rotation), 4 variants each (plan §3 batch 3).
+
+- generated **16** records (8 pairs)
+- yangson/apply drops **0**
+- prompt dedupes **0** (the two eligible classes' variants cycle
+  distinct old/new value pairs, so no context-invariant duplicate
+  arises in this small batch)
+- final **16**: state_reconstruction 8 / typed_edit 8;
+  splits train 14 / dev 2 (quota 2 — exactly one pair-group to
+  dev, as planned)
+- independent verification `verify_v82_srte.py` (fresh code:
+  zero overlap vs prior files and holdout-v82, no holdout marker,
+  yangson re-validation + independent apply-check): **16
+  checked, 0 errors** (first run clean); holdout re-verified
+  after the train parts landed: 32 checked, 0 errors
