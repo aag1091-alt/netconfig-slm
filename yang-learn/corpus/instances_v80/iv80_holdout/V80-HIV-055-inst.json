@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "radius-server": {
+   "Cisco-IOS-XE-aaa:host": [
+    {
+     "id": "10.98.0.1",
+     "auth-port": -2
+    }
+   ]
+  }
+ }
+}

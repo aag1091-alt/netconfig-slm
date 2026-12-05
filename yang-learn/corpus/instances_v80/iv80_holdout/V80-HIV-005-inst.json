@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-sanet:access-session": {
+   "event-logging": {
+    "enable": {
+     "session-limit": {
+      "event-limit": -1
+     }
+    }
+   }
+  }
+ }
+}

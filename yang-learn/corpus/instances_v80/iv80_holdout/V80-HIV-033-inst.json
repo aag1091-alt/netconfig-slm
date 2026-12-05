@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server": [
+    {
+     "id": "HOLD80RS",
+     "deadtime": -1
+    }
+   ]
+  }
+ }
+}
