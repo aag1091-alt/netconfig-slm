@@ -59,3 +59,62 @@ Generator: `gen_corpus_v83.py rs_clk`. Profiles P255–P260
   verdict re-evaluation from prompt text): **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: 120 checked, 0 errors
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation: {tool: none}`
+  (profile rules, not base schema; v23–v81 precedent)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  clock depth was v82; PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v83.py finalize` assembled the RS part (360) into
+`train_v83_additions.jsonl` (**335**) and
+`dev_v83_additions.jsonl` (**25**) and wrote
+`manifest_v83_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v82 set +
+v83 train/dev additions): **75,096 raw / 39,760 normalized**
+(of 154,052 / 68,248 eligible; 75,096 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v82**, the usual depth
+pattern: every clock leaf was already evidenced by v82, so this
+tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v83 (gated in-generator; independently verified by
+verify_v83_holdout.py / verify_v83_rs.py, all 0 errors; holdout
+re-verified after the train part landed: 120 checked, 0 errors).
+Git freeze check: since the v82 coverage commit b5ef6df6, only
+the v83 plan, generator, verifiers and v83 files were created —
+no v1–v82 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/
+and yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v83: **train 110,101 + 335 = 110,436**;
+dev (incl. base) 5,147 + 25 = 5,172; holdouts 12,491 + 120
+(v83) = 12,611.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, in the
+v72 plan inventory for most other never-probed subtrees, in the
+v76 plan §1 for Cisco-IOS-XE-mdns-gateway, in the v78 plan §1
+for Cisco-IOS-XE-track, and in the v80 plan §1 for the three
+direct radius-server leaves), VRF_DEF_MUST, NO_RENDERER for PV
+on the new families.
+MILESTONE: with v83 the clock tree has full IV/SR/TE/RS depth
+over all 8 range classes probed in v82 §1 (the 6 enumeration
+classes keep IV depth only). Next frontiers: cross-family
+compositions, or further new arbitrable ground (the remaining
+v78 §1 inventory supply, ~187 further GO classes). The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v82).
