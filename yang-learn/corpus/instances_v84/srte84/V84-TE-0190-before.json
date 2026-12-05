@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp": {
+   "Cisco-IOS-XE-snmp:mib": {
+    "community-map": {
+     "community-map-list": [
+      {
+       "name": "EXP84A",
+       "encryption": "7"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
