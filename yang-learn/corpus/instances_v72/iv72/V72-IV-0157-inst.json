@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "event-trace": {
+    "Cisco-IOS-XE-crypto:dmvpn": {
+     "nhrp": {
+      "error-options": {
+       "error": {
+        "stacktrace": {
+         "depth": 16
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "event-trace": {
+    "Cisco-IOS-XE-crypto:dmvpn": {
+     "nhrp": {
+      "event-options": {
+       "event": {
+        "size": 999999
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

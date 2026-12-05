@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "event-trace": {
+    "Cisco-IOS-XE-crypto:flexvpn": {
+     "nhrp": {
+      "error-options": {
+       "error": {
+        "size": 500000
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

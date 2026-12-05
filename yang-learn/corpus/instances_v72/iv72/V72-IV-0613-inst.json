@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "session": [
+    {
+     "id": 1,
+     "type": {
+      "erspan-source": {
+       "source": {
+        "interface": [
+         {
+          "name": "EXP72A",
+          "direction": "rx"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

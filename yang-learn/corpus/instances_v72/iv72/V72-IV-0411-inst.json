@@ -1,0 +1,15 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "monitor": {
+   "event-trace": {
+    "Cisco-IOS-XE-isis:isis": {
+     "adj-trace": {
+      "adj": {
+       "size": 1000001
+      }
+     }
+    }
+   }
+  }
+ }
+}
