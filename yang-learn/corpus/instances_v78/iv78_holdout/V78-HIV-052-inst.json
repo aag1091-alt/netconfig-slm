@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "switch": [
+    {
+     "switch-number": 1,
+     "breakout": {
+      "range": {
+       "start-endport": [
+        {
+         "start-port": 1,
+         "end-port": 3
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

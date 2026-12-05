@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "breakout-cnfg": {
+    "module": [
+     {
+      "module-number": 1,
+      "port": [
+       {
+        "port-number": 1,
+        "switch": [
+         {
+          "switch-number": 3
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
