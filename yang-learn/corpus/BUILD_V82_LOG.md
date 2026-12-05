@@ -1,0 +1,51 @@
+# Corpus v82 build log — DEPTH tranche 80 (IV + SR/TE, clock tree)
+
+Plan: `yang-learn/CORPUS_V82_PLAN.md` (commit c4f28526, committed
+BEFORE any v82 generation). The clock tree deferred whole from
+v80 (probed 14/14 GO in the v80 session but not added — the first
+three v80 trees yielded 33 GO, above the ~30 threshold) is built
+here after a FRESH probe in this run (14 candidates, 14 GO /
+0 NO-GO — agrees with the v80 session exactly). Method: pyang
+facts only, yangson verdicts only against the unmodified scoped
+library, fresh reserved holdout first with zero overlap,
+independent verification per batch, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training.
+
+Baseline: train 109,983 / dev 5,131 / holdouts 12,459; coverage
+75,096 raw / 39,760 normalized (97.5% of the 77,026 goal).
+
+Split quotas (plan §3): v80's quota 26 for ~483 records scaled to
+v82's smaller yield — IV quota 8, SR/TE quota 2 (SR/TE groups are
+2-record SR+TE pairs, so quota 2 puts exactly one pair-group to
+dev); expected dev total ≈ 10, the smallest non-trivial dev the
+v4 group-ordered granularity allows.
+
+## Batch 1 — Holdout-v82 (2026-12-05)
+
+Generator: `gen_corpus_v82.py holdout`. Reservations only (plan
+§2: HOLD82CK, pid 8000, ip 10.98.0.1 + disjoint holdout value
+pools), generated BEFORE any train part. All 14 clock classes are
+context-invariant (no clock chain contains a list), so
+disjointness rests on the disjoint value pools + the
+zero-prompt-overlap gate (plan §2).
+
+- generated **32**: IV 28 + SR/TE 4 (2 pairs)
+- yangson drops **0**; prompt-overlap dedupes **0** — zero-overlap
+  gate inside the generator (against all v1–v81 train/dev files,
+  parts, holdouts, bench v1) passed before writing
+- final **32**: instance_validity 28, state_reconstruction 2,
+  typed_edit 2
+- independent verification: `verify_v82_holdout.py` (fresh code:
+  split field, reservation tokens — with all 14 classes
+  enumerated as CTX_INVARIANT_PATHS, computed by direct state
+  comparison under both contexts — zero overlap vs all other
+  files, yangson re-validation of every instance file, SR/TE
+  apply-check): **32 checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v82.py`, `verify_v82_holdout.py`,
+`verify_v82_iv.py`, `verify_v82_srte.py` and
+`verify_v82_common.py` were written after the plan commit
+c4f28526 and are committed with this batch (same as v20–v81
+practice); no v82 generation preceded the plan commit. No
+generator bring-up fixes were needed — the holdout invocation
+ran clean on the first attempt.
