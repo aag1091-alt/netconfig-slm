@@ -1,0 +1,61 @@
+{
+ "corpus": "v76 additions (tranche 74, DEPTH, IV + SR/TE, cef + device-tracking + vlan trees only; train/dev only; benchmark v1, corpora v1-v75 and holdouts v3-v75 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v76.py",
+ "plan": "yang-learn/CORPUS_V76_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V76_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 611,
+   "by_family": {
+    "instance_validity": 325,
+    "state_reconstruction": 143,
+    "typed_edit": 143
+   },
+   "by_part": {
+    "iv_vdtc": 325,
+    "srte_vdtc": 286
+   }
+  },
+  "dev_additions": {
+   "total": 58,
+   "by_family": {
+    "instance_validity": 32,
+    "state_reconstruction": 13,
+    "typed_edit": 13
+   },
+   "by_part": {
+    "iv_vdtc": 32,
+    "srte_vdtc": 26
+   }
+  }
+ },
+ "held_out_v76": {
+  "total": 191,
+  "by_family": {
+   "instance_validity": 107,
+   "state_reconstruction": 42,
+   "typed_edit": 42
+  },
+  "file": "holdout_v76.jsonl",
+  "overlap": "zero prompts shared with any v1-v76 train/dev file, holdout-v3..v75 or benchmark v1 (gated in-generator; independently verified by verify_v76_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v76_raw": 75081,
+  "before_v76_normalized": 39745,
+  "with_v76_additions_raw": 75085,
+  "with_v76_additions_normalized": 39749,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v75): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v76_holdout.py, verify_v76_iv.py, verify_v76_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella (probed 2026-12-04: EIGRP / NHRP / ip-arp / ip-sla stay PM-only for instance depth). The v76 fresh probe additionally found nine vlan configuration-entry classes NO-GO with minimal chain states (plan section 1: RawMemberError on the configuration-entry / mdns-sd members \u2014 Cisco-IOS-XE-mdns-gateway is absent from the library \u2014 and YangTypeError on the pattern-typed configuration-entry vlan-id key). Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v76: cef/device-tracking/vlan RS profiles are deferred to v77 (plan \u00a75)."
+ ]
+}
