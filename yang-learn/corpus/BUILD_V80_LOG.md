@@ -82,3 +82,70 @@ index, 4 variants each (plan §3 batch 3).
   yangson re-validation + independent apply-check): **238
   checked, 0 errors** (first run clean); holdout re-verified
   after the train parts landed: 130 checked, 0 errors
+
+## Drops summary (whole build)
+
+- yangson drops: **0 across all three batches** — every GO class
+  in this tranche is a plain `leaf` (no leaf-list), so neither
+  the v78 citation-shape drops nor any apply-mismatch occurred
+- prompt-collision dedupes: holdout 0, IV 40, SR/TE 18 (all
+  context-invariant duplicates across the two/four train
+  contexts, reported per batch, never padded)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS
+  radius-server/ldap/access-session profiles are deferred to
+  v81 (plan §5); PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v80.py finalize` assembled the IV + SR/TE parts
+(483) into `train_v80_additions.jsonl` (**430**) and
+`dev_v80_additions.jsonl` (**53**) and wrote
+`manifest_v80_addendum.json`. By family: train = IV 218 / SR 106
+/ TE 106; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v79 set +
+v80 train/dev additions): **75,096 raw / 39,760 normalized**
+(of 154,052 / 68,248 eligible; 75,096 raw = 97.5% of the
+77,026-path 50% goal) — **+4/+4 vs v79**, the usual depth
+pattern: a handful of leaves first directly evidenced by
+IV/SR/TE records, the rest already PM-evidenced.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v80 (gated in-generator; independently verified by
+verify_v80_holdout.py / verify_v80_iv.py / verify_v80_srte.py,
+all 0 errors; holdout re-verified after the train parts landed:
+130 checked, 0 errors). Git freeze check: since the v79
+coverage commit 56622971, only the v80 plan, generator,
+verifiers and v80 files were created — no v1–v79 corpus file,
+generator, or the scoped library was touched (the untracked
+docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/ and
+yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v80: **train 109,218 + 430 = 109,648**;
+dev (incl. base) 5,053 + 53 = 5,106; holdouts 12,209 + 130
+(v80) = 12,339.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, in the
+v72 plan inventory for most other never-probed subtrees, in the
+v76 plan §1 for Cisco-IOS-XE-mdns-gateway, and in the v78 plan
+§1 for Cisco-IOS-XE-track; the v80 plan §1 adds the narrower
+member-level case of the three direct radius-server leaves),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v80 the radius-server, ldap and access-session
+trees have IV/SR/TE depth over all 33 yangson-arbitrable
+classes probed in §1 (32 with SR/TE; the ldap attr-type
+key-target class keeps IV only). Next frontiers: RS profiles
+over the v80 range classes (v81, the v78→v79 pattern),
+cross-family compositions, or further new arbitrable ground
+(the probed-but-unbuilt clock tree — 14 GO — and the remaining
+v78 §1 inventory supply, ~187 further GO classes). The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices.
+Token counts not computed (tokenizer file absent on this VM,
+same as v4–v79).
