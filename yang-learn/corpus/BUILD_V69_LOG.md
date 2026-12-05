@@ -79,3 +79,58 @@ each.
   zero overlap vs prior files, holdout-v69 and the IV part,
   yangson re-validation of every before/after file, independent
   apply-check): **192 checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: holdout 0, IV 53, SR/TE 32 (all
+  within-batch context-invariant duplicates, batch 2/3 notes)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v70 (plan §5); PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v69.py finalize` assembled the IV + SR/TE parts
+(373) into `train_v69_additions.jsonl` (**319**) and
+`dev_v69_additions.jsonl` (**54**) and wrote
+`manifest_v69_addendum.json`. By family: train = IV 153,
+SR 83, TE 83; dev = IV 28, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v68
+set + v69 train/dev additions): **75,075 raw / 39,739
+normalized** (of 154,052 / 68,248 eligible; 75,075 raw =
+97.4% of the 77,026-path 50% goal) — **+2/+2 vs v68**: two cts
+leaves first directly evidenced by IV/SR/TE records (depth
+tranches usually stay flat; the measured gain is reported as
+computed).
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v69 (gated in-generator; independently verified by
+verify_v69_holdout.py / verify_v69_iv.py / verify_v69_srte.py,
+all 0 errors). Git freeze check: since the v68 coverage commit
+bdbe538, only the v69 plan, generator, verifiers and v69 files
+were created — no v1–v68 corpus file, generator, or the scoped
+library was touched (the untracked docs/CLARIFY_BENCHMARK_
+SCOPE.md, outputs/ and yang-learn/tinker-smoke/ entries predate
+or are unrelated to this build).
+
+Corpus totals after v69: **train 104,323 + 319 = 104,642**;
+dev (incl. base) 4,618 + 54 = 4,672; holdouts 10,665 + 118
+(v69) = 10,783.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61/v63/v65
+for EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v69 the cts tree has IV/SR/TE depth over all
+31 yangson-arbitrable classes probed in plan §1 (42 candidates,
+0 pre-excluded, 11 NO-GO excluded at plan time). Next
+frontiers: RS profiles over the v69 range classes (v70), then
+the last subtree probed in v61 plan §1 (object-group 43 GO,
+almost all enumerations), cross-family compositions, or new
+arbitrable ground. The 20,220 interface facts at the reserved
+lists stay holdout-only by design, as do the 2,300 non-interface
+facts in the v5/v6 reserved hash slices. Token counts not
+computed (tokenizer file absent on this VM, same as v4–v68).
