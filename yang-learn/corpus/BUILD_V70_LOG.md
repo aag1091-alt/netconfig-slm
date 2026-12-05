@@ -34,3 +34,17 @@ Note: `gen_corpus_v70.py`, `verify_v70_holdout.py`,
 `verify_v70_rs.py` and `verify_v70_common.py` were written after
 the plan commit b121cbc and are committed with this batch (same
 as v20–v69 practice); no v70 generation preceded the plan commit.
+
+## Batch 2 — RS cts (2026-12-04)
+
+Generator: `gen_corpus_v70.py rs_cts`. Authored profiles
+P207–P212 (plan §2), 4 rules × 15 questions each.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 228 / not_allowed
+  132); splits train 335 / dev 25 (the plan's quota-24
+  expectation, exactly)
+- independent verification `verify_v70_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v70, every verdict
+  re-evaluated from the prompt text): **360 checked, 0 errors**
+  (first run clean)
