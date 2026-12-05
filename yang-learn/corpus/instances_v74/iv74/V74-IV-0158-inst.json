@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "name": "EXP74B",
+      "key": {
+       "encryption": "6"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

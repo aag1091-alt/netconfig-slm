@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "name": "EXP74B",
+      "security-protocol": {
+       "tls": {
+        "match-server-identity": [
+         {
+          "id-type": "ip-address",
+          "value": "EXP74B"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

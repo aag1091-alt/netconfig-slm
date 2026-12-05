@@ -42,3 +42,22 @@ Note: `gen_corpus_v74.py`, `verify_v74_holdout.py`,
 `verify_v74_common.py` were written after the plan commit
 ce8d5e15 and are committed with this batch (same as v20–v73
 practice); no v74 generation preceded the plan commit.
+
+## Batch 2 — IV radius+tacacs (2026-12-04)
+
+Generator: `gen_corpus_v74.py iv_radtac`. The 32 §1 GO classes,
+each with matched train-context cases (range: both boundary bads
++ valids split across two contexts; enumeration: bad + all
+members).
+
+- generated **240** records; yangson drops **0**; prompt dedupes
+  **0** — every train context produces a distinct state in this
+  tranche (all chains carry a context-named list key), and the
+  disjoint holdout value pools + holdout context keep every
+  train prompt distinct from holdout-v74
+- final **240**: instance_validity 240 (invalid 108 / valid 132);
+  splits train 212 / dev 28
+- independent verification `verify_v74_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v74, no holdout marker,
+  yangson re-validation of every instance file): **240 checked,
+  0 errors** (first run clean)

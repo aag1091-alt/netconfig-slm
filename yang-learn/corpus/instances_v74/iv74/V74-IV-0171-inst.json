@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "name": "EXP74A",
+      "security-protocol": {
+       "tls": {
+        "connection-timeout": 65535
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

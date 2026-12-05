@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "name": "EXP74B",
+      "security-protocol": {
+       "tls": {
+        "port": 0
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
