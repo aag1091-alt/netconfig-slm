@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "radius": {
+   "Cisco-IOS-XE-aaa:server": [
+    {
+     "id": "EXP74A",
+     "timeout": 500
+    }
+   ]
+  }
+ }
+}

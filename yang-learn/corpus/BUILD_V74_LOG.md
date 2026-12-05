@@ -61,3 +61,26 @@ members).
   overlap vs prior files and holdout-v74, no holdout marker,
   yangson re-validation of every instance file): **240 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE radius+tacacs (2026-12-04)
+
+Generator: `gen_corpus_v74.py srte_radtac`. Paired
+state_reconstruction / typed_edit over the 18 §1 eligible
+classes, op rotation set/add/unset by class index, 4 variants
+each (72 scenarios).
+
+- generated **144** records; yangson drops **0** (validate4 with
+  the v4 transparent-path apply-check); prompt dedupes **2** —
+  accounted for by direct scenario comparison: 1 scenario
+  duplicates an earlier variant of the same class (the
+  radius/filter/match enumeration has only 2 members, so the
+  set pair match-all→match-any cycles identically at variants
+  v0 and v2 under the repeated EXP74A variant context), costing
+  its SR+TE pair — the v72 batch-3 pattern
+- final **142**: state_reconstruction 71, typed_edit 71;
+  splits train 116 / dev 26
+- independent verification `verify_v74_srte.py` (fresh code:
+  zero overlap vs prior files, holdout-v74 and the v74 IV part,
+  no holdout marker, yangson re-validation of every before/after
+  file, independent apply-check): **142 checked, 0 errors**
+  (first run clean)
