@@ -111,3 +111,60 @@ each.
 - RS / PM / PV: not generated in this tranche — RS tail-tree
   profiles are deferred to v91; PM breadth exhausted at v21,
   PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v90.py finalize` assembled the IV part (497) and the
+SR/TE part (258) into `train_v90_additions.jsonl` (**703**) and
+`dev_v90_additions.jsonl` (**52**) and wrote
+`manifest_v90_addendum.json`. By family: train = IV 471 / SR 116 /
+TE 116; dev = IV 26 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v89 set +
+v90 train/dev additions): **75,111 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,111 raw = 97.5% of the
+77,026-path 50% goal) — **+7/+7 vs v89**: seven leaves first
+evidenced by v90 IV/SR/TE records; the remaining v90 leaves were
+already evidenced by PM breadth (v5/v6), the usual depth pattern.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v90 (gated in-generator; independently verified by
+verify_v90_holdout.py / verify_v90_iv.py / verify_v90_srte.py,
+all 0 errors; holdout re-verified after both train parts landed:
+206 checked, 0 errors). Git freeze check: since the v89 coverage
+commit 7c3c0261, only the v90 plan (+ its pre-generation
+amendment), generator, verifiers and v90 files were created —
+no v1–v89 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/
+and yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v90: **train 112,973 + 703 = 113,676**;
+dev (incl. base) 5,417 + 52 = 5,469; holdouts 13,427 + 206
+(v90) = 13,633.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella, in the
+v72 plan inventory for most other never-probed subtrees, in the
+v76 plan §1 for Cisco-IOS-XE-mdns-gateway, in the v78 plan §1
+for Cisco-IOS-XE-track, in the v80 plan §1 for the three direct
+radius-server leaves, in the v84 plan §1 for the five snmp
+pimstdmib period classes, in the v86 plan §1 for all 19
+buffers candidates, in the v88 plan §1 for the four mac NO-GO
+classes and the two system mmode NO-GO classes, and in the
+v90 plan §1 for the 83 NO-GO classes across the remaining
+smaller subtrees), VRF_DEF_MUST, NO_RENDERER for PV on the new
+families. MILESTONE: with v90 the final smaller-subtree sweep
+is complete — every smaller /native subtree with
+yangson-arbitrable classes on the current probe map now has
+IV/SR/TE depth (the 65 v90 classes: 38 with SR/TE, 27 IV-only).
+Next frontier: RS profiles over the v90 range classes (v91);
+after that the smaller-subtree arbitrable supply is exhausted
+and what remains is cross-family compositions, the large
+interface/ip/ipv6 trees, or a scoped-library extension (B1,
+held). The 20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts in
+the v5/v6 reserved hash slices. Token counts not computed
+(tokenizer file absent on this VM, same as v4–v89).
