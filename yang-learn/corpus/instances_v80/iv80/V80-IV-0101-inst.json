@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:attribute-map": [
+    {
+     "name": "EXP80B",
+     "map": {
+      "type": [
+       {
+        "attr-value": "EXP80B",
+        "attr-type": "password"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

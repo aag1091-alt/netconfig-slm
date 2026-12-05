@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-sanet:access-session": {
+   "tls-version": "bogus-value"
+  }
+ }
+}

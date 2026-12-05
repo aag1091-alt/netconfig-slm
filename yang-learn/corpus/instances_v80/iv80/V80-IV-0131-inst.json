@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "id": "EXP80A",
+      "timeout": {
+       "retransmit": 1
+      }
+     }
+    ]
+   }
+  }
+ }
+}
