@@ -56,3 +56,58 @@ members, split across two contexts per the v69 pattern — the
   overlap vs prior files and holdout-v71, no holdout marker,
   yangson re-validation of every instance file): **459 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: holdout 0, IV 0
+- prompt-collision dedupes: holdout 0, IV 2 (both the plan §2
+  knob context-invariant collisions, disclosed in batch 2)
+- relabels: 0; padding: none
+- SR/TE / RS / PM / PV: not generated in this tranche — SR/TE
+  has no eligible class (all 42 GO classes are key-target,
+  plan §1), RS has no range GO class, PM breadth exhausted at
+  v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v71.py finalize` assembled the IV part (459) into
+`train_v71_additions.jsonl` (**429**) and
+`dev_v71_additions.jsonl` (**30**) and wrote
+`manifest_v71_addendum.json`. By family: train = IV 429;
+dev = IV 30.
+
+Strict coverage (v3_coverage.py accounting, file set = v70 set +
+v71 train/dev additions): **75,079 raw / 39,743 normalized**
+(of 154,052 / 68,248 eligible; 75,079 raw = 97.4% of the
+77,026-path 50% goal) — **+4/+4 vs v70**: four object-group
+leaves first directly evidenced by v71 IV records; the rest of
+the tranche is depth over leaves already PM-evidenced, as
+planned.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v71 (gated in-generator; independently verified by
+verify_v71_holdout.py / verify_v71_iv.py, all 0 errors). Git
+freeze check: since the v70 coverage commit 68b0dd69, only the
+v71 plan, generator, verifiers and v71 files were created — no
+v1–v70 corpus file, generator, or the scoped library was touched
+(the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/ and
+yang-learn/tinker-* entries predate or are unrelated to this
+build).
+
+Corpus totals after v71: **train 104,977 + 429 = 105,406**;
+dev (incl. base) 4,697 + 30 = 4,727; holdouts 10,903 + 84
+(v71) = 10,987.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61 for
+EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v71 the object-group tree has IV depth over all
+42 yangson-arbitrable classes probed in plan §1 — the last
+subtree named in the v61 plan §1 probe session now has depth.
+Next frontiers: cross-family compositions or new arbitrable
+ground. The 20,220 interface facts at the reserved lists stay
+holdout-only by design, as do the 2,300 non-interface facts in
+the v5/v6 reserved hash slices. Token counts not computed
+(tokenizer file absent on this VM, same as v4–v70).
