@@ -41,3 +41,19 @@ the plan commit 217580e6 and are committed with this batch (same
 as v20–v88 practice); no v89 generation preceded the plan commit.
 No generator bring-up fixes were needed — the holdout invocation
 ran clean on the first attempt.
+
+## Batch 2 — RS errdisable+pnp+system+mac+service-template+mac-address-table+username (2026-12-05)
+
+Generator: `gen_corpus_v89.py rs_sys`. Profiles P279–P284
+(plan §2).
+
+- generated **360** records (6 profiles × 4 rules × 15)
+- prompt dedupes **0**
+- final **360**: revised_schema 360; verdicts allowed 225 /
+  not_allowed 135; splits train 335 / dev 25 (quota 24, exactly
+  the planned split)
+- independent verification `verify_v89_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v89, no holdout profile,
+  verdict re-evaluation from prompt text): **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: 120 checked, 0 errors
