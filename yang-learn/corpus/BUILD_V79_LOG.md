@@ -32,3 +32,20 @@ the plan commit 4a2f9437 and are committed with this batch (same
 as v20–v78 practice); no v79 generation preceded the plan commit.
 No generator bring-up fixes were needed — the holdout invocation
 ran clean on the first attempt.
+
+## Batch 2 — RS domain+hw-module+redundancy (2026-12-05)
+
+Generator: `gen_corpus_v79.py rs_dhr`. Authored profiles
+P239–P244 (plan §2), each rule a declarative predicate over one
+v78-ground range leaf; all 24 train rules are globally
+leaf-disjoint.
+
+- generated **360** records; prompt dedupes **0**
+- final **360**: revised_schema 360 (allowed 234 / not_allowed
+  126); splits train 335 / dev 25 (exactly the plan's quota-24
+  prediction)
+- independent verification `verify_v79_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v79, every verdict
+  re-evaluated from the prompt text): **360 checked, 0 errors**
+  (first run clean); holdout re-verified after the train part
+  landed: 120 checked, 0 errors
