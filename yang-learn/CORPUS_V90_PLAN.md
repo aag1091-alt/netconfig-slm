@@ -317,6 +317,19 @@ arbitrate as intended):
 - `/native/port-channel/swport/load-balance/load-balance` — enumeration {12 members} — kept 0/2
 - `/native/tacacs-server/timeout` — uint16 range 1..1000 — kept 0/2
 
+Generator bring-up amendment (pre-generation, 2026-12-05, the
+v88 e700d616 precedent): the first `classes()` draft omitted the
+§1 scoped-module filter and derived 100 classes by prefix alone
+— the extra 35 are tail-tree leaves defined by modules absent
+from the scoped library (chiefly the network-clock
+interface-variant leaves), which the probe inventory never
+counted. `gen_corpus_v90.py` now applies the §1 filter exactly as
+probed (`defining_module(stmt)` in the scoped-library module set;
+a concrete full path with no stmt does not claim its transp, the
+probe's own rule), and the class table verifies at **65 classes /
+38 SR/TE-eligible**, with PRE_EXCLUDED exactly the two classes
+named below. No §1 GO/NO-GO/PRE set changed.
+
 Two further candidates in the chosen trees are **PRE_EXCLUDED**
 at plan time (the PRE_EXCLUDED mechanism in
 `gen_corpus_v90.py`, disclosed here):
