@@ -1,0 +1,53 @@
+{
+ "corpus": "v85 additions (tranche 83, DEPTH, RS, snmp + login + identity + user-name profiles P263-P268 only; train/dev only; benchmark v1, corpora v1-v84 and holdouts v3-v84 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v85.py",
+ "plan": "yang-learn/CORPUS_V85_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V85_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 335,
+   "by_family": {
+    "revised_schema": 335
+   },
+   "by_part": {
+    "rs_sliu": 335
+   }
+  },
+  "dev_additions": {
+   "total": 25,
+   "by_family": {
+    "revised_schema": 25
+   },
+   "by_part": {
+    "rs_sliu": 25
+   }
+  }
+ },
+ "held_out_v85": {
+  "total": 120,
+  "by_family": {
+   "revised_schema": 120
+  },
+  "file": "holdout_v85.jsonl",
+  "overlap": "zero prompts shared with any v1-v85 train/dev file, holdout-v3..v84 or benchmark v1 (gated in-generator; independently verified by verify_v85_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v85_raw": 75098,
+  "before_v85_normalized": 39762,
+  "with_v85_additions_raw": 75098,
+  "with_v85_additions_normalized": 39762,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v84): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "RS verdicts via in-generator declarative predicates over pyang facts (v3-v5, v23, v25, v27, v29, v31, v33, v44, v46, v62, v64, v66, v68, v70, v73, v75, v77, v79, v81, v83 method); every batch independently verified by fresh checker code (verify_v85_rs.py, verify_v85_holdout.py) that re-evaluates each verdict by parsing the rule text and tested value(s) out of the prompt; all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella (probed 2026-12-04 in v61/v65/v76) and for Cisco-IOS-XE-mdns-gateway (v76) and Cisco-IOS-XE-track (v78), and the three direct radius-server leaves fail as plain members of their own container (v80), and the five snmp pimstdmib period leaves fail on the Cisco-IOS-XE-multicast:pimstdmib member (v84). Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them."
+ ]
+}
