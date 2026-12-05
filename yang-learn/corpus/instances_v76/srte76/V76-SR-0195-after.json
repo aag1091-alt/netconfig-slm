@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "device-tracking": {
+   "Cisco-IOS-XE-device-tracking:policy": [
+    {
+     "word": "EXP76B",
+     "device-role-config": "router"
+    }
+   ]
+  }
+ }
+}

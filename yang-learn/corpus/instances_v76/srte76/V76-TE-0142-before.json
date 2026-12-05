@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-cef:cef": {
+   "table": {
+    "consistency-check": {
+     "ipv6": {
+      "type": {
+       "scan-rp-lc": {
+        "scan-opt": {
+         "period": 1815
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
