@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "application": {
+    "redundancy": {
+     "group": [
+      {
+       "id": 2,
+       "vpn": [
+        1
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

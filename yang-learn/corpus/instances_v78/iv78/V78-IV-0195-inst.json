@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "slot": [
+    {
+     "name": "EXP78B",
+     "port-group": {
+      "single-port-group": [
+       {
+        "port-group-value": 31
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

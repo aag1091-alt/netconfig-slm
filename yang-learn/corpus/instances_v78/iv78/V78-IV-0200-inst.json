@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "slot": [
+    {
+     "name": "EXP78B",
+     "port-group": {
+      "single-port-group": [
+       {
+        "port-group-value": 1,
+        "select": {
+         "speed": "40G"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

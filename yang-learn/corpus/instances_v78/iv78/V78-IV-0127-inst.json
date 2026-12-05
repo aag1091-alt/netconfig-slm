@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "EXP78B",
+    "vrf": [
+     {
+      "name": "EXP78B",
+      "master": {
+       "transit": 2
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

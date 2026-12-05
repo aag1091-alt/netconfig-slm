@@ -1,0 +1,26 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "hw-module": {
+   "switch": [
+    {
+     "switch-number": 1,
+     "slot": [
+      {
+       "slot-number": "EXP78A",
+       "port-group": {
+        "single-port-group": [
+         {
+          "port-group-value": 1,
+          "select": {
+           "speed": "10G"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

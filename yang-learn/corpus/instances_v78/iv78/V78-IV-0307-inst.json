@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "application": {
+    "redundancy": {
+     "group": [
+      {
+       "id": 1,
+       "track-enable": 32767
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "EXP78B",
+    "vrf": [
+     {
+      "name": "EXP78B",
+      "master": {
+       "advanced": {
+        "tcp": {
+         "mc-port": 2
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

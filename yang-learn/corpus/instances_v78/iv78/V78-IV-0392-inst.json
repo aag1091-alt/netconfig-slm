@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "redundancy": {
+   "timer": {
+    "rpso": 120
+   }
+  }
+ }
+}

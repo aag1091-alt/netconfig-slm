@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "domain": [
+   {
+    "name": "EXP78A",
+    "vrf": [
+     {
+      "name": "EXP78A",
+      "master": {
+       "advanced": {
+        "smart-probes": {
+         "source-port": 65535
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
