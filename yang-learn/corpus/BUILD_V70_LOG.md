@@ -48,3 +48,55 @@ P207–P212 (plan §2), 4 rules × 15 questions each.
   overlap vs prior files and holdout-v70, every verdict
   re-evaluated from the prompt text): **360 checked, 0 errors**
   (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS records carry no yangson arbitration)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  cts depth was v69; PM breadth exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-04)
+
+`gen_corpus_v70.py finalize` assembled the RS part (360) into
+`train_v70_additions.jsonl` (**335**) and
+`dev_v70_additions.jsonl` (**25**) and wrote
+`manifest_v70_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v69 set +
+v70 train/dev additions): **75,075 raw / 39,739 normalized**
+(of 154,052 / 68,248 eligible; 75,075 raw = 97.4% of the
+77,026-path 50% goal) — **flat vs v69**, as planned: every RS
+rule-target leaf was already evidenced by v69.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v70 (gated in-generator; independently verified by
+verify_v70_holdout.py / verify_v70_rs.py, all 0 errors). Git
+freeze check: since the v69 coverage commit 9c6fe71, only the
+v70 plan, generator, verifiers and v70 files were created — no
+v1–v69 corpus file, generator, or the scoped library was touched
+(the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/ and
+yang-learn/tinker-smoke/ entries predate or are unrelated to
+this build).
+
+Corpus totals after v70: **train 104,642 + 335 = 104,977**;
+dev (incl. base) 4,672 + 25 = 4,697; holdouts 10,783 + 120
+(v70) = 10,903.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented in v61/v63/v65
+for EIGRP, NHRP, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella),
+VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+MILESTONE: with v70 the cts tree has full IV/SR/TE/RS depth over
+all 20 range classes and IV/SR/TE depth over all 31
+yangson-arbitrable classes probed in v69 plan §1. Next
+frontiers: the last subtree probed in v61 plan §1 (object-group
+43 GO, almost all enumerations), cross-family compositions, or
+new arbitrable ground. The 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices. Token
+counts not computed (tokenizer file absent on this VM, same as
+v4–v69).
