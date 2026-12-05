@@ -52,3 +52,24 @@ the `Cisco-IOS-XE-mmode:mode` member, a B1 case), added to the
 generator NO_GO set, and the plan was amended (commit e700d616)
 BEFORE any generation. The three PRE_EXCLUDED classes computed
 at bring-up match the plan exactly.
+
+## Batch 2 — IV errdisable+pnp+system+mac+service-template+mac-address-table+username (2026-12-05)
+
+Generator: `gen_corpus_v88.py iv_sys`. The 42 §1 GO classes,
+each with matched train-context cases (plan §3 batch 2).
+
+- generated **354** records
+- yangson drops **0**
+- prompt dedupes **50** — context-invariant duplicates: the 26
+  context-invariant GO classes (computed at bring-up) produce
+  identical prompts for repeated values across the two train
+  contexts, and enumeration first-member cases duplicate
+  holdout-v88, which was generated first and wins (the plan §2
+  disclosed consequence). Duplicates removed by the gate,
+  reported, never padded (the v86 pattern)
+- final **304**: invalid 107 / valid 197; splits train 274 /
+  dev 30
+- independent verification `verify_v88_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v88, no holdout marker,
+  yangson re-validation of every instance file): **304 checked,
+  0 errors** (first run clean)

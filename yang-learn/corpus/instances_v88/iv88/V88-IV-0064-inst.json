@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mac-address-table": {
+   "learning": {
+    "vlan": [
+     {
+      "id": 0
+     }
+    ]
+   }
+  }
+ }
+}

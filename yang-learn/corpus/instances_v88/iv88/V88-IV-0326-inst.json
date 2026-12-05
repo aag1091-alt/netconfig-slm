@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "system": {
+   "security": {
+    "mode": {
+     "warning": {
+      "periodicity": 721
+     }
+    }
+   }
+  }
+ }
+}

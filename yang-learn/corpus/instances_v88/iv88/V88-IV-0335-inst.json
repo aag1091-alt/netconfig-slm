@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "username": [
+   {
+    "name": "EXP88A",
+    "password": {
+     "encryption": "bogus-value"
+    }
+   }
+  ]
+ }
+}

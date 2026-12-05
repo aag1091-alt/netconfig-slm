@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-pnp:pnp": {
+   "profile": [
+    {
+     "name": "EXP88A",
+     "transport": {
+      "https": {
+       "host": {
+        "port": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
