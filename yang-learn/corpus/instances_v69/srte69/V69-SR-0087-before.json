@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:server": {}
+  }
+ }
+}
