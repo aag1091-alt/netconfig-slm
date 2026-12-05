@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "exception": {
+   "crashinfo": {
+    "buffersize": 255
+   }
+  }
+ }
+}
