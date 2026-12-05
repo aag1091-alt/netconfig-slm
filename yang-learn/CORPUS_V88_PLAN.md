@@ -21,7 +21,11 @@ FRESH inventory + probe session (2026-12-05, this plan §1):
 /native subtrees (194 buildable + 5 PRE_EXCLUDED in the full
 inventory), 113 GO / 81 NO-GO in the full inventory; for the seven
 chosen trees: 49 candidates, 42 GO / 4 NO-GO, plus 3
-PRE_EXCLUDED** (§1). All seven chosen trees have PM breadth only
+PRE_EXCLUDED** (§1). A supplementary probe at generator bring-up
+covered the two system-tree candidates the source-module filter
+had excluded (the Cisco-IOS-XE-mmode maintenance classes, §1):
+both are NO-GO, so the chosen-tree totals as built are
+**51 candidates, 42 GO / 6 NO-GO, plus 3 PRE_EXCLUDED**. All seven chosen trees have PM breadth only
 (v5/v6) and never IV/SR/TE/RS depth. RS profiles over this ground
 are deferred to v89 (the v86→v87 pattern). No Codex gate. Corpus
 v1–v87 files are FROZEN. All v88 work lands as new files:
@@ -79,7 +83,20 @@ accepted; bad rejected with an error citing the target leaf);
 **81 NO-GO** across the full inventory, excluded at plan time
 wherever they fall. For the seven chosen trees: 49 candidates,
 **42 GO / 4 NO-GO**, plus **3 PRE_EXCLUDED** (the NO_GO and
-PRE_EXCLUDED sets in `gen_corpus_v88.py`):
+PRE_EXCLUDED sets in `gen_corpus_v88.py`). The supplementary
+bring-up probe (same method, no source-module filter, system
+tree only) additionally probed the two system candidates below
+the filter line; both are NO-GO, bringing the as-built chosen
+totals to 51 candidates / 6 NO-GO:
+
+- `/native/system/mode/maintenance/config-maintenance/failsafe`
+  and `/native/system/mode/maintenance/config-maintenance/timeout`
+  (both uint8 range 15..180, defined by Cisco-IOS-XE-mmode) —
+  the chain-built state fails with RawMemberError on the
+  `Cisco-IOS-XE-mmode:mode` member of the system container:
+  that member does not resolve in the scoped library (the B1
+  situation), so even the valid instance is rejected before the
+  target leaf's own constraint is reached.
 
 - `/native/mac/access-list/extended/entry/action` and
   `/native/mac/access-list/extended/entry-v2/action`
