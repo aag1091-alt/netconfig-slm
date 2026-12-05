@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "time-range": [
+   {
+    "word": "EXP90B",
+    "absolute": {
+     "start": {
+      "year": 1994
+     }
+    }
+   }
+  ]
+ }
+}

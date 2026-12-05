@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "boot": {
+   "Cisco-IOS-XE-switch:enable-break-per-switch": {
+    "enable-break": [
+     {
+      "switch": 0
+     }
+    ]
+   }
+  }
+ }
+}

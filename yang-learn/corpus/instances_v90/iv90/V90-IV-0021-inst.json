@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-arp:arp": {
+   "arp-entry": [
+    {
+     "ip": "10.2.2.2",
+     "arp-type": "bogus-value"
+    }
+   ]
+  }
+ }
+}

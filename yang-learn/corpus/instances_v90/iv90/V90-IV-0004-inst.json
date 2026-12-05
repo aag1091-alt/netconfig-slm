@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "alarm-contact": [
+   {
+    "name": 4
+   }
+  ]
+ }
+}

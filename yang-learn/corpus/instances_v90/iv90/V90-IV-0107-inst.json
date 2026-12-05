@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:energywise": {
+   "domain": [
+    {
+     "word": "EXP90B",
+     "security": {
+      "shared-secret": {
+       "zero": [
+        {
+         "word": "EXP90B",
+         "protocol": {
+          "udp": {
+           "port": 32500
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

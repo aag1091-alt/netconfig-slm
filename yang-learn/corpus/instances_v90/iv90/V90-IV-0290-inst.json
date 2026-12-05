@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "network-clock": {
+   "input-source": {
+    "interface": {
+     "MFR": 0
+    }
+   }
+  }
+ }
+}

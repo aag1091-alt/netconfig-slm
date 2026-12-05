@@ -1,0 +1,7 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "facility-alarm": {
+   "severity": "bogus-value"
+  }
+ }
+}

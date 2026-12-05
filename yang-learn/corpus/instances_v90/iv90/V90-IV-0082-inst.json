@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "eap": {
+   "method": {
+    "fast": {
+     "profile": [
+      {
+       "name": "EXP90A",
+       "pac-ttl": 700000001
+      }
+     ]
+    }
+   }
+  }
+ }
+}

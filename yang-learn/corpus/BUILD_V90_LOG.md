@@ -56,3 +56,25 @@ scoped-module filter (100 classes by prefix alone); the filter
 was applied exactly as probed and the class table verifies at
 65 classes / 38 SR/TE-eligible with PRE_EXCLUDED exactly the two
 planned classes, all before any record was generated.
+
+## Batch 2 — IV tail trees (2026-12-05)
+
+Generator: `gen_corpus_v90.py iv_tail`. The §1 classes, each with
+matched train-context cases (range: both boundary bads + valids
+split across two contexts; enumeration: bad + all members).
+
+- generated **595** records
+- yangson drops **0**
+- prompt dedupes **98** — the disclosed context-invariance
+  pattern: 48 of the 65 classes are context-invariant (computed
+  at bring-up, listed in `verify_v90_holdout.py`), so their bad
+  cases recur identically under both train contexts, and the
+  enumeration first-member valids collide with holdout-v90;
+  duplicates are removed by the dedupe gate, never padded
+  (plan §2)
+- final **497**: instance_validity 497; verdicts invalid 129 /
+  valid 368; splits train 471 / dev 26 (quota 26)
+- independent verification `verify_v90_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v90, no holdout marker,
+  yangson re-validation of every instance file): **497 checked,
+  0 errors** (first run clean)

@@ -1,0 +1,17 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "mab": {
+   "request": {
+    "format": {
+     "attribute": {
+      "one": {
+       "groupsize": {
+        "case": "bogus-value"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-switch:switch": [
+   {
+    "number": 1,
+    "provision": "c9300-48un"
+   }
+  ]
+ }
+}

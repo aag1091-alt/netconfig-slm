@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "Cisco-IOS-XE-policy:service-group": [
+   {
+    "group-id": 65532
+   }
+  ]
+ }
+}
