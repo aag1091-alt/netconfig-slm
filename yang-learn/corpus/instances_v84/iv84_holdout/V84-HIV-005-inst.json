@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "identity": {
+   "policy": [
+    {
+     "name": "HOLD84SN",
+     "linksec": {
+      "policy": "not-a-real-value"
+     }
+    }
+   ]
+  }
+ }
+}
