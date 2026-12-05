@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "identity": {
+   "policy": [
+    {
+     "name": "EXP84A",
+     "service-policy": {
+      "qos": [
+       {
+        "direction": "input"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

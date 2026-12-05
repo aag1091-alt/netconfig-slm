@@ -52,3 +52,26 @@ dfd1cef1 and are committed with this batch (same as v20–v83
 practice); no v84 generation preceded the plan commit. No
 generator bring-up fixes were needed — the holdout invocation
 ran clean on the first attempt.
+
+## Batch 2 — IV snmp+login+identity+user-name (2026-12-05)
+
+Generator: `gen_corpus_v84.py iv_sliu`. The 46 §1 GO classes,
+each with matched train-context cases (plan §3 batch 2).
+
+- generated **379** records
+- yangson drops **0** — as the plan anticipated, there is no
+  leaf-list class in this tranche, so the v78 citation-shape drop
+  pattern does not occur
+- prompt dedupes **44** (the context-invariant classes — the 22
+  CTX_INVARIANT_PATHS classes of batch 1 — produce identical
+  prompts across the two train contexts for repeated values, and
+  the enumeration first-member valid cases of context-invariant
+  classes are identical to the holdout-v84 records generated
+  first, removed train-side per the plan §2 disclosure;
+  duplicates removed by the gate, reported, never padded)
+- final **335**: invalid 123 / valid 212; splits train 301 /
+  dev 34 (quota 26)
+- independent verification `verify_v84_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v84, no holdout marker,
+  yangson re-validation of every instance file): **335 checked,
+  0 errors** (first run clean)

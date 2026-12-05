@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "user-name": [
+   {
+    "name": "EXP84A",
+    "type": {
+     "network-user": {
+      "guest-user": {
+       "lifetime": {
+        "hour": 23
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "login": {
+   "on-failure": {
+    "log": {
+     "every": 65536
+    }
+   }
+  }
+ }
+}

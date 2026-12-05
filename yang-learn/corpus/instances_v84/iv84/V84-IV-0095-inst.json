@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "login": {
+   "block-config": {
+    "attempts": 0
+   }
+  }
+ }
+}
