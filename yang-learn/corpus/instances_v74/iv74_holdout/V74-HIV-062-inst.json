@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs": {
+   "Cisco-IOS-XE-aaa:server": [
+    {
+     "name": "HOLD74RT",
+     "port": 3
+    }
+   ]
+  }
+ }
+}

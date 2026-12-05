@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "radius": {
+   "Cisco-IOS-XE-aaa:server": [
+    {
+     "id": "HOLD74RT",
+     "tls-dtls-type": {
+      "dtls": {
+       "cipher": "tls13-aes256-gcm-sha384"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

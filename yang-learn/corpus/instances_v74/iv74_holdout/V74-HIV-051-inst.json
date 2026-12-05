@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "tacacs": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "name": "HOLD74RT",
+      "security-protocol": {
+       "tls": {
+        "match-server-identity": [
+         {
+          "id-type": "not-a-real-value",
+          "value": "HOLD74RT"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
