@@ -75,3 +75,22 @@ each with matched train-context cases (plan §3 batch 2).
   overlap vs prior files and holdout-v84, no holdout marker,
   yangson re-validation of every instance file): **335 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE snmp+login+identity+user-name (2026-12-05)
+
+Generator: `gen_corpus_v84.py srte_sliu`. Paired SR/TE over the
+37 §1 eligible classes, op rotation set/add/unset by class
+index, 4 variants each (plan §3 batch 3).
+
+- generated **296** records (148 pairs)
+- yangson/apply drops **0**
+- prompt dedupes **4** (context-invariant eligible classes
+  produce duplicate prompts across the variant contexts;
+  removed by the gate, reported, never padded)
+- final **292**: state_reconstruction 146 / typed_edit 146;
+  splits train 266 / dev 26 (quota 26)
+- independent verification `verify_v84_srte.py` (fresh code:
+  zero overlap vs prior files and holdout-v84, no holdout marker,
+  yangson re-validation + independent apply-check): **292
+  checked, 0 errors** (first run clean); holdout re-verified
+  after the train parts landed: 166 checked, 0 errors

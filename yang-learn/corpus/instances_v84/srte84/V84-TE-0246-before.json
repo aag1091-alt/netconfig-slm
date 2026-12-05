@@ -1,0 +1,11 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp": {
+   "Cisco-IOS-XE-snmp:mib": {
+    "notification-log": {
+     "globalageout": 2147483648
+    }
+   }
+  }
+ }
+}

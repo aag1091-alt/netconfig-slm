@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "snmp": {
+   "Cisco-IOS-XE-snmp:mib": {
+    "flash": {
+     "cache": {
+      "interval": 2
+     }
+    }
+   }
+  }
+ }
+}

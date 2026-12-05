@@ -1,0 +1,9 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "login": {
+   "password-warning-interval": {
+    "years": 49
+   }
+  }
+ }
+}

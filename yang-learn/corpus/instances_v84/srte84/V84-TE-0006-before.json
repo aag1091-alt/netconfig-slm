@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "identity": {
+   "policy": [
+    {
+     "name": "EXP84A",
+     "absolute-timer": 32768
+    }
+   ]
+  }
+ }
+}
