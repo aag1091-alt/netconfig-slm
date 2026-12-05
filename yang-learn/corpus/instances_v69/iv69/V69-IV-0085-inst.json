@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:role-based": {
+    "sgt-map-list": [
+     {
+      "ip": "10.0.0.0/24",
+      "sgt": 1
+     }
+    ]
+   }
+  }
+ }
+}

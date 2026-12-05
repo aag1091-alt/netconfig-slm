@@ -45,3 +45,20 @@ iv67/srte67). The constants were corrected to the v69 forms
 (identical 118 records, 0 drops, 0 overlap — only the SR/TE
 instance-file paths changed), re-verified 0 errors, and batch 1
 was amended before any push. No labels changed.
+
+## Batch 2 — IV cts (2026-12-04)
+
+Generator: `gen_corpus_v69.py iv_cts`. All 31 §1 classes,
+matched train-context cases per class.
+
+- generated **234** records; yangson drops **0**
+- prompt dedupes **53** — all within-batch: the 23
+  context-invariant classes produce identical states under both
+  train contexts, so their second-context cases dedupe away
+  (the v65/v67 pattern)
+- final **181**: instance_validity 181 (invalid 57 / valid 124);
+  splits train 153 / dev 28
+- independent verification `verify_v69_iv.py` (fresh code: zero
+  overlap vs prior files and holdout-v69, yangson re-validation
+  of every instance file): **181 checked, 0 errors** (first run
+  clean)

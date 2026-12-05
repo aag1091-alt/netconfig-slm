@@ -1,0 +1,13 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "cts": {
+   "Cisco-IOS-XE-cts:server": {
+    "test": {
+     "all": {
+      "deadtime": 864001
+     }
+    }
+   }
+  }
+ }
+}
