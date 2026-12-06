@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "mpls": {
+          "exp": {
+           "exp": 1
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
