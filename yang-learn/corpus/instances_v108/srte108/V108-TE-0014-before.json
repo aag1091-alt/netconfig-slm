@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "isis": {
+      "Cisco-IOS-XE-isis:delay": {
+       "normalize": {}
+      }
+     }
+    }
+   ]
+  }
+ }
+}
