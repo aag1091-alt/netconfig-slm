@@ -69,3 +69,60 @@ leaf-disjoint rules over the 24 v97 range classes.
 - independent verification `verify_v99_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS records are profile predicates, not
+  yangson arbitrations — the v23–v96 RS precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v99.py finalize` assembled the RS part (360) into
+`train_v99_additions.jsonl` (**335**) and
+`dev_v99_additions.jsonl` (**25**) and wrote
+`manifest_v99_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v98 set +
+v99 train/dev additions): **75,111 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,111 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v98**, the usual depth
+pattern: every isis-under-Gi leaf in scope was already
+direct-evidenced by the v5–v21 interface PM breadth and the v97
+IV/SR/TE depth, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v99 (gated in-generator; independently verified by
+verify_v99_holdout.py / verify_v99_rs.py, all 0 errors). Git
+freeze check: the v99 commits (plan b0a3c57b, batches d8e69d82 /
+21e28c23 and this finalize) touch only v99 files — no v1–v98
+corpus file, generator, or the scoped library was modified. (One
+interleaved commit by parallel work, 5ff98d90, touched only the
+tinker-candidate-v98 snapshot — its 7-record exclusion ledger
+leaves all corpus files untouched; corpus train stays 118,332
+before v99.)
+
+Corpus totals after v99: **train 118,332 + 335 = 118,667**;
+dev (incl. base) 5,734 + 25 = 5,759; holdouts 14,955 + 120
+(v99) = 15,075.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented for ip/ipv6
+top-level trees in v92, the 64 NO-GO GigabitEthernet classes of
+the v93 plan §1, the four ospfv3 multi-area-id-cost classes'
+leaf-omitted SR/TE states in v95, and the isis
+authentication-lan mode/options class's SR/TE after-states in
+v97), VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+Next frontiers: the remaining deferred protocol-under-Gi
+subtrees (ip, then ipv6 under-Gi — 46 GO classes from the v93
+re-probe), the other interface list types, further cross-family
+compositions, or the held B1 library extension. The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices. Token counts not computed (tokenizer file
+absent on this VM, same as v4–v98).
