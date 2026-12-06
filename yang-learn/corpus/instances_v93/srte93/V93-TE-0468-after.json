@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ethernet:port-settings": {
+      "duplex": "full"
+     }
+    }
+   ]
+  }
+ }
+}

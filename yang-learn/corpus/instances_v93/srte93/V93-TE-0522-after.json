@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:port-security-config": {
+        "port-security": {
+         "maximum-address-config": {
+          "maximum": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
