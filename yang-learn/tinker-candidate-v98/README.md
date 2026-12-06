@@ -230,3 +230,37 @@ report; the $10 account balance must not be consumed.
   TokenCostRates 0.0 across the board, cumulative cost
   $0.0; prune watcher up; worker PID 3128 advancing past
   step 1,507 at verification. Free tier only, $0 charged.
+- Interruption + resume 4: the resume-3 process died after
+  step 1,518 (last metrics row 12:13 UTC, Dec 6) — the log
+  ends abruptly with no traceback and no process was
+  running when the board watcher checked (board #240);
+  unlike resumes 1–3, the VM boot time was unchanged
+  (11:58 UTC), so no VM restart is evidenced this time —
+  cause not established, reported as-is. Direct Tinker
+  check (list_user_checkpoints, 13:27 UTC): session
+  `51ed234d` holds only checkpoint 001500 server-side
+  (state 4.432 GB + sampler 1.477 GB, expires
+  2027-01-05); no 001750, no final; pool 22 checkpoints /
+  65.01 GB before the resume. Resumed 2026-12-06 ~05:27 PT
+  per the discipline above, under Avinash's original
+  launch authorization and Codex board #240: pre-death
+  metrics preserved as `metrics.jsonl.pre_resume_1500_resume4`
+  (1,519 rows, steps 0–1,518), then relaunched with
+  `TINKER_RESUME_PATH=tinker://51ed234d-2cf8-5b7b-a343-d2633dc87827:train:0/weights/001500`
+  (stdout `candidate_run_resume4.log`). The cookbook
+  rewound `metrics.jsonl` (dropped 19 rows with step
+  >= 1500) and re-ran from step 1500 under a new session,
+  `7349474c-471c-5902-9579-9c0d1e040d09` — future
+  checkpoints, including the final, land under
+  `tinker://7349474c-471c-5902-9579-9c0d1e040d09:train:0/...`.
+  Verification: step-1500 learning rate 3.209034e-4 —
+  exactly the linear schedule, identical to resume 3's
+  resume point; NLL in the 0.005–0.16 band over steps
+  1500–1510 (not ~4.0); TokenCostRates 0.0 across the
+  board, cumulative cost $0.0; the new session's own
+  001500 checkpoint is saved (checkpoints.jsonl); prune
+  watcher up and, on this launch, pruned older periodic
+  checkpoints per the standing policy (10 saved, keep
+  newest 2); worker PID 15068 advancing past step 1,510
+  at verification. Free tier only, $0 charged. Not
+  complete — no final, no bench yet.
