@@ -149,3 +149,19 @@ report; the $10 account balance must not be consumed.
   + its `sampler_weights/final`) and the smoke final
   (`tinker://4b048051-7d8c-5e7b-825f-0bb2da33a7a0:train:0/weights/final`
   + its `sampler_weights/final`). $0 charged.
+- Relaunch: 2026-12-05 ~23:45 PT, after the cleanup, with the
+  prune policy live in `train_candidate.py`. **Training.**
+  Session `db056db4-fe47-5fbe-baaf-80fcfff3318a` — run path
+  prefix `tinker://db056db4-fe47-5fbe-baaf-80fcfff3318a:train:0`
+  (final will be `.../weights/final` + `.../sampler_weights/final`).
+  TrainingClient created cleanly (the 402 is cleared).
+  Cookbook plan: 3,697 batches × 1 epoch (it drops the last
+  partial batch), LR 5.4e-4 linear, checkpoints every 250 steps.
+  TokenCostRates printed 0.0 across the board and metrics show
+  `cost/cumulative_usd: 0.0` — free tier, $0 charged. First
+  metrics: NLL step 0 = 4.012 (v71 run: 4.009), step 19 = 0.482,
+  115,155 tokens trained at first verification. Prune watcher
+  confirmed up in the log (`prune.log`): first prune fires when
+  the 10th periodic checkpoint (step 2500) is saved. Stdout:
+  `candidate_run.log` (attempt 1's stdout is preserved as
+  `candidate_run_attempt1.log`).
