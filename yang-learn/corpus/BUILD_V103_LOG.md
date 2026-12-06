@@ -57,3 +57,14 @@ rename during adaptation briefly corrupted three question values
 (101→103) in two value lists; caught on review and restored
 before any generation ran — no records were produced from the
 corrupted lists.
+
+## Batch 2 — RS (`rs_gi`)
+
+Generator: `gen_corpus_v103.py rs_gi`. Profiles P327–P332.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (quota 24, the
+  established RS pattern); verdicts allowed 227 / not_allowed 133
+- independent verification `verify_v103_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after this
+  batch landed: **120 checked, 0 errors**
