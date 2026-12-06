@@ -58,3 +58,14 @@ Generator: `gen_corpus_v110.py iv_tip`. All 35 classes.
 - independent verification `verify_v110_iv.py`: **313 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **124 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_tip`)
+
+Generator: `gen_corpus_v110.py srte_tip`. 27 eligible classes, op
+rotation set/add/unset, 4 variants per class.
+
+- generated **216**; yangson drops **0**; prompt dedupes **0**
+- final **216**: state_reconstruction 108 / typed_edit 108;
+  splits train 190 / dev 26 — exactly the v100 SR/TE shape (216)
+- independent verification `verify_v110_srte.py`: **216 checked,
+  0 errors** (first run clean)
