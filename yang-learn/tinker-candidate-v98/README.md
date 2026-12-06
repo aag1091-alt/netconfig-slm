@@ -464,3 +464,4 @@ report; the $10 account balance must not be consumed.
   after as an end-to-end wiring check (expected
   HEALTHY/silent). State restored in full; the trainer
   was never restarted by this work.
+- Recovery (2026-12-06 ~10:09 PT): ensure_service.sh printed "REPAIRED unit-installed unit-enabled service-started" after a runtime replacement; service reinstalled/enabled/started, resumed from checkpoint 002750, steps advancing (2751 -> 2756 at verification), cumulative cost $0.0, free tier only.
