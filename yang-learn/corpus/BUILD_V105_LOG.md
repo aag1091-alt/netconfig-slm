@@ -69,3 +69,42 @@ Generator: `gen_corpus_v105.py rs_tgi`. Profiles P335–P340
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE TenGigabitEthernet depth was v104; PM breadth exhausted
   at v21, PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v105.py finalize` assembled the RS part (360) into
+`train_v105_additions.jsonl` (**335**) and
+`dev_v105_additions.jsonl` (**25**) and wrote
+`manifest_v105_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v104 set
++ v105 train/dev additions): **75,118 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,118 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v104**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v104, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v105 (gated in-generator; independently verified by
+verify_v105_holdout.py / verify_v105_rs.py, all 0 errors). Git
+freeze check: the v105 commits (plan 43d7921a, batches and this
+finalize) touch only v105 files — no v1–v104 corpus file,
+generator, or the scoped library was modified. (Interleaved
+parallel work on the candidate-v98 Tinker run — its log files
+and record commits — touches no corpus files and was left
+untouched by this job, per plan §3.)
+
+Corpus totals after v105: **train 121,379 + 335 = 121,714**;
+dev 5,978 + 25 = 6,003; holdouts 15,861 + 120 = 15,981.
+
+MILESTONE: with v105 the TenGigabitEthernet interface-native
+subtrees have full IV/SR/TE/RS depth (RS over 24 of the 86
+range leaves; the remaining 62 range leaves and the enumeration
+classes keep IV/SR/TE depth only). Next frontiers: the deferred
+protocol-under-TenGig subtrees (ospfv3 first, the v95 order),
+the remaining interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; training held, $0 spend.
