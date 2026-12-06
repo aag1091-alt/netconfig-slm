@@ -51,3 +51,15 @@ Note: `gen_corpus_v108.py`, `verify_v108_holdout.py`,
 `verify_v108_common.py` were written after the plan commit
 13c2216b and are committed with this batch (same as v20–v107
 practice); no v108 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_tisis`)
+
+Generator: `gen_corpus_v108.py iv_tisis`. All 42 classes.
+
+- generated **289**; yangson drops **0**; prompt dedupes **0**
+- final **289**: splits train 263 / dev 26; verdicts invalid
+  132 / valid 157 (v97's GigabitEthernet run generated the
+  identical 289 with the same verdict mix; its split realized
+  262/27 against the same quota — counted as generated here)
+- independent verification `verify_v108_iv.py`: **289 checked,
+  0 errors** (first run clean)
