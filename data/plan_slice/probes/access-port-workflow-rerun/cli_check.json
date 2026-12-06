@@ -1,0 +1,30 @@
+{
+ "config_diff_is_exactly_the_change": true,
+ "config_render_line_diff": {
+  "added": [
+   " switchport access vlan 10",
+   " switchport voice vlan 30",
+   "!",
+   "!",
+   "vlan 10",
+   "vlan 30"
+  ],
+  "removed": [
+   " switchport access vlan 20"
+  ]
+ },
+ "delta_lines": [
+  "vlan 10",
+  "vlan 30",
+  "interface GigabitEthernet1/0/1",
+  " switchport access vlan 10",
+  "interface GigabitEthernet1/0/1",
+  " switchport voice vlan 30"
+ ],
+ "delta_lines_exact": true,
+ "gi1_0_1_block_has_voice_30": true,
+ "gi1_0_2_block_identical_before_after": true,
+ "gi1_0_2_voice_40_preserved_in_both_renders": true,
+ "patch_status": "Rendered with the PREPARED voice-VLAN patch applied in the working tree. The patch is not merged; src/plan on main is unchanged.",
+ "voice_line_in_delta_cli": true
+}
