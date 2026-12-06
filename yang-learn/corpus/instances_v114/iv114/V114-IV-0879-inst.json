@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "uplink-extension": {
+      "interface": {
+       "MFR": 0
+      }
+     }
+    }
+   ]
+  }
+ }
+}

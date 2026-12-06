@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:priority": {
+        "extend": {
+         "cos": 7
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

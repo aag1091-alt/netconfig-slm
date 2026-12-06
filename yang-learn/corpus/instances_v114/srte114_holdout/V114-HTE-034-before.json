@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-switch:l2protocol-tunnel": {
+      "shutdown-threshold": {
+       "lldp": {}
+      }
+     }
+    }
+   ]
+  }
+ }
+}

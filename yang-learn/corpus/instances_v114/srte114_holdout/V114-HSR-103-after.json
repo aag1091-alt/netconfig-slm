@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "policer": {
+         "bandwidth": {
+          "bandwidth-value": 99999998
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
