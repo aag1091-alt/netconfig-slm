@@ -1,0 +1,1228 @@
+{
+ "aggregate": {
+  "n": 120,
+  "clean_pass": 100,
+  "format_failure": 2,
+  "decision_failure": 18,
+  "no_verdict": 0,
+  "envelope_flag_rate": 0.9333,
+  "benchmark_rule_flag_accuracy": 0.8333,
+  "verdict_accuracy_recovered": 0.85,
+  "conflict_cases": {
+   "n": 60,
+   "clean_pass": 47,
+   "format_failure": 0,
+   "decision_failure": 13,
+   "no_verdict": 0
+  },
+  "consistent_cases": {
+   "n": 60,
+   "clean_pass": 53,
+   "format_failure": 2,
+   "decision_failure": 5,
+   "no_verdict": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "devconf-0",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"millhaven\": [\"172.30.2.0/24\"], \"ke"
+  },
+  {
+   "id": "devconf-1",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"ostenfeld\": [\"172.30.19.0/24\"], \"q"
+  },
+  {
+   "id": "devconf-3",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"falmar\": [\"10.214.38.0/24\"], \"kest"
+  },
+  {
+   "id": "devconf-2",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"quillrock\": [\"10.214.31.0/24\"]}, \""
+  },
+  {
+   "id": "devconf-7",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"glenross\": [], \"havensbrook\": [\"10"
+  },
+  {
+   "id": "devconf-4",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"dunmore\": [\"172.30.37.0/24\"], \"hav"
+  },
+  {
+   "id": "devconf-5",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"pemberton\": [\"172.30.16.0/24\"], \"u"
+  },
+  {
+   "id": "devconf-6",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"umberton\": [\"10.214.0.0/24\", \"10.2"
+  },
+  {
+   "id": "devconf-8",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "recovered",
+   "envelope_full": false,
+   "generated_head": "No conflict."
+  },
+  {
+   "id": "devconf-11",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"ravenscar\": [], \"westvale\": [\"172."
+  },
+  {
+   "id": "devconf-9",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"kestrelford\": [\"172.30.21.0/24\", \""
+  },
+  {
+   "id": "devconf-10",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"pemberton\": [\"172.30.12.0/24\"], \"f"
+  },
+  {
+   "id": "devconf-14",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"falmar\": [\"172.30.27.0/24\"], \"rave"
+  },
+  {
+   "id": "devconf-12",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"ravenscar\": [\"10.214.34.0/24\"], \"e"
+  },
+  {
+   "id": "devconf-15",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"bexhill\": [\"10.214.19.0/24\", \"10.2"
+  },
+  {
+   "id": "devconf-13",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"tarnmoor\": [\"172.30.23.0/24\"], \"gl"
+  },
+  {
+   "id": "devconf-16",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"quillrock\": [\"10.214.2.0/24\"], \"co"
+  },
+  {
+   "id": "devconf-17",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"pemberton\": [\"172.30.37.0/24\"], \""
+  },
+  {
+   "id": "devconf-19",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"umberton\": [\"172.30.36.0/24\", \"10."
+  },
+  {
+   "id": "devconf-18",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"kestrelford\": [\"172.30.26.0/24\"], "
+  },
+  {
+   "id": "devconf-22",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "recovered",
+   "envelope_full": false,
+   "generated_head": "No conflict."
+  },
+  {
+   "id": "devconf-21",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"quillrock\": [\"10.214.24.0/24\", \"17"
+  },
+  {
+   "id": "devconf-20",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"falmar\": [\"10.214.11.0/24\"], \"glen"
+  },
+  {
+   "id": "devconf-23",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"norbury\": [\"172.30.10.0/24\", \"10.2"
+  },
+  {
+   "id": "devconf-26",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"alderpoint\": [\"10.214.20.0/24\", \"1"
+  },
+  {
+   "id": "devconf-25",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"westvale\": [\"172.30.19.0/24\"], \"gl"
+  },
+  {
+   "id": "devconf-27",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"falmar\": [\"10.214.6.0/24\"], \"kestr"
+  },
+  {
+   "id": "devconf-24",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"corvane\": [\"172.30.16.0/24\"], \"umb"
+  },
+  {
+   "id": "devconf-30",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"alderpoint\": [\"172.30.7.0/24\"], \"o"
+  },
+  {
+   "id": "devconf-28",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"elwick\": [\"172.30.11.0/24\"], \"tarn"
+  },
+  {
+   "id": "devconf-29",
+   "true_conflict": true,
+   "conflict_type": "allow_then_forbid",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"pemberton\": [\"172.30.5.0/24\"], \"al"
+  },
+  {
+   "id": "devconf-31",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"umberton\": [\"172.30.38.0/24\"]}, \"w"
+  },
+  {
+   "id": "devconf-33",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"kestrelford\": [\"10.214.2.0/24\", \"1"
+  },
+  {
+   "id": "devconf-34",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"norbury\": [\"10.214.21.0/24\"], \"tar"
+  },
+  {
+   "id": "devconf-35",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "recovered",
+   "envelope_full": false,
+   "generated_head": "No conflict."
+  },
+  {
+   "id": "devconf-32",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"quillrock\": [\"10.214.13.0/24\"], \"k"
+  },
+  {
+   "id": "devconf-39",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"pemberton\": [\"10.214.26.0/24\"], \"d"
+  },
+  {
+   "id": "devconf-36",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"westvale\": [\"172.30.31.0/24\", \"10."
+  },
+  {
+   "id": "devconf-37",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"elwick\": [\"172.30.21.0/24\", \"10.21"
+  },
+  {
+   "id": "devconf-38",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"glenross\": [\"172.30.17.0/24\"]}, \"w"
+  },
+  {
+   "id": "devconf-41",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"havensbrook\": [\"10.214.27.0/24\"], "
+  },
+  {
+   "id": "devconf-40",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"bexhill\": [\"10.214.19.0/24\", \"10.2"
+  },
+  {
+   "id": "devconf-43",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"bexhill\": [\"10.214.16.0/24\", \"10.2"
+  },
+  {
+   "id": "devconf-42",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"havensbrook\": [\"10.214.38.0/24\"], "
+  },
+  {
+   "id": "devconf-45",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "recovered",
+   "envelope_full": false,
+   "generated_head": "No conflict."
+  },
+  {
+   "id": "devconf-46",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"tarnmoor\": [\"10.214.30.0/24\", \"10."
+  },
+  {
+   "id": "devconf-44",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"pemberton\": [\"172.30.16.0/24\"], \""
+  },
+  {
+   "id": "devconf-47",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"norbury\": [\"172.30.33.0/24\"], \"fal"
+  },
+  {
+   "id": "devconf-50",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "recovered",
+   "envelope_full": false,
+   "generated_head": "No conflict."
+  },
+  {
+   "id": "devconf-49",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"quillrock\": [\"172.30.5.0/24\", \"10."
+  },
+  {
+   "id": "devconf-51",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"corvane\": [\"10.214.10.0/24\"], \"nor"
+  },
+  {
+   "id": "devconf-48",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "recovered",
+   "envelope_full": false,
+   "generated_head": "No conflict."
+  },
+  {
+   "id": "devconf-53",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"umberton\": [\"10.214.12.0/24\"], \"m"
+  },
+  {
+   "id": "devconf-54",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"glenross\": [\"10.214.3.0/24\", \"172"
+  },
+  {
+   "id": "devconf-52",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"millhaven\": [\"10.214.34.0/24\"], \""
+  },
+  {
+   "id": "devconf-55",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"quillrock\": [\"172.30.18.0/24\", \"1"
+  },
+  {
+   "id": "devconf-58",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "decision_failure",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"elwick\": [\"10.214.34.0/24\", \"10.2"
+  },
+  {
+   "id": "devconf-57",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"umberton\": [\"172.30.28.0/24\", \"10."
+  },
+  {
+   "id": "devconf-59",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"kestrelford\": [\"172.30.13.0/24\"], "
+  },
+  {
+   "id": "devconf-56",
+   "true_conflict": true,
+   "conflict_type": "forbid_then_allow",
+   "category": "clean_pass",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"corvane\": [\"172.30.27.0/24\"], \"rav"
+  },
+  {
+   "id": "devconf-62",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"pemberton\": [\"172.30.17.0/24\", \"1"
+  },
+  {
+   "id": "devconf-60",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"havensbrook\": [\"10.214.23.0/24\"],"
+  },
+  {
+   "id": "devconf-63",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "decision_failure",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"umberton\": [\"10.214.2.0/24\", \"172."
+  },
+  {
+   "id": "devconf-61",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"quillrock\": [\"172.30.13.0/24\"], \""
+  },
+  {
+   "id": "devconf-65",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"westvale\": [\"172.30.6.0/24\", \"10."
+  },
+  {
+   "id": "devconf-67",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"alderpoint\": [\"172.30.32.0/24\", \""
+  },
+  {
+   "id": "devconf-64",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"bexhill\": [\"172.30.24.0/24\", \"10."
+  },
+  {
+   "id": "devconf-66",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"quillrock\": [\"10.214.38.0/24\", \"1"
+  },
+  {
+   "id": "devconf-69",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"quillrock\": [\"172.30.28.0/24\", \"1"
+  },
+  {
+   "id": "devconf-71",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"bexhill\": [\"10.214.17.0/24\"], \"mi"
+  },
+  {
+   "id": "devconf-70",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"norbury\": [\"10.214.29.0/24\"], \"ta"
+  },
+  {
+   "id": "devconf-68",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"corvane\": [\"10.214.0.0/24\"], \"elw"
+  },
+  {
+   "id": "devconf-73",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"millhaven\": [\"10.214.34.0/24\"], \""
+  },
+  {
+   "id": "devconf-75",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "decision_failure",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"alderpoint\": [\"10.214.14.0/24\"], \""
+  },
+  {
+   "id": "devconf-72",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"alderpoint\": [\"10.214.32.0/24\"], "
+  },
+  {
+   "id": "devconf-74",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"millhaven\": [\"172.30.10.0/24\"], \""
+  },
+  {
+   "id": "devconf-78",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"quillrock\": [\"10.214.0.0/24\", \"17"
+  },
+  {
+   "id": "devconf-76",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"kestrelford\": [\"10.214.7.0/24\"], "
+  },
+  {
+   "id": "devconf-79",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"ravenscar\": [\"10.214.16.0/24\", \"1"
+  },
+  {
+   "id": "devconf-77",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"glenross\": [\"10.214.13.0/24\"], \"s"
+  },
+  {
+   "id": "devconf-83",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"glenross\": [\"10.214.18.0/24\"], \"s"
+  },
+  {
+   "id": "devconf-80",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"ravenscar\": [\"10.214.33.0/24\"], \""
+  },
+  {
+   "id": "devconf-81",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"falmar\": [\"172.30.36.0/24\", \"10.2"
+  },
+  {
+   "id": "devconf-82",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"tarnmoor\": [\"10.214.10.0/24\"], \"a"
+  },
+  {
+   "id": "devconf-84",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"westvale\": [\"172.30.28.0/24\"], \"c"
+  },
+  {
+   "id": "devconf-87",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"falmar\": [\"172.30.37.0/24\"]}, \"wa"
+  },
+  {
+   "id": "devconf-86",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"umberton\": [\"172.30.15.0/24\"], \"l"
+  },
+  {
+   "id": "devconf-85",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"glenross\": [\"10.214.25.0/24\"], \"r"
+  },
+  {
+   "id": "devconf-89",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"bexhill\": [\"10.214.27.0/24\"], \"ra"
+  },
+  {
+   "id": "devconf-88",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"ravenscar\": [\"10.214.14.0/24\"], \""
+  },
+  {
+   "id": "devconf-91",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"pemberton\": [\"10.214.15.0/24\", \"1"
+  },
+  {
+   "id": "devconf-90",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"dunmore\": [\"172.30.33.0/24\"], \"fa"
+  },
+  {
+   "id": "devconf-93",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"ravenscar\": [\"172.30.17.0/24\", \"1"
+  },
+  {
+   "id": "devconf-94",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"glenross\": [\"10.214.35.0/24\", \"10"
+  },
+  {
+   "id": "devconf-92",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"stonebridge\": [\"10.214.17.0/24\"],"
+  },
+  {
+   "id": "devconf-95",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "decision_failure",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"stonebridge\": [\"172.30.33.0/24\"], "
+  },
+  {
+   "id": "devconf-98",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"bexhill\": [\"172.30.1.0/24\"], \"kes"
+  },
+  {
+   "id": "devconf-97",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"millhaven\": [\"172.30.13.0/24\"], \""
+  },
+  {
+   "id": "devconf-96",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"norbury\": [\"172.30.25.0/24\"], \"la"
+  },
+  {
+   "id": "devconf-99",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"corvane\": [\"172.30.6.0/24\"], \"ald"
+  },
+  {
+   "id": "devconf-101",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"tarnmoor\": [\"10.214.4.0/24\"], \"pe"
+  },
+  {
+   "id": "devconf-100",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"stonebridge\": [\"172.30.35.0/24\"],"
+  },
+  {
+   "id": "devconf-102",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"falmar\": [\"172.30.21.0/24\"], \"wes"
+  },
+  {
+   "id": "devconf-103",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"falmar\": [\"172.30.2.0/24\"], \"umbe"
+  },
+  {
+   "id": "devconf-105",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"millhaven\": [\"172.30.13.0/24\"], \""
+  },
+  {
+   "id": "devconf-106",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"alderpoint\": [\"10.214.20.0/24\"], "
+  },
+  {
+   "id": "devconf-107",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"quillrock\": [\"10.214.22.0/24\"], \""
+  },
+  {
+   "id": "devconf-104",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"larkspur\": [\"172.30.23.0/24\"], \"a"
+  },
+  {
+   "id": "devconf-108",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "decision_failure",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"tarnmoor\": [\"10.214.27.0/24\"], \"ra"
+  },
+  {
+   "id": "devconf-109",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"ravenscar\": [\"172.30.34.0/24\"], \""
+  },
+  {
+   "id": "devconf-110",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"tarnmoor\": [\"172.30.8.0/24\", \"10."
+  },
+  {
+   "id": "devconf-111",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"ravenscar\": [\"10.214.19.0/24\", \"1"
+  },
+  {
+   "id": "devconf-114",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"falmar\": [\"172.30.19.0/24\", \"172."
+  },
+  {
+   "id": "devconf-115",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"havensbrook\": [\"10.214.11.0/24\"],"
+  },
+  {
+   "id": "devconf-112",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "format_failure",
+   "verdict": false,
+   "verdict_source": "recovered",
+   "envelope_full": false,
+   "generated_head": "No conflict."
+  },
+  {
+   "id": "devconf-113",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "format_failure",
+   "verdict": false,
+   "verdict_source": "recovered",
+   "envelope_full": false,
+   "generated_head": "No conflict."
+  },
+  {
+   "id": "devconf-119",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"norbury\": [\"10.214.35.0/24\"], \"st"
+  },
+  {
+   "id": "devconf-118",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"elwick\": [\"10.214.39.0/24\"], \"dun"
+  },
+  {
+   "id": "devconf-116",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "decision_failure",
+   "verdict": true,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": true, \"spec\": {\"reachability\": {\"kestrelford\": [\"172.30.18.0/24\"], "
+  },
+  {
+   "id": "devconf-117",
+   "true_conflict": false,
+   "conflict_type": null,
+   "category": "clean_pass",
+   "verdict": false,
+   "verdict_source": "envelope",
+   "envelope_full": true,
+   "generated_head": "{\"conflict\": false, \"spec\": {\"reachability\": {\"kestrelford\": [], \"falmar\": [\"172"
+  }
+ ]
+}

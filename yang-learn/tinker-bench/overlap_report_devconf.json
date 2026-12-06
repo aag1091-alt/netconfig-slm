@@ -1,0 +1,28 @@
+{
+ "n_dev": 120,
+ "nce": {
+  "sha256_hits": 0,
+  "normalized_exact_hits": 0,
+  "texts_sharing_an_8gram": 0,
+  "max_content_jaccard": 0.391,
+  "jaccard_flag_ge_0.50": 0,
+  "location_intersection": [],
+  "prefix_intersection": []
+ },
+ "train_full": {
+  "sha256_hits": 0,
+  "normalized_exact_hits": 0,
+  "texts_sharing_an_8gram": 0,
+  "max_content_jaccard": 0.167,
+  "jaccard_flag_ge_0.50": 0,
+  "n_texts": 210812
+ },
+ "train_candidate": {
+  "sha256_hits": 0,
+  "normalized_exact_hits": 0,
+  "texts_sharing_an_8gram": 0,
+  "max_content_jaccard": 0.167,
+  "jaccard_flag_ge_0.50": 0,
+  "n_texts": 236650
+ }
+}
