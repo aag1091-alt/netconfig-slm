@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-cts:cts": {
+      "manual": {
+       "policy": {
+        "static": {
+         "sgt": 0
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

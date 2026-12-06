@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-ethernet:port-settings": {
+      "auto-negotiation": "not-a-real-value"
+     }
+    }
+   ]
+  }
+ }
+}
