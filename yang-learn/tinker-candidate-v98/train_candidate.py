@@ -32,6 +32,15 @@ Design (identical to the verified v71 full-corpus run in
   * Checkpoints every 250 steps, async saves so saving never
     blocks training, 30-day TTL on periodic checkpoints. Final
     checkpoint is kept indefinitely.
+  * Checkpoint prune policy (Avinash, Dec 5, 2026): the free
+    checkpoint pool is ~100 GB and one state+sampler pair is
+    ~5.9 GB, so a background watcher prunes THIS run's periodic
+    checkpoints during training -- after every 10 checkpoints
+    saved, the older ones are deleted, keeping the newest 2 (the
+    resume points). The final checkpoint is never pruned. After
+    a run completes and its adapter is published + verified, its
+    remaining periodics are deleted in full (the v71 cleanup,
+    cleanup_v71_periodics.py, is the template).
   * Resume: set TINKER_RESUME_PATH to a checkpoint's state_path
     (tinker://.../weights/step-N) and relaunch; load_checkpoint_path
     picks it up. The dataset order is seed-fixed (seed 20261205),
@@ -63,6 +72,104 @@ LORA_RANK = 32
 MAX_LENGTH = 4096
 SAVE_EVERY = 250
 CHECKPOINT_TTL_SECONDS = 30 * 24 * 3600  # 30 days, not the 7d default
+
+# Prune policy (Avinash, Dec 5, 2026): after every PRUNE_EVERY
+# periodic checkpoints of this run are saved, delete the older
+# ones, keeping the newest PRUNE_KEEP. The final checkpoint is
+# never pruned. State persists in the logs dir so a resumed
+# launch continues the same schedule.
+PRUNE_EVERY = 10
+PRUNE_KEEP = 2
+PRUNE_POLL_SECONDS = 60
+
+
+def _prune_log(msg: str) -> None:
+    line = f"[prune] {msg}"
+    print(line, flush=True)
+    try:
+        with open(LOG_PATH / "prune.log", "a") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+
+
+def _prune_check(client, state: dict) -> None:
+    """One prune pass over the run's checkpoints.jsonl."""
+    import json as _json
+
+    ckpt_file = LOG_PATH / "checkpoints.jsonl"
+    if not ckpt_file.exists():
+        return
+    entries = []
+    for line in ckpt_file.read_text().splitlines():
+        line = line.strip()
+        if line:
+            entries.append(_json.loads(line))
+    periodics = [e for e in entries if e.get("name") != "final"]
+    if len(periodics) < state["next_prune_at"]:
+        return
+    victims = periodics[:-PRUNE_KEEP] if PRUNE_KEEP else periodics
+    deleted = set(state["deleted"])
+    for e in victims:
+        for key in ("state_path", "sampler_path"):
+            p = e.get(key)
+            if not p or p in deleted or p.endswith("/final"):
+                continue
+            client.delete_checkpoint_from_tinker_path(p).result()
+            deleted.add(p)
+            _prune_log(f"deleted periodic checkpoint {p} "
+                       f"({len(periodics)} saved, keeping newest "
+                       f"{PRUNE_KEEP})")
+    state["deleted"] = sorted(deleted)
+    state["next_prune_at"] += PRUNE_EVERY
+    (LOG_PATH / "prune_state.json").write_text(
+        _json_dumps(state))
+
+
+def _json_dumps(obj) -> str:
+    import json as _json
+
+    return _json.dumps(obj, indent=2) + "\n"
+
+
+def _prune_watcher(stop_event) -> None:
+    """Background thread: enforce the prune policy during training.
+
+    Never raises -- a prune failure must not kill training; it is
+    logged and retried on the next poll.
+    """
+    import json as _json
+    import time as _time
+
+    state_file = LOG_PATH / "prune_state.json"
+    state = {"next_prune_at": PRUNE_EVERY, "deleted": []}
+    if state_file.exists():
+        try:
+            state = _json.loads(state_file.read_text())
+        except Exception as e:
+            _prune_log(f"prune_state.json unreadable ({e}); "
+                       f"starting fresh")
+    try:
+        from tinker import RestClient
+
+        client = RestClient()
+    except Exception as e:
+        _prune_log(f"RestClient unavailable ({e!r}); pruning "
+                   f"disabled for this launch")
+        return
+    _prune_log(f"watcher up: prune every {PRUNE_EVERY} periodic "
+               f"checkpoints, keep newest {PRUNE_KEEP}, "
+               f"next prune at {state['next_prune_at']}")
+    while not stop_event.is_set():
+        try:
+            _prune_check(client, state)
+        except Exception as e:
+            _prune_log(f"prune pass failed ({e!r}); will retry")
+        stop_event.wait(PRUNE_POLL_SECONDS)
+    try:
+        _prune_check(client, state)
+    except Exception as e:
+        _prune_log(f"final prune pass failed ({e!r})")
 
 
 def _get_lr(model_name: str) -> float:
@@ -146,7 +253,19 @@ def main() -> int:
           f"save_every: {SAVE_EVERY}")
     print("starting train.main -- free tier is rate-limited, so "
           "throttling pauses are expected, not an error")
-    asyncio.run(train.main(config))
+    import threading
+
+    LOG_PATH.mkdir(parents=True, exist_ok=True)
+    stop_event = threading.Event()
+    watcher = threading.Thread(target=_prune_watcher,
+                               args=(stop_event,), daemon=True,
+                               name="checkpoint-prune-watcher")
+    watcher.start()
+    try:
+        asyncio.run(train.main(config))
+    finally:
+        stop_event.set()
+        watcher.join(timeout=30)
     print("done. Checkpoints + metrics under:", LOG_PATH)
     return 0
 

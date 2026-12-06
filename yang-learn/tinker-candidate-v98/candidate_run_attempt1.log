@@ -1,0 +1,54 @@
+credential: SDK will fetch the custom.tinker surrogate via TINKER_CREDENTIAL_CMD (real key stays in the vault)
+renderer: tml_v0 (tokenizer model: thinkingmachines/Inkling-2-Mini:peft:65536:free)
+learning_rate: get_lr('thinkingmachines/Inkling-2-Mini:peft:65536:free') = 0.00054
+model: thinkingmachines/Inkling-2-Mini:peft:65536:free  epochs: 1  batch: 32  lora_rank: 32  save_every: 250
+starting train.main -- free tier is rate-limited, so throttling pauses are expected, not an error
+root:853 [[92mINFO[0m] Command line invocation: run_candidate.py
+tinker_cookbook.utils.ml_log:791 [[92mINFO[0m] Logging to: /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs
+tinker.lib.public_interfaces.service_client:162 [[92mINFO[0m] ServiceClient initialized for session 50f648d0-0c19-5281-8a77-62ff4f56437f
+tinker.lib.telemetry:240 [[92mINFO[0m] Exception logged for session ID: 50f648d0-0c19-5281-8a77-62ff4f56437f
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/run_candidate.py", line 53, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/run_candidate.py", line 49, in main
+    return train_candidate.main()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/train_candidate.py", line 149, in main
+    asyncio.run(train.main(config))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker_cookbook/utils/trace.py", line 723, in async_wrapper
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker_cookbook/supervised/train.py", line 382, in main
+    training_client = await service_client.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_client_future.py", line 39, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 156, in result_async
+    return await asyncio.wrap_future(self._future)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/service_client.py", line 276, in _create_lora_training_client_async
+    future = await client.models.create(request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker/resources/models.py", line 34, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1293, in post
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.BillingError: Error code: 402 - {'detail': 'Free checkpoint storage limit reached (bytes or checkpoint count). Delete checkpoints or switch to paid storage to create a new training client.'}
