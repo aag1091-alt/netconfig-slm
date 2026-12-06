@@ -63,3 +63,43 @@ Generator: `gen_corpus_v108.py iv_tisis`. All 42 classes.
   262/27 against the same quota — counted as generated here)
 - independent verification `verify_v108_iv.py`: **289 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_tisis`)
+
+Generator: `gen_corpus_v108.py srte_tisis`. 24 eligible classes,
+op rotation set/add/unset, 4 variants per class.
+
+- generated **192**; yangson drops **8** (after 8 — see the
+  drops note below); prompt dedupes **0**
+- final **184**: state_reconstruction 92 / typed_edit 92;
+  splits train 158 / dev 26
+- independent verification `verify_v108_srte.py` (incl.
+  independent apply-check): **184 checked, 0 errors** (first
+  run clean); holdout re-verified after the train parts landed:
+  **130 checked, 0 errors**
+
+## Drops note — the authentication-lan mode/options class (disclosed)
+
+All 10 yangson drops in this build (2 holdout + 8 train SR/TE)
+come from the same single class,
+`isis/isis-lan/authentication-lan/authentication/mode/options`
+(enumeration {md5, text}): yangson rejects the SR/TE after-state
+for every scenario of this class (its op is `set`, so every
+after-state carries the leaf in the chain-built form), so all
+4 train variant pairs and the 1 holdout pair were DROPPED —
+never relabeled, never padded (the v104 probe arbitrated this
+class GO on IV-style instances, and its IV records in this build
+are unaffected, drops 0). The class keeps IV depth only within
+SR/TE scope; the remaining 23 eligible classes have full SR/TE
+depth. Identical behaviour to v97's GigabitEthernet build (same
+10 drops, same class).
+
+## Drops summary (whole build)
+
+- yangson drops: 10 (holdout SR/TE 2, train SR/TE 8; IV 0) —
+  all the authentication-lan mode/options class above
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v109 (the v106→v107 pattern); PM breadth exhausted at v21;
+  PV NO_RENDERER
