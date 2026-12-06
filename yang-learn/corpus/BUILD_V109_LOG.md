@@ -46,3 +46,14 @@ Note: `gen_corpus_v109.py`, `verify_v109_holdout.py`,
 after the plan commit ba423084 and are committed with this batch
 (same as v20–v108 practice); no v109 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_tisis`)
+
+Generator: `gen_corpus_v109.py rs_tisis`. Profiles P351–P356.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed
+  231 / not_allowed 129
+- independent verification `verify_v109_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
