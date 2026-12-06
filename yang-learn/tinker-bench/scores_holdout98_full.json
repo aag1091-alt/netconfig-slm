@@ -1,0 +1,1106 @@
+{
+ "overall": {
+  "n": 120,
+  "pass": 0,
+  "pct": 0.0
+ },
+ "by_family": {
+  "typed_edit": {
+   "n": 120,
+   "pass": 0,
+   "pct": 0.0
+  }
+ },
+ "pass_when_stopped": {
+  "n": 120,
+  "pass": 0,
+  "pct": 0.0
+ },
+ "pass_when_not_stopped": {
+  "n": 0,
+  "pass": 0,
+  "pct": null
+ },
+ "rows": [
+  {
+   "id": "V98-HTE-003",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 428
+  },
+  {
+   "id": "V98-HTE-001",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 403
+  },
+  {
+   "id": "V98-HTE-002",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 428
+  },
+  {
+   "id": "V98-HTE-004",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 435
+  },
+  {
+   "id": "V98-HTE-005",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 428
+  },
+  {
+   "id": "V98-HTE-006",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 428
+  },
+  {
+   "id": "V98-HTE-007",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 399
+  },
+  {
+   "id": "V98-HTE-008",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 474
+  },
+  {
+   "id": "V98-HTE-012",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 428
+  },
+  {
+   "id": "V98-HTE-009",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 427
+  },
+  {
+   "id": "V98-HTE-010",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 449
+  },
+  {
+   "id": "V98-HTE-011",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 659
+  },
+  {
+   "id": "V98-HTE-015",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 428
+  },
+  {
+   "id": "V98-HTE-016",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 371
+  },
+  {
+   "id": "V98-HTE-013",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 554
+  },
+  {
+   "id": "V98-HTE-014",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C4:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 586
+  },
+  {
+   "id": "V98-HTE-017",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 364
+  },
+  {
+   "id": "V98-HTE-018",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 364
+  },
+  {
+   "id": "V98-HTE-019",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 371
+  },
+  {
+   "id": "V98-HTE-020",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 453
+  },
+  {
+   "id": "V98-HTE-021",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 364
+  },
+  {
+   "id": "V98-HTE-023",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 316
+  },
+  {
+   "id": "V98-HTE-022",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 319
+  },
+  {
+   "id": "V98-HTE-024",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 363
+  },
+  {
+   "id": "V98-HTE-025",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 319
+  },
+  {
+   "id": "V98-HTE-028",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 319
+  },
+  {
+   "id": "V98-HTE-026",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 350
+  },
+  {
+   "id": "V98-HTE-027",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 363
+  },
+  {
+   "id": "V98-HTE-029",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 318
+  },
+  {
+   "id": "V98-HTE-030",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 364
+  },
+  {
+   "id": "V98-HTE-032",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "V98-HTE-031",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 318
+  },
+  {
+   "id": "V98-HTE-033",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 364
+  },
+  {
+   "id": "V98-HTE-034",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 371
+  },
+  {
+   "id": "V98-HTE-037",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 371
+  },
+  {
+   "id": "V98-HTE-035",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "V98-HTE-036",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 333
+  },
+  {
+   "id": "V98-HTE-039",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 364
+  },
+  {
+   "id": "V98-HTE-038",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "V98-HTE-040",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 350
+  },
+  {
+   "id": "V98-HTE-041",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 364
+  },
+  {
+   "id": "V98-HTE-045",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "V98-HTE-043",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 316
+  },
+  {
+   "id": "V98-HTE-042",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "V98-HTE-044",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 473
+  },
+  {
+   "id": "V98-HTE-046",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-049",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-047",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-048",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-051",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-050",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-052",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-053",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-057",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-054",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-056",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 354
+  },
+  {
+   "id": "V98-HTE-055",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 356
+  },
+  {
+   "id": "V98-HTE-061",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 209
+  },
+  {
+   "id": "V98-HTE-058",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 307
+  },
+  {
+   "id": "V98-HTE-060",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-059",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C3c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 308
+  },
+  {
+   "id": "V98-HTE-063",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 253
+  },
+  {
+   "id": "V98-HTE-065",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 209
+  },
+  {
+   "id": "V98-HTE-062",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 209
+  },
+  {
+   "id": "V98-HTE-064",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 479
+  },
+  {
+   "id": "V98-HTE-069",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 254
+  },
+  {
+   "id": "V98-HTE-068",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 209
+  },
+  {
+   "id": "V98-HTE-066",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 254
+  },
+  {
+   "id": "V98-HTE-067",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 229
+  },
+  {
+   "id": "V98-HTE-071",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 209
+  },
+  {
+   "id": "V98-HTE-073",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 209
+  },
+  {
+   "id": "V98-HTE-072",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 254
+  },
+  {
+   "id": "V98-HTE-070",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 209
+  },
+  {
+   "id": "V98-HTE-075",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 254
+  },
+  {
+   "id": "V98-HTE-077",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 221
+  },
+  {
+   "id": "V98-HTE-076",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 221
+  },
+  {
+   "id": "V98-HTE-074",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2a:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 254
+  },
+  {
+   "id": "V98-HTE-079",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 252
+  },
+  {
+   "id": "V98-HTE-081",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 244
+  },
+  {
+   "id": "V98-HTE-080",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 221
+  },
+  {
+   "id": "V98-HTE-078",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 244
+  },
+  {
+   "id": "V98-HTE-082",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 229
+  },
+  {
+   "id": "V98-HTE-085",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 252
+  },
+  {
+   "id": "V98-HTE-083",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 221
+  },
+  {
+   "id": "V98-HTE-084",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 244
+  },
+  {
+   "id": "V98-HTE-088",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 229
+  },
+  {
+   "id": "V98-HTE-089",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 221
+  },
+  {
+   "id": "V98-HTE-087",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 244
+  },
+  {
+   "id": "V98-HTE-086",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 221
+  },
+  {
+   "id": "V98-HTE-092",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 215
+  },
+  {
+   "id": "V98-HTE-093",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 245
+  },
+  {
+   "id": "V98-HTE-091",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 245
+  },
+  {
+   "id": "V98-HTE-090",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2b:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 244
+  },
+  {
+   "id": "V98-HTE-096",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 222
+  },
+  {
+   "id": "V98-HTE-095",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 222
+  },
+  {
+   "id": "V98-HTE-094",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 238
+  },
+  {
+   "id": "V98-HTE-097",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 302
+  },
+  {
+   "id": "V98-HTE-101",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 222
+  },
+  {
+   "id": "V98-HTE-098",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 222
+  },
+  {
+   "id": "V98-HTE-099",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 244
+  },
+  {
+   "id": "V98-HTE-100",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 287
+  },
+  {
+   "id": "V98-HTE-103",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 286
+  },
+  {
+   "id": "V98-HTE-102",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 245
+  },
+  {
+   "id": "V98-HTE-104",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 222
+  },
+  {
+   "id": "V98-HTE-105",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2c:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 245
+  },
+  {
+   "id": "V98-HTE-107",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-109",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 209
+  },
+  {
+   "id": "V98-HTE-106",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-108",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 254
+  },
+  {
+   "id": "V98-HTE-112",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-110",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-111",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 254
+  },
+  {
+   "id": "V98-HTE-113",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 352
+  },
+  {
+   "id": "V98-HTE-115",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 261
+  },
+  {
+   "id": "V98-HTE-114",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-116",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-117",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-119",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v1",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-118",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v0",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  },
+  {
+   "id": "V98-HTE-120",
+   "family": "typed_edit",
+   "scenario_group": "comp98:C2d:v2",
+   "pass": false,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 255
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+candidate: 118325 records, 118294 distinct prompts
+holdouts (all): 16719 eval records checked, 0 prompt collisions
+holdout_v98 only (v98 workflow/composition holdout): 120 eval records checked, 0 prompt collisions
+NetConfEval translation: 1665 eval records checked, 0 prompt collisions
+NetConfEval conflict: 1680 eval records checked, 0 prompt collisions
+bench v1 (benchmark.jsonl + held_out.jsonl): 217 eval records checked, 0 prompt collisions
+dev (all): 6296 eval records checked, 0 prompt collisions
+TOTAL collisions: 0

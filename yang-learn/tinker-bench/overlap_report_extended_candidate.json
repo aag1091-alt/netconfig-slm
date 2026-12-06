@@ -1,0 +1,95 @@
+{
+ "corpus_records": 118325,
+ "corpus_texts": 236650,
+ "a3_signature_matches": [],
+ "step_1_spec_translation": {
+  "n": 1665,
+  "flagged_pattern": 0,
+  "pattern_items": [],
+  "flagged_paraphrase": 0,
+  "paraphrase_items": [],
+  "max_jaccard": 0.3,
+  "top_pairs": [
+   {
+    "row": 506,
+    "jaccard": 0.3,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 67607,
+    "corpus_field": "completion"
+   },
+   {
+    "row": 506,
+    "jaccard": 0.3,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 47989,
+    "corpus_field": "completion"
+   },
+   {
+    "row": 506,
+    "jaccard": 0.3,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 41781,
+    "corpus_field": "completion"
+   },
+   {
+    "row": 31,
+    "jaccard": 0.2857,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 117467,
+    "corpus_field": "completion"
+   },
+   {
+    "row": 31,
+    "jaccard": 0.2857,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 115663,
+    "corpus_field": "completion"
+   }
+  ]
+ },
+ "step_1_spec_conflict": {
+  "n": 1680,
+  "flagged_pattern": 0,
+  "pattern_items": [],
+  "flagged_paraphrase": 0,
+  "paraphrase_items": [],
+  "max_jaccard": 0.2857,
+  "top_pairs": [
+   {
+    "row": 24,
+    "jaccard": 0.2857,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 117467,
+    "corpus_field": "completion"
+   },
+   {
+    "row": 24,
+    "jaccard": 0.2857,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 115663,
+    "corpus_field": "completion"
+   },
+   {
+    "row": 24,
+    "jaccard": 0.2857,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 109627,
+    "corpus_field": "completion"
+   },
+   {
+    "row": 31,
+    "jaccard": 0.2857,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 117467,
+    "corpus_field": "completion"
+   },
+   {
+    "row": 31,
+    "jaccard": 0.2857,
+    "corpus_file": "train_candidate_chat.jsonl",
+    "corpus_record": 115663,
+    "corpus_field": "completion"
+   }
+  ]
+ }
+}
