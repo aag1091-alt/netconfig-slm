@@ -90,3 +90,45 @@ op rotation set/add/unset, 4 variants per class.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v113; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v112.py finalize` assembled the IV part (89) and the
+SR/TE part (80) into `train_v112_additions.jsonl` (**116**) and
+`dev_v112_additions.jsonl` (**53**) and wrote
+`manifest_v112_addendum.json`. By family: train = IV 62 / SR 27 /
+TE 27; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v111 set +
+v112 train/dev additions): **75,125 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,125 raw = 97.5% of the
+77,026-path 50% goal) — **+7 raw / flat normalized vs v111**:
+seven concrete ipv6-under-TenGig leaf paths are direct-evidenced
+for the first time by these IV/SR/TE records, under normalized
+paths already covered (the v102 pattern, which also realized
++7 raw); the tranche is otherwise depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v112 (gated in-generator; independently verified by
+verify_v112_holdout.py / verify_v112_iv.py / verify_v112_srte.py,
+all 0 errors). Git freeze check: the v112 commits (plan 2af746a1,
+batches 8d07a72b / dc255333 / df98d50a and this finalize) touch
+only v112 files — no v1–v111 corpus file, generator, or the
+scoped library was modified. (Interleaved parallel work on the
+candidate-v98 Tinker run — its commits and log files — touches
+no corpus files and was left untouched by this job, per plan §3.)
+
+Corpus totals after v112: **train 124,963 + 116 = 125,079**;
+dev 6,243 + 53 = 6,296; holdouts 16,927 + 42 = 16,969.
+
+MILESTONE: with v112 the ipv6-under-TenGigabitEthernet subtree
+has IV/SR/TE depth (11 classes; SR/TE over the 10 eligible
+classes, mirroring v102's ipv6-under-GigabitEthernet), and with
+it every protocol subtree deferred in v104 has IV/SR/TE depth
+(ospfv3 v106, isis v108, ip v110, ipv6 v112). Next frontiers: RS
+profiles over these classes (v113), the other interface list
+types, cross-family compositions tranche 2+, or the held B1
+library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+NO_RENDERER); reserved pools stay holdout-only; training held,
+$0 spend.
