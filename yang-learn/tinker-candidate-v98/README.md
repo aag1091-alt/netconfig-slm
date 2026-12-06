@@ -165,3 +165,22 @@ report; the $10 account balance must not be consumed.
   the 10th periodic checkpoint (step 2500) is saved. Stdout:
   `candidate_run.log` (attempt 1's stdout is preserved as
   `candidate_run_attempt1.log`).
+- Interruption + resume 1: the relaunched process died after
+  step 298 (last metrics row ~00:11 PT, Dec 6) — a VM runtime
+  restart, the known failure mode; no process was running when
+  checked. Resumed 2026-12-06 ~00:47 PT per the discipline
+  above: the original metrics were first preserved as
+  `metrics.jsonl.pre_resume_250` (299 rows, steps 0–298), then
+  relaunched with
+  `TINKER_RESUME_PATH=tinker://db056db4-fe47-5fbe-baaf-80fcfff3318a:train:0/weights/000250`
+  (stdout `candidate_run_resume1.log`). The cookbook rewound
+  `metrics.jsonl` to step 249 and re-ran from step 250 under a
+  new session, `8953164f-16b2-5c64-86a2-bde0e900b1e6` — future
+  checkpoints, including the final, land under
+  `tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/...`.
+  Verification: step-250/251 learning rates bit-identical to
+  the original run's (5.0348e-4 / 5.0334e-4 — the linear
+  schedule continued from the checkpoint, no reset), NLL back
+  in the 0.10–0.34 band (not ~4.0), TokenCostRates 0.0 across
+  the board, cumulative cost $0.0, prune watcher up. Free
+  tier only, $0 charged.
