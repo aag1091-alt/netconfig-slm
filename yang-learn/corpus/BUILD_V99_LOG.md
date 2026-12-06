@@ -57,3 +57,15 @@ Note: `gen_corpus_v99.py`, `verify_v99_holdout.py`,
 `verify_v99_rs.py` and `verify_v99_common.py` were written after
 the plan commit b0a3c57b and are committed with this batch (same
 as v20–v98 practice); no v99 generation preceded the plan commit.
+
+## Batch 2 — RS (`rs_gi`)
+
+Generator: `gen_corpus_v99.py rs_gi`. Profiles P311–P316, 24
+leaf-disjoint rules over the 24 v97 range classes.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 231
+  / not_allowed 129
+- independent verification `verify_v99_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
