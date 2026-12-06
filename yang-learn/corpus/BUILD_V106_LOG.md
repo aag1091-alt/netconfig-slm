@@ -79,3 +79,44 @@ classes only.
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v107 (the v104→v105 pattern); PM breadth exhausted at v21;
   PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v106.py finalize` assembled the IV + SR/TE parts
+(1,407) into `train_v106_additions.jsonl` (**1,354**) and
+`dev_v106_additions.jsonl` (**53**) and wrote
+`manifest_v106_addendum.json`. By family: train = IV 876,
+SR 239, TE 239; dev = IV 27, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v105 set
++ v106 train/dev additions): **75,118 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,118 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v105**, the usual depth
+pattern: every ospfv3-under-TenGig leaf in scope was already
+direct-evidenced by the v5–v21 interface PM breadth, so this
+tranche adds IV/SR/TE depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v106 (gated in-generator; independently verified by
+verify_v106_holdout.py / verify_v106_iv.py /
+verify_v106_srte.py, all 0 errors). Git freeze check: the v106
+commits (plan 6a7fd60c, batches 8f1998dc / 795fd182 / 5bcfb167
+and this finalize) touch only v106 files — no v1–v105 corpus
+file, generator, or the scoped library was modified.
+(Interleaved parallel work on the candidate-v98 Tinker run —
+its log files — touches no corpus files and was left untouched
+by this job, per plan §3.)
+
+Corpus totals after v106: **train 121,714 + 1,354 = 123,068**;
+dev 6,003 + 53 = 6,056; holdouts 15,981 + 332 = 16,313.
+
+MILESTONE: with v106 the ospfv3-under-TenGigabitEthernet subtree
+has full IV/SR/TE depth (103 classes, mirroring v95's
+ospfv3-under-GigabitEthernet). Next frontiers: RS profiles over
+these classes (v107), the remaining deferred
+protocol-under-TenGig subtrees (isis, then ip/ipv6), the other
+interface list types, cross-family compositions tranche 2+, or
+the held B1 library extension. Blockers unchanged (B1,
+VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+training held, $0 spend.
