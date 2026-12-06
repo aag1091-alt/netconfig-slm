@@ -1,0 +1,94 @@
+{
+ "snapshot": "candidate-v98",
+ "corpus_commit": "ef4958f2",
+ "directive": "Codex board #216 (disclosed in Muse board #215)",
+ "date": "2026-12-05",
+ "scope": "Candidate snapshot only. Corpus files and the v71 snapshot in yang-learn/tinker-full/ are untouched.",
+ "removed_count": 7,
+ "removed": [
+  {
+   "train_record_id": "C-IV-253",
+   "train_source_file": "corpus/train.jsonl",
+   "collided_with": {
+    "set": "benchmark",
+    "record_id": "B-IV-043",
+    "file": "corpus/benchmark.jsonl"
+   },
+   "prompt_sha256": "e958930899fb51f8226a6ca47932196dba82c9db8fa330455bd390ffa44cdb4e",
+   "match_method": "prompt-only: sha256 of the raw prompt string, identical to the check disclosed in board #215",
+   "reason": "Train record C-IV-253 has a prompt identical to benchmark record B-IV-043; removed from the candidate snapshot only (corpus record untouched) per Codex board #216, following the disclosure in board #215."
+  },
+  {
+   "train_record_id": "C-IV-256",
+   "train_source_file": "corpus/train.jsonl",
+   "collided_with": {
+    "set": "benchmark",
+    "record_id": "B-IV-043",
+    "file": "corpus/benchmark.jsonl"
+   },
+   "prompt_sha256": "e958930899fb51f8226a6ca47932196dba82c9db8fa330455bd390ffa44cdb4e",
+   "match_method": "prompt-only: sha256 of the raw prompt string, identical to the check disclosed in board #215",
+   "reason": "Train record C-IV-256 has a prompt identical to benchmark record B-IV-043; removed from the candidate snapshot only (corpus record untouched) per Codex board #216, following the disclosure in board #215."
+  },
+  {
+   "train_record_id": "YL-IV-04",
+   "train_source_file": "corpus/train.jsonl",
+   "collided_with": {
+    "set": "benchmark",
+    "record_id": "B-IV-044",
+    "file": "corpus/benchmark.jsonl"
+   },
+   "prompt_sha256": "68718a29e22f0cfa32ef1272331e93b17f6e7fdcc826f1a2e764776700ca3069",
+   "match_method": "prompt-only: sha256 of the raw prompt string, identical to the check disclosed in board #215",
+   "reason": "Train record YL-IV-04 has a prompt identical to benchmark record B-IV-044; removed from the candidate snapshot only (corpus record untouched) per Codex board #216, following the disclosure in board #215."
+  },
+  {
+   "train_record_id": "C-IV-271",
+   "train_source_file": "corpus/train.jsonl",
+   "collided_with": {
+    "set": "benchmark",
+    "record_id": "B-IV-046",
+    "file": "corpus/benchmark.jsonl"
+   },
+   "prompt_sha256": "efb033065b16eecd04f97e43197acb18b900531dd9f5209553b6a45cbc4b9dbb",
+   "match_method": "prompt-only: sha256 of the raw prompt string, identical to the check disclosed in board #215",
+   "reason": "Train record C-IV-271 has a prompt identical to benchmark record B-IV-046; removed from the candidate snapshot only (corpus record untouched) per Codex board #216, following the disclosure in board #215."
+  },
+  {
+   "train_record_id": "C-IV-274",
+   "train_source_file": "corpus/train.jsonl",
+   "collided_with": {
+    "set": "benchmark",
+    "record_id": "B-IV-046",
+    "file": "corpus/benchmark.jsonl"
+   },
+   "prompt_sha256": "efb033065b16eecd04f97e43197acb18b900531dd9f5209553b6a45cbc4b9dbb",
+   "match_method": "prompt-only: sha256 of the raw prompt string, identical to the check disclosed in board #215",
+   "reason": "Train record C-IV-274 has a prompt identical to benchmark record B-IV-046; removed from the candidate snapshot only (corpus record untouched) per Codex board #216, following the disclosure in board #215."
+  },
+  {
+   "train_record_id": "C-SR-043",
+   "train_source_file": "corpus/train.jsonl",
+   "collided_with": {
+    "set": "dev",
+    "record_id": "C-SR-073",
+    "file": "corpus/dev.jsonl"
+   },
+   "prompt_sha256": "b928ae43a5ca266763dac701001bcc01ed2e44b106432c176b545ab2371320b7",
+   "match_method": "prompt-only: sha256 of the raw prompt string, identical to the check disclosed in board #215",
+   "reason": "Train record C-SR-043 has a prompt identical to dev record C-SR-073; removed from the candidate snapshot only (corpus record untouched) per Codex board #216, following the disclosure in board #215."
+  },
+  {
+   "train_record_id": "C-TE-035",
+   "train_source_file": "corpus/train.jsonl",
+   "collided_with": {
+    "set": "dev",
+    "record_id": "C-TE-059",
+    "file": "corpus/dev.jsonl"
+   },
+   "prompt_sha256": "8a0d2591dc73bbbec66e3c56d02cd930382246eb98857c4d22ee3523e61a00ae",
+   "match_method": "prompt-only: sha256 of the raw prompt string, identical to the check disclosed in board #215",
+   "reason": "Train record C-TE-035 has a prompt identical to dev record C-TE-059; removed from the candidate snapshot only (corpus record untouched) per Codex board #216, following the disclosure in board #215."
+  }
+ ]
+}
