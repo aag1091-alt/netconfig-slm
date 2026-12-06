@@ -56,3 +56,53 @@ Generator: `gen_corpus_v107.py rs_tospf`. Profiles P343–P348.
 - independent verification `verify_v107_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (RS records carry no yangson arbitration —
+  profile rules, `validation: {tool: none}`, the v23–v105 RS
+  precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  depth over these classes landed in v106; PM breadth exhausted
+  at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v107.py finalize` assembled the RS part (360) into
+`train_v107_additions.jsonl` (**335**) and
+`dev_v107_additions.jsonl` (**25**) and wrote
+`manifest_v107_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v106 set
++ v107 train/dev additions): **75,118 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,118 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v106**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v106, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v107 (gated in-generator; independently verified by
+verify_v107_holdout.py / verify_v107_rs.py, all 0 errors). Git
+freeze check: the v107 commits (plan 47f85230, batches 2810fc97
+/ fbfe481c and this finalize) touch only v107 files — no
+v1–v106 corpus file, generator, or the scoped library was
+modified. (Interleaved parallel work on the candidate-v98
+Tinker run — its commits and log files — touches no corpus
+files and was left untouched by this job, per plan §3.)
+
+Corpus totals after v107: **train 123,068 + 335 = 123,403**;
+dev 6,056 + 25 = 6,081; holdouts 16,313 + 120 = 16,433.
+
+MILESTONE: with v107 the ospfv3-under-TenGigabitEthernet subtree
+has full IV/SR/TE/RS depth (103 classes; RS over 24 of the 99
+range leaves, mirroring v95/v96's ospfv3-under-GigabitEthernet).
+Next frontiers: the remaining deferred protocol-under-TenGig
+subtrees (isis, then ip/ipv6 under-TenGig), the other interface
+list types, cross-family compositions tranche 2+, or the held
+B1 library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+NO_RENDERER); reserved pools stay holdout-only; training held,
+$0 spend.
