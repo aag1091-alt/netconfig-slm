@@ -52,7 +52,10 @@ cts 2, energywise 2, lacp 2, pagp 2, xconnect 2, access-session 1,
 channel-group 1, eapol 1, mac 1, pnp 1.
 
 **Scope of this tranche: the 113 interface-native GO classes**
-(79 SR/TE-eligible; 86 range / 27 enumeration). **Deferred, not
+(86 range / 27 enumeration; 79 probe-eligible, of which 77
+SR/TE-eligible after the v90 IV-only rule for single-member
+enumerations — eapol/eth-type and plim cos-range/range-val keep
+IV depth only). **Deferred, not
 NO-GO: the 191 protocol-subtree GO classes** (ospfv3 103, isis 42,
 ip 35, ipv6 11) — they arbitrate, but they are protocol-family
 ground under an interface key and are left for their own future
@@ -77,7 +80,7 @@ and are NOT used here — reservations are fresh names/values only.
 
 - IV over all 113 classes (train: per class the _iv_cases_train
   rotation over 2 contexts; holdout: holdout pools, 1 bad + 1 valid).
-- SR/TE over the 79 eligible classes only (not key-target, no
+- SR/TE over the 77 eligible classes only (not key-target, no
   choice/case ancestor, not a single-member enumeration): op
   rotation set/add/unset by class index, 4 variants per class;
   holdout 1 scenario per class. SR/TE states use the corrected
