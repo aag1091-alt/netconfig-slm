@@ -1,3 +1,25 @@
 [prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 10
 [prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 10
 [prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 10
+[prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 10
+[prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 10
+[prune] deleted periodic checkpoint tinker://db056db4-fe47-5fbe-baaf-80fcfff3318a:train:0/weights/000250 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://db056db4-fe47-5fbe-baaf-80fcfff3318a:train:0/sampler_weights/000250 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/000250 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/000250 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/000500 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/000500 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/000750 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/000750 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/001000 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/001000 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/weights/001000 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/sampler_weights/001000 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/weights/001250 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/sampler_weights/001250 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/weights/001500 (10 saved, keeping newest 2)
+[prune] deleted periodic checkpoint tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/sampler_weights/001500 (10 saved, keeping newest 2)
+[prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 20
+[prune] RestClient unavailable (APIConnectionError('Connection error.')); pruning disabled for this launch
+[prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 20
+[prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 20
