@@ -1,0 +1,948 @@
+credential: SDK will fetch the custom.tinker surrogate via TINKER_CREDENTIAL_CMD (real key stays in the vault)
+renderer: tml_v0 (tokenizer model: thinkingmachines/Inkling-2-Mini:peft:65536:free)
+RESUME: load_checkpoint_path = tinker://db056db4-fe47-5fbe-baaf-80fcfff3318a:train:0/weights/000250
+learning_rate: get_lr('thinkingmachines/Inkling-2-Mini:peft:65536:free') = 0.00054
+model: thinkingmachines/Inkling-2-Mini:peft:65536:free  epochs: 1  batch: 32  lora_rank: 32  save_every: 250
+starting train.main -- free tier is rate-limited, so throttling pauses are expected, not an error
+[prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 10
+root:853 [[92mINFO[0m] Command line invocation: run_candidate.py
+tinker_cookbook.utils.ml_log:791 [[92mINFO[0m] Logging to: /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs
+tinker.lib.public_interfaces.service_client:162 [[92mINFO[0m] ServiceClient initialized for session 8953164f-16b2-5c64-86a2-bde0e900b1e6
+tinker.lib.public_interfaces.service_client:437 [[92mINFO[0m] TrainingClient initialized for model 8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0 via load_weights
+tinker_cookbook.supervised.train:371 [[92mINFO[0m] Resumed training from tinker://db056db4-fe47-5fbe-baaf-80fcfff3318a:train:0/weights/000250
+tinker_cookbook.utils.cost_estimation:225 [[92mINFO[0m] Pricing for thinkingmachines/Inkling-2-Mini:peft:65536:free: TokenCostRates(prefill_usd_per_million=0.0, cached_prefill_usd_per_million=0.0, sample_usd_per_million=0.0, train_usd_per_million=0.0) (1)
+tinker_cookbook.supervised.train:414 [[92mINFO[0m] Resuming at step 250: dropped 49 metrics rows with step >= 250
+tinker_cookbook.supervised.train:431 [[92mINFO[0m] Training for 3697 batches x 1 epochs = 3697 steps
+tinker_cookbook.supervised.train:589 [[92mINFO[0m] Starting epoch 0
+tinker_cookbook.supervised.common:339 [[92mINFO[0m] Weight reduction: 'mean' (token-mean loss)
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/VirtualPortGroup/redundancy/gratuitous-arp/group/interval/interval-choice/seconds/sec?<|end_message|><|message_model|><|content_text|>uint16 range 1..14400 Meaning: Specify gratuitous ARP message interval in seconds<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/FiftyGigabitEthernet/isis/csnp-interval/csnp-interval-list/levels?<|end_message|><|message_model|><|content_text|>enumeration {level-1, level-2}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 250                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000503  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 4178      │
+│ progress                           │ 0.067893  │
+│ time/finish_batch                  │ 11.344845 │
+│ time/get_batch                     │ 5.349390  │
+│ time/step                          │ 11.242759 │
+│ time/submit_batch                  │ 5.350377  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1433287   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 4178      │
+│ train_mean_bpb                     │ 0.043505  │
+│ train_mean_nll                     │ 0.204404  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/Port-channel-subinterface/Port-channel/isis/prefix-attributes/prefix-attributes-list/levels?<|end_message|><|message_model|><|content_text|>enumeration {level-1, level-2}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 251                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000503  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 6411      │
+│ progress                           │ 0.068163  │
+│ time/finish_batch                  │ 7.267758  │
+│ time/get_batch                     │ 0.049152  │
+│ time/step                          │ 7.263057  │
+│ time/submit_batch                  │ 0.050116  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1439698   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 6411      │
+│ train_mean_bpb                     │ 0.014557  │
+│ train_mean_nll                     │ 0.097012  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P57 (crypto threshold policy): (1) crypto ikev2 cluster master overload-limit must be at least 60; (2) crypto ikev2 cluster secondary priority must not exceed 80; (3) crypto ikev2 authorization policy session-lifetime must be at least 3600; (4) crypto ikev2 redirect gateway must be auth.
+
+The crypto ikev2 cluster master overload-limit is set to 75 (scenario 6). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P57 rule (1) requires crypto ikev2 cluster master overload-limit of at least 60; 75 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.checkpoint_utils:465 [[92mINFO[0m] Saved checkpoints: {'state_path': 'tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/000250', 'sampler_path': 'tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/000250'}
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 252                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000503  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5182      │
+│ progress                           │ 0.068434  │
+│ time/finish_batch                  │ 4.511557  │
+│ time/get_batch                     │ 0.019300  │
+│ time/step                          │ 4.507097  │
+│ time/submit_batch                  │ 0.020032  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1444880   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5182      │
+│ train_mean_bpb                     │ 0.083226  │
+│ train_mean_nll                     │ 0.336561  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/Tunnel/ospfv3/process-id/ipv4/neighbor/id?<|end_message|><|message_model|><|content_text|>inet:ipv6-address pattern -> string pattern<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 253                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000503  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5843      │
+│ progress                           │ 0.068704  │
+│ time/finish_batch                  │ 4.487646  │
+│ time/get_batch                     │ 0.012036  │
+│ time/step                          │ 4.483031  │
+│ time/submit_batch                  │ 0.012839  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1450723   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5843      │
+│ train_mean_bpb                     │ 0.052967  │
+│ train_mean_nll                     │ 0.299657  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/FortyGigabitEthernet/ospfv3/process-id/ipv4/multi-area-config/multi-area-id/area-id?<|end_message|><|message_model|><|content_text|>union {uint32 range 0..4294967295, inet:ipv4-address pattern -> string pattern} -> union {uint32 range 0..4294967295, inet:ipv4-address pattern -> string pattern} Meaning: OSPFv3 multi-area ID<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 254                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000503  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5431      │
+│ progress                           │ 0.068975  │
+│ time/finish_batch                  │ 5.265863  │
+│ time/get_batch                     │ 0.019134  │
+│ time/step                          │ 5.261497  │
+│ time/submit_batch                  │ 0.020070  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1456154   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5431      │
+│ train_mean_bpb                     │ 0.062394  │
+│ train_mean_nll                     │ 0.351948  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Configure the flow record/default/match/ipv6/source/prefix/minimum-mask to 1. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "EXP59A",
+     "default": {
+      "match": {
+       "ipv6": {
+        "source": {
+         "prefix": {}
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/flow/record/default/match/ipv6/source/prefix",
+    "key": {}
+   },
+   "keys": {
+    "/native/flow/record": {
+     "name": "EXP59A"
+    }
+   },
+   "path": "/native/flow/record/default/match/ipv6/source/prefix/minimum-mask",
+   "op": "set",
+   "new": 1
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 255                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000503  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 6446      │
+│ progress                           │ 0.069245  │
+│ time/finish_batch                  │ 4.407423  │
+│ time/get_batch                     │ 0.012544  │
+│ time/step                          │ 4.402706  │
+│ time/submit_batch                  │ 0.013264  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1462600   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 6446      │
+│ train_mean_bpb                     │ 0.055236  │
+│ train_mean_nll                     │ 0.297316  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/router/bgp/address-family/no-vrf/ipv4/ipv4-mdt/peer-group/neighbor/slow-peer/split-update-group/dynamic/disable?<|end_message|><|message_model|><|content_text|>empty Meaning: Disable slow-peer detection<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 256                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000503  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5087      │
+│ progress                           │ 0.069516  │
+│ time/finish_batch                  │ 4.586908  │
+│ time/get_batch                     │ 0.010874  │
+│ time/step                          │ 4.582740  │
+│ time/submit_batch                  │ 0.011712  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1467687   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5087      │
+│ train_mean_bpb                     │ 0.012055  │
+│ train_mean_nll                     │ 0.076218  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/MFR-subinterface/MFR/storm-control/level-shared/unicast/include/broadcast/include/multicast/level/level-choice/pps-case/pps/rising-threshold?<|end_message|><|message_model|><|content_text|>ios-types:storm-control-threshold-type pattern -> string pattern Meaning: Enter rising threshold - <0.0 - 400000000000.0>[k|m|g]<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 257                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000502  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 4572      │
+│ progress                           │ 0.069786  │
+│ time/finish_batch                  │ 4.099037  │
+│ time/get_batch                     │ 0.010533  │
+│ time/step                          │ 4.094552  │
+│ time/submit_batch                  │ 0.011112  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1472259   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 4572      │
+│ train_mean_bpb                     │ 0.076228  │
+│ train_mean_nll                     │ 0.391324  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/router/router-eigrp/eigrp/named-mode/address-family/ipv4/af-ipv4/neighbor/maximum-prefix/maximum-prefix-choice/maximum-prefix-options/maximum-prefix-options/restart-count?<|end_message|><|message_model|><|content_text|>uint16 range 1..65535 Default: 3. Meaning: Number of times peering is auto-restarted<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 258                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000502  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5346      │
+│ progress                           │ 0.070057  │
+│ time/finish_batch                  │ 4.094838  │
+│ time/get_batch                     │ 0.013930  │
+│ time/step                          │ 4.090315  │
+│ time/submit_batch                  │ 0.014649  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1477605   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5346      │
+│ train_mean_bpb                     │ 0.037612  │
+│ train_mean_nll                     │ 0.178448  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/Tunnel/ospfv3/process-id/ipv4/authentication/key-chain?<|end_message|><|message_model|><|content_text|>string Meaning: Use a key-chain for cryptographic authentication keys<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 259                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000502  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 4944      │
+│ progress                           │ 0.070327  │
+│ time/finish_batch                  │ 5.598208  │
+│ time/get_batch                     │ 0.011757  │
+│ time/step                          │ 5.593833  │
+│ time/submit_batch                  │ 0.013620  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1482549   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 4944      │
+│ train_mean_bpb                     │ 0.070251  │
+│ train_mean_nll                     │ 0.307873  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/ATM-subinterface/ATM/l2protocol-tunnel/shutdown-threshold/packet-rate?<|end_message|><|message_model|><|content_text|>uint16 range 1..4096<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 260                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000502  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5371      │
+│ progress                           │ 0.070598  │
+│ time/finish_batch                  │ 4.213362  │
+│ time/get_batch                     │ 0.011930  │
+│ time/step                          │ 4.208704  │
+│ time/submit_batch                  │ 0.012779  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1487920   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5371      │
+│ train_mean_bpb                     │ 0.095245  │
+│ train_mean_nll                     │ 0.385734  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Is this configuration instance valid against the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set)? Answer valid or invalid, and if invalid name the single rule it breaks.
+
+Instance (segment-routing configuration with mpls/local-block/range-start 1048574):
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:mpls": {
+    "local-block": {
+     "range-start": 1048574
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>Valid.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 261                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000502  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 4987      │
+│ progress                           │ 0.070868  │
+│ time/finish_batch                  │ 4.458686  │
+│ time/get_batch                     │ 0.010639  │
+│ time/step                          │ 4.454376  │
+│ time/submit_batch                  │ 0.011315  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1492907   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 4987      │
+│ train_mean_bpb                     │ 0.089957  │
+│ train_mean_nll                     │ 0.397671  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/Virtual-Template/ospfv3/process-id/ipv4/area/id?<|end_message|><|message_model|><|content_text|>union {uint32 range 0..4294967295, inet:ipv4-address pattern -> string pattern} -> union {uint32 range 0..4294967295, inet:ipv4-address pattern -> string pattern}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 262                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000502  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5698      │
+│ progress                           │ 0.071139  │
+│ time/finish_batch                  │ 4.537312  │
+│ time/get_batch                     │ 0.011304  │
+│ time/step                          │ 4.532330  │
+│ time/submit_batch                  │ 0.012177  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1498605   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5698      │
+│ train_mean_bpb                     │ 0.068362  │
+│ train_mean_nll                     │ 0.321035  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/Port-channel/service/instance/ethernet-container/ethernet/lmi/ce-vlan/map/map-choice/vlan-range/vlan-range?<|end_message|><|message_model|><|content_text|>string pattern<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 263                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000502  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5423      │
+│ progress                           │ 0.071409  │
+│ time/finish_batch                  │ 4.242020  │
+│ time/get_batch                     │ 0.011754  │
+│ time/step                          │ 4.236864  │
+│ time/submit_batch                  │ 0.012558  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1504028   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5423      │
+│ train_mean_bpb                     │ 0.060665  │
+│ train_mean_nll                     │ 0.221562  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/GigabitEthernet/ip/dhcp/client/client-id/client-id-type/int-config/int-config/interface-choice/CEM-ACR/CEM-ACR?<|end_message|><|message_model|><|content_text|>uint8 range 0..255 Meaning: CEM-ACR interface<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 264                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000501  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5806      │
+│ progress                           │ 0.071680  │
+│ time/finish_batch                  │ 4.502605  │
+│ time/get_batch                     │ 0.012268  │
+│ time/step                          │ 4.498151  │
+│ time/submit_batch                  │ 0.013013  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1509834   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5806      │
+│ train_mean_bpb                     │ 0.030844  │
+│ train_mean_nll                     │ 0.177738  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the ikev2 cookie-challenge from 500 to 0. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "cookie-challenge": 500
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:ikev2": {
+    "cookie-challenge": 0
+   }
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 265                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000501  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 7504      │
+│ progress                           │ 0.071950  │
+│ time/finish_batch                  │ 5.175244  │
+│ time/get_batch                     │ 0.019201  │
+│ time/step                          │ 5.164914  │
+│ time/submit_batch                  │ 0.020223  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1517338   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 7504      │
+│ train_mean_bpb                     │ 0.033749  │
+│ train_mean_nll                     │ 0.209392  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/AppNav-UnCompress/arp/entries/interface-limit/entry-count?<|end_message|><|message_model|><|content_text|>uint32 range 1..2147483647 Meaning: ARP Entry count Threshold<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 266                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000501  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5527      │
+│ progress                           │ 0.072221  │
+│ time/finish_batch                  │ 4.583291  │
+│ time/get_batch                     │ 0.011334  │
+│ time/step                          │ 4.576444  │
+│ time/submit_batch                  │ 0.012018  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1522865   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5527      │
+│ train_mean_bpb                     │ 0.032115  │
+│ train_mean_nll                     │ 0.154053  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/router/bgp/scope/vrf/address-family/no-vrf/link-state/link-state/neighbor/inherit/peer-policy?<|end_message|><|message_model|><|content_text|>leafref Meaning: Inherit a peer-policy template<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 267                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000501  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5050      │
+│ progress                           │ 0.072491  │
+│ time/finish_batch                  │ 4.382388  │
+│ time/get_batch                     │ 0.035868  │
+│ time/step                          │ 4.377580  │
+│ time/submit_batch                  │ 0.036685  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1527915   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5050      │
+│ train_mean_bpb                     │ 0.030964  │
+│ train_mean_nll                     │ 0.197055  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the lifetime month of aaa common-criteria policy POL-EDGE from 0 to 6. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:common-criteria": [
+    {
+     "policy": "POL-EDGE",
+     "lifetime": {
+      "month": 0
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "aaa": {
+   "Cisco-IOS-XE-aaa:common-criteria": [
+    {
+     "policy": "POL-EDGE",
+     "lifetime": {
+      "month": 6
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 268                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000501  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5359      │
+│ progress                           │ 0.072762  │
+│ time/finish_batch                  │ 4.564703  │
+│ time/get_batch                     │ 0.013990  │
+│ time/step                          │ 4.560380  │
+│ time/submit_batch                  │ 0.014907  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1533274   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5359      │
+│ train_mean_bpb                     │ 0.022867  │
+│ train_mean_nll                     │ 0.120164  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/Tunnel/storm-control/level-shared/broadcast/include/unicast/include/unknown-unicast/level/level-choice/threshold-case/threshold/falling-threshold?<|end_message|><|message_model|><|content_text|>decimal64 range 0..100 Meaning: Enter falling threshold<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 269                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000501  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 7115      │
+│ progress                           │ 0.073032  │
+│ time/finish_batch                  │ 4.236343  │
+│ time/get_batch                     │ 0.015329  │
+│ time/step                          │ 4.231089  │
+│ time/submit_batch                  │ 0.016269  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1540389   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 7115      │
+│ train_mean_bpb                     │ 0.025154  │
+│ train_mean_nll                     │ 0.155549  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P185 (l2vpn evpn multihoming ethernet-segment relation standard): (1) the l2vpn evpn multihoming ethernet-segment auto id-range start must be below the l2vpn evpn multihoming ethernet-segment auto id-range end; (2) l2vpn evpn multihoming ethernet-segment bringup interface-count must not exceed 24; (3) l2vpn evpn multihoming ethernet-segment bringup interval must be at least 300; (4) l2vpn evpn multihoming ethernet-segment delay seconds must be a multiple of 60.
+
+The l2vpn evpn multihoming ethernet-segment bringup interval is set to 60 (scenario 2). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P185 rule (3) requires The l2vpn evpn multihoming ethernet-segment bringup interval of at least 300; 60 is below it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 270                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000501  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 6736      │
+│ progress                           │ 0.073303  │
+│ time/finish_batch                  │ 4.729445  │
+│ time/get_batch                     │ 0.012275  │
+│ time/step                          │ 4.723354  │
+│ time/submit_batch                  │ 0.013039  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1547125   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 6736      │
+│ train_mean_bpb                     │ 0.049629  │
+│ train_mean_nll                     │ 0.325685  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P188 (l2vpn pseudowire and vfi standard): (1) l2vpn pseudowire static-oam refresh send interval must not exceed 2048; (2) l2vpn pseudowire static-oam ttl must be at least 64; (3) l2vpn vfi mtu must be a multiple of 100; (4) l2vpn xconnect remote circuit id-config must be exactly 2048.
+
+The l2vpn pseudowire static-oam refresh send interval is set to 2048 (scenario 9). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P188 rule (1) caps The l2vpn pseudowire static-oam refresh send interval at 2048; 2048 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 271                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000500  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 4582      │
+│ progress                           │ 0.073573  │
+│ time/finish_batch                  │ 5.063524  │
+│ time/get_batch                     │ 0.057484  │
+│ time/step                          │ 5.058011  │
+│ time/submit_batch                  │ 0.058421  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1551707   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 4582      │
+│ train_mean_bpb                     │ 0.061164  │
+│ train_mean_nll                     │ 0.262078  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/LISP/storm-control/level-shared/unknown-unicast/include/broadcast/include/multicast/level/level-choice/pps-case/pps/falling-threshold?<|end_message|><|message_model|><|content_text|>ios-types:storm-control-threshold-type pattern -> string pattern Meaning: Enter falling threshold - <0.0 - 400000000000.0>[k|m|g]<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 272                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000500  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 6122      │
+│ progress                           │ 0.073844  │
+│ time/finish_batch                  │ 4.504942  │
+│ time/get_batch                     │ 0.011964  │
+│ time/step                          │ 4.499538  │
+│ time/submit_batch                  │ 0.012759  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1557829   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 6122      │
+│ train_mean_bpb                     │ 0.026754  │
+│ train_mean_nll                     │ 0.132756  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/L2LISP-subinterface/L2LISP/standby/standby-list/ip-config/secondary-address/address?<|end_message|><|message_model|><|content_text|>inet:ipv4-address pattern -> string pattern<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 273                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000500  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 6204      │
+│ progress                           │ 0.074114  │
+│ time/finish_batch                  │ 4.407060  │
+│ time/get_batch                     │ 0.018245  │
+│ time/step                          │ 4.402016  │
+│ time/submit_batch                  │ 0.019255  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1564033   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 6204      │
+│ train_mean_bpb                     │ 0.022825  │
+│ train_mean_nll                     │ 0.133956  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/Tunnel/ospfv3/process-id/ipv6/cost-config/cost-options/value/value?<|end_message|><|message_model|><|content_text|>uint32 range 1..65535 Meaning: Static route cost value of the interface<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 274                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000500  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 7272      │
+│ progress                           │ 0.074385  │
+│ time/finish_batch                  │ 4.462915  │
+│ time/get_batch                     │ 0.012824  │
+│ time/step                          │ 4.457088  │
+│ time/submit_batch                  │ 0.013509  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1571305   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 7272      │
+│ train_mean_bpb                     │ 0.020985  │
+│ train_mean_nll                     │ 0.137147  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/vasiright/storm-control/level-shared/unknown-unicast/include/unicast/include/broadcast/include/multicast/level/level-choice/threshold-case/threshold/rising-threshold?<|end_message|><|message_model|><|content_text|>decimal64 range 0..100 Meaning: Enter rising threshold<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 275                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000500  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5777      │
+│ progress                           │ 0.074655  │
+│ time/finish_batch                  │ 4.148184  │
+│ time/get_batch                     │ 0.013305  │
+│ time/step                          │ 4.140436  │
+│ time/submit_batch                  │ 0.014173  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1577082   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5777      │
+│ train_mean_bpb                     │ 0.053056  │
+│ train_mean_nll                     │ 0.249529  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/ptp/clock/boundary/domain/virtual-port/sub_clis/input/tod/tod_format?<|end_message|><|message_model|><|content_text|>enumeration {cisco, nmea, ntp, ubx, cmcc}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [[92mINFO[0m] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [[92mINFO[0m] 
+                     Step 276                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ cost/cumulative_usd                │ 0.000000  │
+│ cost/step_usd                      │ 0.000000  │
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000500  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 5189      │
+│ progress                           │ 0.074926  │
+│ time/finish_batch                  │ 5.785039  │
+│ time/get_batch                     │ 0.011383  │
+│ time/step                          │ 5.780586  │
+│ time/submit_batch                  │ 0.012114  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 1582271   │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 5189      │
+│ train_mean_bpb                     │ 0.060842  │
+│ train_mean_nll                     │ 0.261176  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [[92mINFO[0m] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>In the IOS XE 26.2.1 native YANG model (Catalyst 9300 / cat9k module set), what is the type of the leaf at /native/interface/FourHundredGigE/vtp?<|end_message|><|message_model|><|content_text|>boolean Default: true. Meaning: Enable VTP on this interface<|end_message|><|content_model_end_sampling|>

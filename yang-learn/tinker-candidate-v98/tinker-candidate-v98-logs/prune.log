@@ -1,1 +1,2 @@
 [prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 10
+[prune] watcher up: prune every 10 periodic checkpoints, keep newest 2, next prune at 10
