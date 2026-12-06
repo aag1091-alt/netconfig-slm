@@ -55,3 +55,18 @@ Note: `gen_corpus_v112.py`, `verify_v112_holdout.py`,
 `verify_v112_common.py` were written after the plan commit
 2af746a1 and are committed with this batch (same as v20–v111
 practice); no v112 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_tipv6`)
+
+Generator: `gen_corpus_v112.py iv_tipv6`. All 11 classes.
+
+- generated **89**; yangson drops **0**; prompt dedupes **0**
+- final **89**: valid 49 / invalid 40; splits train 62 / dev 27
+  (dev quota 26 is met by whole scenario groups — the
+  group-ordered assign_splits of the established method; the
+  8–9-record IV groups overshoot the quota, disclosed here;
+  v102's identical class set realized train 57 / dev 32 under
+  the v102 corpus state)
+- independent verification `verify_v112_iv.py`: **89 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **42 checked, 0 errors**
