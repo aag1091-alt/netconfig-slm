@@ -1,0 +1,18 @@
+[Unit]
+Description=Tinker v98 candidate training (supervised, free tier only)
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98
+EnvironmentFile=/etc/environment
+ExecStart=/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/supervise_candidate.sh
+StandardOutput=append:/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/candidate_run_supervised.log
+StandardError=append:/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/candidate_run_supervised.log
+Restart=on-failure
+RestartSec=20
+KillMode=control-group
+
+[Install]
+WantedBy=default.target
