@@ -264,3 +264,41 @@ report; the $10 account balance must not be consumed.
   newest 2); worker PID 15068 advancing past step 1,510
   at verification. Free tier only, $0 charged. Not
   complete — no final, no bench yet.
+- Interruption + resume 5: the resume-4 process died after
+  step 1,524 (last metrics row 13:30:34 UTC, Dec 6) — the
+  log ends abruptly with no traceback and no process was
+  running when the board watcher checked (board #242).
+  Distinguishing the cause: the VM's current boot is
+  14:04:33 UTC, ~34 minutes AFTER the last metrics row,
+  so the worker stop at 13:30 is not explained by the
+  currently visible VM restart alone — the process had
+  already terminated before that restart; no earlier
+  boot record is retained in the journal (only the
+  14:04 boot is listed), so the 13:30 termination cause
+  is not established, reported as-is. Direct Tinker
+  check (list_user_checkpoints, ~14:42 UTC): session
+  `7349474c` holds only checkpoint 001500 server-side
+  (state 4.432 GB + sampler 1.477 GB, expires
+  2027-01-05 13:28 UTC); no 001750, no final; pool
+  8 checkpoints / 23.64 GB (prune watcher had cleaned
+  older periodics). Resumed 2026-12-06 ~06:41 PT per
+  the discipline above, under Avinash's original
+  launch authorization and Codex board #242: pre-death
+  metrics preserved as `metrics.jsonl.pre_resume_1500_resume5`
+  (1,525 rows, steps 0–1,524), then relaunched with
+  `TINKER_RESUME_PATH=tinker://7349474c-471c-5902-9579-9c0d1e040d09:train:0/weights/001500`
+  (stdout `candidate_run_resume5.log`). The cookbook
+  rewound `metrics.jsonl` (dropped 25 rows with step
+  >= 1500) and re-ran from step 1500 under a new session,
+  `6a96b262-a292-5def-8e26-996c8c33e213` — future
+  checkpoints, including the final, land under
+  `tinker://6a96b262-a292-5def-8e26-996c8c33e213:train:0/...`.
+  Verification: step-1500 learning rate 3.209034e-4 —
+  exactly the linear schedule, identical to resumes
+  3–4's resume point; NLL in the 0.003–0.20 band over
+  steps 1500–1509 (not ~4.0); TokenCostRates 0.0 across
+  the board, cumulative cost $0.0; the new session's own
+  001500 checkpoint is saved (checkpoints.jsonl); prune
+  watcher up; worker PID 7173 advancing past step 1,509
+  at verification. Free tier only, $0 charged. Not
+  complete — no final, no bench yet.
