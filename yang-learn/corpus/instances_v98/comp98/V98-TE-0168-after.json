@@ -1,0 +1,92 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:mode": {
+        "Cisco-IOS-XE-switch:access": {}
+       },
+       "Cisco-IOS-XE-switch:access": {
+        "Cisco-IOS-XE-switch:vlan": {
+         "Cisco-IOS-XE-switch:vlan": 727
+        }
+       },
+       "Cisco-IOS-XE-switch:voice": {
+        "Cisco-IOS-XE-switch:vlan": {
+         "Cisco-IOS-XE-switch:vlan": 536
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "1/0/9",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:mode": {
+        "Cisco-IOS-XE-switch:access": {}
+       },
+       "Cisco-IOS-XE-switch:access": {
+        "Cisco-IOS-XE-switch:vlan": {
+         "Cisco-IOS-XE-switch:vlan": 101
+        }
+       },
+       "Cisco-IOS-XE-switch:voice": {
+        "Cisco-IOS-XE-switch:vlan": {
+         "Cisco-IOS-XE-switch:vlan": 762
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "1/0/3",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:mode": {
+        "Cisco-IOS-XE-switch:trunk": {}
+       },
+       "Cisco-IOS-XE-switch:trunk": {
+        "Cisco-IOS-XE-switch:allowed": {
+         "Cisco-IOS-XE-switch:vlan": {
+          "Cisco-IOS-XE-switch:vlans": "94,101,762"
+         }
+        },
+        "Cisco-IOS-XE-switch:native": {
+         "Cisco-IOS-XE-switch:vlan": {
+          "Cisco-IOS-XE-switch:vlan-id": 101
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "vlan": {
+   "Cisco-IOS-XE-vlan:configuration-entry": [
+    {
+     "vlan-id": "94"
+    },
+    {
+     "vlan-id": "101"
+    },
+    {
+     "vlan-id": "536"
+    },
+    {
+     "vlan-id": "762"
+    },
+    {
+     "vlan-id": "797"
+    },
+    {
+     "vlan-id": "727"
+    }
+   ]
+  }
+ }
+}

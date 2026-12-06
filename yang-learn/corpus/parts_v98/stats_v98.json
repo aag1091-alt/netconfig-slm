@@ -19,5 +19,28 @@
   },
   "drops": {},
   "yangson_dropped": 0
- }
+ },
+ "train_pool": {
+  "part": "train",
+  "kept": 448,
+  "by_shape": {
+   "C4": 56,
+   "C3a": 56,
+   "C3b": 56,
+   "C3c": 56,
+   "C2a": 56,
+   "C2b": 56,
+   "C2c": 56,
+   "C2d": 56
+  },
+  "by_edit_count": {
+   "4": 56,
+   "3": 168,
+   "2": 224
+  },
+  "drops": {},
+  "yangson_dropped": 0
+ },
+ "train_file": 416,
+ "dev_file": 32
 }
