@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-lisp:lisp": {
+      "mobility": {
+       "dynamic-eid": [
+        {
+         "dynamic-eid-name": "1/0/2",
+         "nbr-proxy-reply": {
+          "requests": 5
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

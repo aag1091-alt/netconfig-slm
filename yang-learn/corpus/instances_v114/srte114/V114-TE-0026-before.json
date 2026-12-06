@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-cts:cts": {
+      "manual": {
+       "policy": {
+        "static": {
+         "sgt": 2
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
