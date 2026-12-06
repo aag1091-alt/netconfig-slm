@@ -69,3 +69,51 @@ rotation set/add/unset, 4 variants per class.
   splits train 190 / dev 26 — exactly the v100 SR/TE shape (216)
 - independent verification `verify_v110_srte.py`: **216 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v111; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v110.py finalize` assembled the IV part (313) and the
+SR/TE part (216) into `train_v110_additions.jsonl` (**469**) and
+`dev_v110_additions.jsonl` (**60**) and wrote
+`manifest_v110_addendum.json`. By family: train = IV 279 / SR 95 /
+TE 95; dev = IV 34 / SR 13 / TE 13 (per-part splits as generated).
+
+Strict coverage (v3_coverage.py accounting, file set = v109 set
++ v110 train/dev additions): **75,118 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,118 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v109**, the usual TenGig depth
+pattern (v104–v109 precedent): every class leaf was already
+evidenced under the GigabitEthernet list type, so this tranche
+adds IV/SR/TE depth under TenGigabitEthernet, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v110 (gated in-generator; independently verified by
+verify_v110_holdout.py / verify_v110_iv.py / verify_v110_srte.py,
+all 0 errors). Git freeze check: the v110 commits (plan ddf26475,
+batches and this finalize) touch only v110 files — no v1–v109
+corpus file, generator, or the scoped library was modified.
+(Interleaved parallel work on the candidate-v98 Tinker run — its
+commits and log files — touches no corpus files and was left
+untouched by this job, per plan §3.)
+
+Corpus totals after v110: **train 124,159 + 469 = 124,628**;
+dev 6,158 + 60 = 6,218; holdouts 16,683 + 124 = 16,807.
+
+MILESTONE: with v110 the ip-under-TenGigabitEthernet subtree has
+IV/SR/TE depth (35 classes; SR/TE over the 27 eligible classes,
+mirroring v100's ip-under-GigabitEthernet). Next frontiers: RS
+profiles over these classes (v111), the last deferred
+protocol-under-TenGig subtree (ipv6 under-TenGig), the other
+interface list types, cross-family compositions tranche 2+, or
+the held B1 library extension. Blockers unchanged (B1,
+VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+training held, $0 spend.
