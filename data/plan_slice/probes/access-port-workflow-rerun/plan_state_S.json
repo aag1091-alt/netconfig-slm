@@ -1,0 +1,47 @@
+{
+ "device": "sw-acc-1",
+ "hostname": "sw-acc-1",
+ "interfaces": {
+  "GigabitEthernet1/0/1": {
+   "access_vlan": 20,
+   "admin": "up",
+   "aliases": [],
+   "description": "",
+   "mode": "access",
+   "native_vlan": 1,
+   "trunk_allowed": "all",
+   "voice_vlan": null
+  },
+  "GigabitEthernet1/0/2": {
+   "access_vlan": 20,
+   "admin": "up",
+   "aliases": [],
+   "description": "",
+   "mode": "access",
+   "native_vlan": 1,
+   "trunk_allowed": "all",
+   "voice_vlan": 40
+  },
+  "GigabitEthernet1/0/48": {
+   "access_vlan": 1,
+   "admin": "up",
+   "aliases": [],
+   "description": "",
+   "mode": "trunk",
+   "native_vlan": 20,
+   "trunk_allowed": [
+    20,
+    40
+   ],
+   "voice_vlan": null
+  }
+ },
+ "vlans": {
+  "20": {
+   "name": null
+  },
+  "40": {
+   "name": null
+  }
+ }
+}

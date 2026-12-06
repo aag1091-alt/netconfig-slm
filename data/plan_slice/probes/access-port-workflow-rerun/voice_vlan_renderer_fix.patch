@@ -1,0 +1,400 @@
+diff --git a/scripts/test_voice_vlan.py b/scripts/test_voice_vlan.py
+new file mode 100644
+index 00000000..48ac6e7c
+--- /dev/null
++++ b/scripts/test_voice_vlan.py
+@@ -0,0 +1,250 @@
++#!/usr/bin/env python3
++"""Voice-VLAN regression tests (prepared patch for the Phase 2 review).
++
++Covers the narrow voice-VLAN fix: state carries `voice_vlan`,
++`set_voice_vlan` is a validated operation with the same rules as
++`set_access_vlan` (the VLAN must already exist in S; mode and admin
++state are never touched), and both renderers emit
++` switchport voice vlan <n>`.
++
++The two workflow regressions, from the access-port workflow test
++(data/plan_slice/probes/access-port-workflow/, whose CLI stage was
++PARTIAL because the voice line could not render):
++
++  (a) GigabitEthernet1/0/2 with voice VLAN 40 renders with voice 40
++      and is untouched by an unrelated edit;
++  (b) GigabitEthernet1/0/1 set to voice VLAN 30 renders
++      ` switchport voice vlan 30` in BOTH the delta CLI and the
++      full config.
++
++Usage: .venv/bin/python scripts/test_voice_vlan.py
++Exit code 0 iff all checks pass.
++"""
++import copy
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++from src.plan.apply import apply_plan, PlanError
++from src.plan.cascades import primary_paths
++from src.plan.diff import diff_states
++from src.plan.render import render_config, render_delta
++from src.plan.schema import validate_output, validate_state
++from src.plan.state import load_state, new_interface, save_state
++
++STATE = {
++    "device": "sw-acc-1", "hostname": "sw-acc-1",
++    "vlans": {"10": {"name": "Users"}, "20": {"name": "Engineering"},
++              "30": {"name": "Voice"}, "40": {"name": "Voice-legacy"}},
++    "interfaces": {
++        "GigabitEthernet1/0/1": {
++            "mode": "access", "access_vlan": 20, "voice_vlan": None,
++            "trunk_allowed": "all", "native_vlan": 1, "admin": "up",
++            "description": "", "aliases": []},
++        "GigabitEthernet1/0/2": {
++            "mode": "access", "access_vlan": 20, "voice_vlan": 40,
++            "trunk_allowed": "all", "native_vlan": 1, "admin": "up",
++            "description": "", "aliases": []},
++        "GigabitEthernet1/0/48": {
++            "mode": "trunk", "access_vlan": 1, "voice_vlan": None,
++            "trunk_allowed": [20, 40], "native_vlan": 20, "admin": "up",
++            "description": "Uplink to core", "aliases": ["uplink"]},
++    },
++}
++
++VOICE_PLAN = {"device": "sw-acc-1", "operation": "set_voice_vlan",
++              "interface": "GigabitEthernet1/0/1", "vlan_id": 30}
++
++RESULTS = []
++
++
++def report(name, problems):
++    RESULTS.append(not problems)
++    print(f"{'PASS' if not problems else 'FAIL'}  {name}")
++    for p in problems:
++        print(f"      -> {p}")
++
++
++def iface_block(config_text, name):
++    """The rendered lines of one interface block (header .. '!')."""
++    lines = config_text.splitlines()
++    start = lines.index(f"interface {name}")
++    out = []
++    for line in lines[start:]:
++        out.append(line)
++        if line == "!":
++            break
++    return out
++
++
++def expect_reject(name, plan):
++    """All entry points reject; validation returns errors, never raises."""
++    problems = []
++    try:
++        errs = validate_output(plan, STATE)
++        if not errs:
++            problems.append("validate_output returned no errors")
++    except Exception as e:  # noqa: BLE001 - totality is the point
++        problems.append(f"validate_output raised {type(e).__name__}: {e}")
++    try:
++        apply_plan(STATE, plan)
++        problems.append("apply_plan ACCEPTED the plan")
++    except PlanError:
++        pass
++    except Exception as e:  # noqa: BLE001
++        problems.append(f"apply_plan raised {type(e).__name__}, not PlanError")
++    try:
++        lines = render_delta(plan, STATE)
++        problems.append(f"render_delta emitted CLI: {lines}")
++    except PlanError:
++        pass
++    except Exception as e:  # noqa: BLE001
++        problems.append(f"render_delta raised {type(e).__name__}, not PlanError")
++    report(name, problems)
++
++
++def test_state_round_trip():
++    problems = []
++    if new_interface()["voice_vlan"] is not None:
++        problems.append("new_interface default voice_vlan is not None")
++    state = copy.deepcopy(STATE)
++    with tempfile.TemporaryDirectory() as d:
++        path = Path(d) / "state.json"
++        save_state(state, path)
++        back = load_state(path)
++    if back != state:
++        problems.append("save/load round-trip changed the state")
++    if back["interfaces"]["GigabitEthernet1/0/2"]["voice_vlan"] != 40:
++        problems.append("voice_vlan 40 did not survive the round-trip")
++    # Backward compatibility: a pre-fix state with NO voice_vlan key
++    # anywhere still validates and renders (field treated as unset).
++    legacy = copy.deepcopy(STATE)
++    for iface in legacy["interfaces"].values():
++        del iface["voice_vlan"]
++    if validate_state(legacy):
++        problems.append(f"legacy state rejected: {validate_state(legacy)}")
++    try:
++        render_config(legacy)
++    except PlanError as e:
++        problems.append(f"legacy state would not render: {e}")
++    report("state carries voice_vlan (round-trip + legacy states)", problems)
++
++
++def test_set_voice_vlan_applies():
++    problems = []
++    errs = validate_output(VOICE_PLAN, STATE)
++    if errs:
++        problems.append(f"validate_output rejected the plan: {errs}")
++    try:
++        after, _ = apply_plan(STATE, VOICE_PLAN)
++    except PlanError as e:
++        report("set_voice_vlan validates + applies", [f"PlanError: {e}"])
++        return
++    iface = after["interfaces"]["GigabitEthernet1/0/1"]
++    if iface["voice_vlan"] != 30:
++        problems.append(f"voice_vlan is {iface['voice_vlan']}, expected 30")
++    if iface["mode"] != "access" or iface["access_vlan"] != 20 \
++            or iface["admin"] != "up":
++        problems.append("mode/access_vlan/admin were touched")
++    changed = diff_states(STATE, after)
++    if changed != ["interfaces.GigabitEthernet1/0/1.voice_vlan"]:
++        problems.append(f"diff is {changed}, expected the voice_vlan leaf only")
++    if primary_paths(VOICE_PLAN) != \
++            {"interfaces.GigabitEthernet1/0/1.voice_vlan"}:
++        problems.append("primary_paths does not authorize exactly the "
++                        "voice_vlan leaf")
++    if STATE["interfaces"]["GigabitEthernet1/0/1"]["voice_vlan"] is not None:
++        problems.append("input state object was mutated")
++    report("set_voice_vlan validates + applies (one authorized leaf)",
++           problems)
++
++
++def test_set_voice_vlan_rejections():
++    base = {"device": "sw-acc-1", "operation": "set_voice_vlan",
++            "interface": "GigabitEthernet1/0/1"}
++    expect_reject("set_voice_vlan: VLAN 99 does not exist in state",
++                  {**base, "vlan_id": 99})
++    expect_reject("set_voice_vlan: vlan_id out of range",
++                  {**base, "vlan_id": 5000})
++    expect_reject("set_voice_vlan: vlan_id reserved (1002)",
++                  {**base, "vlan_id": 1002})
++    expect_reject("set_voice_vlan: vlan_id as string",
++                  {**base, "vlan_id": "30"})
++    expect_reject("set_voice_vlan: unknown interface",
++                  {**base, "interface": "GigabitEthernet9/9/9",
++                   "vlan_id": 30})
++
++
++def test_delta_render():
++    problems = []
++    try:
++        lines = render_delta(VOICE_PLAN, STATE)
++    except PlanError as e:
++        report("delta CLI emits the voice line", [f"PlanError: {e}"])
++        return
++    expected = ["interface GigabitEthernet1/0/1",
++                " switchport voice vlan 30"]
++    if lines != expected:
++        problems.append(f"delta is {lines}, expected {expected}")
++    report("delta CLI emits the voice line", problems)
++
++
++def test_full_render_voice40_preserved():
++    problems = []
++    block = iface_block(render_config(STATE), "GigabitEthernet1/0/2")
++    if " switchport voice vlan 40" not in block:
++        problems.append(f"Gi1/0/2 block lacks its voice line: {block}")
++    # An unrelated edit (Gi1/0/1's access VLAN) must leave Gi1/0/2 —
++    # state and rendered block alike — byte-identical.
++    unrelated = {"device": "sw-acc-1", "operation": "set_access_vlan",
++                 "interface": "GigabitEthernet1/0/1", "vlan_id": 10}
++    after, _ = apply_plan(STATE, unrelated)
++    if after["interfaces"]["GigabitEthernet1/0/2"] != \
++            STATE["interfaces"]["GigabitEthernet1/0/2"]:
++        problems.append("unrelated edit changed Gi1/0/2's state")
++    if iface_block(render_config(after), "GigabitEthernet1/0/2") != block:
++        problems.append("unrelated edit changed Gi1/0/2's rendered block")
++    report("(a) Gi1/0/2 voice VLAN 40 preserved, untouched by "
++           "unrelated edit", problems)
++
++
++def test_full_render_voice30():
++    problems = []
++    after, _ = apply_plan(STATE, VOICE_PLAN)
++    block = iface_block(render_config(after), "GigabitEthernet1/0/1")
++    if " switchport voice vlan 30" not in block:
++        problems.append(f"Gi1/0/1 block lacks the voice line: {block}")
++    if " switchport access vlan 20" not in block:
++        problems.append(f"Gi1/0/1 access line changed unexpectedly: {block}")
++    report("(b) Gi1/0/1 renders voice VLAN 30 in the full config", problems)
++
++
++def test_validate_state_gate():
++    problems = []
++    bad = copy.deepcopy(STATE)
++    bad["interfaces"]["GigabitEthernet1/0/2"]["voice_vlan"] = "40"
++    if not validate_state(bad):
++        problems.append("validate_state accepted a string voice_vlan")
++    try:
++        render_config(bad)
++        problems.append("render_config ACCEPTED a string voice_vlan")
++    except PlanError:
++        pass
++    report("validate_state gates a malformed voice_vlan", problems)
++
++
++def main():
++    test_state_round_trip()
++    test_set_voice_vlan_applies()
++    test_set_voice_vlan_rejections()
++    test_delta_render()
++    test_full_render_voice40_preserved()
++    test_full_render_voice30()
++    test_validate_state_gate()
++    print(f"\n{sum(RESULTS)}/{len(RESULTS)} voice-VLAN checks pass")
++    return 0 if all(RESULTS) else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/src/plan/apply.py b/src/plan/apply.py
+index 2e96389d..8d404c84 100644
+--- a/src/plan/apply.py
++++ b/src/plan/apply.py
+@@ -17,6 +17,8 @@ Semantics (the choices a scorer can rely on; see docs/PLAN_CONTRACT.md):
+ - set_access_vlan: sets mode-affecting field only; the port's mode is
+   NOT changed implicitly (a trunk stays a trunk — mode changes are
+   their own operation), and admin state is never touched.
++- set_voice_vlan: sets the voice_vlan field only; like set_access_vlan
++  it does NOT change the port's mode, and admin state is never touched.
+ - set_port_mode: changes mode only; access_vlan / trunk_allowed /
+   native_vlan values are preserved (as IOS preserves the configured
+   values when toggling mode).
+@@ -82,6 +84,8 @@ def _apply_one(state, plan):
+                                            if v != plan["vlan_id"]]
+     elif op == "set_access_vlan":
+         _iface(s, plan)["access_vlan"] = plan["vlan_id"]
++    elif op == "set_voice_vlan":
++        _iface(s, plan)["voice_vlan"] = plan["vlan_id"]
+     elif op in ("add_trunk_vlans", "remove_trunk_vlans", "replace_trunk_vlans"):
+         iface = _iface(s, plan)
+         allowed = iface.get("trunk_allowed")
+diff --git a/src/plan/cascades.py b/src/plan/cascades.py
+index 30be28ae..ccd7da59 100644
+--- a/src/plan/cascades.py
++++ b/src/plan/cascades.py
+@@ -39,6 +39,7 @@ def primary_paths(plan):
+         return {f"vlans.{plan.get('vlan_id')}"}
+     field = {
+         "set_access_vlan": "access_vlan",
++        "set_voice_vlan": "voice_vlan",
+         "add_trunk_vlans": "trunk_allowed",
+         "remove_trunk_vlans": "trunk_allowed",
+         "replace_trunk_vlans": "trunk_allowed",
+diff --git a/src/plan/render.py b/src/plan/render.py
+index 0cc75865..33fda4bf 100644
+--- a/src/plan/render.py
++++ b/src/plan/render.py
+@@ -71,6 +71,11 @@ def render_delta(plan, state_before):
+         # access-vlan parameter while the port is in trunk mode; it
+         # takes effect if the mode is later changed.)
+         lines.append(f" switchport access vlan {plan['vlan_id']}")
++    elif op == "set_voice_vlan":
++        # Parameter assignment only, like set_access_vlan: apply()
++        # does not change mode, so the delta must not emit a mode
++        # line either.
++        lines.append(f" switchport voice vlan {plan['vlan_id']}")
+     elif op == "add_trunk_vlans":
+         cur = state_before["interfaces"][plan["interface"]]["trunk_allowed"]
+         if cur != "all":  # adding to "all" changes nothing; emit no-op guard
+@@ -101,6 +106,8 @@ def _render_interface(name, iface):
+     if iface["mode"] == "access":
+         if iface.get("access_vlan") is not None:
+             lines.append(f" switchport access vlan {iface['access_vlan']}")
++        if iface.get("voice_vlan") is not None:
++            lines.append(f" switchport voice vlan {iface['voice_vlan']}")
+     else:
+         lines.append(f" switchport trunk native vlan {iface['native_vlan']}")
+         allowed = iface.get("trunk_allowed")
+diff --git a/src/plan/schema.py b/src/plan/schema.py
+index cc7ac9ad..4c6225ba 100644
+--- a/src/plan/schema.py
++++ b/src/plan/schema.py
+@@ -23,18 +23,18 @@ neither a candidate state nor any CLI.
+ from .state import VLAN_MIN, VLAN_MAX, RESERVED_VLANS
+ 
+ OPERATIONS = {
+-    "create_vlan", "delete_vlan", "set_access_vlan", "add_trunk_vlans",
+-    "remove_trunk_vlans", "replace_trunk_vlans", "set_native_vlan",
+-    "set_port_mode", "set_admin_state",
++    "create_vlan", "delete_vlan", "set_access_vlan", "set_voice_vlan",
++    "add_trunk_vlans", "remove_trunk_vlans", "replace_trunk_vlans",
++    "set_native_vlan", "set_port_mode", "set_admin_state",
+ }
+ CLARIFY_REASONS = {
+     "ambiguous_alias", "unknown_interface", "unknown_vlan",
+     "missing_vlan_id", "missing_interface", "unsupported_remove_from_all",
+ }
+ _IFACE_OPS = {
+-    "set_access_vlan", "add_trunk_vlans", "remove_trunk_vlans",
+-    "replace_trunk_vlans", "set_native_vlan", "set_port_mode",
+-    "set_admin_state",
++    "set_access_vlan", "set_voice_vlan", "add_trunk_vlans",
++    "remove_trunk_vlans", "replace_trunk_vlans", "set_native_vlan",
++    "set_port_mode", "set_admin_state",
+ }
+ _VLAN_LIST_OPS = {"add_trunk_vlans", "remove_trunk_vlans", "replace_trunk_vlans"}
+ 
+@@ -100,6 +100,16 @@ def validate_plan(plan, state):
+             errors.append(
+                 f"vlan_id: VLAN {vid} does not exist in device state; "
+                 "create it first (compiler does not invent VLANs)")
++    elif op == "set_voice_vlan":
++        # Same rule as set_access_vlan: the voice VLAN must already
++        # exist in S — the compiler never invents state.
++        _check_vlan_id(plan.get("vlan_id"), errors)
++        vid = plan.get("vlan_id")
++        if (isinstance(vid, int) and not isinstance(vid, bool)
++                and str(vid) not in state["vlans"]):
++            errors.append(
++                f"vlan_id: VLAN {vid} does not exist in device state; "
++                "create it first (compiler does not invent VLANs)")
+     elif op in _VLAN_LIST_OPS:
+         _check_vlan_list(plan.get("vlans"), errors)
+     elif op == "set_native_vlan":
+@@ -205,6 +215,11 @@ def validate_state(state):
+                                or isinstance(av, bool)):
+             errors.append(
+                 f"state.interfaces.{name}.access_vlan: must be an int or null")
++        vv = iface.get("voice_vlan")
++        if vv is not None and (not isinstance(vv, int)
++                               or isinstance(vv, bool)):
++            errors.append(
++                f"state.interfaces.{name}.voice_vlan: must be an int or null")
+         allowed = iface.get("trunk_allowed")
+         if allowed != "all" and not (
+                 isinstance(allowed, list)
+diff --git a/src/plan/state.py b/src/plan/state.py
+index 6abfa69f..965a1dcb 100644
+--- a/src/plan/state.py
++++ b/src/plan/state.py
+@@ -10,6 +10,7 @@ A device state S is a plain JSON dict:
+         "GigabitEthernet1/0/48": {
+           "mode": "trunk",                # "access" | "trunk"
+           "access_vlan": 1,               # meaningful in access mode
++          "voice_vlan": 30,               # access-mode voice VLAN; null = none
+           "trunk_allowed": "all",         # "all" | sorted list[int]; [] = none
+           "native_vlan": 1,
+           "admin": "up",                  # "up" | "down"
+@@ -31,11 +32,13 @@ VLAN_MIN, VLAN_MAX = 1, 4094
+ RESERVED_VLANS = {1002, 1003, 1004, 1005}  # token-ring/fddi legacy, unusable
+ 
+ 
+-def new_interface(mode="access", access_vlan=1, trunk_allowed="all",
++def new_interface(mode="access", access_vlan=1, voice_vlan=None,
++                  trunk_allowed="all",
+                   native_vlan=1, admin="up", description="", aliases=None):
+     return {
+         "mode": mode,
+         "access_vlan": access_vlan,
++        "voice_vlan": voice_vlan,
+         "trunk_allowed": trunk_allowed,
+         "native_vlan": native_vlan,
+         "admin": admin,
