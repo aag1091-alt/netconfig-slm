@@ -1,0 +1,25 @@
+{
+ "config_diff_is_exactly_the_representable_change": true,
+ "config_render_line_diff": {
+  "added": [
+   " switchport access vlan 10",
+   "!",
+   "!",
+   "vlan 10",
+   "vlan 30"
+  ],
+  "removed": [
+   " switchport access vlan 20"
+  ]
+ },
+ "delta_lines": [
+  "vlan 10",
+  "vlan 30",
+  "interface GigabitEthernet1/0/1",
+  " switchport access vlan 10"
+ ],
+ "delta_lines_exact": true,
+ "gap": "The lab renderer's state model (src/plan/state.py) has no voice-VLAN field and render.py emits no voice line, so 'switchport voice vlan 30' cannot appear in any lab-rendered CLI. The representable subset (VLAN creation + access VLAN) is rendered and checked mechanically above.",
+ "voice_line_expected_by_request": " switchport voice vlan 30",
+ "voice_line_in_any_lab_render": false
+}
