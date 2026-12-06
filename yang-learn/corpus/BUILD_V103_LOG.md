@@ -1,0 +1,59 @@
+# Corpus v103 build log — DEPTH tranche 100 (RS, /native/interface/GigabitEthernet/ipv6)
+
+Plan: `yang-learn/CORPUS_V103_PLAN.md` (commit fef52efd, committed
+BEFORE any v103 generation). Built 2026-12-06 by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation
+runs freely; the ONLY thing held is model TRAINING ($0 spend, no
+paid jobs, no Hugging Face publishing). Codex acts as
+coordinator/reviewer on the Muse Board; generation never waits
+on the board. v102 supplied IV/SR/TE over the ipv6-under-Gi
+subtree (the last protocol subtree deferred in v93) and deferred
+RS to this tranche (the v95→v96 / v100→v101 pattern).
+
+Generator: `gen_corpus_v103.py` (adapted from gen_corpus_v101.py;
+disclosed adaptations: class supply switched to the 9 range leaves
+of the v102 ipv6 subtree, profiles P327–P332 train / P333/P334
+holdout authored per plan §2, v103 ids/groups/origins, finalize
+base-file set extended with the v101/v102 additions; the RS record
+builders, per-part dev quota of 24 and the holdout-first batch
+order are unchanged from v101). Supply note (plan §0/§1): only 9
+range classes exist in the v102 GO supply, so the v83
+small-supply pattern applies — leaves reused ACROSS profiles with
+different predicates, never within one profile.
+
+Baseline (counted on disk 2026-12-06, manifest accounting):
+train 119,589 / dev 5,895 / holdouts 15,361; coverage 75,118 raw
+/ 39,775 normalized (97.5% of the 77,026 goal).
+
+## Probe basis (plan §1, reused — no fresh yangson probe)
+
+- The v102 `classes()` table was re-derived 2026-12-06 with the
+  repo venv python: **exactly 11 classes (9 range / 2
+  enumeration)** — matching the v102 plan §1 yangson-probed
+  counts; every chosen path present in transparent form,
+  type/range identical, must/when-free by the v102 class filter.
+  The 2 enumeration classes are NOT RS targets (numeric
+  predicates only).
+
+## Batch 1 — holdout-v103 (generated FIRST)
+
+Generator: `gen_corpus_v103.py holdout`. Reservations: profiles
+P333/P334 only.
+
+- RS **120** records, split held_out_v103
+- prompt-overlap drops **0**
+- independent verification `verify_v103_holdout.py` (fresh code:
+  split field, reservation profiles, zero overlap vs prior files,
+  verdict re-evaluation from prompt text): **120 checked,
+  0 errors** (first run clean)
+
+Note: `gen_corpus_v103.py`, `verify_v103_holdout.py`,
+`verify_v103_rs.py` and `verify_v103_common.py` were written after
+the plan commit fef52efd and are committed with this batch (same
+as v93–v102 practice); no v103 generation preceded the plan
+commit. One disclosed generator-build fix: a blanket v101→v103
+rename during adaptation briefly corrupted three question values
+(101→103) in two value lists; caught on review and restored
+before any generation ran — no records were produced from the
+corrupted lists.
