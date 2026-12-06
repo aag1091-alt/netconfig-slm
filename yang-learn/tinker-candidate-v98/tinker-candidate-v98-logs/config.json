@@ -2,7 +2,7 @@
   "log_path": "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs",
   "model_name": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
   "recipe_name": "netconfig_yanglearn_tinker_candidate_v98",
-  "load_checkpoint_path": "tinker://1785af75-f3fc-537d-8ced-c1077d30239a:train:0/weights/001500",
+  "load_checkpoint_path": "tinker://d84335be-b2ff-5361-b614-93a739e2ad6a:train:0/weights/002750",
   "renderer_name": null,
   "dataset_builder": {
     "common_config": {

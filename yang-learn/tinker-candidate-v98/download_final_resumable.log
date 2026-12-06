@@ -1,0 +1,13 @@
+credential: custom.tinker surrogate loaded in-process; SDK auth routes via TINKER_CREDENTIAL_CMD
+export: tinker://f4ebb72e-7481-5a8f-8919-c9712ddf0c3c:train:0/external_weights/download
+files: ['adapter_config.json.age', 'adapter_model.safetensors.age']
+adapter_config.json.age: 1247 bytes
+  adapter_config.json.age: 0/1247 bytes (attempt 1)
+  complete: adapter_config.json.age 1247 bytes
+decrypted -> adapter_config.json 934 bytes
+adapter_model.safetensors.age: 1484885389 bytes
+  adapter_model.safetensors.age: 0/1484885389 bytes (attempt 1)
+  complete: adapter_model.safetensors.age 1484885389 bytes
+decrypted -> adapter_model.safetensors 1484522693 bytes
+done -> /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/adapter_final
+export deleted: tinker://f4ebb72e-7481-5a8f-8919-c9712ddf0c3c:train:0/external_weights/download
