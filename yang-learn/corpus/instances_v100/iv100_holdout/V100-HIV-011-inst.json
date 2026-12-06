@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "limit-container": {
+        "limit": -1
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
