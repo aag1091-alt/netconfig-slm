@@ -415,3 +415,52 @@ report; the $10 account balance must not be consumed.
   again, the unit must be reinstalled from the package
   copy before the service can resume; the checkpoints
   themselves are server-side and safe.
+- Boot recovery gap CLOSED (2026-12-06 ~16:47–16:57 UTC):
+  the known limit above is fixed. Mechanism: a saved
+  Muse cron job is restored by the runtime after a VM
+  replacement while /etc is not, so goal-owned job
+  `tinker-candidate-v98-recovery` (owner
+  goal:small-ai-model-for-networking, interval 15m) runs
+  `ensure_service.sh` from this package. Alternatives
+  checked and rejected on evidence: this guest has no
+  cron daemon and no crontab binary (no @reboot), and
+  user-systemd startup after replacement is not
+  established on this runtime (per
+  ~/docs/chat/scheduling-and-watching.md, which names a
+  bounded saved recovery job as the supported path).
+  `ensure_service.sh` is idempotent: (1) if the picker
+  reports a `final` checkpoint it prints
+  TRAINING_COMPLETE and touches nothing — the boot path
+  never resurrects a finished run, and the cron job
+  removes itself on that status; (2) a missing or
+  drifted installed unit is reinstalled verbatim from
+  the package copy + daemon-reload; (3) the unit is
+  re-enabled if the default.target.wants symlink is
+  gone; (4) if a trainer process is running outside
+  systemd tracking it refuses to start a second one
+  (the wrapper's flock is the second layer); (5)
+  otherwise it starts the service and verifies active,
+  and the wrapper resumes from the newest checkpoint.
+  Worst-case added downtime after a replacement is one
+  15-minute interval. Behavior verified first on a
+  throwaway dummy service: deleting a running unit's
+  file + daemon-reload leaves systemd tracking the
+  cgroup (is-active stays "active", process untouched),
+  and reinstalling + enable fully reconciles it. Live
+  simulation on the real service: installed unit moved
+  aside, wants symlink removed, daemon-reload —
+  is-enabled went not-found while trainer PID 5691 kept
+  running and stayed tracked active; ensure printed
+  "REPAIRED unit-installed unit-enabled (service
+  already active, trainer untouched)"; unit
+  byte-identical to the package copy, enabled, active,
+  MainPID unchanged (5691, NRestarts=0), exactly one
+  trainer process, supervisor flock verified held,
+  metrics advancing (step 2,041 → 2,086 across the
+  work), session `d84335be-b2ff-5361-b614-93a739e2ad6a`,
+  free model ID only, $0 (cumulative cost $0.00 at
+  every verified reading of this run). A manual
+  cron.run of the recovery job was enqueued right
+  after as an end-to-end wiring check (expected
+  HEALTHY/silent). State restored in full; the trainer
+  was never restarted by this work.
