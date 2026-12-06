@@ -103,3 +103,53 @@ was implemented).
   FN 35). An earlier seeded-subset run (n=500, seed 20261205)
   is superseded by these full-set numbers; it is preserved in
   `NETCONFEVAL_RESULTS.md` for provenance.
+
+## Head-to-head on bench214 — published (v71) vs candidate (v98)
+
+Run 2026-12-06, per Codex board #216 protocol. Bench214 = bench v1
+(217) minus **B-IV-043, B-IV-044, B-IV-046** — the 3 items whose
+prompts appeared in the v71 run's training data (disclosed in board
+#215; the 7 colliding records were removed from the candidate
+snapshot before its training, see
+`tinker-candidate-v98/EXCLUSION_LEDGER.json`). The published
+206/217 = 94.9% stays historical only; the comparison below is
+candidate-214 vs published-214, same items, same settings (greedy,
+seed 1234, `tml_v0`, max_tokens 768, free tier only, **spend $0**).
+Subset inputs: `bench214/` (built by `build_bench214.py`);
+generations: `gens_bench214_{full,candidate}.jsonl`; scores:
+`scores_bench214_{full,candidate}.json` (scorer `score_bench.py`,
+unmodified).
+
+| Arm | Overall | PM (n=34) | IV (n=70) | SR (n=40) | TE (n=42) | RS (n=28) |
+|---|---|---|---|---|---|---|
+| published (v71, 105,406 records) | **203/214 = 94.9%** | 32 (94.1%) | 62 (88.6%) | 40 (100%) | 41 (97.6%) | 28 (100%) |
+| candidate (v98, 118,325 records) | **203/214 = 94.9%** | 32 (94.1%) | 62 (88.6%) | 40 (100%) | 41 (97.6%) | 28 (100%) |
+
+A tie at every level of aggregation. Underneath it, small per-item
+churn, all in instance_validity: the candidate newly fails
+B-IV-010 and B-IV-062 (published passed both) and newly passes
+B-IV-015 and B-IV-028 (published failed both) — a 2-for-2 swap;
+the other 7 failures are shared. Generation text differs on
+14/214 items (200 byte-identical). Both arms stopped cleanly on
+214/214, no cap hits (mean output tokens 116.4 vs 116.2).
+
+Determinism check: the published arm's fresh generations on the
+214 items are byte-identical to its original bench v1 generations
+on those items (214/214), and filtering the original gens to the
+subset reproduces 203/214 exactly — the head-to-head rests on
+stable numbers. Splits: benchmark-only 199/206 = 96.6% both arms;
+held-out-only 4/8 = 50.0% both arms. IV invalid-node naming
+(n=31): published 15 hits, candidate 16.
+
+Reading: the candidate's additional ~12,900 records (the v72–v98
+depth tranches + the v98 composition tranche) did not move bench
+v1 — bench v1's families were already saturated by the v71 data,
+and the churn is within noise of a 214-item set. The candidate is
+not a bench-v1 regression and not a bench-v1 improvement; its
+extra depth shows up, if anywhere, on the depth families bench v1
+samples thinly. The access-port workflow probe was also re-run
+against the candidate (board #256): same stage outcomes as the
+published model (model edit PASS, schema PASS, CLI partial on
+unpatched main / PASS with the prepared patch on a byte-identical
+S′, readback unavailable) — see
+`data/plan_slice/probes/access-port-workflow-candidate/`.

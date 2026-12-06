@@ -26,7 +26,7 @@ mentions payment/billing aborts the whole run (free tier only --
 there is no paid fallback).
 
 Usage (via run_bench.py, which sets up the credential route):
-  run_bench.py sample --arm base|smoke|full \
+  run_bench.py sample --arm base|smoke|full|candidate \
       --input FILE.jsonl [--input FILE2.jsonl ...] \
       --out gens.jsonl [--max-tokens 768] [--concurrency 4]
 """
@@ -47,6 +47,11 @@ ARMS = {
               ":train:0/sampler_weights/final"),
     "full": ("tinker://34e5bd11-7df6-52a1-a535-945764fc2a12"
              ":train:0/sampler_weights/final"),
+    # v98 candidate run (118,325 cleaned records, completed
+    # 2026-12-06, final session 29f59deb) — head-to-head vs "full"
+    # on the bench214 subset, board #216 protocol.
+    "candidate": ("tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58"
+                  ":train:0/sampler_weights/final"),
 }
 
 PAYMENT_WORDS = ("payment", "billing", "insufficient", "paid plan",
