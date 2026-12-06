@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 2,
+        "cost": {
+         "dynamic": {
+          "weight": {
+           "resources": {
+            "value": 100
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
