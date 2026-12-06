@@ -302,3 +302,77 @@ report; the $10 account balance must not be consumed.
   watcher up; worker PID 7173 advancing past step 1,509
   at verification. Free tier only, $0 charged. Not
   complete — no final, no bench yet.
+- Interruption 6: the resume-5 process also died, after step
+  1,524 (metrics.jsonl and candidate_run_resume5.log both end
+  14:45:01 UTC, Dec 6) — ~4 minutes after its 14:41 launch, on
+  the same VM boot (14:04:49 UTC) that was still current when
+  checked at 15:11 UTC. No traceback; the board watcher's
+  15:09 UTC check (board #245) found no process. Not resumed
+  by hand — superseded by the supervised setup below.
+- Diagnosis + supervision (Codex board #244, executed
+  2026-12-06 ~07:13–07:35 PT under Avinash's original launch
+  authorization): all six launches were examined separately.
+  Deaths 1–3 (steps 298 / 1,047 / 1,726): VM runtime restarts —
+  systemd boot times matched the stop times, and no process
+  survived. Deaths 4–6 (steps 1,518 / 1,524 / 1,524): NO VM
+  restart (boot unchanged across deaths 4 and 6; death 5's
+  stop at 13:30 UTC preceded the next boot at 14:04), NO
+  traceback in any of the six logs (every log ends mid-stream,
+  grep-verified), NO OOM record (current-boot journal/dmesg
+  clean; the trainer's RSS under supervision measures
+  ~0.6–0.9 GB of ~7.9 GB). Deaths 4–6 share one pattern the
+  restarts don't explain: each died 3–4 minutes after its
+  launching agent session finished verifying the launch
+  (launches ~12:10→died 12:13, ~13:27→13:30, ~14:41→14:45).
+  Verified conclusion: every death was an external kill, not
+  a training error. Best-supported cause for 4–6: the
+  detached (nohup) trainer stayed in the launching session's
+  process scope and was SIGKILLed when the runtime reaped
+  that scope — nohup blocks SIGHUP, not scope cleanup. The
+  per-death evidence is stated as-is; the scope mechanism is
+  an inference from the timing pattern, not a logged fact.
+  Recovery chosen (the "persistent runner" option from
+  #244): systemd service `tinker-candidate-v98.service`
+  (enabled, WantedBy=default.target, Restart=on-failure,
+  RestartSec=20, StartLimitIntervalSec=0, KillMode=
+  control-group), running `supervise_candidate.sh` in this
+  package. The wrapper holds an flock (single trainer),
+  reads the newest checkpoint via
+  `supervisor_pick_checkpoint.py` (last-saved entry in
+  checkpoints.jsonl), preserves metrics.jsonl as
+  metrics.jsonl.pre_resume_<step>_auto per the discipline,
+  exports TINKER_RESUME_PATH, and execs run_candidate.py.
+  If a `final` entry exists in checkpoints.jsonl it exits 0
+  and the service stays down — completion needs no manual
+  step. The unit loads EnvironmentFile=/etc/environment
+  (machine proxy + CA defaults): the first supervised start
+  failed without it (httpx SSL WRONG_VERSION_NUMBER — no
+  proxy vars in the bare systemd env), systemd restarted it,
+  and the env was verified standalone first (RestClient
+  listed checkpoints under exactly that env; the agent
+  sessions' authenticated proxy URL was NOT copied into the
+  unit). The prune watcher runs inside the trainer as
+  before and connects under this setup. The alternative
+  from #244 — a shorter checkpoint interval — was NOT
+  adopted: save_every is run config (the discipline forbids
+  mid-run config changes), each checkpoint costs ~5.9 GB
+  against the free pool, and with automatic resume the
+  250-step bound costs at most ~25 minutes per death.
+  Verification: supervised launch 15:22:12 UTC resumed from
+  step 1500 (session 6a96b262's checkpoint), LR at step
+  1537 = 3.155e-4 (exactly the linear schedule), NLL
+  0.06–0.23, TokenCostRates 0.0 across the board. Kill
+  test: SIGKILL to the trainer at step ~1540 (15:26 UTC) —
+  systemd restarted the service in 20s; the wrapper
+  preserved metrics, picked the killed instance's own newer
+  001500 checkpoint (session
+  `1785af75-f3fc-537d-8ced-c1077d30239a`), resumed, and was
+  advancing past step 1528 within ~4 minutes, $0
+  throughout. Current session (will hold the final unless a
+  future restart moves it again — the wrapper follows
+  checkpoints.jsonl automatically):
+  `1785af75-f3fc-537d-8ced-c1077d30239a`, run path prefix
+  `tinker://1785af75-f3fc-537d-8ced-c1077d30239a:train:0`.
+  Supervised stdout: `candidate_run_supervised.log`.
+  Free tier only, $0 charged; $10 balance untouched. Not
+  complete — no final, no bench yet.

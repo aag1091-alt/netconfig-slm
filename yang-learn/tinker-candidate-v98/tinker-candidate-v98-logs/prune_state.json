@@ -1,0 +1,21 @@
+{
+  "next_prune_at": 20,
+  "deleted": [
+    "tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/000250",
+    "tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/000500",
+    "tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/000750",
+    "tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/sampler_weights/001000",
+    "tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/000250",
+    "tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/000500",
+    "tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/000750",
+    "tinker://8953164f-16b2-5c64-86a2-bde0e900b1e6:train:0/weights/001000",
+    "tinker://db056db4-fe47-5fbe-baaf-80fcfff3318a:train:0/sampler_weights/000250",
+    "tinker://db056db4-fe47-5fbe-baaf-80fcfff3318a:train:0/weights/000250",
+    "tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/sampler_weights/001000",
+    "tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/sampler_weights/001250",
+    "tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/sampler_weights/001500",
+    "tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/weights/001000",
+    "tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/weights/001250",
+    "tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/weights/001500"
+  ]
+}
