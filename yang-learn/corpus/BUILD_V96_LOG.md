@@ -68,3 +68,51 @@ Generator: `gen_corpus_v96.py rs_gi`. Profiles P303–P308
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE ospfv3-under-Gi depth was v95; PM breadth exhausted
   at v21, PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v96.py finalize` assembled the RS part (360) into
+`train_v96_additions.jsonl` (**335**) and
+`dev_v96_additions.jsonl` (**25**) and wrote
+`manifest_v96_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v95 set +
+v96 train/dev additions; v92 added no files): **75,111 raw /
+39,775 normalized** (of 154,052 / 68,248 eligible; 75,111 raw =
+97.5% of the 77,026-path 50% goal) — **flat vs v95**, the usual
+depth pattern: every RS rule-target leaf was already evidenced
+by v95, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v96 (gated in-generator; independently verified by
+verify_v96_holdout.py / verify_v96_rs.py, all 0 errors). Git
+freeze check: since the v95 coverage commit 124c6817, only the
+v96 plan, generator, verifiers and v96 corpus files were created
+— no v1–v95 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/
+and yang-learn/tinker-* entries predate or are unrelated to
+this build).
+
+Corpus totals after v96: **train 117,161 + 335 = 117,496**;
+dev (incl. base) 5,624 + 25 = 5,649; holdouts 14,585 + 120
+(v96) = 14,705.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented for ip/ipv6
+top-level trees in v92, the 64 NO-GO GigabitEthernet classes of
+the v93 plan §1, and the four ospfv3 multi-area-id-cost classes'
+leaf-omitted SR/TE states in v95), VRF_DEF_MUST, NO_RENDERER
+for PV on the new families. MILESTONE: with v96 the
+ospfv3-under-GigabitEthernet subtree has full IV/SR/TE/RS depth
+over the v95 probe map (RS over 24 of the 99 range leaves; the
+remaining 75 range leaves and the enumeration classes keep
+IV/SR/TE depth only). Next frontiers: the remaining deferred
+protocol-under-Gi subtrees (isis, then ip/ipv6 under-Gi), the
+other interface list types, cross-family compositions, or the
+held B1 library extension. The 20,220 interface facts at the
+reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices. Token
+counts not computed (tokenizer file absent on this VM, same as
+v4–v95).
