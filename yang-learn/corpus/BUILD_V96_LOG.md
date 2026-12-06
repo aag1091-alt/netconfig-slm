@@ -42,3 +42,29 @@ the plan commit 96c7d837 and are committed with this batch (same
 as v20–v95 practice); no v96 generation preceded the plan commit.
 No bring-up fixes were needed: the generator and verifiers ran
 clean on their first invocations.
+
+## Batch 2 — RS ospfv3 (2026-12-05)
+
+Generator: `gen_corpus_v96.py rs_gi`. Profiles P303–P308
+(plan §2).
+
+- generated **360** records (6 profiles × 4 rules × 15)
+- prompt dedupes **0**
+- final **360**: revised_schema 360; verdicts allowed 233 /
+  not_allowed 127; splits train 335 / dev 25 (quota 24, exactly
+  the planned split)
+- independent verification `verify_v96_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v96, no holdout profile,
+  verdict re-evaluation from prompt text): **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: 120 checked, 0 errors
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation: {tool: none}`
+  (profile rules, not base schema; v23–v94 precedent)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE ospfv3-under-Gi depth was v95; PM breadth exhausted
+  at v21, PV NO_RENDERER
