@@ -1,0 +1,315 @@
+{
+  "when_utc": "2026-12-06T07:44:19.966783+00:00",
+  "authorized_by": "Avinash, chat, 2026-12-05",
+  "delete_list_source": "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-full/tinker-full-logs/checkpoints.jsonl",
+  "deleted": [
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/000250",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/000250",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/000500",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/000500",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/000750",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/000750",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/001000",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/001000",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/001250",
+    "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/001250",
+    "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/weights/001250",
+    "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/sampler_weights/001250",
+    "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/weights/001500",
+    "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/sampler_weights/001500",
+    "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/weights/001750",
+    "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/sampler_weights/001750",
+    "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/weights/002000",
+    "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/sampler_weights/002000",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/002000",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/002000",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/002250",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/002250",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/002500",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/002500",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/002750",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/002750",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/003000",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/003000",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/003250",
+    "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/003250"
+  ],
+  "failed": [],
+  "listed_but_not_in_pool": [],
+  "pool_before": [
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/final",
+      "checkpoint_id": "weights/final",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": null
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/final",
+      "checkpoint_id": "sampler_weights/final",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": null
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/003250",
+      "checkpoint_id": "weights/003250",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T09:24:09.126839+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/003250",
+      "checkpoint_id": "sampler_weights/003250",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T09:24:08.083734+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/003000",
+      "checkpoint_id": "weights/003000",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T08:58:49.372421+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/003000",
+      "checkpoint_id": "sampler_weights/003000",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T08:58:48.519813+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/002750",
+      "checkpoint_id": "weights/002750",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T08:34:32.649758+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/002750",
+      "checkpoint_id": "sampler_weights/002750",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T08:34:31.723739+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/002500",
+      "checkpoint_id": "weights/002500",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T08:10:58.227808+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/002500",
+      "checkpoint_id": "sampler_weights/002500",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": "2027-01-04T08:10:57.413838+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/002250",
+      "checkpoint_id": "weights/002250",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T07:48:06.535759+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/002250",
+      "checkpoint_id": "sampler_weights/002250",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": "2027-01-04T07:48:05.611994+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/002000",
+      "checkpoint_id": "weights/002000",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T07:24:53.458715+00:00"
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/002000",
+      "checkpoint_id": "sampler_weights/002000",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": "2027-01-04T07:24:49.352194+00:00"
+    },
+    {
+      "tinker_path": "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/weights/002000",
+      "checkpoint_id": "weights/002000",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T07:06:36.665108+00:00"
+    },
+    {
+      "tinker_path": "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/sampler_weights/002000",
+      "checkpoint_id": "sampler_weights/002000",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T07:06:35.994496+00:00"
+    },
+    {
+      "tinker_path": "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/weights/001750",
+      "checkpoint_id": "weights/001750",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T06:42:51.601220+00:00"
+    },
+    {
+      "tinker_path": "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/sampler_weights/001750",
+      "checkpoint_id": "sampler_weights/001750",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": "2027-01-04T06:42:50.571903+00:00"
+    },
+    {
+      "tinker_path": "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/weights/001500",
+      "checkpoint_id": "weights/001500",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T06:17:04.362799+00:00"
+    },
+    {
+      "tinker_path": "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/sampler_weights/001500",
+      "checkpoint_id": "sampler_weights/001500",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": "2027-01-04T06:17:03.399042+00:00"
+    },
+    {
+      "tinker_path": "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/weights/001250",
+      "checkpoint_id": "weights/001250",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T05:53:39.872491+00:00"
+    },
+    {
+      "tinker_path": "tinker://20b3003e-89f4-5517-86d0-a0bd6b157191:train:0/sampler_weights/001250",
+      "checkpoint_id": "sampler_weights/001250",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T05:53:38.966962+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/001250",
+      "checkpoint_id": "sampler_weights/001250",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T05:50:25.442657+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/001250",
+      "checkpoint_id": "weights/001250",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T05:50:14.897838+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/001000",
+      "checkpoint_id": "weights/001000",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T05:26:41.252490+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/001000",
+      "checkpoint_id": "sampler_weights/001000",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T05:26:40.258135+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/000750",
+      "checkpoint_id": "weights/000750",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T05:04:06.430756+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/000750",
+      "checkpoint_id": "sampler_weights/000750",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": "2027-01-04T05:04:03.331310+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/000500",
+      "checkpoint_id": "weights/000500",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T04:38:21.225050+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/000500",
+      "checkpoint_id": "sampler_weights/000500",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T04:38:18.543397+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/weights/000250",
+      "checkpoint_id": "weights/000250",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": "2027-01-04T04:14:29.938096+00:00"
+    },
+    {
+      "tinker_path": "tinker://2cc4a59f-0124-5e3c-a83a-4972c5ded361:train:0/sampler_weights/000250",
+      "checkpoint_id": "sampler_weights/000250",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477482988,
+      "expires_at": "2027-01-04T04:14:29.135401+00:00"
+    },
+    {
+      "tinker_path": "tinker://4b048051-7d8c-5e7b-825f-0bb2da33a7a0:train:0/weights/final",
+      "checkpoint_id": "weights/final",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": null
+    },
+    {
+      "tinker_path": "tinker://4b048051-7d8c-5e7b-825f-0bb2da33a7a0:train:0/sampler_weights/final",
+      "checkpoint_id": "sampler_weights/final",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": null
+    }
+  ],
+  "pool_after": [
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/final",
+      "checkpoint_id": "weights/final",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": null
+    },
+    {
+      "tinker_path": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/sampler_weights/final",
+      "checkpoint_id": "sampler_weights/final",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": null
+    },
+    {
+      "tinker_path": "tinker://4b048051-7d8c-5e7b-825f-0bb2da33a7a0:train:0/weights/final",
+      "checkpoint_id": "weights/final",
+      "checkpoint_type": "training",
+      "size_bytes": 4432387779,
+      "expires_at": null
+    },
+    {
+      "tinker_path": "tinker://4b048051-7d8c-5e7b-825f-0bb2da33a7a0:train:0/sampler_weights/final",
+      "checkpoint_id": "sampler_weights/final",
+      "checkpoint_type": "sampler",
+      "size_bytes": 1477483006,
+      "expires_at": null
+    }
+  ],
+  "protected_finals_present_after": {
+    "v71_final_state": true,
+    "v71_final_sampler": true,
+    "smoke_final_sampler": true
+  },
+  "deleted_paths_still_listed": []
+}

@@ -1,0 +1,4 @@
+root:853 [INFO] Command line invocation: run_candidate.py
+tinker_cookbook.utils.ml_log:791 [INFO] Logging to: /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/tinker-candidate-v98-logs
+tinker.lib.public_interfaces.service_client:162 [INFO] ServiceClient initialized for session 50f648d0-0c19-5281-8a77-62ff4f56437f
+tinker.lib.telemetry:240 [INFO] Exception logged for session ID: 50f648d0-0c19-5281-8a77-62ff4f56437f

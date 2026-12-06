@@ -49,6 +49,23 @@ Logs: `tinker-candidate-v98-logs/` (metrics.jsonl,
 checkpoints.jsonl, config.json). Stdout: `candidate_run.log`
 (plus `candidate_run_resumeN.log` for each resumed launch).
 
+## Checkpoint storage policy (Avinash, Dec 5, 2026)
+
+The free checkpoint pool is ~100 GB; one periodic checkpoint
+(state 4.43 GB + sampler 1.48 GB) costs ~5.9 GB, so an unpruned
+3,698-step run would refill it and 402 again. Policy:
+
+- **During a run**: `train_candidate.py` runs a prune watcher —
+  after every 10 periodic checkpoints are saved, the older ones
+  are deleted, keeping the newest 2 (the resume points). The
+  final checkpoint is never pruned. Every prune is logged to
+  `tinker-candidate-v98-logs/prune.log`; state persists in
+  `prune_state.json` so a resumed launch continues the schedule.
+- **After a run**: once its adapter is published and verified,
+  delete its remaining periodic checkpoints in full, keeping
+  only the final. `cleanup_v71_periodics.py` is the template
+  (and the record of the v71 cleanup, below).
+
 ## Launch
 
 ```bash
@@ -118,3 +135,17 @@ report; the $10 account balance must not be consumed.
   final `tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/final`
   and the smoke final, or rely on the HF copy), then relaunch with
   the Launch command above. No code or data change is needed.
+- Cleanup executed 2026-12-05 ~23:47 PT at Avinash's word
+  ("do the cleanup -- release the oldest which is already pushed
+  to hugging face"), via `cleanup_v71_periodics.py`
+  (RestClient.delete_checkpoint_from_tinker_path). **30 paths
+  deleted**: the v71 run's 15 periodic checkpoints (steps
+  250–3250 across sessions `2cc4a59f`, `20b3003e`, `34e5bd11`),
+  state + sampler path each — the full path list is in
+  `checkpoint_cleanup_v71.json`. Pool verified by
+  list_user_checkpoints: **100.47 GB / 34 checkpoints before →
+  11.82 GB / 4 after**. Remaining, all verified present: the v71
+  final (`tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/final`
+  + its `sampler_weights/final`) and the smoke final
+  (`tinker://4b048051-7d8c-5e7b-825f-0bb2da33a7a0:train:0/weights/final`
+  + its `sampler_weights/final`). $0 charged.
