@@ -93,6 +93,28 @@ report; the $10 account balance must not be consumed.
 
 ## Run record
 
-- Launched: 2026-12-05 (PT), from this package.
-- Session / run path: _filled in after launch verification_
-- First verified steps / NLL: _filled in after launch verification_
+- Launch attempt 1: 2026-12-05 ~23:36 PT, from this package
+  (commit `92709c1a`). **BLOCKED before training started.**
+  Session `50f648d0-0c19-5281-8a77-62ff4f56437f` initialized, then
+  `create_lora_training_client` failed:
+  `tinker.BillingError 402 — Free checkpoint storage limit reached
+  (bytes or checkpoint count). Delete checkpoints or switch to
+  paid storage to create a new training client.`
+  No training client was created, no steps ran, **$0 charged**
+  (stdout in `candidate_run.log`; the aborted init left only
+  code.diff/config.json/logs.log in the logs dir).
+- Cause: the account's free checkpoint storage is full, dominated
+  by the v71 full run's 16 checkpoint entries (15 periodic
+  step-250…3250 checkpoints plus its final, across its three
+  sessions; ~1.5 GB per LoRA state, state + sampler copies), plus
+  the smoke run's final. The periodic v71 checkpoints are redundant
+  — the run completed and its final adapter is published on HF
+  (`aag1091/netconfig-yang-inkling-2-mini`) — but deleting
+  checkpoints is Avinash's call, not the launcher's.
+- NOT taken: the error's "switch to paid storage" option. That
+  would consume the $10 balance and is forbidden by the standing
+  cost guardrail.
+- To unblock: delete the v71 run's periodic checkpoints (keep its
+  final `tinker://34e5bd11-7df6-52a1-a535-945764fc2a12:train:0/weights/final`
+  and the smoke final, or rely on the HF copy), then relaunch with
+  the Launch command above. No code or data change is needed.
