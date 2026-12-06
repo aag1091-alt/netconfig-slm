@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "access-session": {
+      "Cisco-IOS-XE-sanet:limit": {
+       "max-limit": 65535
+      }
+     }
+    }
+   ]
+  }
+ }
+}

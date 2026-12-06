@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:private-vlan": {
+        "association": {
+         "host": {
+          "primary-range": 1002
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
