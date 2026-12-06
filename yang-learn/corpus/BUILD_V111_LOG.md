@@ -68,3 +68,42 @@ Generator: `gen_corpus_v111.py rs_tip`. Profiles P359–P364.
 - IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
   depth over these classes landed in v110; PM breadth exhausted
   at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v111.py finalize` assembled the RS part (360) into
+`train_v111_additions.jsonl` (**335**) and
+`dev_v111_additions.jsonl` (**25**) and wrote
+`manifest_v111_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v110 set
++ v111 train/dev additions): **75,118 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,118 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v110**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v110, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v111 (gated in-generator; independently verified by
+verify_v111_holdout.py / verify_v111_rs.py, all 0 errors). Git
+freeze check: the v111 commits (plan a38d3e67, batches 0e2ae1f2
+/ 0176fd66 and this finalize) touch only v111 files — no
+v1–v110 corpus file, generator, or the scoped library was
+modified. (Interleaved parallel work on the candidate-v98
+Tinker run — its commits and log files — touches no corpus
+files and was left untouched by this job, per plan §3.)
+
+Corpus totals after v111: **train 124,628 + 335 = 124,963**;
+dev 6,218 + 25 = 6,243; holdouts 16,807 + 120 = 16,927.
+
+MILESTONE: with v111 the ip-under-TenGigabitEthernet subtree
+has full IV/SR/TE/RS depth (35 classes; RS over 24 of the 35
+range leaves, mirroring v101's ip-under-GigabitEthernet). Next
+frontiers: the last deferred protocol-under-TenGig subtree
+(ipv6 under-TenGig, 11 GO classes), the other interface list
+types, cross-family compositions tranche 2+, or the held B1
+library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+NO_RENDERER); reserved pools stay holdout-only; training held,
+$0 spend.
