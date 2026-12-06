@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "mpls": {
+      "Cisco-IOS-XE-mpls:traffic-eng": {
+       "administrative-weight": 4294967295
+      }
+     }
+    }
+   ]
+  }
+ }
+}
