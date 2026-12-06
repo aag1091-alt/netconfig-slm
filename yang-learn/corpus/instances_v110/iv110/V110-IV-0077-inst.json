@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "mroute-proxy": {
+        "MFR": -1
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

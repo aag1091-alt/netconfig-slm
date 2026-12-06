@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "ip": {
+      "Cisco-IOS-XE-ospf:router-ospf": {
+       "ospf": {
+        "message-digest-key": [
+         {
+          "id": 2
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
