@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ethernet:port-settings": {
+      "duplex": "bogus-value"
+     }
+    }
+   ]
+  }
+ }
+}

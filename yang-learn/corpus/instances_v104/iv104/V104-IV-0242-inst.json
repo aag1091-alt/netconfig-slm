@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-switch:l2protocol-tunnel": {
+      "drop-threshold": {
+       "vtp": {
+        "pps_num": 4097
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
