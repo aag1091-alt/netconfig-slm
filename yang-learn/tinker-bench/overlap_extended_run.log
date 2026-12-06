@@ -1,0 +1,6 @@
+locations abstracted: 27; item content vocab: 81
+corpus files: 275, records: 137835, texts: 275670, abstracted shingles: 275764
+step_1_spec_translation: 1665 items, pattern-flagged 0, paraphrase-flagged 0, max jaccard 0.3
+step_1_spec_conflict: 1680 items, pattern-flagged 0, paraphrase-flagged 0, max jaccard 0.2857
+A3 signature-matching corpus texts: 0
+wrote /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-bench/overlap_report_extended.json
