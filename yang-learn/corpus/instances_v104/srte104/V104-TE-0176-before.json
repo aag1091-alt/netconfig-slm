@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-switch:l2protocol-tunnel": {
+      "shutdown-threshold": {
+       "stp": {
+        "pps_num": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

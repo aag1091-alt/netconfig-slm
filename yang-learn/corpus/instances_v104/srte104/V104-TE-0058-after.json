@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-l2vpn:evpn": {
+      "ethernet-segment": [
+       {
+        "es-value": 1,
+        "df-election-new": {
+         "preempt-time": 1
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
