@@ -1,0 +1,25 @@
+credential: custom.tinker surrogate loaded in-process; SDK auth routes via TINKER_CREDENTIAL_CMD
+downloading tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58:train:0/weights/final -> /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/adapter_final
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 210, in _download_external_weights
+    urllib.request.urlretrieve(url, str(fetched))
+  File "/usr/lib/python3.12/urllib/request.py", line 276, in urlretrieve
+    raise ContentTooShortError(
+urllib.error.ContentTooShortError: <urlopen error retrieval incomplete: got only 1479589031 out of 1484885436 bytes>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/download_final_adapter.py", line 80, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v98/download_final_adapter.py", line 66, in main
+    out = weights.download(tinker_path=SAMPLER_PATH,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 103, in download
+    _download_through_export(sc, rc, tinker_path, out)
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 141, in _download_through_export
+    _download_external_weights(
+  File "/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-smoke/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 212, in _download_external_weights
+    raise WeightsDownloadError(
+tinker_cookbook.exceptions.WeightsDownloadError: Failed to download 'adapter_model.safetensors.age' from its signed URL.

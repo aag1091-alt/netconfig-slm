@@ -465,3 +465,47 @@ report; the $10 account balance must not be consumed.
   HEALTHY/silent). State restored in full; the trainer
   was never restarted by this work.
 - Recovery (2026-12-06 ~10:09 PT): ensure_service.sh printed "REPAIRED unit-installed unit-enabled service-started" after a runtime replacement; service reinstalled/enabled/started, resumed from checkpoint 002750, steps advancing (2751 -> 2756 at verification), cumulative cost $0.0, free tier only.
+- **TRAINING COMPLETE (2026-12-06, final step 3,696, ~19:41 UTC).**
+  The supervised run finished the full epoch: metrics.jsonl holds
+  all 3,697 rows (steps 0–3,696), progress 1.0, "Training completed
+  successfully" in candidate_run_supervised.log. Final checkpoint
+  (checkpoints.jsonl, session `29f59deb-6e95-588d-8a6a-e3de7c0d8b58`
+  — a later supervised resume moved the session again after the
+  002750 recovery; the wrapper followed checkpoints.jsonl):
+  state `tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58:train:0/weights/final`,
+  sampler `tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58:train:0/sampler_weights/final`.
+  Train NLL: 4.012 (step 0) → 0.020 (final step); mean over the
+  last 100 steps 0.043. Cumulative trained tokens 21,408,294.
+  **Total cost $0.00** — free model ID only at every verified
+  reading across all sessions; the $10 balance was never consumed.
+- Adapter downloaded + verified (2026-12-06): the final sampler
+  weights were exported via the Tinker API and downloaded to
+  **`adapter_final/`** in this package (weights live on disk/HF,
+  not in git — `*.safetensors` is gitignored). Files:
+  `adapter_model.safetensors` — 1,484,522,693 bytes, sha256
+  `61999ad87930d6c964da04591fe335262763c7893b90a6e9c2a29c7448e031c5`;
+  `adapter_config.json` — 934 bytes, sha256
+  `7c4821f8f443de1d52d092093c5bdb57bafcfe431bd83b0c28b51852283a86bd`.
+  Integrity: the safetensors parses cleanly — 434 tensors, all
+  float32, 217 lora_A + 217 lora_B pairs; config reads PEFT LORA,
+  r 32, lora_alpha 32, target_modules all-linear, task CAUSAL_LM —
+  the v71 recipe exactly, base `thinkingmachines/Inkling-2-Mini`.
+  Download path notes (for the next run): this SDK's export
+  loader accepts only `weights/` checkpoint paths (the
+  `sampler_weights/final` path was rejected with exactly that
+  message), so the export was made from `weights/final`; and the
+  cookbook's single-shot urllib fetch truncated at ~99.6% twice,
+  so the working downloader is
+  `download_final_adapter_resumable.py` (same export flow, curl
+  resume mode; the temporary export was deleted afterwards).
+  `download_final_adapter.py` is the first-attempt record.
+- Head-to-head bench (2026-12-06, board #216 protocol): candidate
+  vs published on bench214 — **203/214 = 94.9% each, a tie at
+  every aggregation level** (per-family identical; 2-for-2 IV
+  per-item swap underneath). Full record in
+  `../tinker-bench/RESULTS.md`. Access-port workflow probe re-run
+  against the candidate (board #256): same stage outcomes as the
+  published model — see
+  `data/plan_slice/probes/access-port-workflow-candidate/`.
+  Publish decision referred to Codex per Avinash's Dec 6, 2026
+  rule (board post after the bench).
