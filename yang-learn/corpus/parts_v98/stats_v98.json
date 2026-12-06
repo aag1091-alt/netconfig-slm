@@ -1,0 +1,23 @@
+{
+ "holdout": {
+  "part": "holdout",
+  "kept": 120,
+  "by_shape": {
+   "C4": 15,
+   "C3a": 15,
+   "C3b": 15,
+   "C3c": 15,
+   "C2a": 15,
+   "C2b": 15,
+   "C2c": 15,
+   "C2d": 15
+  },
+  "by_edit_count": {
+   "4": 15,
+   "3": 45,
+   "2": 60
+  },
+  "drops": {},
+  "yangson_dropped": 0
+ }
+}
