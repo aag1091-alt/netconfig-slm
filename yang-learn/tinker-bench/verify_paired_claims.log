@@ -1,0 +1,9 @@
+holdout_v98: 120 records, 120 distinct prompts
+
+[published (v71)] manifest: 105406 records, 71 source files, non-train sources: []
+[published (v71)] chat artifact: 105406 records; holdout prompt collisions: 0; holdout completion collisions: 0
+
+[candidate (v98)] manifest: 118325 records, 97 source files, non-train sources: []
+[candidate (v98)] chat artifact: 118325 records; holdout prompt collisions: 0; holdout completion collisions: 0
+
+VERDICT: PASS -- neither checkpoint trained on holdout_v98
