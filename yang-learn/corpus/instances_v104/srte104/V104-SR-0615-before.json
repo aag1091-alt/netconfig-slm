@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-l2vpn:xconnect": {}
+    }
+   ]
+  }
+ }
+}
