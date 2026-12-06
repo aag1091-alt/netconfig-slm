@@ -1,0 +1,4 @@
+vlan 10
+vlan 30
+interface GigabitEthernet1/0/1
+ switchport access vlan 10

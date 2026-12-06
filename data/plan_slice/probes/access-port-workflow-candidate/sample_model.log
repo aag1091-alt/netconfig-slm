@@ -1,0 +1,7 @@
+credential: custom.tinker surrogate loaded in-process (real key stays in the vault)
+renderer: tml_v0
+sampling client: model_path=tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58:train:0/sampler_weights/final
+attempt 1: tokens=640 stop=stop parse={'ok': True, 'n_edits': 4}
+attempt 2: tokens=640 stop=stop parse={'ok': True, 'n_edits': 4}
+attempt 3: tokens=640 stop=stop parse={'ok': True, 'n_edits': 4}
+wrote /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/data/plan_slice/probes/access-port-workflow-candidate/model_generations.jsonl

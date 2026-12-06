@@ -1,0 +1,1 @@
+Configure GigabitEthernet 1/0/1 as an access port for a desk phone and PC: data (access) VLAN 10 and voice VLAN 30. VLANs 10 and 30 do not exist yet — create their configuration entries. Change nothing else.
