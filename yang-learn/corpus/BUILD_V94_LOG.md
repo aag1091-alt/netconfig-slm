@@ -44,3 +44,29 @@ the v91 template's scenario-group prefixes (rs91/hrs91) in the
 corrected to rs94/hrs94 and the holdout regenerated before this
 commit; prompts, values and verdicts were unchanged (re-verified
 0 errors after regeneration).
+
+## Batch 2 — RS GigabitEthernet (2026-12-05)
+
+Generator: `gen_corpus_v94.py rs_gi`. Profiles P295–P300
+(plan §2).
+
+- generated **360** records (6 profiles × 4 rules × 15)
+- prompt dedupes **0**
+- final **360**: revised_schema 360; verdicts allowed 231 /
+  not_allowed 129; splits train 335 / dev 25 (quota 24, exactly
+  the planned split)
+- independent verification `verify_v94_rs.py` (fresh code: zero
+  overlap vs prior files and holdout-v94, no holdout profile,
+  verdict re-evaluation from prompt text): **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: 120 checked, 0 errors
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation: {tool: none}`
+  (profile rules, not base schema; v23–v91 precedent)
+- prompt-collision dedupes: holdout 0, RS 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE GigabitEthernet depth was v93; PM breadth exhausted
+  at v21, PV NO_RENDERER
