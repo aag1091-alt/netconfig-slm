@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-switch:srr-queue": {
+      "bandwidth": {
+       "share": {
+        "weight3": 255
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
