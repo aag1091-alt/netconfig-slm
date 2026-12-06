@@ -60,3 +60,24 @@ Note: `gen_corpus_v101.py`, `verify_v101_holdout.py`,
 `verify_v101_rs.py` and `verify_v101_common.py` were written after
 the plan commit 96f98083 and are committed with this batch (same
 as v20–v100 practice); no v101 generation preceded the plan commit.
+
+## Batch 2 — RS (`rs_gi`)
+
+Generator: `gen_corpus_v101.py rs_gi`. Profiles P319–P324, 24
+leaf-disjoint rules over 24 of the 35 v100 range classes.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 231
+  / not_allowed 129
+- independent verification `verify_v101_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS records are profile predicates, not
+  yangson arbitrations — the v23–v99 RS precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
