@@ -103,3 +103,45 @@ depth. Identical behaviour to v97's GigabitEthernet build (same
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v109 (the v106→v107 pattern); PM breadth exhausted at v21;
   PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v108.py finalize` assembled the IV part (289) and
+the SR/TE part (184) into `train_v108_additions.jsonl` (**421**)
+and `dev_v108_additions.jsonl` (**52**) and wrote
+`manifest_v108_addendum.json`. By family: train = IV 263 /
+SR 79 / TE 79; dev = IV 26 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v107 set
++ v108 train/dev additions): **75,118 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,118 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v107**, the usual depth
+pattern: every IV/SR/TE target leaf was already evidenced by
+the v5–v21 PM breadth, so this tranche adds depth, not new
+paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v108 (gated in-generator; independently verified by
+verify_v108_holdout.py / verify_v108_iv.py /
+verify_v108_srte.py, all 0 errors). Git freeze check: the v108
+commits (plan 13c2216b, batches e2f3985e / a2875201 / 44b7d8f6
+and this finalize) touch only v108 files — no v1–v107 corpus
+file, generator, or the scoped library was modified.
+(Interleaved parallel work on the candidate-v98 Tinker run —
+its commits and log files — touches no corpus files and was
+left untouched by this job, per plan §3.)
+
+Corpus totals after v108: **train 123,403 + 421 = 123,824**;
+dev 6,081 + 52 = 6,133; holdouts 16,433 + 130 = 16,563.
+
+MILESTONE: with v108 the isis-under-TenGigabitEthernet subtree
+has IV/SR/TE depth (42 classes; SR/TE over 23 of the 24 eligible
+classes — the authentication-lan mode/options class keeps IV
+depth only, per the drops note). Next frontiers: RS profiles
+over the v108 range classes (v109), then the remaining deferred
+protocol-under-TenGig subtrees (ip, then ipv6 under-TenGig),
+the other interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; training held, $0 spend.
