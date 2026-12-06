@@ -81,3 +81,49 @@ leaf-disjoint rules over 24 of the 35 v100 range classes.
 - relabels: 0; padding: none
 - IV / SR / TE / PM / PV: not generated in this tranche — RS
   only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v101.py finalize` assembled the RS part (360) into
+`train_v101_additions.jsonl` (**335**) and
+`dev_v101_additions.jsonl` (**25**) and wrote
+`manifest_v101_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v100 set +
+v101 train/dev additions): **75,111 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,111 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v100**, the usual depth
+pattern: every ip-under-Gi leaf in scope was already
+direct-evidenced by the v5–v21 interface PM breadth and the v100
+IV/SR/TE depth, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v101 (gated in-generator; independently verified by
+verify_v101_holdout.py / verify_v101_rs.py, all 0 errors). Git
+freeze check: the v101 commits (plan 96f98083, batches 0f20b751 /
+8feaf154 and this finalize) touch only v101 files — no v1–v100
+corpus file, generator, or the scoped library was modified.
+(Interleaved parallel work on the tinker-candidate-v98 snapshot
+— its log files — touches no corpus files.)
+
+Corpus totals after v101: **train 119,143 + 335 = 119,478**;
+dev (incl. base) 5,812 + 25 = 5,837; holdouts 15,199 + 120
+(v101) = 15,319.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented for ip/ipv6
+top-level trees in v92, the 64 NO-GO GigabitEthernet classes of
+the v93 plan §1, the four ospfv3 multi-area-id-cost classes'
+leaf-omitted SR/TE states in v95, and the isis
+authentication-lan mode/options class's SR/TE after-states in
+v97), VRF_DEF_MUST, NO_RENDERER for PV on the new families.
+Next frontiers: the last deferred protocol-under-Gi subtree
+(ipv6 — 11 GO classes from the v93 re-probe), the other
+interface list types, further cross-family compositions, or
+the held B1 library extension. The 20,220 interface facts at
+the reserved lists stay holdout-only by design, as do the 2,300
+non-interface facts in the v5/v6 reserved hash slices. Token
+counts not computed (tokenizer file absent on this VM, same as
+v4–v100).
