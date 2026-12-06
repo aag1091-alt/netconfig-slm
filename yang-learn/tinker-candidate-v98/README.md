@@ -376,3 +376,42 @@ report; the $10 account balance must not be consumed.
   Supervised stdout: `candidate_run_supervised.log`.
   Free tier only, $0 charged; $10 balance untouched. Not
   complete — no final, no bench yet.
+- Supervised progress + board #247 check (2026-12-06
+  ~16:38–16:46 UTC): after the kill-test recovery the
+  supervisor did NOT restart again in that instance — the
+  log shows no [supervisor] line after the 15:26:44 UTC
+  kill-test resume. That instance (session
+  `a00c9ac5-7ec7-5fae-b834-533bb4dbeaa7`) ran steadily
+  from step 1500 to step 2,095 (56.7%, cumulative tokens
+  12,138,618, NLL 0.089 at step 2095), saving checkpoints
+  001750 and 002000; server-side verified (list_user_
+  checkpoints): session a00c9ac5 holds 001500/001750/
+  002000, state 4.432 GB + sampler 1.477 GB each, 002000
+  saved 16:12:55 UTC, expires 2027-01-05; pool 18
+  checkpoints / 53.19 GB; NO v98 final (the only finals
+  in the pool are the v71 and smoke runs). Spend $0.00 —
+  cumulative_usd 0.0 in metrics, free model ID only, no
+  paid fallback in the launcher; $10 balance untouched.
+  BUT at the #247 check the worker was NOT running in
+  this VM instance: the runtime restarted ~16:20 UTC
+  (journal lists only the 16:20:59 boot), the trainer
+  died with it at step 2095 (last metrics 16:21:25 UTC),
+  and the systemd unit was GONE — /etc/systemd/system is
+  ephemeral across these runtime restarts, so
+  "enabled at boot" did not survive. The unit file is
+  now kept in this package as
+  `tinker-candidate-v98.service` (same definition as
+  #244) so it can be reinstalled verbatim. Reinstalled
+  and started 16:43:00 UTC: the wrapper preserved
+  metrics as metrics.jsonl.pre_resume_002000_auto,
+  resumed from tinker://a00c9ac5-7ec7-5fae-b834-
+  533bb4dbeaa7:train:0/weights/002000 under new session
+  `d84335be-b2ff-5361-b614-93a739e2ad6a`, LR at step
+  2000 = 2.478712e-4 (exactly the linear schedule),
+  NLL 0.015–0.098 over steps 2000–2009, service active,
+  NRestarts=0, advancing past step 2009 at verification.
+  Not complete — no final, no pinned comparisons yet.
+  Known limit, stated plainly: if the runtime restarts
+  again, the unit must be reinstalled from the package
+  copy before the service can resume; the checkpoints
+  themselves are server-side and safe.
