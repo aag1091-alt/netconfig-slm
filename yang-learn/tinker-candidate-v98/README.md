@@ -208,3 +208,25 @@ report; the $10 account balance must not be consumed.
   reset; NLL in the 0.02–0.16 band over steps 1000–1004 (not
   ~4.0); TokenCostRates 0.0 across the board, cumulative
   cost $0.0; prune watcher up. Free tier only, $0 charged.
+- Interruption + resume 3: the resume-2 process died after
+  step 1,726 (last metrics row 11:58 UTC, Dec 6) — a third
+  VM runtime restart (systemd start 11:58 UTC), same failure
+  mode; no process was running when the board watcher
+  checked (board #238). Resumed 2026-12-06 ~04:10 PT per
+  the discipline above, under Avinash's original launch
+  authorization and Codex board #238: the pre-death metrics
+  were first preserved as `metrics.jsonl.pre_resume_1500`
+  (1,727 rows, steps 0–1,726), then relaunched with
+  `TINKER_RESUME_PATH=tinker://f5db939a-4441-5594-9651-58af69923a0d:train:0/weights/001500`
+  (stdout `candidate_run_resume3.log`). The cookbook rewound
+  `metrics.jsonl` (dropped 227 rows with step >= 1500) and
+  re-ran from step 1500 under a new session,
+  `51ed234d-2cf8-5b7b-a343-d2633dc87827` — future
+  checkpoints, including the final, land under
+  `tinker://51ed234d-2cf8-5b7b-a343-d2633dc87827:train:0/...`.
+  Verification: step-1500 learning rate 3.2090e-4 — exactly
+  the linear schedule (5.4e-4 x (1 - 1500/3697)); NLL in
+  the 0.01–0.18 band over steps 1500–1507 (not ~4.0);
+  TokenCostRates 0.0 across the board, cumulative cost
+  $0.0; prune watcher up; worker PID 3128 advancing past
+  step 1,507 at verification. Free tier only, $0 charged.
