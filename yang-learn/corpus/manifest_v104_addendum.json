@@ -1,0 +1,61 @@
+{
+ "corpus": "v104 additions (tranche 101, DEPTH, IV + SR/TE, /native/interface/TenGigabitEthernet interface-native subtrees only (113 GO classes of the 2026-12-06 fresh probe; 191 protocol-subtree GO classes deferred, 63 NO-GO excluded at plan time); train/dev only; benchmark v1, corpora v1-v103 and holdouts v3-v103 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v104.py",
+ "plan": "yang-learn/CORPUS_V104_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V104_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 1455,
+   "by_family": {
+    "instance_validity": 875,
+    "state_reconstruction": 290,
+    "typed_edit": 290
+   },
+   "by_part": {
+    "iv_tgi": 875,
+    "srte_tgi": 580
+   }
+  },
+  "dev_additions": {
+   "total": 58,
+   "by_family": {
+    "instance_validity": 32,
+    "state_reconstruction": 13,
+    "typed_edit": 13
+   },
+   "by_part": {
+    "iv_tgi": 32,
+    "srte_tgi": 26
+   }
+  }
+ },
+ "held_out_v104": {
+  "total": 380,
+  "by_family": {
+   "instance_validity": 226,
+   "state_reconstruction": 77,
+   "typed_edit": 77
+  },
+  "file": "holdout_v104.jsonl",
+  "overlap": "zero prompts shared with any v1-v104 train/dev file, holdout-v3..v103 or benchmark v1 (gated in-generator; independently verified by verify_v104_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v104_raw": 75118,
+  "before_v104_normalized": 39775,
+  "with_v104_additions_raw": 75118,
+  "with_v104_additions_normalized": 39775,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v103): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v104_holdout.py, verify_v104_iv.py, verify_v104_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella (probed 2026-12-04 in v61/v65/v76) and for Cisco-IOS-XE-mdns-gateway (v76) and for Cisco-IOS-XE-track (v78). The v80 fresh probe additionally found three radius-server classes NO-GO with minimal chain states (v80 plan section 1), the v84 probe five snmp pimstdmib period classes NO-GO, the v86 probe all 19 buffers candidates NO-GO / PRE_EXCLUDED, and the v88 probe four mac classes and two system mmode classes NO-GO, and the v92 probe the whole /native/ip + /native/ipv6 trees NO-GO (195 classes, RawMemberError). The v104 fresh probe of the TenGigabitEthernet slice (368 candidates) found 304 GO / 63 NO-GO / 1 PRE_EXCLUDED after the disclosed interface-encoding correction (plan section 1); the 63 NO-GO classes are excluded at plan time and the 191 protocol-subtree GO classes are deferred, not NO-GO. Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v104: TenGigabitEthernet RS profiles are deferred to v94 (plan section 5)."
+ ]
+}
