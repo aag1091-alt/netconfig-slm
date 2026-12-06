@@ -1,0 +1,47 @@
+{
+ "edits": [
+  {
+   "new": {
+    "vlan-id": "10"
+   },
+   "op": "add_entry",
+   "path": "/native/vlan/configuration-entry",
+   "target": {
+    "list": "/native/vlan/configuration-entry"
+   }
+  },
+  {
+   "new": {
+    "vlan-id": "30"
+   },
+   "op": "add_entry",
+   "path": "/native/vlan/configuration-entry",
+   "target": {
+    "list": "/native/vlan/configuration-entry"
+   }
+  },
+  {
+   "new": 10,
+   "old": 20,
+   "op": "set",
+   "path": "/native/interface/GigabitEthernet/switchport-config/switchport/access/vlan/vlan",
+   "target": {
+    "key": {
+     "name": "1/0/1"
+    },
+    "list": "/native/interface/GigabitEthernet"
+   }
+  },
+  {
+   "new": 30,
+   "op": "set",
+   "path": "/native/interface/GigabitEthernet/switchport-config/switchport/voice/vlan/vlan",
+   "target": {
+    "key": {
+     "name": "1/0/1"
+    },
+    "list": "/native/interface/GigabitEthernet"
+   }
+  }
+ ]
+}
