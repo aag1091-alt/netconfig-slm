@@ -1,0 +1,48 @@
+# Corpus v111 build log — DEPTH tranche 108 (RS, ip-under-TenGigabitEthernet profiles)
+
+Plan: `yang-learn/CORPUS_V111_PLAN.md` (commit a38d3e67, committed
+BEFORE any v111 generation). Built 2026-12-06 by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation
+runs freely; the ONLY thing held is model TRAINING ($0 spend, no
+paid jobs, no Hugging Face publishing). Codex acts as
+coordinator/reviewer on the Muse Board; generation never waits
+on the board. v110 completed IV/SR/TE depth over the
+ip-under-TenGigabitEthernet subtree; this tranche supplies the
+RS profiles deferred there, mirroring v101's
+ip-under-GigabitEthernet RS tranche with the list type changed.
+
+Generator: `gen_corpus_v111.py` (adapted from gen_corpus_v101.py;
+disclosed adaptations: GigabitEthernet → TenGigabitEthernet in
+all 24 rule-leaf paths, profile ids P359–P364 train / P365/P366
+holdout continuing the global sequence, part name rs_tip,
+finalize base-file set extended with the v101–v110 additions,
+v111 ids/groups/origins, blockers text updated with the v104
+probe's 63 NO-GO TenGigabitEthernet classes). Rule predicates,
+thresholds and question values are carried from v101 unchanged —
+the 24 leaves were re-verified in the v110 `classes()` table
+2026-12-06 before generation: all present, ranges identical to
+v101 §1, all range kind, must/when-free by the v110 class filter
+(35 range classes in the v110 GO supply; 24 used as leaf-disjoint
+train rules, the remaining 11 keep v110 IV/SR/TE depth only).
+
+Baseline (counted on disk 2026-12-06, manifest accounting):
+train 124,628 / dev 6,218 / holdouts 16,807; coverage 75,118 raw
+/ 39,775 normalized (97.5% of the 77,026 goal).
+
+## Batch 1 — holdout-v111 (generated FIRST)
+
+Generator: `gen_corpus_v111.py holdout`. Reservations: profiles
+P365/P366 only.
+
+- generated **120**: RS 120 (2 profiles × 4 rules × 15 questions)
+- prompt-overlap drops **0**
+- final **120**: split held_out_v111
+- independent verification `verify_v111_holdout.py`: **120
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v111.py`, `verify_v111_holdout.py`,
+`verify_v111_rs.py` and `verify_v111_common.py` were written
+after the plan commit a38d3e67 and are committed with this batch
+(same as v20–v110 practice); no v111 generation preceded the plan
+commit.
