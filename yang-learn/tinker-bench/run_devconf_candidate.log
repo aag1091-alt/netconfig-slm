@@ -1,0 +1,14 @@
+credential: custom.tinker surrogate loaded in-process (real key stays in the vault); SDK auth routes via TINKER_CREDENTIAL_CMD (no tml- prefix check there)
+surrogate: starts_with_hsurr=True length=38
+renderer: tml_v0 (tokenizer model: thinkingmachines/Inkling-2-Mini:peft:65536:free)
+stop sequences: [200006]
+arm=candidate: model_path=tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58:train:0/sampler_weights/final
+120 records loaded
+0 already done, 120 to sample
+  20/120 done (51s, 0.39/s)
+  40/120 done (69s, 0.58/s)
+  60/120 done (99s, 0.60/s)
+  80/120 done (119s, 0.67/s)
+  100/120 done (136s, 0.74/s)
+  120/120 done (153s, 0.78/s)
+finished: 120 new generations -> gens_devconf_candidate.jsonl
