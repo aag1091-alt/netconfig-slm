@@ -70,3 +70,56 @@ Generator: `gen_corpus_v94.py rs_gi`. Profiles P295–P300
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE GigabitEthernet depth was v93; PM breadth exhausted
   at v21, PV NO_RENDERER
+
+## Finalize (2026-12-05)
+
+`gen_corpus_v94.py finalize` assembled the RS part (360) into
+`train_v94_additions.jsonl` (**335**) and
+`dev_v94_additions.jsonl` (**25**) and wrote
+`manifest_v94_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v91 set +
+v93 train/dev additions + v94 train/dev additions; v92 added no
+files): **75,111 raw / 39,775 normalized** (of 154,052 / 68,248
+eligible; 75,111 raw = 97.5% of the 77,026-path 50% goal) —
+**flat vs v93**, the usual depth pattern: every RS rule-target
+leaf was already evidenced by v93, so this tranche adds RS depth,
+not new paths. One finalize bring-up fix, disclosed: the first
+finalize invocation used a base file set spanning v4–v93 that
+included the nonexistent v92 additions files (v92 was a
+probe-stopped tranche with no files) and the coverage subprocess
+failed before writing anything; the file set was corrected to
+the v93 precedent (v4–v91 range plus the v93 additions
+explicitly), no data changed, and finalize then ran clean.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v94 (gated in-generator; independently verified by
+verify_v94_holdout.py / verify_v94_rs.py, all 0 errors). Git
+freeze check: since the v93 coverage commit b87f1b4a, only the
+v94 plan, generator, verifiers and v94 corpus files were created
+— no v1–v93 corpus file, generator, or the scoped library was
+touched (the untracked docs/CLARIFY_BENCHMARK_SCOPE.md, outputs/
+and yang-learn/tinker-* entries predate or are unrelated to
+this build).
+
+Corpus totals after v94: **train 115,472 + 335 = 115,807**;
+dev (incl. base) 5,546 + 25 = 5,571; holdouts 14,133 + 120
+(v94) = 14,253.
+
+Blockers carried (unchanged): B1 (BGP/RIP PM-only — scoped
+library unmodified; the same absence documented for ip/ipv6
+top-level trees in v92, and for the 64 NO-GO GigabitEthernet
+classes of the v93 plan §1), VRF_DEF_MUST, NO_RENDERER for PV
+on the new families. MILESTONE: with v94 the GigabitEthernet
+interface-native subtrees have full IV/SR/TE/RS depth over the
+v93 probe map (RS over 24 of the 86 range leaves; the remaining
+62 range leaves and the enumeration classes keep IV/SR/TE depth
+only). Next frontiers: the deferred protocol-under-Gi subtrees
+(ospfv3 first), the other interface list types, cross-family
+compositions, or the held B1 library extension. The 20,220
+interface facts at the reserved lists stay holdout-only by
+design, as do the 2,300 non-interface facts in the v5/v6
+reserved hash slices. Token counts not computed (tokenizer
+file absent on this VM, same as v4–v93).

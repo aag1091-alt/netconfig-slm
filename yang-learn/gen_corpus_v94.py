@@ -461,9 +461,12 @@ def gen_finalize() -> dict:
         return json.loads(cov_out.read_text())
 
     base_files = [CORPUS / "train_v3_combined.jsonl"]
-    for n in range(4, 94):
+    for n in range(4, 92):
         base_files += [CORPUS / f"train_v{n}_additions.jsonl",
                        CORPUS / f"dev_v{n}_additions.jsonl"]
+    # v92 added no files (probe-stopped tranche); v93 set follows
+    base_files += [CORPUS / "train_v93_additions.jsonl",
+                   CORPUS / "dev_v93_additions.jsonl"]
     before = coverage(base_files, "before94.json")
     after = coverage(base_files + [CORPUS / "train_v94_additions.jsonl",
                                    CORPUS / "dev_v94_additions.jsonl"],
