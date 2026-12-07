@@ -55,3 +55,15 @@ Note: `gen_corpus_v124.py`, `verify_v124_holdout.py`,
 60523a95 and are committed with this batch (same as v114
 practice); no v124 generation preceded the plan commit.
 
+## Batch 2 — IV (`iv_50gi`)
+
+Generator: `gen_corpus_v124.py iv_50gi`. All 113 classes.
+
+- generated **907**; yangson drops **0**; prompt dedupes **0**
+- final **907**: valid 509 / invalid 398; splits train 880 /
+  dev 27 (the v114 IV shape, 898, plus the 9 records of the one
+  extra interface-native class, cts/role-based/sgt-map/sgt)
+- independent verification `verify_v124_iv.py`: **907 checked,
+  0 errors** (first run clean); holdout re-verified in the
+  finalize cross-checks below
+
