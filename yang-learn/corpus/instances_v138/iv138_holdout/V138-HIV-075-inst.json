@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/24",
+     "isis": {
+      "Cisco-IOS-XE-isis:isis-lan": {
+       "hello-multiplier-lan": {
+        "hello-multiplier": [
+         {
+          "levels": "not-a-real-value"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

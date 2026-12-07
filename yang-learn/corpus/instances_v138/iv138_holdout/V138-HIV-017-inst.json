@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/24",
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "ti-lfa": {
+        "protection": {
+         "fast-reroute-tilfa-list": [
+          {
+           "levels": "not-a-real-value"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

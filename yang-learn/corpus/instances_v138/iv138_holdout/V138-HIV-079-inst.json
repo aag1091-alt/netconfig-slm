@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/24",
+     "isis": {
+      "Cisco-IOS-XE-isis:priority": {
+       "priority-list": [
+        {
+         "levels": "not-a-real-value"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
