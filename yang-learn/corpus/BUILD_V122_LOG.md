@@ -49,3 +49,17 @@ Note: `gen_corpus_v122.py`, `verify_v122_holdout.py`,
 `verify_v122_common.py` were written after the plan commit
 ae0a7dda and are committed with this batch (same as v20–v121
 practice); no v122 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_fipv6`)
+
+Generator: `gen_corpus_v122.py iv_fipv6`. All 11 classes.
+
+- generated **89**; yangson drops **0**; prompt dedupes **0**
+- final **89**: valid 49 / invalid 40; splits train 62 / dev 27
+  (dev quota 26 is met by whole scenario groups — the
+  group-ordered assign_splits of the established method; the
+  8–9-record IV groups overshoot the quota, disclosed here;
+  v112's identical class set realized the identical split)
+- independent verification `verify_v122_iv.py`: **89 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **42 checked, 0 errors**

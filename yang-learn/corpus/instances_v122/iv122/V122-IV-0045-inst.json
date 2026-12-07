@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "ipv6": {
+      "Cisco-IOS-XE-ospfv3:ospf": {
+       "hello-interval": 0
+      }
+     }
+    }
+   ]
+  }
+ }
+}
