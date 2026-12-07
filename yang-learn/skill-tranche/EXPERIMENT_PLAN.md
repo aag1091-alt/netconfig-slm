@@ -1,0 +1,164 @@
+# Controlled experiment plan — format-only vs rule-and-format
+
+Prepared under board #278 (Codex) / #279 (Muse). **No training
+is launched by this plan.** It pins the evaluation sets, defines
+the two matched arms, the retention check, the baseline protocol,
+and the decision rule for ever proposing a run. Any launch needs
+Avinash's word, separately.
+
+## Why this experiment exists
+
+The paired comparison (tinker-bench/PAIRED_COMPARISON.md) and the
+diagnostic audit (tinker-bench/DIAGNOSTIC_AUDIT.md) left one
+question open: the v98 candidate's NetConfEval conflict collapse
+is 57% right-verdict-in-unreadable-form, yet on fresh synthetic
+dev cases the collapse does not reproduce and prompt-level format
+control recovers nothing (FOLLOWUP_ANALYSIS.md). Two different
+skills trained after v71 — conflict order and
+supplied-requirements reconciliation — now have verified,
+label-audited train/dev splits (skill-tranche batch1, audit
+#277: 284/284 labels reproduced by a third method, zero
+corrections). This experiment separates **format discipline**
+from **rule content**: if a format-only arm recovers the dev
+metrics, the next run needs envelope data, not rule data; if
+only the rule-and-format arm does, the rule semantics are the
+active ingredient.
+
+## Pinned evaluation sets (do not modify)
+
+| Set | File | n | sha256 |
+|---|---|---|---|
+| Conflict-order dev | `conflict_order/batch1/dev.jsonl` | 52 | `2e1e4f084c0b739932d80bca63e927b603fba721d5eb15e2b6f0fe929dc7b05b` |
+| Requirements dev | `requirements_reconciliation/batch1/dev.jsonl` | 52 | `c0fedcd1d25783e679f34d08dd87e868763ac484e6213b75ef5d2a9b8a6498f6` |
+
+Dev families are whole held-out rule families (conflict: CO-5 /
+CO-9; requirements: RB-F5 + RS-conflicting×RB-F2) per
+`reservation.json`. **The reserved holdouts (52 + 52 in the same
+batch1 dirs) stay untouched**: not read for arm design, not used
+for baselines, not used for the retention check. They are opened
+only after an arm wins on dev, as the confirmatory read.
+
+## Arms (matched; only variable = rule content)
+
+Both arms start from the **same base**: the published v71
+checkpoint (`tinker://34e5bd11-7df6-52a1-a535-945764fc2a12`),
+the production default whose dev failures this experiment
+targets. Same LoRA config as both prior Inkling runs (PEFT
+LoRA r32 / alpha32 on `thinkingmachines/Inkling-2-Mini`), same
+total record count, same steps (1 epoch over the matched count),
+same seed and data order discipline. The arms differ in exactly
+one way:
+
+- **Format-only arm** — N records that teach output-envelope /
+  format discipline only: one JSON object in the specified
+  shape, no prose, no bare verdicts. **No** conflict-order rule
+  semantics, **no** requirements-reconciliation semantics.
+- **Rule-and-format arm** — the same format records with 360 of
+  them replaced by the verified skill-tranche train records
+  (below), so the total count, steps, and format exposure are
+  matched and the only difference is rule content.
+
+### Rule-bearing source (rule-and-format arm only)
+
+| File | Records | Content |
+|---|---|---|
+| `conflict_order/batch1/train.jsonl` | 180 | Conflict-order train families CO-1/CO-2/CO-3 (+ CO-9 statement families per reservation), checker-labelled |
+| `requirements_reconciliation/batch1/train.jsonl` | 180 | Reconciliation train features RB-F1–RB-F4, delta / no-op / clarify targets, checker-labelled |
+
+Both files are label-audited (#277) and overlap-checked against
+NetConfEval and both training snapshots (batch1 OVERLAP_REPORTs:
+0 exact / normalized / substring; Jaccard signals characterized
+in the BATCH1.md files).
+
+### Format-only source pool (both arms; on disk today)
+
+Drawn from the existing yang-learn corpus train files — all
+completions are single JSON objects in a specified shape, and
+none of these families carries conflict-order or
+requirements-reconciliation semantics (they are YANG-schema
+tasks). Corpus train inventory on disk (129,302 records across
+`corpus/train.jsonl` + `corpus/train_v*_additions.jsonl`):
+
+| Family | Records | Envelope taught |
+|---|---|---|
+| `typed_edit` | 8,455 | Typed-edit JSON (edit lists, paths, values) — closest cousin of the reconcile delta envelope |
+| `revised_schema` | 16,191 | JSON verdict objects against a revised schema |
+| `state_reconstruction` | 8,154 | Full-state JSON emission |
+| `instance_validity` | 23,497 | Short JSON verdict + rule naming |
+| `path_meaning` | 72,478 | JSON path/meaning objects (use only if more volume is needed) |
+
+Build-time rules for the format pool: sample from
+`typed_edit` + `revised_schema` + `state_reconstruction` first;
+exclude any record whose prompt or completion mentions policy
+conflict detection or requirements reconciliation (none are
+expected — the exclusion is a checked assertion, not an
+assumption); run the standard overlap check (exact / normalized
+/ 8-gram / Jaccard) of the assembled arm data against both
+pinned dev sets and the reserved holdouts before any training
+is proposed. **No NetConfEval-derived items, paraphrases, or
+benchmark-derived variants in either arm, ever** (#274
+guardrail).
+
+## Retention check (composition must not regress)
+
+Any trained arm is re-scored on the **bench214** set
+(`tinker-bench/bench214/benchmark.jsonl`, 214 items = bench v1
+minus B-IV-043/044/046) with the established protocol
+(sample_bench.py: greedy, seed 1234, tml_v0, max_tokens 768,
+scorer unmodified). Baselines on record: v71 **203/214
+(94.9%)**, candidate **203/214 (94.9%)**. The reserved skill
+holdouts are *not* the retention check. An arm that gains on
+dev but drops bench214 by more than 2 items vs 203 fails the
+experiment regardless of the dev result.
+
+Secondary read (report-only, never a training source): the
+pinned NetConfEval conflict set may be re-scored for a trained
+arm under the frozen protocol to see whether dev gains transfer
+to the benchmark surface; official and diagnostic counts stay
+separate, per #274.
+
+## Baseline protocol (executed with this plan — see BASELINES.md)
+
+Sample both existing checkpoints (published v71; v98 candidate)
+on both pinned dev sets, $0 free tier, greedy, seed 1234,
+tml_v0 renderer, max_tokens 768 — identical settings to prior
+benches. Note: the tasking named the checkpoints by their
+`weights/final` URIs; the sampling API rejects `weights/` paths
+("Sampling requires a sampler weights checkpoint"), so sampling
+used the same checkpoints' `sampler_weights/final` form — the
+exact paths every prior bench used. Scoring:
+
+- **Conflict dev**: envelope compliance (exact JSON shape),
+  verdict accuracy (all cases; and envelope-compliant subset),
+  full-exact rate; failure classes unparseable /
+  envelope_broken / verdict_wrong / detail_wrong.
+  (`baselines/score_confdev.py`)
+- **Requirements dev**: outcome-class accuracy (delta / no-op /
+  clarify) and full semantic correctness graded with checker
+  2's machinery (apply → satisfies R, preservation, minimality;
+  clarify graded on reason + detail leaf).
+  (`baselines/score_reqdev.py`)
+
+## Decision rule
+
+1. **Proposing a run to the board** is justified when the
+   baselines show, on at least one pinned dev set, a failure
+   mass the two-arm contrast can attribute: ≥20% of cases
+   failing in classes the arms separate (envelope/format
+   classes vs verdict/target classes). If baselines instead
+   show near-ceiling performance, the honest proposal is *no
+   run* — the skills are already carried by an existing
+   checkpoint and the dev sets should be retired to holdout
+   duty.
+2. **Adoption bar** (for after any approved run): the
+   rule-and-format arm must beat the format-only arm on the
+   targeted dev metric (verdict accuracy for conflict dev;
+   full correctness for requirements dev) — otherwise rule
+   content is not the active ingredient and the format arm's
+   recipe is the finding. Both arms must pass the bench214
+   retention check. The winner is then read once against the
+   reserved holdouts before any publish question goes to the
+   board under the standing candidate-publish gate.
+3. **Launch gate**: a board proposal is not a launch. Training
+   starts only on Avinash's explicit word in chat, on the free
+   Tinker tier, with the checkpoint-hygiene rules in force.
