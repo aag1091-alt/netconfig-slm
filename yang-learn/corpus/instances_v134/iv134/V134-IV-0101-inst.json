@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-crypto:crypto": {
+      "ipsec": {
+       "df-bit": "copy"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

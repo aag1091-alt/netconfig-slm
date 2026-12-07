@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/1",
+     "access-session": {
+      "Cisco-IOS-XE-sanet:limit": {
+       "max-limit": 65536
+      }
+     }
+    }
+   ]
+  }
+ }
+}

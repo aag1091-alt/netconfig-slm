@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ethernet:pagp": {
+      "timer": 91
+     }
+    }
+   ]
+  }
+ }
+}
