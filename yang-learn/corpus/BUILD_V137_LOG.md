@@ -1,0 +1,52 @@
+# Corpus v137 build log — DEPTH tranche 134 (RS, ospfv3-under-TwoHundredGigE profiles)
+
+Plan: `yang-learn/CORPUS_V137_PLAN.md` (commit f34f7287, committed
+BEFORE any v137 generation). Built 2026-12-07 by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation
+runs freely; the ONLY thing held is model TRAINING ($0 spend, no
+paid jobs, no Hugging Face publishing). Codex acts as
+coordinator/reviewer on the Muse Board; generation never waits
+on the board. v136 completed IV/SR/TE depth over the
+ospfv3-under-TwoHundredGigE subtree; this tranche supplies
+the RS profiles deferred there, mirroring v127's
+ospfv3-under-FiftyGigabitEthernet RS tranche with the list type
+changed.
+
+Generator: `gen_corpus_v137.py` (adapted from gen_corpus_v127.py;
+disclosed adaptations: FiftyGigabitEthernet → TwoHundredGigE
+in all 24 rule-leaf paths, profile ids P463–P468 train / P469/P470
+holdout continuing the global sequence, part name rs_50ospf →
+rs_200ospf, finalize base-file set extended with the v127–v136
+additions, v137 ids/groups/origins, blockers text updated with the
+v134 probe's 61 NO-GO TwoHundredGigE classes and the v136
+multi-area-id-cost note). Rule predicates, thresholds and
+question values are carried from v127 unchanged — the 24 leaves
+were re-verified in the v136 `classes()` table 2026-12-07 before
+generation: all present, ranges identical to v127 §1, all range
+kind, must/when-free by the v136 class filter (103 classes, 99
+range / 4 enumeration in the v136 GO supply). The adapted
+generator was diffed against gen_corpus_v127.py (normalizing the
+renamed tokens) before any generation: the only differences are
+the intended version/scope changes above.
+
+Baseline (counted on disk 2026-12-07, manifest accounting):
+train 139,525 / dev 7,238 / holdouts 21,129; coverage 75,134 raw
+/ 39,775 normalized (97.5% of the 77,026 goal).
+
+## Batch 1 — holdout-v137 (generated FIRST)
+
+Generator: `gen_corpus_v137.py holdout`. Reservations: profiles
+P469/P470 only.
+
+- generated **120**: RS 120 (2 profiles × 4 rules × 15 questions)
+- prompt-overlap drops **0**
+- final **120**: split held_out_v137
+- independent verification `verify_v137_holdout.py`: **120
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v137.py`, `verify_v137_holdout.py`,
+`verify_v137_rs.py` and `verify_v137_common.py` were written
+after the plan commit f34f7287 and are committed with this batch
+(same as v20–v136 practice); no v137 generation preceded the plan
+commit.
