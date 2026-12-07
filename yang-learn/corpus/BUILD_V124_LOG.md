@@ -89,3 +89,45 @@ classes only.
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v125; PM breadth exhausted at v21; PV NO_RENDERER
 
+## Finalize (2026-12-07)
+
+`gen_corpus_v124.py finalize` assembled the IV part (907) and
+the SR/TE part (606) into `train_v124_additions.jsonl`
+(**1,460**) and `dev_v124_additions.jsonl` (**53**) and wrote
+`manifest_v124_addendum.json`. By family: train = IV 880 /
+SR 290 / TE 290; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v123 set
++ v124 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **+2 raw / flat normalized vs v123**:
+two concrete FiftyGigabitEthernet switchport-config leaf paths
+(port-security max-addresses, private-vlan association
+primary-range) are direct-evidenced for the first time by these
+IV/SR/TE records, under normalized paths already covered; the
+tranche is otherwise depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v124 (gated in-generator; independently verified by
+verify_v124_holdout.py / verify_v124_iv.py / verify_v124_srte.py,
+all 0 errors). Git freeze check: the v124 commits (plan
+60523a95, batches 22284dfe / 471663a2 / e24181e4 and this
+finalize) touch only v124 files — no v1–v123 corpus file,
+generator, or the scoped library was modified.
+
+Corpus totals after v124: **train 130,899 + 1,460 = 132,359**;
+dev 6,710 + 53 = 6,763; holdouts 18,693 + 380 = 19,073.
+
+MILESTONE: with v124 the FiftyGigabitEthernet interface-native
+subtrees have IV/SR/TE depth (113 classes; SR/TE over the 77
+eligible classes, mirroring v93's GigabitEthernet shape — the
+FiftyGig slice is the first interface list type since
+GigabitEthernet to carry the full 113-class native set,
+including cts/role-based/sgt-map/sgt). Next frontiers: RS
+profiles over these classes (v125), the deferred
+protocol-under-FiftyGig subtrees (ospfv3 first), the remaining
+interface list types, cross-family compositions tranche 2+, or
+the held B1 library extension. Blockers unchanged (B1,
+VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+training held, $0 spend.
