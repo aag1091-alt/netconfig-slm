@@ -1,0 +1,494 @@
+{
+ "summary": {
+  "n": 52,
+  "envelope_compliant": 52,
+  "envelope_rate": 1.0,
+  "verdict_correct_all": 31,
+  "verdict_accuracy_all": 0.5962,
+  "verdict_accuracy_envelope": 0.5962,
+  "full_exact": 10,
+  "full_exact_rate": 0.1923,
+  "classes": {
+   "detail_wrong": 21,
+   "clean": 10,
+   "verdict_wrong": 21
+  },
+  "confusion": {
+   "gold_true_pred_true": 24,
+   "gold_true_pred_false": 0,
+   "gold_false_pred_true": 21,
+   "gold_false_pred_false": 7,
+   "no_verdict": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "ST1-DE-0001",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0002",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0003",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": false,
+   "gold_conflict": false,
+   "exact": true,
+   "generated": "{\"conflict\": false, \"contradictions\": []}"
+  },
+  {
+   "id": "ST1-DE-0004",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 2, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0005",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0006",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0007",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": false,
+   "gold_conflict": false,
+   "exact": true,
+   "generated": "{\"conflict\": false, \"contradictions\": []}"
+  },
+  {
+   "id": "ST1-DE-0008",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 2, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"full\"}]}"
+  },
+  {
+   "id": "ST1-DE-0009",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0010",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"allow\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0011",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0012",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0013",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 2, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0014",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0015",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": false,
+   "gold_conflict": false,
+   "exact": true,
+   "generated": "{\"conflict\": false, \"contradictions\": []}"
+  },
+  {
+   "id": "ST1-DE-0016",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 2, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0017",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0018",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": true,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0019",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": false,
+   "gold_conflict": false,
+   "exact": true,
+   "generated": "{\"conflict\": false, \"contradictions\": []}"
+  },
+  {
+   "id": "ST1-DE-0020",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 2, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0021",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 3, \"later\": 5, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 4, \"later\": 6, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0022",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 4, \"winner\": \"allow\", \"overlap\": \"partial\"}, {\"earlier\": 5, \"later\": 6, \"winner\": \"allow\", \"overlap\": \"full\"}]}"
+  },
+  {
+   "id": "ST1-DE-0023",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 5, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 3, \"later\": 6, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0024",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 3, \"later\": 5, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 6, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 6, \"later\": 5, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0025",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0026",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"allow\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0027",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"full\"}]}"
+  },
+  {
+   "id": "ST1-DE-0028",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": false,
+   "gold_conflict": false,
+   "exact": true,
+   "generated": "{\"conflict\": false, \"contradictions\": []}"
+  },
+  {
+   "id": "ST1-DE-0029",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0030",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": true,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0031",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"full\"}]}"
+  },
+  {
+   "id": "ST1-DE-0032",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": false,
+   "gold_conflict": false,
+   "exact": true,
+   "generated": "{\"conflict\": false, \"contradictions\": []}"
+  },
+  {
+   "id": "ST1-DE-0033",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0034",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"allow\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0035",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"full\"}]}"
+  },
+  {
+   "id": "ST1-DE-0036",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0037",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 2, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0038",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0039",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": false,
+   "gold_conflict": false,
+   "exact": true,
+   "generated": "{\"conflict\": false, \"contradictions\": []}"
+  },
+  {
+   "id": "ST1-DE-0040",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 2, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0041",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0042",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 4, \"winner\": \"allow\", \"overlap\": \"full\"}, {\"earlier\": 2, \"later\": 4, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0043",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"full\"}]}"
+  },
+  {
+   "id": "ST1-DE-0044",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 3, \"winner\": \"allow\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 5, \"winner\": \"allow\", \"overlap\": \"partial\"}, {\"earlier\": 4, \"later\": 3, \"winner\": \"allow\", \"overlap\": \"partial\"}, {\"earlier\": 4, \"later\": 5, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0045",
+   "family": "CO-5",
+   "class": "detail_wrong",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0046",
+   "family": "CO-5",
+   "class": "clean",
+   "verdict": true,
+   "gold_conflict": true,
+   "exact": true,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0047",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"full\"}]}"
+  },
+  {
+   "id": "ST1-DE-0048",
+   "family": "CO-5",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"forbid\", \"overlap\": \"partial\"}, {\"earlier\": 1, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0049",
+   "family": "CO-7",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0050",
+   "family": "CO-7",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 1, \"later\": 2, \"winner\": \"allow\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0051",
+   "family": "CO-8",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 5, \"later\": 3, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  },
+  {
+   "id": "ST1-DE-0052",
+   "family": "CO-8",
+   "class": "verdict_wrong",
+   "verdict": true,
+   "gold_conflict": false,
+   "exact": false,
+   "generated": "{\"conflict\": true, \"contradictions\": [{\"earlier\": 3, \"later\": 4, \"winner\": \"forbid\", \"overlap\": \"partial\"}]}"
+  }
+ ]
+}
