@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "ip": {
+      "Cisco-IOS-XE-ospf:router-ospf": {
+       "ospf": {
+        "delay": {
+         "normalize": {
+          "offset": -1
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

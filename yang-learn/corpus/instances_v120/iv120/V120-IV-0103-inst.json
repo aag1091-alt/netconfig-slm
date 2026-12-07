@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "query-interval": 18000
+      }
+     }
+    }
+   ]
+  }
+ }
+}
