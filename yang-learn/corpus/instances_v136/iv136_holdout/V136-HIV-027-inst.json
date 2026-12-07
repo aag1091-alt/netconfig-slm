@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost": {
+       "dynamic": {
+        "weight": {
+         "resources": {
+          "value": -2
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
