@@ -54,3 +54,16 @@ Note: `gen_corpus_v132.py`, `verify_v132_holdout.py`,
 `verify_v132_common.py` were written after the plan commit
 da6a38cd and are committed with this batch (same as v20–v131
 practice); no v132 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_50ipv6`)
+
+Generator: `gen_corpus_v132.py iv_50ipv6`. All 12 classes.
+
+- generated **98**; yangson drops **0**; prompt dedupes **0**
+- final **98**: valid 54 / invalid 44; splits train 71 / dev 27
+  (dev quota 26 assigned by whole scenario groups, the v4
+  assign_splits behaviour — v122's 11-class set realized
+  89 records / train 62 / dev 27; the extra GO class adds 9)
+- independent verification `verify_v132_iv.py`: **98 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **46 checked, 0 errors**
