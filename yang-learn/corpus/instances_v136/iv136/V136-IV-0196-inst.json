@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "priority": 255
+     }
+    }
+   ]
+  }
+ }
+}

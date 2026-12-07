@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 2,
+        "cost-config": {
+         "dynamic": {
+          "default": 65534
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
