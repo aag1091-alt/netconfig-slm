@@ -49,3 +49,14 @@ Note: `gen_corpus_v118.py`, `verify_v118_holdout.py`,
 `verify_v118_common.py` were written after the plan commit
 02dd4842 and are committed with this batch (same as v20–v117
 practice); no v118 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_fisis`)
+
+Generator: `gen_corpus_v118.py iv_fisis`. All 42 classes.
+
+- generated **289**; yangson drops **0**; prompt dedupes **0**
+- final **289**: splits train 263 / dev 26; verdicts invalid
+  132 / valid 157
+- independent verification `verify_v118_iv.py`: **289 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **130 checked, 0 errors**
