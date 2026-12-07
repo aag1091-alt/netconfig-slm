@@ -1,0 +1,82 @@
+{
+ "tranche_texts": 568,
+ "netconfeval_step1": {
+  "sha256_exact": 0,
+  "normalized_exact": 0,
+  "shingle8_texts": 0,
+  "substring": 0,
+  "jaccard_max": 0.1,
+  "jaccard_ge_050_pairs": 0,
+  "examples": []
+ },
+ "snapshot_v71": {
+  "sha256_exact": 0,
+  "normalized_exact": 0,
+  "shingle8_texts": 45,
+  "substring": 0,
+  "jaccard_max": 0.522,
+  "jaccard_ge_050_pairs": 500,
+  "examples": [
+   {
+    "jaccard": 0.522,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   },
+   {
+    "jaccard": 0.522,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   },
+   {
+    "jaccard": 0.522,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   },
+   {
+    "jaccard": 0.522,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   },
+   {
+    "jaccard": 0.5,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   }
+  ]
+ },
+ "snapshot_candidate_v98": {
+  "sha256_exact": 0,
+  "normalized_exact": 0,
+  "shingle8_texts": 47,
+  "substring": 0,
+  "jaccard_max": 0.56,
+  "jaccard_ge_050_pairs": 1558,
+  "examples": [
+   {
+    "jaccard": 0.522,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   },
+   {
+    "jaccard": 0.522,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   },
+   {
+    "jaccard": 0.522,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   },
+   {
+    "jaccard": 0.522,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   },
+   {
+    "jaccard": 0.5,
+    "tranche": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet\", \"key\": {\"nam",
+    "ref": "edits target list native interface gigabitethernet ip address secondary key address 10 10 2 2 keys n"
+   }
+  ]
+ }
+}

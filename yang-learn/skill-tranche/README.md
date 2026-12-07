@@ -12,8 +12,8 @@ contract, #267/#269 execution):
   contradictions are missed most).
 - **requirements reconciliation** — mapping supplied feature
   requirements R onto a current state S as a verified minimal
-  typed delta, a no-op, or a clarify (reserved; generation not
-  yet started).
+  typed delta, a no-op, or a clarify (first batch built:
+  `requirements_reconciliation/batch1/`).
 
 Method, per the approved design:
 

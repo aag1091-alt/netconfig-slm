@@ -105,3 +105,6 @@ Reserved (held out of train entirely):
 - First generated artifact: `conflict_order/batch1/` (skill
   (a) only), with independent verification and overlap reports
   alongside it.
+- Skill (b) first batch: `requirements_reconciliation/batch1/`
+  (board #272) — 284 records, independently verified, built
+  entirely inside the groups reserved above.
