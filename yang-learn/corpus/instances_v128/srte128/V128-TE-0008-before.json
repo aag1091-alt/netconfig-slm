@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "isis": {
+      "Cisco-IOS-XE-isis:circuit-type": {
+       "levels": "level-1"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

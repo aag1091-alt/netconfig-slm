@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "isis": {
+      "Cisco-IOS-XE-isis:delay": {
+       "normalize": {
+        "offset": 16777215
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
