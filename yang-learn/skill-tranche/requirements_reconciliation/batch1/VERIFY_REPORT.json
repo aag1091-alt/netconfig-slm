@@ -1,0 +1,32 @@
+{
+ "splits": {
+  "train": {
+   "records": 180,
+   "failures": 0,
+   "outcomes": {
+    "delta": 114,
+    "no-op": 39,
+    "clarify": 27
+   }
+  },
+  "dev": {
+   "records": 52,
+   "failures": 0,
+   "outcomes": {
+    "delta": 32,
+    "no-op": 8,
+    "clarify": 12
+   }
+  },
+  "holdout": {
+   "records": 52,
+   "failures": 0,
+   "outcomes": {
+    "delta": 18,
+    "no-op": 8,
+    "clarify": 26
+   }
+  }
+ },
+ "failures": []
+}
