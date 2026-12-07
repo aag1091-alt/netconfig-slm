@@ -64,3 +64,22 @@ Generator: `gen_corpus_v120.py iv_fip`. All 35 classes.
 - independent verification `verify_v120_iv.py`: **313 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **124 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_fip`)
+
+Generator: `gen_corpus_v120.py srte_fip`. 27 eligible classes, op
+rotation set/add/unset, 4 variants per class.
+
+- generated **216**; yangson drops **0**; prompt dedupes **0**
+- final **216**: state_reconstruction 108 / typed_edit 108;
+  splits train 190 / dev 26 — exactly the v110 SR/TE shape (216)
+- independent verification `verify_v120_srte.py`: **216 checked,
+  0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v121; PM breadth exhausted at v21; PV NO_RENDERER
