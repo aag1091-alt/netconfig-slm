@@ -80,3 +80,41 @@ classes only.
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v117 (the v114→v115 pattern); PM breadth exhausted at v21;
   PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v116.py finalize` assembled the IV + SR/TE parts
+(1,407) into `train_v116_additions.jsonl` (**1,354**) and
+`dev_v116_additions.jsonl` (**53**) and wrote
+`manifest_v116_addendum.json`. By family: train = IV 876,
+SR 239, TE 239; dev = IV 27, SR 13, TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v115 set
++ v116 train/dev additions): **75,125 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,125 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v115**, the usual depth
+pattern: every ospfv3-under-FortyGig leaf in scope was already
+direct-evidenced by the v5–v21 interface PM breadth, so this
+tranche adds IV/SR/TE depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v116 (gated in-generator; independently verified by
+verify_v116_holdout.py / verify_v116_iv.py /
+verify_v116_srte.py, all 0 errors). Git freeze check: the v116
+commits (plan 2bfee4eb, batches d20567fa / 3a45b16b / 7245e704
+and this finalize) touch only v116 files — no v1–v115 corpus
+file, generator, or the scoped library was modified.
+
+Corpus totals after v116: **train 127,192 + 1,354 = 128,546**;
+dev 6,399 + 53 = 6,452; holdouts 17,585 + 332 = 17,917.
+
+MILESTONE: with v116 the ospfv3-under-FortyGigabitEthernet subtree
+has full IV/SR/TE depth (103 classes, mirroring v106's
+ospfv3-under-TenGigabitEthernet). Next frontiers: RS profiles over
+these classes (v117), the remaining deferred
+protocol-under-FortyGig subtrees (isis, then ip/ipv6), the other
+interface list types, cross-family compositions tranche 2+, or
+the held B1 library extension. Blockers unchanged (B1,
+VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+training held, $0 spend.
