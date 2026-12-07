@@ -1,0 +1,8 @@
+account usage: 16 checkpoints, 47278966190 bytes (44.03 GiB), storage rate $0.0/GB-month, est. monthly cost $0.0
+listed: 16 checkpoints, 47278966190 bytes total
+  session 29f59deb..: 10 ckpts, 29549353853 bytes [v98 candidate final (arm seed)] ['sampler_weights/002750', 'sampler_weights/003000', 'sampler_weights/003250', 'sampler_weights/003500', 'sampler_weights/final', 'weights/002750', 'weights/003000', 'weights/003250', 'weights/003500', 'weights/final']
+  session 34e5bd11..: 2 ckpts, 5909870785 bytes [v71 published final] ['sampler_weights/final', 'weights/final']
+  session 4b048051..: 2 ckpts, 5909870785 bytes [smoke final] ['sampler_weights/final', 'weights/final']
+  session d84335be..: 2 ckpts, 5909870767 bytes  ['sampler_weights/002750', 'weights/002750']
+forecast peak with this arm's final pair: 53188836957 bytes (53.2 GB of ~100 GB pool)
+verdict: OK -- headroom sufficient

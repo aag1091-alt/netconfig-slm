@@ -1,0 +1,3593 @@
+root:853 [INFO] Command line invocation: /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/run_arm.py
+tinker_cookbook.utils.ml_log:791 [INFO] Logging to: /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs
+tinker.lib.public_interfaces.service_client:162 [INFO] ServiceClient initialized for session 9ea5fbc8-3255-56a2-bab6-b1c4117114b4
+tinker.lib.public_interfaces.service_client:437 [INFO] TrainingClient initialized for model 9ea5fbc8-3255-56a2-bab6-b1c4117114b4:train:0 via load_weights
+tinker_cookbook.supervised.train:380 [INFO] Loaded weights from tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58:train:0/weights/final
+tinker_cookbook.utils.cost_estimation:190 [WARNING] Could not fetch model pricing from https://tinker-docs.thinkingmachines.ai/tinker/models.json (IncompleteRead: IncompleteRead(8713 bytes read, 9536 more expected)); logging token counts only
+tinker_cookbook.supervised.train:431 [INFO] Training for 76 batches x 1 epochs = 76 steps
+tinker_cookbook.supervised.train:589 [INFO] Starting epoch 0
+tinker_cookbook.supervised.common:339 [INFO] Weight reduction: 'mean' (token-mean loss)
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>You are transcribing one fully specified configuration edit into the JSON edit format. The instruction below states the edit exactly; write exactly that edit and nothing else. The answer is completely determined by the instruction.
+
+Current state fragment S:
+{
+ "ip": {
+  "access-list": {
+   "extended": [
+    {
+     "name": "summit-acl",
+     "rule": [
+      {
+       "action": "permit",
+       "destination": "10.221.194.0/24",
+       "seq": 80,
+       "source": "10.221.184.0/24"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
+
+Edit to write: In extended access list summit-acl, set the source of rule 80 to 10.221.204.0/24.
+
+Reply with one JSON object only: {"outcome": "delta", "edits": [...]}. Each edit is {"op": "add_entry", "path": <list path>, "key": {...}, "new": {...}} to create a list entry ("new" carries the key fields only), or {"op": "set", "path": <leaf path>, "new": <value>} to set a leaf. Every list segment in a path carries its key selector in brackets, in key order.<|end_message|><|message_model|><|content_text|>{"outcome": "delta", "edits": [{"op": "set", "path": "ip/access-list/extended[summit-acl]/rule[80]/source", "new": "10.221.204.0/24"}]}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Configure the OSPF ospf/process-id/area/virtual-link/authentication-key/auth-type to 0. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "area": [
+        {
+         "area-id": 1,
+         "virtual-link": [
+          {
+           "id": "10.2.2.2",
+           "authentication-key": {}
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "area": [
+        {
+         "area-id": 1,
+         "virtual-link": [
+          {
+           "id": "10.2.2.2",
+           "authentication-key": {
+            "auth-type": 0
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 0                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000540  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10581     │
+│ progress                           │ 0.013158  │
+│ time/finish_batch                  │ 14.722285 │
+│ time/get_batch                     │ 4.505299  │
+│ time/step                          │ 14.390286 │
+│ time/submit_batch                  │ 4.506333  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 10581     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10581     │
+│ train_mean_bpb                     │ 0.015850  │
+│ train_mean_nll                     │ 0.050184  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P319 (igmp helper and mroute standard): (1) igmp helper-address CEM-ACR must not exceed 200; (2) igmp helper-address Loopback must be at least 1000000; (3) igmp mroute-proxy CEM-ACR must be a multiple of 5; (4) igmp mroute-proxy Loopback must be exactly 1000000000.
+
+The igmp mroute-proxy Loopback is set to 1 (scenario 2). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P319 rule (4) requires The igmp mroute-proxy Loopback of exactly 1000000000; 1 is not 1000000000.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 1                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000533  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8381      │
+│ progress                           │ 0.026316  │
+│ time/finish_batch                  │ 5.251786  │
+│ time/get_batch                     │ 0.029734  │
+│ time/step                          │ 5.246006  │
+│ time/submit_batch                  │ 0.030598  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 18962     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8381      │
+│ train_mean_bpb                     │ 0.005411  │
+│ train_mean_nll                     │ 0.007357  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P436 (isis ipv6 tie-break path and tag standard): (1) ipv6 isis tie-break primary-path priority must not exceed 250; (2) ipv6 isis tie-break secondary-path priority must be at least 5; (3) ipv6 isis tie-break srlg-disjoint priority must be a multiple of 10; (4) ipv6 isis tag must be exactly 1000000000.
+
+The ipv6 isis tie-break srlg-disjoint priority is set to 2 (scenario 6). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P436 rule (3) requires The ipv6 isis tie-break srlg-disjoint priority to be a multiple of 10; 2 is not one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 2                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000526  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9720      │
+│ progress                           │ 0.039474  │
+│ time/finish_batch                  │ 4.432160  │
+│ time/get_batch                     │ 0.075825  │
+│ time/step                          │ 4.424871  │
+│ time/submit_batch                  │ 0.078040  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 28682     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9720      │
+│ train_mean_bpb                     │ 0.003228  │
+│ train_mean_nll                     │ 0.005721  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Remove the interface/TenGigabitEthernet/plim/qos/input/map/cos/cos-list/queue setting (currently low-priority) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "cos": {
+          "cos-list": {
+           "queue": "low-priority"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "cos": {
+          "cos-list": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 3                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000519  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8551      │
+│ progress                           │ 0.052632  │
+│ time/finish_batch                  │ 6.127545  │
+│ time/get_batch                     │ 0.013659  │
+│ time/step                          │ 6.121654  │
+│ time/submit_batch                  │ 0.014479  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 37233     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8551      │
+│ train_mean_bpb                     │ 0.002852  │
+│ train_mean_nll                     │ 0.008021  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the mpls traffic-eng/lsp/attributes/mpls-te-mode-config-lsp-attr/auto-bw/overflow-limit/limit from 1 to 10. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "EXP65A",
+       "mpls-te-mode-config-lsp-attr": {
+        "auto-bw": {
+         "overflow-limit": {
+          "limit": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "EXP65A",
+       "mpls-te-mode-config-lsp-attr": {
+        "auto-bw": {
+         "overflow-limit": {
+          "limit": 10
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 4                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000512  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8812      │
+│ progress                           │ 0.065789  │
+│ time/finish_batch                  │ 6.776316  │
+│ time/get_batch                     │ 0.014038  │
+│ time/step                          │ 6.770309  │
+│ time/submit_batch                  │ 0.014862  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 46045     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8812      │
+│ train_mean_bpb                     │ 0.003254  │
+│ train_mean_nll                     │ 0.008553  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P335 (TenGigabitEthernet access and carrier standard): (1) access-session max-limit must not exceed 32768; (2) carrier-delay msec must be at least 100; (3) carrier-delay seconds must be a multiple of 10; (4) channel-group link must be exactly 2.
+
+The channel-group link is set to 1 (scenario 8). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P335 rule (4) requires The channel-group link of exactly 2; 1 is not 2.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 5                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000504  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8201      │
+│ progress                           │ 0.078947  │
+│ time/finish_batch                  │ 7.389899  │
+│ time/get_batch                     │ 0.016836  │
+│ time/step                          │ 7.384158  │
+│ time/submit_batch                  │ 0.017631  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 54246     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8201      │
+│ train_mean_bpb                     │ 0.001627  │
+│ train_mean_nll                     │ 0.004014  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>You are transcribing one fully specified configuration edit into the JSON edit format. The instruction below states the edit exactly; write exactly that edit and nothing else. The answer is completely determined by the instruction.
+
+Current state fragment S:
+{
+ "vlan": {
+  "configuration-entry": [
+   {
+    "vlan-id": 2025
+   }
+  ]
+ }
+}
+
+Edit to write: Create the configuration entry for VLAN 2005.
+
+Reply with one JSON object only: {"outcome": "delta", "edits": [...]}. Each edit is {"op": "add_entry", "path": <list path>, "key": {...}, "new": {...}} to create a list entry ("new" carries the key fields only), or {"op": "set", "path": <leaf path>, "new": <value>} to set a leaf. Every list segment in a path carries its key selector in brackets, in key order.<|end_message|><|message_model|><|content_text|>{"outcome": "delta", "edits": [{"op": "add_entry", "path": "vlan/configuration-entry", "key": {"vlan-id": 2005}, "new": {"vlan-id": 2005}}]}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 6                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000497  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10007     │
+│ progress                           │ 0.092105  │
+│ time/finish_batch                  │ 7.111726  │
+│ time/get_batch                     │ 0.013133  │
+│ time/step                          │ 7.104607  │
+│ time/submit_batch                  │ 0.013791  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 64253     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10007     │
+│ train_mean_bpb                     │ 0.003051  │
+│ train_mean_nll                     │ 0.003467  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P250 (ldap standard): (1) ldap server-ordered transport port must not exceed 50000; (2) ldap server deadtime must be at least 60; (3) ldap server timeout retransmit must be a multiple of 10; (4) ldap server transport port must be exactly 636.
+
+The ldap server timeout retransmit is set to 5000 (scenario 9). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P250 rule (3) requires The ldap server timeout retransmit to be a multiple of 10; 5000 is one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 7                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000490  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 7548      │
+│ progress                           │ 0.105263  │
+│ time/finish_batch                  │ 6.908320  │
+│ time/get_batch                     │ 0.012778  │
+│ time/step                          │ 6.902577  │
+│ time/submit_batch                  │ 0.013527  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 71801     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 7548      │
+│ train_mean_bpb                     │ 0.000223  │
+│ train_mean_nll                     │ 0.000663  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P416 (FiftyGigabitEthernet security and energy standard): (1) cts sgt must not exceed 32768; (2) energywise range must be at least 3; (3) evpn df-wait msec must be a multiple of 100; (4) evpn preempt-time must be exactly 1800.
+
+The evpn df-wait msec is set to 500 (scenario 3). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P416 rule (3) requires The evpn df-wait msec to be a multiple of 100; 500 is one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 8                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000483  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10759     │
+│ progress                           │ 0.118421  │
+│ time/finish_batch                  │ 6.438897  │
+│ time/get_batch                     │ 0.016443  │
+│ time/step                          │ 6.336335  │
+│ time/submit_batch                  │ 0.017152  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 82560     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10759     │
+│ train_mean_bpb                     │ 0.005840  │
+│ train_mean_nll                     │ 0.009226  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P47 (policy core design standard): (1) policy class-map match cos must not exceed 5; (2) policy class-map match qos-group must be at least 10; (3) policy-map bandwidth bits must not exceed 10000000; (4) policy class-map prematch must be match-all.
+
+The policy-map bandwidth bits is set to 20000000 (scenario 8). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P47 rule (3) caps policy-map bandwidth bits at 10000000; 20000000 exceeds it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 9                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000476  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10751     │
+│ progress                           │ 0.131579  │
+│ time/finish_batch                  │ 5.893069  │
+│ time/get_batch                     │ 0.018572  │
+│ time/step                          │ 5.869376  │
+│ time/submit_batch                  │ 0.019299  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 93311     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10751     │
+│ train_mean_bpb                     │ 0.000628  │
+│ train_mean_nll                     │ 0.003271  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P411 (ipv6 ospf priority and cost standard): (1) ipv6 ospf priority must not exceed 200; (2) ipv6 ospf retransmit-interval must be at least 5; (3) ipv6 nd ra specific-route lifetime must be a multiple of 1000; (4) ipv6 nd ra interval must be exactly 600.
+
+The ipv6 ospf priority is set to 201 (scenario 12). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P411 rule (1) caps The ipv6 ospf priority at 200; 201 exceeds it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 10                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000469  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9316      │
+│ progress                           │ 0.144737  │
+│ time/finish_batch                  │ 5.643660  │
+│ time/get_batch                     │ 0.137048  │
+│ time/step                          │ 5.614118  │
+│ time/submit_batch                  │ 0.137943  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 102627    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9316      │
+│ train_mean_bpb                     │ 0.002105  │
+│ train_mean_nll                     │ 0.005788  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P27 (gateway redundancy and line access): (1) VRRP group ids must not exceed 16; (2) VRRP virtual addresses must be in 10.0.0.0/8; (3) the last vty line must not exceed 15; (4) vty accounting enable-level must not exceed 7.
+
+The last vty line number is set to 5 (scenario 3). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P27 rule (3) caps The last vty line number at 15; 5 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 11                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000462  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8895      │
+│ progress                           │ 0.157895  │
+│ time/finish_batch                  │ 5.116022  │
+│ time/get_batch                     │ 0.027394  │
+│ time/step                          │ 5.110037  │
+│ time/submit_batch                  │ 0.028207  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 111522    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8895      │
+│ train_mean_bpb                     │ 0.000915  │
+│ train_mean_nll                     │ 0.002415  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Configure the interface/GigabitEthernet/plim/qos/input/map/cos/cos-list/cos-value2 to 1. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "cos": {
+          "cos-list": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/interface/GigabitEthernet/plim/qos/input/map/cos/cos-list",
+    "key": {}
+   },
+   "keys": {
+    "/native/interface/GigabitEthernet": {
+     "name": "1/0/3"
+    }
+   },
+   "path": "/native/interface/GigabitEthernet/plim/qos/input/map/cos/cos-list/cos-value2",
+   "op": "set",
+   "new": 1
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 12                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000455  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10068     │
+│ progress                           │ 0.171053  │
+│ time/finish_batch                  │ 6.594915  │
+│ time/get_batch                     │ 0.024955  │
+│ time/step                          │ 6.587929  │
+│ time/submit_batch                  │ 0.025696  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 121590    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10068     │
+│ train_mean_bpb                     │ 0.006614  │
+│ train_mean_nll                     │ 0.017291  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>You are transcribing one fully specified configuration edit into the JSON edit format. The instruction below states the edit exactly; write exactly that edit and nothing else. The answer is completely determined by the instruction.
+
+Current state fragment S:
+{
+ "ip": {
+  "route": [
+   {
+    "mask": "255.255.255.0",
+    "next-hop": "10.221.3.10",
+    "prefix": "10.221.150.0"
+   }
+  ]
+ }
+}
+
+Edit to write: Set the next hop of the static route for prefix 10.221.150.0 with mask 255.255.255.0 to 10.221.2.20.
+
+Reply with one JSON object only: {"outcome": "delta", "edits": [...]}. Each edit is {"op": "add_entry", "path": <list path>, "key": {...}, "new": {...}} to create a list entry ("new" carries the key fields only), or {"op": "set", "path": <leaf path>, "new": <value>} to set a leaf. Every list segment in a path carries its key selector in brackets, in key order.<|end_message|><|message_model|><|content_text|>{"outcome": "delta", "edits": [{"op": "set", "path": "ip/route[10.221.150.0,255.255.255.0]/next-hop", "new": "10.221.2.20"}]}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 13                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000448  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8879      │
+│ progress                           │ 0.184211  │
+│ time/finish_batch                  │ 9.233261  │
+│ time/get_batch                     │ 0.014477  │
+│ time/step                          │ 9.217207  │
+│ time/submit_batch                  │ 0.015489  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 130469    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8879      │
+│ train_mean_bpb                     │ 0.002582  │
+│ train_mean_nll                     │ 0.011445  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the max-users of isakmp client group IKEGRP-EDGE from 500 to 1. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "client": {
+     "configuration": {
+      "group": [
+       {
+        "name": "IKEGRP-EDGE",
+        "max-users": 500
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "client": {
+     "configuration": {
+      "group": [
+       {
+        "name": "IKEGRP-EDGE",
+        "max-users": 1
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 14                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000441  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9405      │
+│ progress                           │ 0.197368  │
+│ time/finish_batch                  │ 7.701316  │
+│ time/get_batch                     │ 0.018412  │
+│ time/step                          │ 7.695039  │
+│ time/submit_batch                  │ 0.019483  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 139874    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9405      │
+│ train_mean_bpb                     │ 0.005671  │
+│ train_mean_nll                     │ 0.018474  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P234 (device-tracking binding standard): (1) device-tracking max-entries entry must not exceed 500000; (2) device-tracking max-entries mac-limit must be at least 1000; (3) device-tracking max-entries port-limit must be a multiple of 1000; (4) device-tracking max-entries vlan-limit must be exactly 100000.
+
+The device-tracking max-entries mac-limit is set to 1 (scenario 1). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P234 rule (2) requires The device-tracking max-entries mac-limit of at least 1000; 1 is below it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 15                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000433  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 11695     │
+│ progress                           │ 0.210526  │
+│ time/finish_batch                  │ 5.068373  │
+│ time/get_batch                     │ 0.026188  │
+│ time/step                          │ 5.060629  │
+│ time/submit_batch                  │ 0.027051  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 151569    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 11695     │
+│ train_mean_bpb                     │ 0.003844  │
+│ train_mean_nll                     │ 0.016186  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P153 (ospfv3 max-metric standard): (1) OSPFv3 max-metric router-lsa-config external-lsa metric must not exceed 10000000; (2) OSPFv3 max-metric router-lsa-config inter-area-lsas metric must be at least 1000; (3) OSPFv3 address-family ipv4 unicast default-metric must not exceed 1000000; (4) OSPFv3 address-family ipv6 unicast distance-ipv6 distance must be at least 50.
+
+The OSPFv3 address-family ipv4 unicast default-metric is set to 1000000 (scenario 9). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P153 rule (3) caps The OSPFv3 address-family ipv4 unicast default-metric at 1000000; 1000000 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 16                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000426  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9714      │
+│ progress                           │ 0.223684  │
+│ time/finish_batch                  │ 5.278349  │
+│ time/get_batch                     │ 0.013251  │
+│ time/step                          │ 5.271963  │
+│ time/submit_batch                  │ 0.014059  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 161283    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9714      │
+│ train_mean_bpb                     │ 0.003813  │
+│ train_mean_nll                     │ 0.010682  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P378 (FortyGigabitEthernet mpls and pagp standard): (1) mpls sync delay must not exceed 30; (2) pagp timer must be at least 60; (3) plim policer bandwidth must be a multiple of 1000000; (4) plim weight must be exactly 5000.
+
+The mpls sync delay is set to 20 (scenario 3). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P378 rule (1) caps The mpls sync delay at 30; 20 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 17                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000419  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8868      │
+│ progress                           │ 0.236842  │
+│ time/finish_batch                  │ 4.592949  │
+│ time/get_batch                     │ 0.012990  │
+│ time/step                          │ 4.586767  │
+│ time/submit_batch                  │ 0.013906  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 170151    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8868      │
+│ train_mean_bpb                     │ 0.001901  │
+│ train_mean_nll                     │ 0.006022  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P335 (TenGigabitEthernet access and carrier standard): (1) access-session max-limit must not exceed 32768; (2) carrier-delay msec must be at least 100; (3) carrier-delay seconds must be a multiple of 10; (4) channel-group link must be exactly 2.
+
+The access-session max-limit is set to 20000 (scenario 15). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P335 rule (1) caps The access-session max-limit at 32768; 20000 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 18                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000412  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9868      │
+│ progress                           │ 0.250000  │
+│ time/finish_batch                  │ 5.105151  │
+│ time/get_batch                     │ 0.030356  │
+│ time/step                          │ 5.098778  │
+│ time/submit_batch                  │ 0.031197  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 180019    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9868      │
+│ train_mean_bpb                     │ 0.000970  │
+│ train_mean_nll                     │ 0.002297  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P347 (ipv6 ospfv3 process standard): (1) ipv6 ospfv3 cost-config dynamic default must not exceed 32768; (2) ipv6 ospfv3 multi-area cost must be at least 500; (3) ipv6 ospfv3 packet-size must not exceed 9000; (4) ipv6 ospfv3 transmit-delay must be a multiple of 5.
+
+The ipv6 ospfv3 packet-size is set to 9001 (scenario 10). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P347 rule (3) caps The ipv6 ospfv3 packet-size at 9000; 9001 exceeds it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 19                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000405  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10186     │
+│ progress                           │ 0.263158  │
+│ time/finish_batch                  │ 5.520759  │
+│ time/get_batch                     │ 0.018050  │
+│ time/step                          │ 5.511995  │
+│ time/submit_batch                  │ 0.018849  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 190205    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10186     │
+│ train_mean_bpb                     │ 0.001540  │
+│ train_mean_nll                     │ 0.002364  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P331 (ipv6 ospf priority and cost standard): (1) ipv6 ospf priority must not exceed 200; (2) ipv6 ospf retransmit-interval must be at least 5; (3) ipv6 nd ra specific-route lifetime must be a multiple of 1000; (4) ipv6 nd ra interval must be exactly 600.
+
+The ipv6 nd ra specific-route lifetime is set to 63999 (scenario 14). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P331 rule (3) requires The ipv6 nd ra specific-route lifetime to be a multiple of 1000; 63999 is not one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 20                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000398  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9098      │
+│ progress                           │ 0.276316  │
+│ time/finish_batch                  │ 5.332700  │
+│ time/get_batch                     │ 0.012925  │
+│ time/step                          │ 5.326054  │
+│ time/submit_batch                  │ 0.013623  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 199303    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9098      │
+│ train_mean_bpb                     │ 0.002972  │
+│ train_mean_nll                     │ 0.008636  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P344 (ospfv3 timers and priority standard): (1) ospfv3 dead-interval must not exceed 3600; (2) ospfv3 hello-interval must be at least 10; (3) ospfv3 priority must be a multiple of 10; (4) ospfv3 retransmit-interval must be exactly 5.
+
+The ospfv3 priority is set to 25 (scenario 13). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P344 rule (3) requires The ospfv3 priority to be a multiple of 10; 25 is not one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 21                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000391  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8302      │
+│ progress                           │ 0.289474  │
+│ time/finish_batch                  │ 5.382779  │
+│ time/get_batch                     │ 0.014018  │
+│ time/step                          │ 5.377100  │
+│ time/submit_batch                  │ 0.014774  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 207605    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8302      │
+│ train_mean_bpb                     │ 0.001610  │
+│ train_mean_nll                     │ 0.004001  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Remove the interface/TwoHundredGigE/plim/qos/input/policer/bandwidth/bandwidth-value setting (currently 150000) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "policer": {
+         "bandwidth": {
+          "bandwidth-value": 150000
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/interface/TwoHundredGigE/plim/qos/input/policer/bandwidth",
+    "key": {}
+   },
+   "keys": {
+    "/native/interface/TwoHundredGigE": {
+     "name": "1/0/1"
+    }
+   },
+   "path": "/native/interface/TwoHundredGigE/plim/qos/input/policer/bandwidth/bandwidth-value",
+   "op": "unset",
+   "old": 150000
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 22                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000384  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8011      │
+│ progress                           │ 0.302632  │
+│ time/finish_batch                  │ 5.357759  │
+│ time/get_batch                     │ 0.013231  │
+│ time/step                          │ 5.352033  │
+│ time/submit_batch                  │ 0.014003  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 215616    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8011      │
+│ train_mean_bpb                     │ 0.002969  │
+│ train_mean_nll                     │ 0.006373  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Configure the OSPF ospf/process-id/redistribute/application/metric-type to 1. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "redistribute": {
+        "application": [
+         {
+          "application-name": "S-CORE"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 1,
+       "redistribute": {
+        "application": [
+         {
+          "application-name": "S-CORE",
+          "metric-type": "1"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 23                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000377  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8748      │
+│ progress                           │ 0.315789  │
+│ time/finish_batch                  │ 7.795867  │
+│ time/get_batch                     │ 0.012616  │
+│ time/step                          │ 7.789860  │
+│ time/submit_batch                  │ 0.013552  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 224364    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8748      │
+│ train_mean_bpb                     │ 0.000239  │
+│ train_mean_nll                     │ 0.000563  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P169 (flow record collect standard): (1) flow record collect ipv4 destination mask minimum-mask must be at least 24; (2) flow record collect ipv4 section header size must not exceed 200; (3) flow record collect ipv6 source mask minimum-mask must be a multiple of 8; (4) flow record match ipv6 section payload size must be at least 100.
+
+The flow record match ipv6 section payload size is set to 100 (scenario 5). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P169 rule (4) requires The flow record match ipv6 section payload size of at least 100; 100 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 24                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000369  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 11102     │
+│ progress                           │ 0.328947  │
+│ time/finish_batch                  │ 5.424304  │
+│ time/get_batch                     │ 0.020991  │
+│ time/step                          │ 5.417119  │
+│ time/submit_batch                  │ 0.023647  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 235466    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 11102     │
+│ train_mean_bpb                     │ 0.001612  │
+│ train_mean_nll                     │ 0.003433  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Remove the interface/FortyGigabitEthernet/ospfv3/process-id/ipv6/multi-area/cost setting (currently 1) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 1,
+        "ipv6": {
+         "multi-area": {
+          "cost": 1
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 1,
+        "ipv6": {
+         "multi-area": {}
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 25                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000362  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8465      │
+│ progress                           │ 0.342105  │
+│ time/finish_batch                  │ 6.252770  │
+│ time/get_batch                     │ 0.012573  │
+│ time/step                          │ 6.243050  │
+│ time/submit_batch                  │ 0.013169  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 243931    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8465      │
+│ train_mean_bpb                     │ 0.001296  │
+│ train_mean_nll                     │ 0.006705  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Remove the OSPFv3 address-family/ipv4/unicast/redistribute/omp/redist-options/tag setting (currently 1) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospfv3:ospfv3": [
+    {
+     "id": 3,
+     "address-family": {
+      "ipv4": {
+       "unicast": {
+        "redistribute": {
+         "omp": {
+          "redist-options": {
+           "tag": 1
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/router/ospfv3/address-family/ipv4/unicast/redistribute/omp/redist-options",
+    "key": {}
+   },
+   "keys": {
+    "/native/router/ospfv3": {
+     "id": 3
+    }
+   },
+   "path": "/native/router/ospfv3/address-family/ipv4/unicast/redistribute/omp/redist-options/tag",
+   "op": "unset",
+   "old": 1
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 26                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000355  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8046      │
+│ progress                           │ 0.355263  │
+│ time/finish_batch                  │ 5.223215  │
+│ time/get_batch                     │ 0.012750  │
+│ time/step                          │ 5.217235  │
+│ time/submit_batch                  │ 0.013494  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 251977    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8046      │
+│ train_mean_bpb                     │ 0.001729  │
+│ train_mean_nll                     │ 0.003938  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the interface/GigabitEthernet/ospfv3/process-id/multi-area/cost from 2 to 65534. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 3,
+        "multi-area": {
+         "cost": 2
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 3,
+        "multi-area": {
+         "cost": 65534
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 27                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000348  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9504      │
+│ progress                           │ 0.368421  │
+│ time/finish_batch                  │ 5.855617  │
+│ time/get_batch                     │ 0.018136  │
+│ time/step                          │ 5.848769  │
+│ time/submit_batch                  │ 0.019110  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 261481    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9504      │
+│ train_mean_bpb                     │ 0.003473  │
+│ train_mean_nll                     │ 0.005065  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the interface/FiftyGigabitEthernet/ospfv3/process-id/ipv6/cost/value from 32768 to 2. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 1,
+        "ipv6": {
+         "cost": {
+          "value": 32768
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 1,
+        "ipv6": {
+         "cost": {
+          "value": 2
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 28                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000341  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9833      │
+│ progress                           │ 0.381579  │
+│ time/finish_batch                  │ 4.974058  │
+│ time/get_batch                     │ 0.026413  │
+│ time/step                          │ 4.967530  │
+│ time/submit_batch                  │ 0.027710  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 271314    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9833      │
+│ train_mean_bpb                     │ 0.001257  │
+│ train_mean_nll                     │ 0.006430  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P404 (ospf delay and packet standard): (1) ospf delay-normalize interval must not exceed 10000000; (2) ospf delay-normalize offset must be at least 1000; (3) ospf packet-size must be a multiple of 8; (4) ospf ttl-security hops must be exactly 100.
+
+The ospf delay-normalize interval is set to 10000000 (scenario 5). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P404 rule (1) caps The ospf delay-normalize interval at 10000000; 10000000 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 29                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000334  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9622      │
+│ progress                           │ 0.394737  │
+│ time/finish_batch                  │ 4.082128  │
+│ time/get_batch                     │ 0.015037  │
+│ time/step                          │ 4.075593  │
+│ time/submit_batch                  │ 0.015834  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 280936    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9622      │
+│ train_mean_bpb                     │ 0.001250  │
+│ train_mean_nll                     │ 0.005037  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P48 (policy queueing discipline): (1) policy-map bandwidth percent must be at least 25; (2) policy-map fair-queue queue-limit must be a multiple of 100; (3) policy class-map match traffic-class must not exceed 5; (4) policy class-map match fr-dlci must be at least 100.
+
+The policy class-map match fr-dlci is set to 100 (scenario 15). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P48 rule (4) requires policy class-map match fr-dlci of at least 100; 100 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 30                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000327  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8654      │
+│ progress                           │ 0.407895  │
+│ time/finish_batch                  │ 4.676827  │
+│ time/get_batch                     │ 0.013959  │
+│ time/step                          │ 4.670885  │
+│ time/submit_batch                  │ 0.014733  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 289590    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8654      │
+│ train_mean_bpb                     │ 0.001539  │
+│ train_mean_nll                     │ 0.003946  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P324 (ospf delay and packet standard): (1) ospf delay-normalize interval must not exceed 10000000; (2) ospf delay-normalize offset must be at least 1000; (3) ospf packet-size must be a multiple of 8; (4) ospf ttl-security hops must be exactly 100.
+
+The ospf delay-normalize offset is set to 2000 (scenario 15). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P324 rule (2) requires The ospf delay-normalize offset of at least 1000; 2000 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 31                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000320  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 11707     │
+│ progress                           │ 0.421053  │
+│ time/finish_batch                  │ 6.200541  │
+│ time/get_batch                     │ 0.015859  │
+│ time/step                          │ 6.193043  │
+│ time/submit_batch                  │ 0.016571  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 301297    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 11707     │
+│ train_mean_bpb                     │ 0.000780  │
+│ train_mean_nll                     │ 0.003948  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Remove the interface/GigabitEthernet/isis/delay/normalize/offset setting (currently 8388608) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "isis": {
+      "Cisco-IOS-XE-isis:delay": {
+       "normalize": {
+        "offset": 8388608
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/interface/GigabitEthernet/isis/delay/normalize",
+    "key": {}
+   },
+   "keys": {
+    "/native/interface/GigabitEthernet": {
+     "name": "1/0/1"
+    }
+   },
+   "path": "/native/interface/GigabitEthernet/isis/delay/normalize/offset",
+   "op": "unset",
+   "old": 8388608
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 32                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000313  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8832      │
+│ progress                           │ 0.434211  │
+│ time/finish_batch                  │ 5.558417  │
+│ time/get_batch                     │ 0.013550  │
+│ time/step                          │ 5.549884  │
+│ time/submit_batch                  │ 0.014207  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 310129    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8832      │
+│ train_mean_bpb                     │ 0.001101  │
+│ train_mean_nll                     │ 0.002901  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P418 (FiftyGigabitEthernet mpls and pagp standard): (1) mpls sync delay must not exceed 30; (2) pagp timer must be at least 60; (3) plim policer bandwidth must be a multiple of 1000000; (4) plim weight must be exactly 5000.
+
+The pagp timer is set to 90 (scenario 7). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P418 rule (2) requires The pagp timer of at least 60; 90 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 33                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000306  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9908      │
+│ progress                           │ 0.447368  │
+│ time/finish_batch                  │ 37.245889 │
+│ time/get_batch                     │ 0.017256  │
+│ time/step                          │ 37.232639 │
+│ time/submit_batch                  │ 0.018138  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 320037    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9908      │
+│ train_mean_bpb                     │ 0.001825  │
+│ train_mean_nll                     │ 0.004895  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Remove the interface/FortyGigabitEthernet/evpn/ethernet-segment/df-election-new/df-wait-time/wait-time setting (currently 0) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-l2vpn:evpn": {
+      "ethernet-segment": [
+       {
+        "es-value": 1,
+        "df-election-new": {
+         "df-wait-time": {
+          "wait-time": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/interface/FortyGigabitEthernet/evpn/ethernet-segment/df-election-new/df-wait-time",
+    "key": {}
+   },
+   "keys": {
+    "/native/interface/FortyGigabitEthernet": {
+     "name": "1/0/1"
+    },
+    "/native/interface/FortyGigabitEthernet/evpn/ethernet-segment": {
+     "es-value": 1
+    }
+   },
+   "path": "/native/interface/FortyGigabitEthernet/evpn/ethernet-segment/df-election-new/df-wait-time/wait-time",
+   "op": "unset",
+   "old": 0
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 34                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000298  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8099      │
+│ progress                           │ 0.460526  │
+│ time/finish_batch                  │ 5.429638  │
+│ time/get_batch                     │ 0.014252  │
+│ time/step                          │ 5.423716  │
+│ time/submit_batch                  │ 0.015117  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 328136    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8099      │
+│ train_mean_bpb                     │ 0.007628  │
+│ train_mean_nll                     │ 0.046322  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the interface/TenGigabitEthernet/cts/manual/policy/static/sgt from 32761 to 3. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-cts:cts": {
+      "manual": {
+       "policy": {
+        "static": {
+         "sgt": 32761
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-cts:cts": {
+      "manual": {
+       "policy": {
+        "static": {
+         "sgt": 3
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 35                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000291  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9070      │
+│ progress                           │ 0.473684  │
+│ time/finish_batch                  │ 43.712625 │
+│ time/get_batch                     │ 0.017831  │
+│ time/step                          │ 43.706272 │
+│ time/submit_batch                  │ 0.019866  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 337206    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9070      │
+│ train_mean_bpb                     │ 0.002692  │
+│ train_mean_nll                     │ 0.012765  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Remove the OSPF ospf/process-id/redistribute/ospfv3/match/nssa-external-1 setting (currently 2) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "redistribute": {
+        "ospfv3": [
+         {
+          "process-id": 1,
+          "match": {
+           "nssa-external-1": "2"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-ospf:router-ospf": {
+    "ospf": {
+     "process-id": [
+      {
+       "id": 2,
+       "redistribute": {
+        "ospfv3": [
+         {
+          "process-id": 1,
+          "match": {}
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 36                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000284  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9654      │
+│ progress                           │ 0.486842  │
+│ time/finish_batch                  │ 7.021040  │
+│ time/get_batch                     │ 0.013561  │
+│ time/step                          │ 7.014206  │
+│ time/submit_batch                  │ 0.014289  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 346860    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9654      │
+│ train_mean_bpb                     │ 0.002957  │
+│ train_mean_nll                     │ 0.007923  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Configure the interface/GigabitEthernet/ospfv3/cost/value to 1. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost": {}
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "GigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost": {
+       "value": 1
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 37                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000277  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10192     │
+│ progress                           │ 0.500000  │
+│ time/finish_batch                  │ 13.713938 │
+│ time/get_batch                     │ 0.015121  │
+│ time/step                          │ 13.707180 │
+│ time/submit_batch                  │ 0.017575  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 357052    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10192     │
+│ train_mean_bpb                     │ 0.000258  │
+│ train_mean_nll                     │ 0.000988  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P119 (lisp rest mtu standard): (1) LISP ipv4 path-mtu-discovery min must not exceed 2000; (2) LISP ipv6 path-mtu-discovery max must be at least 1000; (3) LISP ipv6 path-mtu-discovery min must not exceed 9000; (4) LISP map-server nmr non-site-ttl must be at least 100.
+
+The LISP map-server nmr non-site-ttl is set to 25 (scenario 15). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P119 rule (4) requires The LISP map-server nmr non-site-ttl of at least 100; 25 is below it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 38                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000270  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9673      │
+│ progress                           │ 0.513158  │
+│ time/finish_batch                  │ 5.341332  │
+│ time/get_batch                     │ 0.016717  │
+│ time/step                          │ 5.332340  │
+│ time/submit_batch                  │ 0.019670  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 366725    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9673      │
+│ train_mean_bpb                     │ 0.000975  │
+│ train_mean_nll                     │ 0.002676  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Configure the interface/FortyGigabitEthernet/ip/router-ospf/ospf/packet-size to 10000. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "ip": {
+      "Cisco-IOS-XE-ospf:router-ospf": {
+       "ospf": {}
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/interface/FortyGigabitEthernet/ip/router-ospf/ospf",
+    "key": {}
+   },
+   "keys": {
+    "/native/interface/FortyGigabitEthernet": {
+     "name": "1/0/2"
+    }
+   },
+   "path": "/native/interface/FortyGigabitEthernet/ip/router-ospf/ospf/packet-size",
+   "op": "set",
+   "new": 10000
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 39                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000263  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9459      │
+│ progress                           │ 0.526316  │
+│ time/finish_batch                  │ 8.901492  │
+│ time/get_batch                     │ 0.013760  │
+│ time/step                          │ 8.895251  │
+│ time/submit_batch                  │ 0.014495  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 376184    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9459      │
+│ train_mean_bpb                     │ 0.000714  │
+│ train_mean_nll                     │ 0.003670  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P351 (isis delay and hello standard): (1) isis delay-normalize interval must not exceed 10000000; (2) isis delay-normalize offset must be at least 1000; (3) isis hello-multiplier must be a multiple of 5; (4) isis remote-psnp-delay must be exactly 2000.
+
+The isis remote-psnp-delay is set to 2000 (scenario 1). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P351 rule (4) requires The isis remote-psnp-delay of exactly 2000; 2000 is 2000.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 40                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000256  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9116      │
+│ progress                           │ 0.539474  │
+│ time/finish_batch                  │ 6.452381  │
+│ time/get_batch                     │ 0.014378  │
+│ time/step                          │ 6.446034  │
+│ time/submit_batch                  │ 0.015151  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 385300    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9116      │
+│ train_mean_bpb                     │ 0.000465  │
+│ train_mean_nll                     │ 0.001393  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P356 (isis ipv6 tie-break path and tag standard): (1) ipv6 isis tie-break primary-path priority must not exceed 250; (2) ipv6 isis tie-break secondary-path priority must be at least 5; (3) ipv6 isis tie-break srlg-disjoint priority must be a multiple of 10; (4) ipv6 isis tag must be exactly 1000000000.
+
+The ipv6 isis tie-break primary-path priority is set to 249 (scenario 4). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P356 rule (1) caps The ipv6 isis tie-break primary-path priority at 250; 249 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 41                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000249  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8984      │
+│ progress                           │ 0.552632  │
+│ time/finish_batch                  │ 4.961443  │
+│ time/get_batch                     │ 0.018043  │
+│ time/step                          │ 4.955426  │
+│ time/submit_batch                  │ 0.019230  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 394284    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8984      │
+│ train_mean_bpb                     │ 0.002218  │
+│ train_mean_nll                     │ 0.009254  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P417 (FiftyGigabitEthernet tunnel and aggregation standard): (1) l2protocol cdp drop-threshold must not exceed 2048; (2) l2protocol stp shutdown-threshold must be at least 1000; (3) lacp port-priority must be a multiple of 1000; (4) lisp liveness ttl must be exactly 128.
+
+The lacp port-priority is set to 1 (scenario 6). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P417 rule (3) requires The lacp port-priority to be a multiple of 1000; 1 is not one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 42                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000242  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9266      │
+│ progress                           │ 0.565789  │
+│ time/finish_batch                  │ 7.413096  │
+│ time/get_batch                     │ 0.014537  │
+│ time/step                          │ 7.406844  │
+│ time/submit_batch                  │ 0.015265  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 403550    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9266      │
+│ train_mean_bpb                     │ 0.001362  │
+│ train_mean_nll                     │ 0.002920  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P296 (GigabitEthernet security and energy standard): (1) cts sgt must not exceed 32768; (2) energywise range must be at least 3; (3) evpn df-wait msec must be a multiple of 100; (4) evpn preempt-time must be exactly 1800.
+
+The energywise range is set to 3 (scenario 11). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P296 rule (2) requires The energywise range of at least 3; 3 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 43                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000234  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8353      │
+│ progress                           │ 0.578947  │
+│ time/finish_batch                  │ 7.726655  │
+│ time/get_batch                     │ 0.015564  │
+│ time/step                          │ 7.720783  │
+│ time/submit_batch                  │ 0.016400  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 411903    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8353      │
+│ train_mean_bpb                     │ 0.001916  │
+│ train_mean_nll                     │ 0.007279  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P345 (process ospfv3 cost standard): (1) process ospfv3 cost-config hysteresis threshold must not exceed 10000; (2) process ospfv3 cost-config value must be at least 1000; (3) process ospfv3 latency weight must be a multiple of 5; (4) process ospfv3 dead-interval must be exactly 40.
+
+The process ospfv3 cost-config value is set to 1 (scenario 1). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P345 rule (2) requires The process ospfv3 cost-config value of at least 1000; 1 is below it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 44                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000227  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9563      │
+│ progress                           │ 0.592105  │
+│ time/finish_batch                  │ 6.937558  │
+│ time/get_batch                     │ 0.014042  │
+│ time/step                          │ 6.931247  │
+│ time/submit_batch                  │ 0.014821  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 421466    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9563      │
+│ train_mean_bpb                     │ 0.001027  │
+│ train_mean_nll                     │ 0.003201  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P179 (parameter-map inspect-zone standard): (1) parameter-map inspect-zone max-destination must not exceed 100000; (2) parameter-map inspect-zone tcp syn-flood rate per-destination must be at least 10000; (3) parameter-map inspect-zone threat-detection fw-drop average-time-frame must be a multiple of 60; (4) parameter-map inspect-zone threat-detection syn-attack burst-threshold must be exactly 500000.
+
+The parameter-map inspect-zone tcp syn-flood rate per-destination is set to 20000 (scenario 14). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P179 rule (2) requires The parameter-map inspect-zone tcp syn-flood rate per-destination of at least 10000; 20000 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 45                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000220  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 11342     │
+│ progress                           │ 0.605263  │
+│ time/finish_batch                  │ 6.172342  │
+│ time/get_batch                     │ 0.015409  │
+│ time/step                          │ 6.164532  │
+│ time/submit_batch                  │ 0.016206  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 432808    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 11342     │
+│ train_mean_bpb                     │ 0.000387  │
+│ train_mean_nll                     │ 0.001486  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P184 (l2vpn evpn duplication standard): (1) l2vpn evpn ip duplication limit must not exceed 500; (2) l2vpn evpn ip duplication time must be at least 1000; (3) l2vpn evpn mac duplication limit must be a multiple of 50; (4) l2vpn evpn mac duplication time must be exactly 3600.
+
+The l2vpn evpn ip duplication time is set to 10000 (scenario 13). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P184 rule (2) requires The l2vpn evpn ip duplication time of at least 1000; 10000 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 46                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000213  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9133      │
+│ progress                           │ 0.618421  │
+│ time/finish_batch                  │ 5.425655  │
+│ time/get_batch                     │ 0.013818  │
+│ time/step                          │ 5.419408  │
+│ time/submit_batch                  │ 0.014608  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 441941    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9133      │
+│ train_mean_bpb                     │ 0.000338  │
+│ train_mean_nll                     │ 0.001460  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Remove the ldap/server-ordered/server/deadtime setting (currently 1440) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "ldap": {
+   "Cisco-IOS-XE-aaa:server-ordered": {
+    "server": [
+     {
+      "id": "EXP80B",
+      "deadtime": 1440
+     }
+    ]
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/ldap/server-ordered/server",
+    "key": {}
+   },
+   "keys": {
+    "/native/ldap/server-ordered/server": {
+     "id": "EXP80B"
+    }
+   },
+   "path": "/native/ldap/server-ordered/server/deadtime",
+   "op": "unset",
+   "old": 1440
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 47                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000206  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9564      │
+│ progress                           │ 0.631579  │
+│ time/finish_batch                  │ 4.508256  │
+│ time/get_batch                     │ 0.015133  │
+│ time/step                          │ 4.501655  │
+│ time/submit_batch                  │ 0.015985  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 451505    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9564      │
+│ train_mean_bpb                     │ 0.000839  │
+│ train_mean_nll                     │ 0.001374  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the flow record/default/collect/ipv4/section/header/size from 1 to 1200. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "EXP59A",
+     "default": {
+      "collect": {
+       "ipv4": {
+        "section": {
+         "header": {
+          "size": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "EXP59A",
+     "default": {
+      "collect": {
+       "ipv4": {
+        "section": {
+         "header": {
+          "size": 1200
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 48                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000199  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9038      │
+│ progress                           │ 0.644737  │
+│ time/finish_batch                  │ 5.911607  │
+│ time/get_batch                     │ 0.013262  │
+│ time/step                          │ 5.896110  │
+│ time/submit_batch                  │ 0.014132  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 460543    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9038      │
+│ train_mean_bpb                     │ 0.001686  │
+│ train_mean_nll                     │ 0.009550  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Set the flow record/match/ipv6/section/payload/size from 2 to 1199. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "flow": {
+   "Cisco-IOS-XE-flow:record": [
+    {
+     "name": "EXP59C",
+     "match": {
+      "ipv6": {
+       "section": {
+        "payload": {
+         "size": 2
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/flow/record/match/ipv6/section/payload",
+    "key": {}
+   },
+   "keys": {
+    "/native/flow/record": {
+     "name": "EXP59C"
+    }
+   },
+   "path": "/native/flow/record/match/ipv6/section/payload/size",
+   "op": "set",
+   "old": 2,
+   "new": 1199
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 49                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000192  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8601      │
+│ progress                           │ 0.657895  │
+│ time/finish_batch                  │ 4.661359  │
+│ time/get_batch                     │ 0.015564  │
+│ time/step                          │ 4.655128  │
+│ time/submit_batch                  │ 0.016802  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 469144    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8601      │
+│ train_mean_bpb                     │ 0.000792  │
+│ train_mean_nll                     │ 0.001275  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Set the enrollment retry count of pki trustpoint TP-CORE from 3 to 10. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:pki": {
+    "trustpoint": [
+     {
+      "id": "TP-CORE",
+      "enrollment": {
+       "retry": {
+        "count": 3
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/crypto/pki/trustpoint",
+    "key": {
+     "id": "TP-CORE"
+    }
+   },
+   "keys": {
+    "/native/crypto/pki/trustpoint": {
+     "id": "TP-CORE"
+    }
+   },
+   "path": "/native/crypto/pki/trustpoint/enrollment/retry/count",
+   "op": "set",
+   "old": 3,
+   "new": 10
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 50                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000185  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8597      │
+│ progress                           │ 0.671053  │
+│ time/finish_batch                  │ 4.436797  │
+│ time/get_batch                     │ 0.025715  │
+│ time/step                          │ 4.430299  │
+│ time/submit_batch                  │ 0.026705  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 477741    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8597      │
+│ train_mean_bpb                     │ 0.000187  │
+│ train_mean_nll                     │ 0.000612  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P377 (FortyGigabitEthernet tunnel and aggregation standard): (1) l2protocol cdp drop-threshold must not exceed 2048; (2) l2protocol stp shutdown-threshold must be at least 1000; (3) lacp port-priority must be a multiple of 1000; (4) lisp liveness ttl must be exactly 128.
+
+The lacp port-priority is set to 60000 (scenario 5). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P377 rule (3) requires The lacp port-priority to be a multiple of 1000; 60000 is one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 51                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000178  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 11516     │
+│ progress                           │ 0.684211  │
+│ time/finish_batch                  │ 5.257653  │
+│ time/get_batch                     │ 0.015579  │
+│ time/step                          │ 5.250273  │
+│ time/submit_batch                  │ 0.016467  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 489257    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 11516     │
+│ train_mean_bpb                     │ 0.000665  │
+│ train_mean_nll                     │ 0.001421  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Configure the class-map/match/not/traffic-class to 4. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all"
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all",
+     "match": {
+      "not": {
+       "traffic-class": [
+        4
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 52                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000171  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 11716     │
+│ progress                           │ 0.697368  │
+│ time/finish_batch                  │ 5.648956  │
+│ time/get_batch                     │ 0.015740  │
+│ time/step                          │ 5.641240  │
+│ time/submit_batch                  │ 0.016436  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 500973    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 11716     │
+│ train_mean_bpb                     │ 0.000907  │
+│ train_mean_nll                     │ 0.002728  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>You are transcribing one fully specified configuration edit into the JSON edit format. The instruction below states the edit exactly; write exactly that edit and nothing else. The answer is completely determined by the instruction.
+
+Current state fragment S:
+{
+ "interface": {
+  "GigabitEthernet": [
+   {
+    "name": "1/0/38",
+    "ospf": {
+     "process-id": 221
+    }
+   }
+  ]
+ }
+}
+
+Edit to write: Set the OSPF area of GigabitEthernet1/0/38 to 0.
+
+Reply with one JSON object only: {"outcome": "delta", "edits": [...]}. Each edit is {"op": "add_entry", "path": <list path>, "key": {...}, "new": {...}} to create a list entry ("new" carries the key fields only), or {"op": "set", "path": <leaf path>, "new": <value>} to set a leaf. Every list segment in a path carries its key selector in brackets, in key order.<|end_message|><|message_model|><|content_text|>{"outcome": "delta", "edits": [{"op": "set", "path": "interface/GigabitEthernet[1/0/38]/ospf/area", "new": 0}]}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 53                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000163  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10418     │
+│ progress                           │ 0.710526  │
+│ time/finish_batch                  │ 5.373285  │
+│ time/get_batch                     │ 0.016018  │
+│ time/step                          │ 5.366156  │
+│ time/submit_batch                  │ 0.016920  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 511391    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10418     │
+│ train_mean_bpb                     │ 0.002338  │
+│ train_mean_nll                     │ 0.012528  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Remove the LISP service/ethernet/etr/map-cache-ttl setting (currently 3600) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "router": {
+   "Cisco-IOS-XE-lisp:lisp": {
+    "domain-id": 100,
+    "service": {
+     "ethernet": {
+      "etr": {
+       "map-cache-ttl": 3600
+      }
+     }
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/router/lisp/service/ethernet/etr",
+    "key": {}
+   },
+   "keys": {},
+   "path": "/native/router/lisp/service/ethernet/etr/map-cache-ttl",
+   "op": "unset",
+   "old": 3600
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 54                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000156  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8878      │
+│ progress                           │ 0.723684  │
+│ time/finish_batch                  │ 5.653390  │
+│ time/get_batch                     │ 0.014181  │
+│ time/step                          │ 5.646302  │
+│ time/submit_batch                  │ 0.015104  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 520269    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8878      │
+│ train_mean_bpb                     │ 0.000478  │
+│ train_mean_nll                     │ 0.002469  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Set the max-users of isakmp client group IKEGRP-EDGE from 5000 to 100. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "client": {
+     "configuration": {
+      "group": [
+       {
+        "name": "IKEGRP-EDGE",
+        "max-users": 5000
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "crypto": {
+   "Cisco-IOS-XE-crypto:isakmp": {
+    "client": {
+     "configuration": {
+      "group": [
+       {
+        "name": "IKEGRP-EDGE",
+        "max-users": 100
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 55                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000149  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9327      │
+│ progress                           │ 0.736842  │
+│ time/finish_batch                  │ 6.441667  │
+│ time/get_batch                     │ 0.013356  │
+│ time/step                          │ 6.434094  │
+│ time/submit_batch                  │ 0.014081  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 529596    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9327      │
+│ train_mean_bpb                     │ 0.000613  │
+│ train_mean_nll                     │ 0.002384  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P67 (snmp relation standard): (1) the snmp-server traps atm pvc interval must be below the snmp-server traps atm pvc fail-interval; (2) snmp-server ip precedence must not exceed 5; (3) snmp-server community permission must not be rw; (4) snmp-server subagent datastage timeout must be exactly 30.
+
+The snmp-server community permission is set to ro (scenario 9). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P67 rule (3) forbids the snmp-server community permission of rw; ro is not rw.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 56                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000142  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9288      │
+│ progress                           │ 0.750000  │
+│ time/finish_batch                  │ 6.251026  │
+│ time/get_batch                     │ 0.014794  │
+│ time/step                          │ 6.243669  │
+│ time/submit_batch                  │ 0.015621  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 538884    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9288      │
+│ train_mean_bpb                     │ 0.000205  │
+│ train_mean_nll                     │ 0.000342  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P336 (TenGigabitEthernet security and energy standard): (1) cts sgt must not exceed 32768; (2) energywise range must be at least 3; (3) evpn df-wait msec must be a multiple of 100; (4) evpn preempt-time must be exactly 1800.
+
+The cts sgt is set to 32768 (scenario 11). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P336 rule (1) caps The cts sgt at 32768; 32768 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 57                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000135  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8989      │
+│ progress                           │ 0.763158  │
+│ time/finish_batch                  │ 4.698473  │
+│ time/get_batch                     │ 0.014697  │
+│ time/step                          │ 4.692402  │
+│ time/submit_batch                  │ 0.015528  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 547873    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8989      │
+│ train_mean_bpb                     │ 0.000500  │
+│ train_mean_nll                     │ 0.002728  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Configure the class-map/no-match/current-method-priority/lt to 127. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "policy": {
+   "Cisco-IOS-XE-policy:class-map": [
+    {
+     "name": "CM-CORE",
+     "prematch": "match-all"
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/policy/class-map",
+    "key": {
+     "name": "CM-CORE"
+    }
+   },
+   "keys": {
+    "/native/policy/class-map": {
+     "name": "CM-CORE"
+    }
+   },
+   "path": "/native/policy/class-map/no-match/current-method-priority/lt",
+   "op": "set",
+   "new": [
+    127
+   ]
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 58                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000128  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 7815      │
+│ progress                           │ 0.776316  │
+│ time/finish_batch                  │ 6.208903  │
+│ time/get_batch                     │ 0.013982  │
+│ time/step                          │ 6.202401  │
+│ time/submit_batch                  │ 0.014713  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 555688    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 7815      │
+│ train_mean_bpb                     │ 0.000120  │
+│ train_mean_nll                     │ 0.000145  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Return the typed edit that transforms the state below as instructed — the edit operations only, not the full state. Each edit names its target list and key. Preserve every value the edit does not touch.
+
+Edit: Set the segment-routing traffic-eng/policy/performance-measurement/delay-measurement-config/reverse-path/label from 524295 to 17. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "segment-routing": {
+   "Cisco-IOS-XE-segment-routing:traffic-eng": {
+    "policy": [
+     {
+      "name": "EXP67A",
+      "performance-measurement": {
+       "delay-measurement-config": {
+        "reverse-path": {
+         "label": 524295
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "edits": [
+  {
+   "target": {
+    "list": "/native/segment-routing/traffic-eng/policy/performance-measurement/delay-measurement-config/reverse-path",
+    "key": {}
+   },
+   "keys": {
+    "/native/segment-routing/traffic-eng/policy": {
+     "name": "EXP67A"
+    }
+   },
+   "path": "/native/segment-routing/traffic-eng/policy/performance-measurement/delay-measurement-config/reverse-path/label",
+   "op": "set",
+   "old": 524295,
+   "new": 17
+  }
+ ]
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 59                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000121  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 11388     │
+│ progress                           │ 0.789474  │
+│ time/finish_batch                  │ 5.799253  │
+│ time/get_batch                     │ 0.014546  │
+│ time/step                          │ 5.789239  │
+│ time/submit_batch                  │ 0.015447  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 567076    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 11388     │
+│ train_mean_bpb                     │ 0.002184  │
+│ train_mean_nll                     │ 0.002734  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P34 (IS-IS conservative edge): (1) IS-IS lsp-mtu must not exceed 1400; (2) IS-IS fast-flood number must be at least 3; (3) IS-IS lsp-refresh-interval must be a multiple of 300; (4) IS-IS max-lsp-lifetime must not exceed 7200.
+
+The IS-IS fast-flood number is set to 6 (scenario 15). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P34 rule (2) requires The IS-IS fast-flood number of at least 3; 6 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 60                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000114  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10343     │
+│ progress                           │ 0.802632  │
+│ time/finish_batch                  │ 4.162023  │
+│ time/get_batch                     │ 0.015144  │
+│ time/step                          │ 4.155311  │
+│ time/submit_batch                  │ 0.016121  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 577419    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10343     │
+│ train_mean_bpb                     │ 0.000061  │
+│ train_mean_nll                     │ 0.000164  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Configure the interface/TenGigabitEthernet/plim/qos/input/map/ipv6/all/queue to 0. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "ipv6": {
+          "all": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TenGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "ipv6": {
+          "all": {
+           "queue": "0"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 61                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000107  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9495      │
+│ progress                           │ 0.815789  │
+│ time/finish_batch                  │ 8.748749  │
+│ time/get_batch                     │ 0.014530  │
+│ time/step                          │ 8.741025  │
+│ time/submit_batch                  │ 0.015432  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 586914    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9495      │
+│ train_mean_bpb                     │ 0.000592  │
+│ train_mean_nll                     │ 0.002939  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P400 (igmp query timing standard): (1) igmp last-member-query-count must not exceed 5; (2) igmp last-member-query-interval must be at least 1000; (3) igmp querier-timeout must be a multiple of 10; (4) igmp query-interval must be exactly 9000.
+
+The igmp query-interval is set to 4500 (scenario 10). Is that allowed?<|end_message|><|message_model|><|content_text|>No. profile P400 rule (4) requires The igmp query-interval of exactly 9000; 4500 is not 9000.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 62                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000099  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8915      │
+│ progress                           │ 0.828947  │
+│ time/finish_batch                  │ 5.240605  │
+│ time/get_batch                     │ 0.013441  │
+│ time/step                          │ 5.234113  │
+│ time/submit_batch                  │ 0.014182  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 595829    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8915      │
+│ train_mean_bpb                     │ 0.001112  │
+│ train_mean_nll                     │ 0.006243  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P23 (OSPFv3 design standard): (1) OSPFv3 process ids must not exceed 100; (2) OSPFv3 area default-cost must not exceed 1000; (3) OSPFv3 area packet-size must not exceed 1500; (4) numeric OSPFv3 area ids must not exceed 10.
+
+The OSPFv3 area default-cost is set to 100 (scenario 4). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P23 rule (2) caps The OSPFv3 area default-cost at 1000; 100 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 63                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000092  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9994      │
+│ progress                           │ 0.842105  │
+│ time/finish_batch                  │ 4.685691  │
+│ time/get_batch                     │ 0.017729  │
+│ time/step                          │ 4.678961  │
+│ time/submit_batch                  │ 0.018562  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 605823    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9994      │
+│ train_mean_bpb                     │ 0.000369  │
+│ train_mean_nll                     │ 0.001067  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P312 (isis ti-lfa metric standard): (1) isis ti-lfa maximum-metric must not exceed 2000000000; (2) isis ti-lfa maximum-metric limit must be at least 1000000; (3) ipv6 isis ti-lfa maximum-metric must be a multiple of 1000000; (4) ipv6 isis ti-lfa maximum-metric limit must be exactly 1000000000.
+
+The ipv6 isis ti-lfa maximum-metric limit is set to 1000000000 (scenario 3). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P312 rule (4) requires The ipv6 isis ti-lfa maximum-metric limit of exactly 1000000000; 1000000000 is 1000000000.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 64                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000085  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8898      │
+│ progress                           │ 0.855263  │
+│ time/finish_batch                  │ 4.909035  │
+│ time/get_batch                     │ 0.013930  │
+│ time/step                          │ 4.902961  │
+│ time/submit_batch                  │ 0.014739  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 614721    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8898      │
+│ train_mean_bpb                     │ 0.000660  │
+│ train_mean_nll                     │ 0.001168  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P291 (clock and subscriber standard): (1) network-clock Loopback must not exceed 1000000; (2) subscriber rules limit must be at least 10; (3) subscriber bulk time must be a multiple of 100; (4) time-range year must be exactly 2026.
+
+The network-clock Loopback is set to 100 (scenario 2). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P291 rule (1) caps The network-clock Loopback at 1000000; 100 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 65                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000078  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8981      │
+│ progress                           │ 0.868421  │
+│ time/finish_batch                  │ 6.010439  │
+│ time/get_batch                     │ 0.013176  │
+│ time/step                          │ 6.004365  │
+│ time/submit_batch                  │ 0.014103  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 623702    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8981      │
+│ train_mean_bpb                     │ 0.001362  │
+│ train_mean_nll                     │ 0.001778  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P252 (access-session limits standard): (1) access-session interface-template sticky timer must not exceed 3600; (2) access-session data-limit value must be at least 1000; (3) access-session max-limit value must be a multiple of 100; (4) access-session voice-limit value must be exactly 10000.
+
+The access-session data-limit value is set to 50000 (scenario 13). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P252 rule (2) requires The access-session data-limit value of at least 1000; 50000 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 66                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000071  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9858      │
+│ progress                           │ 0.881579  │
+│ time/finish_batch                  │ 5.844093  │
+│ time/get_batch                     │ 0.013533  │
+│ time/step                          │ 5.836290  │
+│ time/submit_batch                  │ 0.014173  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 633560    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9858      │
+│ train_mean_bpb                     │ 0.000327  │
+│ train_mean_nll                     │ 0.001527  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P268 (mixed relation standard): (1) the login block-config attempts must be below the login on-failure log every; (2) snmp flowmon alarmhistorysize must be at least 10000; (3) snmp notification-log globalageout must be a multiple of 1000; (4) identity policy no vlan must be exactly 100.
+
+The identity policy no vlan is set to 100 (scenario 13). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P268 rule (4) requires The identity policy no vlan of exactly 100; 100 is 100.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 67                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000064  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8893      │
+│ progress                           │ 0.894737  │
+│ time/finish_batch                  │ 5.115785  │
+│ time/get_batch                     │ 0.013719  │
+│ time/step                          │ 5.100190  │
+│ time/submit_batch                  │ 0.014423  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 642453    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8893      │
+│ train_mean_bpb                     │ 0.000205  │
+│ train_mean_nll                     │ 0.000900  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P209 (cts server standard): (1) cts server deadtime must not exceed 432000; (2) cts server load-balance batch-size must be at least 100; (3) cts server test all deadtime must be a multiple of 1000; (4) cts server test all idle-time must be exactly 3600.
+
+The cts server test all deadtime is set to 10000 (scenario 4). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P209 rule (3) requires The cts server test all deadtime to be a multiple of 1000; 10000 is one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 68                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000057  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9496      │
+│ progress                           │ 0.907895  │
+│ time/finish_batch                  │ 5.659154  │
+│ time/get_batch                     │ 0.014998  │
+│ time/step                          │ 5.652036  │
+│ time/submit_batch                  │ 0.015862  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 651949    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9496      │
+│ train_mean_bpb                     │ 0.000182  │
+│ train_mean_nll                     │ 0.000470  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P99 (crypto headroom ssl pki standard): (1) crypto ssl-authorization idle timeout must be at least 3600; (2) crypto ssl-profile virtual-template must not exceed 50; (3) crypto pki server lifetime hours must not exceed 12; (4) crypto pki crl retries number must be a multiple of 3.
+
+The crypto pki crl retries number is set to 3 (scenario 11). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P99 rule (4) requires crypto pki crl retries number to be a multiple of 3; 3 is one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 69                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000050  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10019     │
+│ progress                           │ 0.921053  │
+│ time/finish_batch                  │ 10.153409 │
+│ time/get_batch                     │ 0.016254  │
+│ time/step                          │ 10.140294 │
+│ time/submit_batch                  │ 0.017107  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 661968    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10019     │
+│ train_mean_bpb                     │ 0.000395  │
+│ train_mean_nll                     │ 0.002094  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Apply this edit to the configuration state and return the full resulting state. Preserve every value the edit does not change.
+
+Edit: Remove the mpls traffic-eng/lsp/attributes/mpls-te-mode-config-lsp-attr/bfd-reverse-path/binding-label setting (currently 524295) so it returns to its default. Change nothing else.
+
+State:
+{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "EXP65A",
+       "mpls-te-mode-config-lsp-attr": {
+        "bfd-reverse-path": {
+         "binding-label": 524295
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|message_model|><|content_text|>{
+ "Cisco-IOS-XE-native:native": {
+  "mpls": {
+   "Cisco-IOS-XE-mpls:traffic-eng": {
+    "lsp": {
+     "attributes": [
+      {
+       "name": "EXP65A",
+       "mpls-te-mode-config-lsp-attr": {
+        "bfd-reverse-path": {}
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 70                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000043  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9382      │
+│ progress                           │ 0.934211  │
+│ time/finish_batch                  │ 5.447504  │
+│ time/get_batch                     │ 0.014342  │
+│ time/step                          │ 5.440940  │
+│ time/submit_batch                  │ 0.015110  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 671350    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9382      │
+│ train_mean_bpb                     │ 0.000352  │
+│ train_mean_nll                     │ 0.000355  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P111 (isis rest core standard): (1) IS-IS priority must not exceed 100; (2) IS-IS maximum-paths must be at least 4; (3) IS-IS adjacency stagger init-number must not exceed 32; (4) IS-IS prc-interval interval must be at least 10.
+
+The IS-IS prc-interval interval is set to 10 (scenario 5). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P111 rule (4) requires The IS-IS prc-interval interval of at least 10; 10 meets it.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 71                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000036  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9923      │
+│ progress                           │ 0.947368  │
+│ time/finish_batch                  │ 5.371898  │
+│ time/get_batch                     │ 0.028903  │
+│ time/step                          │ 5.362462  │
+│ time/submit_batch                  │ 0.030232  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 681273    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9923      │
+│ train_mean_bpb                     │ 0.000582  │
+│ train_mean_nll                     │ 0.001059  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P271 (archive+exception standard): (1) archive logging size must not exceed 500; (2) archive maximum must be at least 5; (3) exception crashinfo buffersize must be a multiple of 32; (4) exception crashinfo files must be exactly 16.
+
+The exception crashinfo buffersize is set to 256 (scenario 5). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P271 rule (3) requires The exception crashinfo buffersize to be a multiple of 32; 256 is one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 72                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000028  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 8916      │
+│ progress                           │ 0.960526  │
+│ time/finish_batch                  │ 4.173332  │
+│ time/get_batch                     │ 0.013944  │
+│ time/step                          │ 4.167251  │
+│ time/submit_batch                  │ 0.014743  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 690189    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 8916      │
+│ train_mean_bpb                     │ 0.000037  │
+│ train_mean_nll                     │ 0.000077  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P143 (lisp unprobed import standard): (1) LISP default instance-container instance-list default service ipv6 default route-import map-cache maximum-prefix number must not exceed 500000; (2) LISP instance-container instance-list service ipv6 route-import database maximum-prefix number must be at least 10000; (3) LISP instance-container instance-list map-server site-registration warning-threshold must be at least 25; (4) LISP instance-container instance-list other-xtr-probe period must not exceed 600.
+
+The LISP default instance-container instance-list default service ipv6 default route-import map-cache maximum-prefix number is set to 1 (scenario 1). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P143 rule (1) caps The LISP default instance-container instance-list default service ipv6 default route-import map-cache maximum-prefix number at 500000; 1 is within the cap.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 73                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000021  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9388      │
+│ progress                           │ 0.973684  │
+│ time/finish_batch                  │ 4.902201  │
+│ time/get_batch                     │ 0.015955  │
+│ time/step                          │ 4.895274  │
+│ time/submit_batch                  │ 0.018478  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 699577    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9388      │
+│ train_mean_bpb                     │ 0.000647  │
+│ train_mean_nll                     │ 0.003349  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Answer using the deployment profile below, which overrides the base schema where they differ.
+
+Deployment profile P123 (lisp rest service standard): (1) LISP service ipv4 distance alt must not exceed 200; (2) LISP service ipv6 etr map-cache-ttl must be at least 120; (3) LISP service ipv6 itr nmr-ttl must not exceed 600; (4) LISP service ethernet etr map-cache-ttl must be a multiple of 100.
+
+The LISP service ethernet etr map-cache-ttl is set to 700 (scenario 14). Is that allowed?<|end_message|><|message_model|><|content_text|>Yes. profile P123 rule (4) requires The LISP service ethernet etr map-cache-ttl to be a multiple of 100; 700 is one.<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 74                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000014  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9856      │
+│ progress                           │ 0.986842  │
+│ time/finish_batch                  │ 6.037605  │
+│ time/get_batch                     │ 0.014847  │
+│ time/step                          │ 6.029786  │
+│ time/submit_batch                  │ 0.015590  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 709433    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9856      │
+│ train_mean_bpb                     │ 0.000261  │
+│ train_mean_nll                     │ 0.001402  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-format/tinker-arm-format-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 75                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000007  │
+│ num_loss_tokens                    │ 32.000000 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 9529      │
+│ progress                           │ 1.000000  │
+│ time/finish_batch                  │ 6.990177  │
+│ time/get_batch                     │ 0.019950  │
+│ time/step                          │ 6.983713  │
+│ time/submit_batch                  │ 0.020938  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 718962    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 9529      │
+│ train_mean_bpb                     │ 0.000094  │
+│ train_mean_nll                     │ 0.000167  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.checkpoint_utils:465 [INFO] Saved checkpoints: {'state_path': 'tinker://9ea5fbc8-3255-56a2-bab6-b1c4117114b4:train:0/weights/final', 'sampler_path': 'tinker://9ea5fbc8-3255-56a2-bab6-b1c4117114b4:train:0/sampler_weights/final'}
+tinker_cookbook.supervised.train:630 [INFO] Training completed successfully
