@@ -51,3 +51,16 @@ Note: `gen_corpus_v120.py`, `verify_v120_holdout.py`,
 `verify_v120_common.py` were written after the plan commit
 6aa314cd and are committed with this batch (same as v20–v119
 practice); no v120 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_fip`)
+
+Generator: `gen_corpus_v120.py iv_fip`. All 35 classes.
+
+- generated **313**; yangson drops **0**; prompt dedupes **0**
+- final **313**: valid 173 / invalid 140; splits train 286 / dev 27
+  (dev quota 26 assigned by whole scenario groups, the v4
+  assign_splits behaviour — v110's identical class set realized
+  train 279 / dev 34 under the v110 corpus state)
+- independent verification `verify_v120_iv.py`: **313 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **124 checked, 0 errors**
