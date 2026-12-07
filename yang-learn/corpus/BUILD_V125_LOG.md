@@ -87,3 +87,39 @@ Generator: `gen_corpus_v125.py rs_50gi`. Profiles P415–P420
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE FiftyGigabitEthernet depth was v124; PM breadth
   exhausted at v21, PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v125.py finalize` assembled the RS part (360) into
+`train_v125_additions.jsonl` (**335**) and
+`dev_v125_additions.jsonl` (**25**) and wrote
+`manifest_v125_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v124 set
++ v125 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v124**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v124, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v125 (gated in-generator; independently verified by
+verify_v125_holdout.py / verify_v125_rs.py, all 0 errors). Git
+freeze check: the v125 commits (plan f70aef20, batches 8b49d07b /
+1e69e791 and this finalize) touch only v125 files — no v1–v124
+corpus file, generator, or the scoped library was modified.
+
+Corpus totals after v125: **train 132,359 + 335 = 132,694**;
+dev 6,763 + 25 = 6,788; holdouts 19,073 + 120 = 19,193.
+
+MILESTONE: with v125 the FiftyGigabitEthernet interface-native
+subtrees have full IV/SR/TE/RS depth (RS over 24 of the 86
+range leaves; the remaining 62 range leaves and the enumeration
+classes keep IV/SR/TE depth only). Next frontiers: the deferred
+protocol-under-FiftyGig subtrees (ospfv3 first, the v95/v106/v116
+order), the remaining interface list types, cross-family
+compositions tranche 2+, or the held B1 library extension.
+Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved
+pools stay holdout-only; training held, $0 spend.
