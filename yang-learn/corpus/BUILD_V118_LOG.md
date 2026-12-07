@@ -72,3 +72,52 @@ classes only.
 - final **184**: SR 92 / TE 92; splits train 158 / dev 26
 - independent verification `verify_v118_srte.py`: **184
   checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 10 (2 holdout SR/TE + 8 SR/TE train-part, all
+  `after:invalid` intended-label disagreements — dropped, never
+  relabeled)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v119; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v118.py finalize` assembled the IV part (289) and
+the SR/TE part (184) into `train_v118_additions.jsonl` (**421**)
+and `dev_v118_additions.jsonl` (**52**) and wrote
+`manifest_v118_addendum.json`. By family: train = IV 263 /
+SR 79 / TE 79; dev = IV 26 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v117 set
++ v118 train/dev additions): **75,125 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,125 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v117**, the usual depth
+pattern: every isis-under-FortyGig rule-target leaf's canonical
+path was already evidenced by the GigabitEthernet /
+TenGigabitEthernet isis tranches, so this tranche adds IV/SR/TE
+depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v118 (gated in-generator; independently verified by
+verify_v118_holdout.py / verify_v118_iv.py /
+verify_v118_srte.py, all 0 errors). Git freeze check: the v118
+commits (plan 02dd4842, batches 26c243e9 / bb78b6b4 / 8fc6fc3e
+and this finalize) touch only v118 files — no v1–v117 corpus
+file, generator, or the scoped library was modified.
+
+Corpus totals after v118: **train 128,881 + 421 = 129,302**;
+dev 6,477 + 52 = 6,529; holdouts 18,037 + 130 = 18,167.
+
+MILESTONE: with v118 the isis-under-FortyGigabitEthernet subtree
+has IV/SR/TE depth (42 classes; RS deferred to v119, mirroring
+v108/v109's isis-under-TenGigabitEthernet). Next frontiers: RS
+profiles over these classes (v119), the remaining deferred
+protocol-under-FortyGig subtrees (ip, then ipv6), the other
+interface list types, cross-family compositions tranche 2+, or
+the held B1 library extension. Blockers unchanged (B1,
+VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+training held, $0 spend.
