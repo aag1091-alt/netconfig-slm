@@ -1,0 +1,896 @@
+{
+ "set": "composition_dev",
+ "arms": {
+  "arm_format": {
+   "aggregate": {
+    "n": 56,
+    "unparseable": 0,
+    "unsupported_op": 0,
+    "invalid_edit": 1,
+    "applied": 55,
+    "intended_achieved": 55,
+    "preservation_ok": 55,
+    "semantic_pass": 55,
+    "semantic_pass_pct": 98.2,
+    "applied_intended_and_preserved": 55,
+    "applied_intended_not_preserved": 0,
+    "applied_preserved_not_intended": 0,
+    "applied_neither": 0
+   },
+   "rows": [
+    {
+     "id": "CDEV-001",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 4,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1014]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1081]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-002",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 4,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/18]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/18]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1085]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1088]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-003",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 4,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1041]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1072]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-004",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 4,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1022]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1054]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-005",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 4,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1062]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1099]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-006",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 4,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1085]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1097]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-007",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 4,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1044]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1065]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-008",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1087]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-009",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1081]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-010",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1033]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-011",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1036]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-012",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1096]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-013",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1054]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-014",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/15]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/15]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1016]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-015",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1026]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-016",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1014]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-017",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1074]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-018",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1049]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-019",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1019]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-020",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/18]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/18]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1036]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-021",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1061]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-022",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1012]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1080]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-023",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1027]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1048]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-024",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1000]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1093]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-025",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1038]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1074]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-026",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1041]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1078]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-027",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1065]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1094]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-028",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 3,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1035]/vlan-id",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1069]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-029",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-030",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-031",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-032",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/18]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/18]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-033",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-034",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-035",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/15]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/15]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-036",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1098]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-037",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1031]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-038",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/16]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1096]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-039",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1066]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-040",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/16]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1099]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-041",
+     "category": "invalid_edit",
+     "detail": "applier rejected: StopIteration: ",
+     "applied": false,
+     "intended_achieved": false,
+     "preservation_ok": false,
+     "semantic_pass": false,
+     "n_edits": 1,
+     "changed_paths": null,
+     "removed_paths": null
+    },
+    {
+     "id": "CDEV-042",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1089]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-043",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1001]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-044",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1024]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-045",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1019]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-046",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1024]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-047",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1041]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-048",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/19]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1040]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-049",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/14]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/vlan/Cisco-IOS-XE-vlan:configuration-entry[1021]/vlan-id"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-050",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/20]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-051",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-052",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-053",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-054",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/15]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/15]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-055",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/17]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    },
+    {
+     "id": "CDEV-056",
+     "category": "applied",
+     "detail": "",
+     "applied": true,
+     "intended_achieved": true,
+     "preservation_ok": true,
+     "semantic_pass": true,
+     "n_edits": 2,
+     "changed_paths": [
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:access/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan",
+      "Cisco-IOS-XE-native:native/interface/GigabitEthernet[1/0/13]/switchport-config/switchport/Cisco-IOS-XE-switch:voice/Cisco-IOS-XE-switch:vlan/Cisco-IOS-XE-switch:vlan"
+     ],
+     "removed_paths": []
+    }
+   ]
+  }
+ }
+}
