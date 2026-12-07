@@ -59,3 +59,51 @@ over the 24 v128 range classes.
 - independent verification `verify_v129_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a — RS records carry `validation: {tool:
+  none}`; verdicts are profile predicates, re-evaluated
+  independently by the fresh verifiers (0 errors)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  for this subtree were completed in v128; PM breadth exhausted
+  at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v129.py finalize` assembled the RS part (360) into
+`train_v129_additions.jsonl` (**335**) and
+`dev_v129_additions.jsonl` (**25**) and wrote
+`manifest_v129_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v128 set
++ v129 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v128**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v128, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v129 (gated in-generator; independently verified by
+verify_v129_holdout.py / verify_v129_rs.py, all 0 errors). Git
+freeze check: the v129 commits (plan 370ec01c, batches e88ebe66
+/ ecbc5b83 and this finalize) touch only v129 files — no
+v1–v128 corpus file, generator, or the scoped library was
+modified.
+
+Corpus totals after v129: **train 134,803 + 335 = 135,138**;
+dev 6,919 + 25 = 6,944; holdouts 19,775 + 120 = 19,895
+(manifest accounting).
+
+MILESTONE: with v129 the isis-under-FiftyGigabitEthernet subtree
+has full IV/SR/TE/RS depth (42 classes; RS over all 24 range
+leaves, mirroring v118/v119's isis-under-FortyGigabitEthernet).
+Next frontiers: the remaining deferred protocol-under-FiftyGig
+subtrees (ip, then ipv6), the other interface list types,
+cross-family compositions tranche 2+, or the held B1 library
+extension. Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER);
+reserved pools stay holdout-only; training held, $0 spend.
