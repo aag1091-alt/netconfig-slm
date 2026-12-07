@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "ipv6": {
+      "nd": {
+       "Cisco-IOS-XE-nd:ra": {
+        "specific-route": [
+         {
+          "specific-route": "2001:db8::/32",
+          "lifetime": 2
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
