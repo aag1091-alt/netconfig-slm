@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "isis": {
+      "Cisco-IOS-XE-isis:remote-psnp-delay": {
+       "number": 10000
+      }
+     }
+    }
+   ]
+  }
+ }
+}
