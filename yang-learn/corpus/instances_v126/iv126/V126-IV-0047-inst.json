@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost-config": {
+       "dynamic": {
+        "weight": {
+         "resources": {
+          "value": 101
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
