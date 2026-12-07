@@ -64,3 +64,15 @@ Generator: `gen_corpus_v138.py iv_200isis`. All 42 classes.
 - independent verification `verify_v138_iv.py`: **289 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **130 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_200isis`)
+
+Generator: `gen_corpus_v138.py srte_200isis`. The 24 eligible
+classes only.
+
+- generated **192**; yangson drops **8** (all `after:invalid` —
+  intended labels yangson disagreed with, dropped never
+  relabeled); prompt dedupes **0**
+- final **184**: SR 92 / TE 92; splits train 158 / dev 26
+- independent verification `verify_v138_srte.py`: **184
+  checked, 0 errors** (first run clean)
