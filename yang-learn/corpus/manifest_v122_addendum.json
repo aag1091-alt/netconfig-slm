@@ -1,0 +1,61 @@
+{
+ "corpus": "v122 additions (tranche 119, DEPTH, IV + SR/TE, /native/interface/FortyGigabitEthernet/ipv6 only (11 GO classes of the 2026-12-06 v114 fresh probe, deferred in v114 and scoped here; this was the last deferred protocol-under-FortyGig subtree, the 63 NO-GO classes stay excluded at plan time); train/dev only; benchmark v1, corpora v1-v121 and holdouts v3-v121 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v122.py",
+ "plan": "yang-learn/CORPUS_V122_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V122_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 116,
+   "by_family": {
+    "instance_validity": 62,
+    "state_reconstruction": 27,
+    "typed_edit": 27
+   },
+   "by_part": {
+    "iv_fipv6": 62,
+    "srte_fipv6": 54
+   }
+  },
+  "dev_additions": {
+   "total": 53,
+   "by_family": {
+    "instance_validity": 27,
+    "state_reconstruction": 13,
+    "typed_edit": 13
+   },
+   "by_part": {
+    "iv_fipv6": 27,
+    "srte_fipv6": 26
+   }
+  }
+ },
+ "held_out_v122": {
+  "total": 42,
+  "by_family": {
+   "instance_validity": 22,
+   "state_reconstruction": 10,
+   "typed_edit": 10
+  },
+  "file": "holdout_v122.jsonl",
+  "overlap": "zero prompts shared with any v1-v122 train/dev file, holdout-v3..v121 or benchmark v1 (gated in-generator; independently verified by verify_v122_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v122_raw": 75125,
+  "before_v122_normalized": 39775,
+  "with_v122_additions_raw": 75132,
+  "with_v122_additions_normalized": 39775,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v94): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v122_holdout.py, verify_v122_iv.py, verify_v122_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella (probed 2026-12-04 in v61/v65/v76) and for Cisco-IOS-XE-mdns-gateway (v76) and for Cisco-IOS-XE-track (v78). The v80 fresh probe additionally found three radius-server classes NO-GO with minimal chain states (v80 plan section 1), the v84 probe five snmp pimstdmib period classes NO-GO, the v86 probe all 19 buffers candidates NO-GO / PRE_EXCLUDED, and the v88 probe four mac classes and two system mmode classes NO-GO, and the v92 probe the whole /native/ip + /native/ipv6 trees NO-GO (195 classes, RawMemberError). The v114 fresh probe of the FortyGigabitEthernet slice (366 candidates) found 303 GO / 63 NO-GO / 1 PRE_EXCLUDED after the disclosed interface-encoding correction (v114 plan section 1); the 63 NO-GO classes are excluded at plan time and the 191 protocol-subtree GO classes were deferred, not NO-GO \u2014 v122 takes the ipv6 11 of them, the last of the deferred protocol-subtree GO classes. Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v122: ipv6-under-FortyGig RS profiles are deferred to v123 (plan section 5)."
+ ]
+}
