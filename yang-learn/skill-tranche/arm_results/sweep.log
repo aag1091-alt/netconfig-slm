@@ -1,0 +1,26 @@
+=== arm_format confdev 2026-12-07T19:30:07+00:00 ===
+confdev arm_format rc=0
+=== arm_format reqdev 2026-12-07T19:30:56+00:00 ===
+reqdev arm_format rc=0
+=== arm_format compdev 2026-12-07T19:31:53+00:00 ===
+compdev arm_format rc=0
+=== arm_format bench214 2026-12-07T19:33:24+00:00 ===
+bench214 arm_format rc=0
+=== arm_rule confdev 2026-12-07T19:36:44+00:00 ===
+confdev arm_rule rc=0
+=== arm_rule reqdev 2026-12-07T19:37:41+00:00 ===
+reqdev arm_rule rc=0
+=== arm_rule compdev 2026-12-07T19:38:28+00:00 ===
+compdev arm_rule rc=0
+=== arm_rule bench214 2026-12-07T19:40:14+00:00 ===
+bench214 arm_rule rc=0
+ALL SAMPLING DONE 2026-12-07T19:43:28+00:00
+   214 gens_bench214_arm_format.jsonl
+   214 gens_bench214_arm_rule.jsonl
+    56 gens_compdev_arm_format.jsonl
+    56 gens_compdev_arm_rule.jsonl
+    52 gens_confdev_arm_format.jsonl
+    52 gens_confdev_arm_rule.jsonl
+    52 gens_reqdev_arm_format.jsonl
+    52 gens_reqdev_arm_rule.jsonl
+   748 total

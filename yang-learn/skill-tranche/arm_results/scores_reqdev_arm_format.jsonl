@@ -1,0 +1,635 @@
+{
+ "summary": {
+  "overall": {
+   "n": 52,
+   "class_correct": 43,
+   "class_accuracy": 0.8269,
+   "full_correct": 28,
+   "full_accuracy": 0.5385,
+   "categories": {
+    "apply_error": 10,
+    "clean": 28,
+    "unsatisfied": 5,
+    "wrong_class": 9
+   }
+  },
+  "by_gold_class": {
+   "delta": {
+    "n": 32,
+    "class_correct": 23,
+    "class_accuracy": 0.7188,
+    "full_correct": 8,
+    "full_accuracy": 0.25,
+    "categories": {
+     "apply_error": 10,
+     "clean": 8,
+     "unsatisfied": 5,
+     "wrong_class": 9
+    },
+    "edit_exact": 2
+   },
+   "no-op": {
+    "n": 8,
+    "class_correct": 8,
+    "class_accuracy": 1.0,
+    "full_correct": 8,
+    "full_accuracy": 1.0,
+    "categories": {
+     "clean": 8
+    },
+    "edit_exact": 0
+   },
+   "clarify": {
+    "n": 12,
+    "class_correct": 12,
+    "class_accuracy": 1.0,
+    "full_correct": 12,
+    "full_accuracy": 1.0,
+    "categories": {
+     "clean": 12
+    },
+    "edit_exact": 0
+   }
+  },
+  "confusion": {
+   "delta->delta": 23,
+   "delta->no-op": 9,
+   "no-op->no-op": 8,
+   "clarify->clarify": 12
+  }
+ },
+ "rows": [
+  {
+   "id": "ST2-DE-0001",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[branch-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[10]/action\", \"new\": \"permit\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[10]/source\", \"new\": \"10.219.146.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[10]/destination\", \"new\": \"10.219.153.0/24\"}, {\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[branch-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/action\", \"new\": \"deny\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/source\", \"new\": \"10.219.153.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/destination\", \"new\": \"10.219.146.0/24\"}]}"
+  },
+  {
+   "id": "ST2-DE-0002",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[branch-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[10]/action\", \"new\": \"permit\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[10]/source\", \"new\": \"10.219.118.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[10]/destination\", \"new\": \"10.219.125.0/24\"}, {\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[branch-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/action\", \"new\": \"deny\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/source\", \"new\": \"10.219.125.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/destination\", \"new\": \"10.219.118.0/24\"}]}"
+  },
+  {
+   "id": "ST2-DE-0003",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[guest-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[guest-acl]/rule[10]/action\", \"new\": \"permit\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[guest-acl]/rule[10]/source\", \"new\": \"10.219.58.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[guest-acl]/rule[10]/destination\", \"new\": \"10.219.65.0/24\"}, {\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[guest-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[guest-acl]/rule[20]/action\", \"new\": \"deny\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[guest-acl]/rule[20]/source\", \"new\": \"10.219.65.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[guest-acl]/rule[20]/destination\", \"new\": \"10.219.58.0/24\"}]}"
+  },
+  {
+   "id": "ST2-DE-0004",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[vendor-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[10]/action\", \"new\": \"permit\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[10]/source\", \"new\": \"10.219.91.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[10]/destination\", \"new\": \"10.219.98.0/24\"}, {\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[vendor-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[20]/action\", \"new\": \"deny\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[20]/source\", \"new\": \"10.219.98.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[20]/destination\", \"new\": \"10.219.91.0/24\"}]}"
+  },
+  {
+   "id": "ST2-DE-0005",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[iot-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10, \"action\": \"permit\", \"source\": \"10.219.111.0/24\", \"destination\": \"10.219.118.0/24\"}}, {\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[iot-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20, \"action\": \"deny\", \"source\": \"10.219.118.0/24\", \"destination\": \"10.219.111.0/24\"}}]}"
+  },
+  {
+   "id": "ST2-DE-0006",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[vendor-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[10]/action\", \"new\": \"permit\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[10]/source\", \"new\": \"10.219.89.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[10]/destination\", \"new\": \"10.219.96.0/24\"}, {\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[vendor-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[20]/action\", \"new\": \"deny\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[20]/source\", \"new\": \"10.219.96.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[vendor-acl]/rule[20]/destination\", \"new\": \"10.219.89.0/24\"}]}"
+  },
+  {
+   "id": "ST2-DE-0007",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet/access-list/extended[guest-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10}}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet/access-list/extended[guest-acl]/rule[10]/action\", \"new\": \"permit\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet/access-list/extended[guest-acl]/rule[10]/source\", \"new\": \"10.219.10.0/24\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet/access-list/extended[guest-acl]/rule[10]/destination\", \"new\": \"10.219.17.0/24\"}, {\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet/access-list/extended[guest-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20}}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet/access-list/extended[guest-acl]/rule[20]/action\", \"new\": \"deny\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet/access-list/extended[guest-acl]/rule[20]/source\", \"new\": \"10.219.17.0/24\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet/access-list/extended[guest-acl]/rule[20]/destination\", \"new\": \"10.219.10.0/24\"}]}"
+  },
+  {
+   "id": "ST2-DE-0008",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[iot-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[iot-acl]/rule[10]/action\", \"new\": \"permit\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[iot-acl]/rule[10]/source\", \"new\": \"10.219.27.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[iot-acl]/rule[10]/destination\", \"new\": \"10.219.34.0/24\"}, {\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[iot-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[iot-acl]/rule[20]/action\", \"new\": \"deny\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[iot-acl]/rule[20]/source\", \"new\": \"10.219.34.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[iot-acl]/rule[20]/destination\", \"new\": \"10.219.27.0/24\"}]}"
+  },
+  {
+   "id": "ST2-DE-0009",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet/switchport/access-vlan\", \"new\": 913}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet/switchport/mode\", \"new\": \"access\"}, {\"op\": \"set\", \"path\": \"vlan/configuration-entry/vlan-id\", \"new\": 913}, {\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet/switchport/access-list/extended/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10, \"action\": \"permit\", \"source\": \"10.219.13.0/24\", \"destination\": \"10.219.20.0/24\"}}, {\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet/switchport/access-list/extended/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20, \"action\": \"deny\", \"source\": \"10.219.20.0/24\", \"destination\": \"10.219.13.0/24\"}}]}"
+  },
+  {
+   "id": "ST2-DE-0010",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "apply_error",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet/access-list/extended[iot-acl]/rule\", \"key\": {\"seq\": 10}, \"new\": {\"seq\": 10, \"action\": \"permit\", \"source\": \"10.219.3.0/24\", \"destination\": \"10.219.10.0/24\"}}, {\"op\": \"add_entry\", \"path\": \"interface/GigabitEthernet/access-list/extended[iot-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20, \"action\": \"deny\", \"source\": \"10.219.10.0/24\", \"destination\": \"10.219.3.0/24\"}}]}"
+  },
+  {
+   "id": "ST2-DE-0011",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0012",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0013",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0014",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0015",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0016",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"add_entry\", \"path\": \"ip/access-list/extended[branch-acl]/rule\", \"key\": {\"seq\": 20}, \"new\": {\"seq\": 20}}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/action\", \"new\": \"deny\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/source\", \"new\": \"10.219.25.0/24\"}, {\"op\": \"set\", \"path\": \"ip/access-list/extended[branch-acl]/rule[20]/destination\", \"new\": \"10.219.18.0/24\"}]}"
+  },
+  {
+   "id": "ST2-DE-0017",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0018",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0019",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0020",
+   "feature": "RB-F5",
+   "gold_class": "delta",
+   "pred_class": "no-op",
+   "class_ok": false,
+   "full_correct": false,
+   "category": "wrong_class",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0021",
+   "feature": "RB-F5",
+   "gold_class": "no-op",
+   "pred_class": "no-op",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0022",
+   "feature": "RB-F5",
+   "gold_class": "no-op",
+   "pred_class": "no-op",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0023",
+   "feature": "RB-F5",
+   "gold_class": "no-op",
+   "pred_class": "no-op",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0024",
+   "feature": "RB-F5",
+   "gold_class": "no-op",
+   "pred_class": "no-op",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0025",
+   "feature": "RB-F5",
+   "gold_class": "no-op",
+   "pred_class": "no-op",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0026",
+   "feature": "RB-F5",
+   "gold_class": "no-op",
+   "pred_class": "no-op",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0027",
+   "feature": "RB-F5",
+   "gold_class": "no-op",
+   "pred_class": "no-op",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0028",
+   "feature": "RB-F5",
+   "gold_class": "no-op",
+   "pred_class": "no-op",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"no-op\", \"edits\": []}"
+  },
+  {
+   "id": "ST2-DE-0029",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[iot-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0030",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[guest-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0031",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[guest-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0032",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[guest-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0033",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[guest-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0034",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[guest-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0035",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[iot-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0036",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[branch-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0037",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[iot-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0038",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[vendor-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0039",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[vendor-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0040",
+   "feature": "RB-F5",
+   "gold_class": "clarify",
+   "pred_class": "clarify",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"clarify\", \"reason\": \"contradictory-requirements\", \"detail\": \"ip/access-list/extended[vendor-acl]/rule[10]/action\"}"
+  },
+  {
+   "id": "ST2-DE-0041",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "unsatisfied",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/36]/switchport/mode\", \"new\": \"access\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/36]/switchport/access-vlan\", \"new\": 906}]}"
+  },
+  {
+   "id": "ST2-DE-0042",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "unsatisfied",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/31]/switchport/access-vlan\", \"new\": 942}]}"
+  },
+  {
+   "id": "ST2-DE-0043",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": true,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/28]/switchport/access-vlan\", \"new\": 948}]}"
+  },
+  {
+   "id": "ST2-DE-0044",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": true,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/31]/switchport/access-vlan\", \"new\": 949}]}"
+  },
+  {
+   "id": "ST2-DE-0045",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "unsatisfied",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/25]/switchport/access-vlan\", \"new\": 932}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/25]/switchport/mode\", \"new\": \"access\"}]}"
+  },
+  {
+   "id": "ST2-DE-0046",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/28]/switchport/mode\", \"new\": \"access\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/28]/switchport/access-vlan\", \"new\": 911}]}"
+  },
+  {
+   "id": "ST2-DE-0047",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "unsatisfied",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/29]/switchport/access-vlan\", \"new\": 936}]}"
+  },
+  {
+   "id": "ST2-DE-0048",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/34]/switchport/mode\", \"new\": \"access\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/34]/switchport/access-vlan\", \"new\": 920}]}"
+  },
+  {
+   "id": "ST2-DE-0049",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": false,
+   "category": "unsatisfied",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/35]/switchport/access-vlan\", \"new\": 918}]}"
+  },
+  {
+   "id": "ST2-DE-0050",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/35]/switchport/mode\", \"new\": \"access\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/35]/switchport/access-vlan\", \"new\": 944}]}"
+  },
+  {
+   "id": "ST2-DE-0051",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/34]/switchport/mode\", \"new\": \"access\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/34]/switchport/access-vlan\", \"new\": 901}]}"
+  },
+  {
+   "id": "ST2-DE-0052",
+   "feature": "RB-F2",
+   "gold_class": "delta",
+   "pred_class": "delta",
+   "class_ok": true,
+   "full_correct": true,
+   "category": "clean",
+   "edit_exact": false,
+   "generated": "{\"outcome\": \"delta\", \"edits\": [{\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/25]/switchport/mode\", \"new\": \"access\"}, {\"op\": \"set\", \"path\": \"interface/GigabitEthernet[1/0/25]/switchport/access-vlan\", \"new\": 930}]}"
+  }
+ ]
+}
