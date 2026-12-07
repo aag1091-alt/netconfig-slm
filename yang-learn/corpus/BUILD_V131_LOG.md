@@ -73,3 +73,40 @@ Generator: `gen_corpus_v131.py rs_50ip`. Profiles P439–P444.
 - IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
   depth over these classes landed in v130; PM breadth exhausted
   at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v131.py finalize` assembled the RS part (360) into
+`train_v131_additions.jsonl` (**335**) and
+`dev_v131_additions.jsonl` (**25**) and wrote
+`manifest_v131_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v130 set
++ v131 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v130**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v130, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v131 (gated in-generator; independently verified by
+verify_v131_holdout.py / verify_v131_rs.py, all 0 errors). Git
+freeze check: the v131 commits (plan 1433597d, batches beaa8de8
+/ dd5866a8 and this finalize) touch only v131 files — no
+v1–v130 corpus file, generator, or the scoped library was
+modified.
+
+Corpus totals after v131: **train 135,607 + 335 = 135,942**;
+dev 7,004 + 25 = 7,029; holdouts 20,019 + 120 = 20,139.
+
+MILESTONE: with v131 the ip-under-FiftyGigabitEthernet subtree
+has full IV/SR/TE/RS depth (35 classes; RS over 24 of 35 range
+leaves, mirroring v120/v121's ip-under-FortyGigabitEthernet).
+Next frontiers: the last deferred protocol-under-FiftyGig
+subtree (ipv6 under-FiftyGig, 12 GO classes), the other
+interface list types, cross-family compositions tranche 2+, or
+the held B1 library extension. Blockers unchanged (B1,
+VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+training held, $0 spend.
