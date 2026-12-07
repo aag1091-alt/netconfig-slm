@@ -47,3 +47,62 @@ Note: `gen_corpus_v119.py`, `verify_v119_holdout.py`,
 after the plan commit 6f6d2b0a and are committed with this batch
 (same as v20–v118 practice); no v119 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_fisis`)
+
+Generator: `gen_corpus_v119.py rs_fisis`. Profiles P391–P396.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed
+  231 / not_allowed 129
+- independent verification `verify_v119_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (RS records carry no yangson arbitration —
+  profile rules, `validation: {tool: none}`, the v23–v117 RS
+  precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  depth over these classes landed in v118; PM breadth exhausted
+  at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v119.py finalize` assembled the RS part (360) into
+`train_v119_additions.jsonl` (**335**) and
+`dev_v119_additions.jsonl` (**25**) and wrote
+`manifest_v119_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v118 set
++ v119 train/dev additions): **75,125 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,125 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v118**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v118, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v119 (gated in-generator; independently verified by
+verify_v119_holdout.py / verify_v119_rs.py, all 0 errors). Git
+freeze check: the v119 commits (plan 6f6d2b0a, batches 902eba1b
+/ 2039761c and this finalize) touch only v119 files — no
+v1–v118 corpus file, generator, or the scoped library was
+modified.
+
+Corpus totals after v119: **train 129,302 + 335 = 129,637**;
+dev 6,529 + 25 = 6,554; holdouts 18,167 + 120 = 18,287.
+
+MILESTONE: with v119 the isis-under-FortyGigabitEthernet subtree
+has full IV/SR/TE/RS depth (42 classes; RS over all 24 range
+leaves, mirroring v108/v109's isis-under-TenGigabitEthernet).
+Next frontiers: the remaining deferred protocol-under-FortyGig
+subtrees (ip, then ipv6 under-FortyGig), the other interface
+list types, cross-family compositions tranche 2+, or the held
+B1 library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+NO_RENDERER); reserved pools stay holdout-only; training held,
+$0 spend.
