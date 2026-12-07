@@ -1,0 +1,30 @@
+{
+ "tranche_texts": 568,
+ "netconfeval_step1": {
+  "sha256_exact": 0,
+  "normalized_exact": 0,
+  "shingle8_texts": 0,
+  "substring": 0,
+  "jaccard_max": 0.04,
+  "jaccard_ge_050_pairs": 0,
+  "examples": []
+ },
+ "snapshot_v71": {
+  "sha256_exact": 0,
+  "normalized_exact": 0,
+  "shingle8_texts": 0,
+  "substring": 0,
+  "jaccard_max": 0.2,
+  "jaccard_ge_050_pairs": 0,
+  "examples": []
+ },
+ "snapshot_candidate_v98": {
+  "sha256_exact": 0,
+  "normalized_exact": 0,
+  "shingle8_texts": 0,
+  "substring": 0,
+  "jaccard_max": 0.2,
+  "jaccard_ge_050_pairs": 0,
+  "examples": []
+ }
+}

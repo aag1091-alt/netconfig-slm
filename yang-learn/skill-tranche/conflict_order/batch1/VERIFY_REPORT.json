@@ -1,0 +1,18 @@
+{
+ "splits": {
+  "train": {
+   "records": 180,
+   "failures": 0
+  },
+  "dev": {
+   "records": 52,
+   "failures": 0
+  },
+  "holdout": {
+   "records": 52,
+   "failures": 0
+  }
+ },
+ "group_problems": [],
+ "failures": []
+}
