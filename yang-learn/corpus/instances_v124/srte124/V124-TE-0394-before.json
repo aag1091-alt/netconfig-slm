@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "ipv6": {
+          "all": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
