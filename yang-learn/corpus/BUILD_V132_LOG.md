@@ -79,3 +79,48 @@ rotation set/add/unset, 4 variants per class.
   (v122's 10-eligible set realized 80)
 - independent verification `verify_v132_srte.py`: **88 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v133; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v132.py finalize` assembled the IV part (98) and the
+SR/TE part (88) into `train_v132_additions.jsonl` (**133**) and
+`dev_v132_additions.jsonl` (**53**) and wrote
+`manifest_v132_addendum.json`. By family: train = IV 71 / SR 31 /
+TE 31; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v131 set
++ v132 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v131**, the usual depth
+pattern: every IV/SR/TE target leaf was already evidenced by
+earlier tranches, so this tranche adds depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v132 (gated in-generator; independently verified by
+verify_v132_holdout.py / verify_v132_iv.py / verify_v132_srte.py,
+all 0 errors). Git freeze check: the v132 commits (plan
+da6a38cd, batches 4c5711c6 / 1835ba79 / 9aa22804 and this
+finalize) touch only v132 files — no v1–v131 corpus file,
+generator, or the scoped library was modified.
+
+Corpus totals after v132: **train 135,942 + 133 = 136,075**;
+dev 7,029 + 53 = 7,082; holdouts 20,139 + 46 = 20,185.
+
+MILESTONE: with v132 the ipv6-under-FiftyGigabitEthernet subtree
+has IV/SR/TE depth (12 classes), and with it every protocol
+subtree deferred in v124 is built (ospfv3 v126/v127, isis
+v128/v129, ip v130/v131, ipv6 v132). Next frontiers: RS profiles
+over the ipv6-under-FiftyGig classes (v133), the other interface
+list types, cross-family compositions tranche 2+, or the held
+B1 library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+NO_RENDERER); reserved pools stay holdout-only; training held,
+$0 spend.
