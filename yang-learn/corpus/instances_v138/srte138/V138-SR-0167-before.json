@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/3",
+     "isis": {
+      "Cisco-IOS-XE-isis:isis-lan": {
+       "authentication-lan": {
+        "authentication": {
+         "mode": [
+          {
+           "levels": "level-1",
+           "options": "text"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
