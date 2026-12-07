@@ -1,0 +1,59 @@
+{
+ "set": "composition_dev",
+ "records": 56,
+ "checks": {
+  "prompt_overlap": {
+   "checked": 56,
+   "overlaps": 0
+  },
+  "reservation": {
+   "interfaces_seen": [
+    "1/0/13",
+    "1/0/14",
+    "1/0/15",
+    "1/0/16",
+    "1/0/17",
+    "1/0/18",
+    "1/0/19",
+    "1/0/20",
+    "1/0/29",
+    "1/0/30"
+   ],
+   "vlan_min": 1000,
+   "vlan_max": 1099,
+   "violations": 0
+  },
+  "disjoint_vs_train_split": {
+   "interfaces": [],
+   "vlans": [],
+   "prompts": 0
+  },
+  "disjoint_vs_holdout_by_construction": {
+   "interfaces": [],
+   "targets": [],
+   "vlan_band_overlap": false
+  },
+  "consistency": {
+   "shapes": [
+    "C2a",
+    "C2b",
+    "C2c",
+    "C2d",
+    "C3a",
+    "C3b",
+    "C3c",
+    "C4"
+   ]
+  },
+  "apply_and_preservation": {
+   "pass": 56,
+   "of": 56
+  },
+  "yangson": {
+   "instances": 112,
+   "non_valid": 0
+  }
+ },
+ "errors": [],
+ "verdict": "PASS"
+}
