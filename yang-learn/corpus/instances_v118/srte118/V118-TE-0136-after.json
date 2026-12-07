@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "isis": {
+      "Cisco-IOS-XE-isis:ipv6": {
+       "fast-reroute": {
+        "tie-break": {
+         "fast-reroute-tie-break-list": [
+          {
+           "levels": "level-1",
+           "tie-break-grouping": {
+            "primary-path": 2
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

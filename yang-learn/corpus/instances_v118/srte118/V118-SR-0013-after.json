@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "isis": {
+      "Cisco-IOS-XE-isis:delay": {
+       "normalize": {
+        "interval": 8388608
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
