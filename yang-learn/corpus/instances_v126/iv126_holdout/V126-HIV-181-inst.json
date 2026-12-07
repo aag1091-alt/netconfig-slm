@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 9000,
+        "ipv6": {
+         "packet-size": 574
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
