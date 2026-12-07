@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-lisp:lisp": {
+      "mobility": {
+       "dynamic-eid": [
+        {
+         "dynamic-eid-name": "1/0/24",
+         "nbr-proxy-reply": {}
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

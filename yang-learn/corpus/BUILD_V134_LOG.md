@@ -1,0 +1,56 @@
+# Corpus v134 build log — DEPTH tranche 131 (IV + SR/TE, /native/interface/TwoHundredGigE, interface-native subtrees)
+
+Plan: `yang-learn/CORPUS_V134_PLAN.md` (commit 0e2b3aac, committed
+BEFORE any v134 generation). Built 2026-12-07 by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation
+runs freely; the ONLY thing held is model TRAINING ($0 spend, no
+paid jobs, no Hugging Face publishing). Codex acts as
+coordinator/reviewer on the Muse Board; generation never waits
+on the board. v133 completed every protocol subtree deferred in
+v124 under FiftyGigabitEthernet; this tranche opens the next
+interface list type, TwoHundredGigE, scoped exactly as
+v124 scoped FiftyGigabitEthernet (interface-native subtrees
+only, RS deferred to v135).
+
+Generator: `gen_corpus_v134.py` (adapted from gen_corpus_v124.py;
+disclosed adaptations per plan §3: FiftyGigabitEthernet →
+TwoHundredGigE in all paths, part naming 50gi → 200g,
+version ids v124 → v134, holdout IP 10.124.0.1 → 10.134.0.1,
+tranche 121 → 131, class-count assertions 113/77 → 111/75, the
+cts NO_GO entry removed (not a TwoHundredGigE candidate at all),
+finalize base-file set extended with the v124–v133 additions,
+NO-GO comment and blocker text updated with the v134 probe
+numbers). The adapted generator was diffed against
+gen_corpus_v124.py (normalizing the renamed tokens) before any
+generation: the only differences are the intended
+version/list-type/count changes above. The class derivation was
+run pre-generation as a confirmation count on 2026-12-07:
+exactly 111 classes (84 range / 27 enumeration), 75
+SR/TE-eligible — matching the v134 probe and plan §1; the
+generator asserts 111 / 75, and its NO_GO set matches the probe
+NO-GO set exactly (61 classes, empty diff both ways). All files
+passed py_compile before any generation.
+
+Baseline (counted on disk 2026-12-07, manifest accounting):
+train 136,410 / dev 7,107 / holdouts 20,305; coverage 75,134 raw
+/ 39,775 normalized (97.5% of the 77,026 goal).
+
+## Batch 1 — holdout-v134 (generated FIRST)
+
+Generator: `gen_corpus_v134.py holdout`. Reservations: interface
+name 1/0/24 + holdout IP 10.134.0.1 only.
+
+- generated **372**: IV 222 + SR 75 + TE 75
+- yangson drops **0**; prompt-overlap drops **0**
+- final **372**: IV 222 / SR 75 / TE 75, split held_out_v134 —
+  the v124 holdout shape (380) minus the two cts classes absent
+  under TwoHundredGigE (IV −4, SR/TE −2 each)
+- independent verification `verify_v134_holdout.py`: **372
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v134.py`, `verify_v134_holdout.py`,
+`verify_v134_iv.py`, `verify_v134_srte.py` and
+`verify_v134_common.py` were written after the plan commit
+0e2b3aac and are committed with this batch (same as v124
+practice); no v134 generation preceded the plan commit.
