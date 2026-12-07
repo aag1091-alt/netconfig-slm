@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 3,
+        "ipv4": {
+         "cost": {
+          "dynamic": {
+           "default": 1
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
