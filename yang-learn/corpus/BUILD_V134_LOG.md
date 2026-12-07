@@ -88,3 +88,43 @@ classes only.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v135; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v134.py finalize` assembled the IV part (889) and
+the SR/TE part (590) into `train_v134_additions.jsonl`
+(**1,426**) and `dev_v134_additions.jsonl` (**53**) and wrote
+`manifest_v134_addendum.json`. By family: train = IV 862 /
+SR 282 / TE 282; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v133 set
++ v134 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v133**, as expected for this
+depth tranche: every TwoHundredGigE interface-native leaf was
+already direct-evidenced by the v5–v21 PM breadth records (the
+before/after coverage files both already carry the
+TwoHundredGigE paths); the tranche is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v134 (gated in-generator; independently verified by
+verify_v134_holdout.py / verify_v134_iv.py / verify_v134_srte.py,
+all 0 errors). Git freeze check: the v134 commits (plan
+0e2b3aac, batches 841d34df / c9b0eb3c / dc8b0757 and this
+finalize) touch only v134 files — no v1–v133 corpus file,
+generator, or the scoped library was modified.
+
+Corpus totals after v134: **train 136,410 + 1,426 = 137,836**;
+dev 7,107 + 53 = 7,160; holdouts 20,305 + 372 = 20,677.
+
+MILESTONE: with v134 the TwoHundredGigE interface-native
+subtrees have IV/SR/TE depth (111 classes; SR/TE over the 75
+eligible classes — the FiftyGigabitEthernet native set minus
+the two cts classes, which do not exist under TwoHundredGigE).
+Next frontiers: RS profiles over these classes (v135), the
+deferred protocol-under-TwoHundredGigE subtrees (ospfv3
+first), the remaining interface list types, cross-family
+compositions tranche 2+, or the held B1 library extension.
+Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved
+pools stay holdout-only; training held, $0 spend.
