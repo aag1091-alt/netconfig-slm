@@ -83,3 +83,42 @@ rotation set/add/unset, 4 variants per class.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v121; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v120.py finalize` assembled the IV part (313) and the
+SR/TE part (216) into `train_v120_additions.jsonl` (**476**) and
+`dev_v120_additions.jsonl` (**53**) and wrote
+`manifest_v120_addendum.json`. By family: train = IV 286 / SR 95 /
+TE 95; dev = IV 27 / SR 13 / TE 13 (per-part splits as generated).
+
+Strict coverage (v3_coverage.py accounting, file set = v119 set
++ v120 train/dev additions): **75,125 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,125 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v119**, the usual depth
+pattern: every ip-under-FortyGig class leaf was already
+evidenced under the GigabitEthernet / TenGigabitEthernet list
+types, so this tranche adds IV/SR/TE depth under
+FortyGigabitEthernet, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v120 (gated in-generator; independently verified by
+verify_v120_holdout.py / verify_v120_iv.py / verify_v120_srte.py,
+all 0 errors). Git freeze check: the v120 commits (plan 6aa314cd,
+batches 679ee3b4 / 9fbbe15e / 4f51f0c6 and this finalize) touch
+only v120 files — no v1–v119 corpus file, generator, or the
+scoped library was modified.
+
+Corpus totals after v120: **train 129,637 + 476 = 130,113**;
+dev 6,554 + 53 = 6,607; holdouts 18,287 + 124 = 18,411.
+
+MILESTONE: with v120 the ip-under-FortyGigabitEthernet subtree
+has IV/SR/TE depth (35 classes; SR/TE over the 27 eligible
+classes, mirroring v110's ip-under-TenGigabitEthernet). Next
+frontiers: RS profiles over these classes (v121), the last
+deferred protocol-under-FortyGig subtree (ipv6 under-FortyGig),
+the other interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; training held, $0 spend.
