@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-switch:l2protocol-tunnel": {
+      "shutdown-threshold": {
+       "lldp": {
+        "pps_num": 4096
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

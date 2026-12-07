@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/3",
+     "mpls": {
+      "Cisco-IOS-XE-mpls:label": {
+       "protocol": "both"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

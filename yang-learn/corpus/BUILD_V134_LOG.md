@@ -66,3 +66,25 @@ Generator: `gen_corpus_v134.py iv_200g`. All 111 classes.
 - independent verification `verify_v134_iv.py`: **889 checked,
   0 errors** (first run clean); holdout re-verified in the
   finalize cross-checks below
+
+## Batch 3 — SR/TE (`srte_200g`)
+
+Generator: `gen_corpus_v134.py srte_200g`. The 75 eligible
+classes only.
+
+- generated **600**; yangson drops **0**; prompt dedupes **10**
+  (cross-variant prompt collisions of the established kind —
+  identical scenario prompts generated from different variant
+  pairs; dropped, never relabeled — the same count as v124)
+- final **590**: SR 295 / TE 295; splits train 564 / dev 26
+- independent verification `verify_v134_srte.py` (incl.
+  independent apply-check): **590 checked, 0 errors** (first
+  run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt-collision dedupes: **10** (all in SR/TE, above)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v135; PM breadth exhausted at v21; PV NO_RENDERER
