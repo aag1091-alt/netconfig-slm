@@ -88,3 +88,42 @@ rotation set/add/unset, 4 variants per class.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v131; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v130.py finalize` assembled the IV part (313) and the
+SR/TE part (216) into `train_v130_additions.jsonl` (**469**) and
+`dev_v130_additions.jsonl` (**60**) and wrote
+`manifest_v130_addendum.json`. By family: train = IV 279 / SR 95 /
+TE 95; dev = IV 34 / SR 13 / TE 13 (per-part splits as generated).
+
+Strict coverage (v3_coverage.py accounting, file set = v129 set
++ v130 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v129**, the usual depth
+pattern: every ip-under-FiftyGig class leaf was already
+evidenced under the GigabitEthernet / TenGigabitEthernet /
+FortyGigabitEthernet list types, so this tranche adds IV/SR/TE
+depth under FiftyGigabitEthernet, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v130 (gated in-generator; independently verified by
+verify_v130_holdout.py / verify_v130_iv.py / verify_v130_srte.py,
+all 0 errors). Git freeze check: the v130 commits (plan 3b07462d,
+batches a26fd924 / 4c625589 / b6b2ca63 and this finalize) touch
+only v130 files — no v1–v129 corpus file, generator, or the
+scoped library was modified.
+
+Corpus totals after v130: **train 135,138 + 469 = 135,607**;
+dev 6,944 + 60 = 7,004; holdouts 19,895 + 124 = 20,019.
+
+MILESTONE: with v130 the ip-under-FiftyGigabitEthernet subtree
+has IV/SR/TE depth (35 classes; SR/TE over the 27 eligible
+classes, mirroring v120's ip-under-FortyGigabitEthernet). Next
+frontiers: RS profiles over these classes (v131), the last
+deferred protocol-under-FiftyGig subtree (ipv6 under-FiftyGig),
+the other interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; training held, $0 spend.
