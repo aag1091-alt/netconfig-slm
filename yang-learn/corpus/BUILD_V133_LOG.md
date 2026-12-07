@@ -75,3 +75,52 @@ Generator: `gen_corpus_v133.py rs_50ipv6`. Profiles P447–P452.
 - independent verification `verify_v133_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (RS records carry no yangson arbitration —
+  profile rules, `validation: {tool: none}`, the v23–v132 RS
+  precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  depth over these classes landed in v132; PM breadth exhausted
+  at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v133.py finalize` assembled the RS part (360) into
+`train_v133_additions.jsonl` (**335**) and
+`dev_v133_additions.jsonl` (**25**) and wrote
+`manifest_v133_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v132 set
++ v133 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v132**, as planned: every RS
+rule-target leaf was already evidenced by v132; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v133 (gated in-generator; independently verified by
+verify_v133_holdout.py / verify_v133_rs.py, all 0 errors). Git
+freeze check: the v133 commits (plan bcca93db, batches e368d514
+/ 9a5960f8 and this finalize) touch only v133 files — no
+v1–v132 corpus file, generator, or the scoped library was
+modified.
+
+Corpus totals after v133: **train 136,075 + 335 = 136,410**;
+dev 7,082 + 25 = 7,107; holdouts 20,185 + 120 = 20,305.
+
+MILESTONE: with v133 the ipv6-under-FiftyGigabitEthernet subtree
+has full IV/SR/TE/RS depth (RS over all 10 range leaves,
+including the new process/instance leaf; the 2 enumeration
+classes keep IV/SR/TE depth only), and with it every protocol
+subtree deferred in v124 has full depth (ospfv3 v126/v127, isis
+v128/v129, ip v130/v131, ipv6 v132/v133). Next frontiers: the
+other interface list types, cross-family compositions tranche
+2+, or the held B1 library extension. Blockers unchanged (B1,
+VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+training held, $0 spend.
