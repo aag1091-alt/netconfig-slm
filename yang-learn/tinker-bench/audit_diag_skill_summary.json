@@ -1,0 +1,20 @@
+{
+ "conflict_order": {
+  "records": 284,
+  "labels_reproduced": 284,
+  "contrast_groups_checked": 66,
+  "control_records": 6
+ },
+ "requirements_reconciliation": {
+  "records": 284,
+  "targets_reproduced": 284,
+  "outcomes": {
+   "delta": 164,
+   "no-op": 55,
+   "clarify": 65
+  },
+  "cases_with_multiple_missing_fields": 0,
+  "cases_with_multiple_contradicted_leaves": 0
+ },
+ "issues": []
+}
