@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 1,
+        "retransmit-interval": 32768
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

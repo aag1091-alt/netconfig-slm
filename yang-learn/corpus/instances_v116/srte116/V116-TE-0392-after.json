@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 3,
+        "ipv6": {
+         "cost": {
+          "value": 65534
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
