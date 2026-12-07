@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "exclude": {
+        "fast-reroute-exclude-list": [
+         {
+          "levels": "level-1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
