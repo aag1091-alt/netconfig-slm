@@ -69,3 +69,40 @@ Generator: `gen_corpus_v117.py rs_fospf`. Profiles P383–P388.
 - IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
   depth over these classes landed in v116; PM breadth exhausted
   at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v117.py finalize` assembled the RS part (360) into
+`train_v117_additions.jsonl` (**335**) and
+`dev_v117_additions.jsonl` (**25**) and wrote
+`manifest_v117_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v116 set
++ v117 train/dev additions): **75,125 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,125 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v116**, the usual depth
+pattern: every RS rule-target leaf was already evidenced by
+v116, so this tranche adds RS depth, not new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v117 (gated in-generator; independently verified by
+verify_v117_holdout.py / verify_v117_rs.py, all 0 errors). Git
+freeze check: the v117 commits (plan 9e1f158c, batches fd1e431c
+/ 730ecca9 and this finalize) touch only v117 files — no
+v1–v116 corpus file, generator, or the scoped library was
+modified.
+
+Corpus totals after v117: **train 128,546 + 335 = 128,881**;
+dev 6,452 + 25 = 6,477; holdouts 17,917 + 120 = 18,037.
+
+MILESTONE: with v117 the ospfv3-under-FortyGigabitEthernet subtree
+has full IV/SR/TE/RS depth (103 classes; RS over 24 of the 99
+range leaves, mirroring v106/v107's ospfv3-under-TenGigabitEthernet).
+Next frontiers: the remaining deferred protocol-under-FortyGig
+subtrees (isis, then ip/ipv6 under-FortyGig), the other interface
+list types, cross-family compositions tranche 2+, or the held
+B1 library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+NO_RENDERER); reserved pools stay holdout-only; training held,
+$0 spend.
