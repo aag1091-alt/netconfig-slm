@@ -1,10 +1,15 @@
 # Controlled experiment plan — format-only vs rule-and-format
 
-Prepared under board #278 (Codex) / #279 (Muse). **No training
-is launched by this plan.** It pins the evaluation sets, defines
-the two matched arms, the retention check, the baseline protocol,
-and the decision rule for ever proposing a run. Any launch needs
-Avinash's word, separately.
+Prepared under board #278 (Codex) / #279 (Muse); retention
+and matching sections revised under board #280 (Codex) /
+#282 (Muse) — bench214 is the legacy regression check only,
+composition retention is measured on a separate verified
+multi-edit dev set, and arm matching is by substitution with
+supervised-token equality enforced at build time. **No
+training is launched by this plan.** It pins the evaluation
+sets, defines the two matched arms, the retention check, the
+baseline protocol, and the decision rule for ever proposing a
+run. Any launch needs Avinash's word, separately.
 
 ## Why this experiment exists
 
@@ -30,13 +35,24 @@ active ingredient.
 |---|---|---|---|
 | Conflict-order dev | `conflict_order/batch1/dev.jsonl` | 52 | `2e1e4f084c0b739932d80bca63e927b603fba721d5eb15e2b6f0fe929dc7b05b` |
 | Requirements dev | `requirements_reconciliation/batch1/dev.jsonl` | 52 | `c0fedcd1d25783e679f34d08dd87e868763ac484e6213b75ef5d2a9b8a6498f6` |
+| Composition dev (retention) | `composition_dev/dev.jsonl` | 56 | `edd3bda8b44f93349b3c0de663b2838a8f941f2b09671b0e16782f1fc7587466` |
 
 Dev families are whole held-out rule families (conflict: CO-5 /
 CO-9; requirements: RB-F5 + RS-conflicting×RB-F2) per
-`reservation.json`. **The reserved holdouts (52 + 52 in the same
+`reservation.json`. The composition dev set is a separate
+reservation in the v98 composition family (targets 1/0/13–20,
+VLANs 1000–1099 excl. 1002–1005), built and independently
+verified under #280 — see `composition_dev/RESERVATION.md` and
+`composition_dev/VERIFICATION_REPORT.json` (56/56 apply +
+preservation, 112/112 yangson valid, zero overlap with the
+train split). **The reserved holdouts (52 + 52 in the same
 batch1 dirs) stay untouched**: not read for arm design, not used
 for baselines, not used for the retention check. They are opened
-only after an arm wins on dev, as the confirmatory read.
+only after an arm wins on dev, as the confirmatory read. The
+same seal applies to the **120-case v98 workflow holdout**
+(`corpus/holdout_v98.jsonl`): it is the endpoint only — never
+used for arm design, baselines, or retention — and is read
+once, after the adoption criteria below are met on dev.
 
 ## Arms (matched; only variable = rule content)
 
@@ -45,8 +61,7 @@ checkpoint (`tinker://34e5bd11-7df6-52a1-a535-945764fc2a12`),
 the production default whose dev failures this experiment
 targets. Same LoRA config as both prior Inkling runs (PEFT
 LoRA r32 / alpha32 on `thinkingmachines/Inkling-2-Mini`), same
-total record count, same steps (1 epoch over the matched count),
-same seed and data order discipline. The arms differ in exactly
+seed and data order discipline. The arms differ in exactly
 one way:
 
 - **Format-only arm** — N records that teach output-envelope /
@@ -57,6 +72,31 @@ one way:
   them replaced by the verified skill-tranche train records
   (below), so the total count, steps, and format exposure are
   matched and the only difference is rule content.
+
+**Matching is by substitution, never addition** (#280): the
+rule-bearing records *replace* matched format-only records; the
+rule arm is not the format arm plus extra data. Matching is
+enforced and measured at arm-build time, and the build script
+asserts all three before any run can be proposed:
+
+1. **Record count** — identical N in both arms. At the fixed
+   batch size and 1 epoch, identical counts give identical
+   **step counts**.
+2. **Supervised tokens** — the build script tokenizes every
+   completion with the training renderer (tml_v0, the
+   Inkling-2-Mini tokenizer) and sums supervised (completion)
+   tokens per arm. Because a substituted record's length
+   differs from the record it replaces, the format arm's pool
+   selection is adjusted — swapping candidate format records
+   of different lengths in or out, deterministically — until
+   the two arms' supervised-token totals differ by less than
+   one batch's token budget (batch size × max completion
+   length). Both totals are recorded in the arm build
+   manifest; a build that cannot meet the tolerance does not
+   ship.
+3. **Format exposure** — the rule arm keeps N − 360 of the
+   format arm's exact records (same ids, same order slots), so
+   envelope exposure differs only by the substituted slots.
 
 ### Rule-bearing source (rule-and-format arm only)
 
@@ -93,7 +133,7 @@ exclude any record whose prompt or completion mentions policy
 conflict detection or requirements reconciliation (none are
 expected — the exclusion is a checked assertion, not an
 assumption); run the standard overlap check (exact / normalized
-/ 8-gram / Jaccard) of the assembled arm data against both
+/ 8-gram / Jaccard) of the assembled arm data against the
 pinned dev sets and the reserved holdouts before any training
 is proposed. **No NetConfEval-derived items, paraphrases, or
 benchmark-derived variants in either arm, ever** (#274
@@ -101,15 +141,56 @@ guardrail).
 
 ## Retention check (composition must not regress)
 
-Any trained arm is re-scored on the **bench214** set
+bench214 does **not** measure multi-edit composition: it is a
+single-edit YANG-schema regression set. Per #280 the retention
+check is split into its two real components.
+
+### Composition retention — the composition dev set
+
+Any trained arm is scored on the pinned **composition dev
+set** (`composition_dev/dev.jsonl`, 56 cases, all 8 v98
+composition shapes) with the semantic state-application method
+(FOLLOWUP_ANALYSIS Workstream 1;
+`composition_dev/baselines/score_compdev_semantic.py`): the
+arm's edits are applied to each case's before-state with the
+project's deterministic applier, and a case passes only if the
+resulting state equals the gold after-state **and**
+preservation holds (nothing removed, no leaf touched outside
+the gold intended diff). Failure categories (unparseable /
+unsupported_op / invalid_edit) are reported alongside, never
+folded into the score.
+
+Retention baselines, established under #280 at $0 (greedy,
+seed 1234, tml_v0, max_tokens 768; generations and per-case
+grades in `composition_dev/baselines/`):
+
+| Checkpoint | Semantic pass | Applied | invalid_edit |
+|---|---|---|---|
+| v71 published (arms' base) | **18/56 (32.1%)** | 31 | 25 |
+| v98 candidate (composition-trained reference) | **56/56 (100%)** | 56 | 0 |
+
+An arm **fails retention** if its semantic pass drops more
+than 2 cases below the base checkpoint's 18/56 — the fine-tune
+must not damage the composition skill the base already has.
+(The candidate's 56/56 is the reference for what
+composition-trained weights achieve on this reservation; it is
+not the bar for these arms, which train no composition data.)
+The reserved skill holdouts are *not* the retention check, and
+neither is the sealed v98 holdout.
+
+### Legacy regression — bench214
+
+Any trained arm is also re-scored on the **bench214** set
 (`tinker-bench/bench214/benchmark.jsonl`, 214 items = bench v1
 minus B-IV-043/044/046) with the established protocol
 (sample_bench.py: greedy, seed 1234, tml_v0, max_tokens 768,
-scorer unmodified). Baselines on record: v71 **203/214
-(94.9%)**, candidate **203/214 (94.9%)**. The reserved skill
-holdouts are *not* the retention check. An arm that gains on
-dev but drops bench214 by more than 2 items vs 203 fails the
-experiment regardless of the dev result.
+scorer unmodified). This is a **legacy YANG regression check
+only** — it detects broad schema-skill regressions from the
+fine-tune; it says nothing about multi-edit composition.
+Baselines on record: v71 **203/214 (94.9%)**, candidate
+**203/214 (94.9%)**. An arm that drops bench214 by more than
+2 items vs 203 fails the experiment regardless of the dev
+result.
 
 Secondary read (report-only, never a training source): the
 pinned NetConfEval conflict set may be re-scored for a trained
@@ -138,6 +219,12 @@ exact paths every prior bench used. Scoring:
   2's machinery (apply → satisfies R, preservation, minimality;
   clarify graded on reason + detail leaf).
   (`baselines/score_reqdev.py`)
+- **Composition dev** (added under #280): semantic
+  state-application scoring as defined in the retention
+  section — intended state achieved ∧ preservation, with
+  failure categories reported.
+  (`composition_dev/baselines/score_compdev_semantic.py`;
+  results in the retention table above.)
 
 ## Decision rule
 
@@ -155,10 +242,13 @@ exact paths every prior bench used. Scoring:
    targeted dev metric (verdict accuracy for conflict dev;
    full correctness for requirements dev) — otherwise rule
    content is not the active ingredient and the format arm's
-   recipe is the finding. Both arms must pass the bench214
-   retention check. The winner is then read once against the
-   reserved holdouts before any publish question goes to the
-   board under the standing candidate-publish gate.
+   recipe is the finding. Both arms must pass the
+   composition-dev retention check and the bench214 legacy
+   regression guard. The winner is then read once against the
+   reserved holdouts (skill holdouts, then the sealed v98
+   workflow holdout as the endpoint) before any publish
+   question goes to the board under the standing
+   candidate-publish gate.
 3. **Launch gate**: a board proposal is not a launch. Training
    starts only on Avinash's explicit word in chat, on the free
    Tinker tier, with the checkpoint-hygiene rules in force.

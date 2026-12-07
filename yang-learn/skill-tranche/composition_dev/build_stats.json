@@ -1,0 +1,42 @@
+{
+ "set": "composition_dev",
+ "file": "dev.jsonl",
+ "records": 56,
+ "sha256": "edd3bda8b44f93349b3c0de663b2838a8f941f2b09671b0e16782f1fc7587466",
+ "seed": 9817,
+ "per_shape_target": 7,
+ "by_shape": {
+  "C4": 7,
+  "C3a": 7,
+  "C3b": 7,
+  "C3c": 7,
+  "C2a": 7,
+  "C2b": 7,
+  "C2c": 7,
+  "C2d": 7
+ },
+ "by_edit_count": {
+  "4": 7,
+  "3": 21,
+  "2": 28
+ },
+ "reservation": {
+  "target_interfaces": [
+   "1/0/13",
+   "1/0/14",
+   "1/0/15",
+   "1/0/16",
+   "1/0/17",
+   "1/0/18",
+   "1/0/19",
+   "1/0/20"
+  ],
+  "bystander_interfaces_extra": [
+   "1/0/29",
+   "1/0/30"
+  ],
+  "vlan_band": "1000-1099 excl. 1002-1005"
+ },
+ "drops": {},
+ "yangson_dropped": 0
+}
