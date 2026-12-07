@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-crypto:crypto": {
+      "ipsec": {
+       "df-bit": "bogus-value"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

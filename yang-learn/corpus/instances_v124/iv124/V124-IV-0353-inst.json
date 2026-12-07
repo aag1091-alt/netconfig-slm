@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ethernet:loopback": {
+      "phy": {
+       "internal": "bogus-value"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-switch:energywise": {
+      "level": [
+       {
+        "range": 1,
+        "recurrence": {
+         "importance": [
+          {
+           "range": 2
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

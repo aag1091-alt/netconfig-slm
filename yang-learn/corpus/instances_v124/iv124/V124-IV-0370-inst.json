@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "mpls": {
+      "Cisco-IOS-XE-mpls:ldp": {
+       "igp": {
+        "sync": {
+         "delay": 4
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
