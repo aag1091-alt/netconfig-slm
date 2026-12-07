@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:private-vlan": {
+        "host-association": {}
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

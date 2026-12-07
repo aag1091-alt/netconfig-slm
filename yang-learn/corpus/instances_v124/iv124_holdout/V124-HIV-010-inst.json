@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-ethernet:carrier-delay": {
+      "msec": 2
+     }
+    }
+   ]
+  }
+ }
+}
