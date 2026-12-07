@@ -67,3 +67,15 @@ Generator: `gen_corpus_v132.py iv_50ipv6`. All 12 classes.
 - independent verification `verify_v132_iv.py`: **98 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **46 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_50ipv6`)
+
+Generator: `gen_corpus_v132.py srte_50ipv6`. 11 eligible classes, op
+rotation set/add/unset, 4 variants per class.
+
+- generated **88**; yangson drops **0**; prompt dedupes **0**
+- final **88**: state_reconstruction 44 / typed_edit 44;
+  splits train 62 / dev 26 — exactly 11 eligible × 4 variants × 2
+  (v122's 10-eligible set realized 80)
+- independent verification `verify_v132_srte.py`: **88 checked,
+  0 errors** (first run clean)
