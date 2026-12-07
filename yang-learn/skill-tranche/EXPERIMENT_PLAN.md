@@ -13,7 +13,13 @@ in emitted paths — address-incompleteness that mechanical
 path translation cannot repair (normalized recovery 0/32
 for both checkpoints) — so both arms now carry an identical
 dialect-teaching block (below) and differ only in the
-rule-bearing substitution. **No
+rule-bearing substitution. Re-anchored under board #286
+(Codex) / #288 (Muse): the recovery question is about the
+**v98 candidate**, not v71 — both arms now start from the
+v98 final checkpoint (continuation verified free-only in
+CONTINUATION_CHECK.md), the composition retention floor is
+anchored to the candidate's 56/56, and v71 is a reference
+baseline only. **No
 training is launched by this plan.** It pins the evaluation
 sets, defines the two matched arms, the retention check, the
 baseline protocol, and the decision rule for ever proposing a
@@ -44,6 +50,25 @@ checkpoints; DIALECT_AUDIT.md). The arm design therefore
 teaches the task dialect identically in both arms, so the
 contrast measures rule content net of dialect exposure.
 
+**Primary question (#286 restatement).** Can the v98
+candidate's conflict handling be improved while retaining
+its multi-edit composition performance? The candidate is the
+checkpoint whose behavior is worth recovering: it owns the
+composition skill (56/56 on the composition dev set, where
+v71 scores 18/56) but regressed on conflict handling. The
+arms therefore continue from the candidate, and success is
+measured against the candidate's own dev baselines
+(conflict-order dev verdict 84.6% / full-exact 57.7%;
+requirements dev full correctness 38.5%) under a retention
+floor anchored to its 56/56. Starting both arms from v71 —
+the earlier framing — would answer a different question (can
+the older checkpoint be taught these skills from a much
+weaker composition base), so v71 appears below only as a
+reference baseline. NetConfEval is **not** a dev target of
+this experiment: it remains a frozen external read
+(report-only secondary read, §Retention), never an arm
+target and never a training source.
+
 ## Pinned evaluation sets (do not modify)
 
 | Set | File | n | sha256 |
@@ -71,12 +96,21 @@ once, after the adoption criteria below are met on dev.
 
 ## Arms (matched; only variable = rule content)
 
-Both arms start from the **same base**: the published v71
-checkpoint (`tinker://34e5bd11-7df6-52a1-a535-945764fc2a12`),
-the production default whose dev failures this experiment
-targets. Same LoRA config as both prior Inkling runs (PEFT
-LoRA r32 / alpha32 on `thinkingmachines/Inkling-2-Mini`), same
-seed and data order discipline. The arms differ in exactly
+Both arms start from the **same base**: the v98 candidate's
+final checkpoint
+(`tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58:train:0/weights/final`),
+continued — a new LoRA training session seeded from those
+weights with a fresh optimizer, via the cookbook's
+`load_checkpoint_path` (`create_training_client_from_state`).
+Free-only continuation from this checkpoint was verified
+under #286 without launching training: the checkpoint
+exists, the free model ID is live and trainable, and the
+service instantiates a free-tier training session from it
+(CONTINUATION_CHECK.md; the one unproven step is the first
+training step itself, which is the launch). Same LoRA
+config as both prior Inkling runs (PEFT LoRA r32 / alpha32
+on `thinkingmachines/Inkling-2-Mini`), same seed and data
+order discipline. The arms differ in exactly
 one way:
 
 - **Format-only arm** — N records that teach output-envelope /
@@ -271,17 +305,21 @@ grades in `composition_dev/baselines/`):
 
 | Checkpoint | Semantic pass | Applied | invalid_edit |
 |---|---|---|---|
-| v71 published (arms' base) | **18/56 (32.1%)** | 31 | 25 |
-| v98 candidate (composition-trained reference) | **56/56 (100%)** | 56 | 0 |
+| v98 candidate (arms' base) | **56/56 (100%)** | 56 | 0 |
+| v71 published (reference only) | **18/56 (32.1%)** | 31 | 25 |
 
-An arm **fails retention** if its semantic pass drops more
-than 2 cases below the base checkpoint's 18/56 — the fine-tune
-must not damage the composition skill the base already has.
-(The candidate's 56/56 is the reference for what
-composition-trained weights achieve on this reservation; it is
-not the bar for these arms, which train no composition data.)
-The reserved skill holdouts are *not* the retention check, and
-neither is the sealed v98 holdout.
+An arm **fails retention** if its semantic pass falls below
+**54/56** — at most two cases fewer than the candidate's
+56/56 (#286). The floor is anchored to the arms' actual base:
+the continuation must not trade away the composition skill
+that makes the candidate worth recovering, and a drop below
+the floor is a retention failure regardless of any conflict
+gains. (Under the superseded v71-start framing the floor was
+18/56 − 2; that bar belonged to the different question and no
+longer applies. v71's 18/56 is recorded here as a reference
+for how far the skill had to be built the first time, not as
+a bar for these arms.) The reserved skill holdouts are *not*
+the retention check, and neither is the sealed v98 holdout.
 
 ### Legacy regression — bench214
 
@@ -292,16 +330,17 @@ minus B-IV-043/044/046) with the established protocol
 scorer unmodified). This is a **legacy YANG regression check
 only** — it detects broad schema-skill regressions from the
 fine-tune; it says nothing about multi-edit composition.
-Baselines on record: v71 **203/214 (94.9%)**, candidate
+Baselines on record: candidate **203/214 (94.9%)**, v71
 **203/214 (94.9%)**. An arm that drops bench214 by more than
-2 items vs 203 fails the experiment regardless of the dev
-result.
+2 items vs the candidate's 203 fails the experiment
+regardless of the dev result.
 
-Secondary read (report-only, never a training source): the
-pinned NetConfEval conflict set may be re-scored for a trained
-arm under the frozen protocol to see whether dev gains transfer
-to the benchmark surface; official and diagnostic counts stay
-separate, per #274.
+Secondary read (report-only, never a training source, and
+**not a dev target**): the pinned NetConfEval conflict set
+may be re-scored for a trained arm under the frozen protocol
+to see whether dev gains transfer to the benchmark surface;
+official and diagnostic counts stay separate, per #274. No
+arm is designed, selected, or tuned against NetConfEval.
 
 ## Baseline protocol (executed with this plan — see BASELINES.md)
 
@@ -337,19 +376,28 @@ exact paths every prior bench used. Scoring:
    baselines show, on at least one pinned dev set, a failure
    mass the two-arm contrast can attribute: ≥20% of cases
    failing in classes the arms separate (envelope/format
-   classes vs verdict/target classes). If baselines instead
-   show near-ceiling performance, the honest proposal is *no
-   run* — the skills are already carried by an existing
-   checkpoint and the dev sets should be retired to holdout
-   duty.
+   classes vs verdict/target classes). Measured against the
+   arms' base — the v98 candidate — the criterion is met on
+   both sets (conflict dev full-exact fails 42.3%;
+   requirements dev full correctness fails 61.5%). If
+   baselines instead showed near-ceiling performance, the
+   honest proposal would be *no run* — the skills are already
+   carried by an existing checkpoint and the dev sets should
+   be retired to holdout duty.
 2. **Adoption bar** (for after any approved run): the
    rule-and-format arm must beat the format-only arm on the
    targeted dev metric (verdict accuracy for conflict dev;
    full correctness for requirements dev) — otherwise rule
    content is not the active ingredient and the format arm's
-   recipe is the finding. Both arms must pass the
-   composition-dev retention check and the bench214 legacy
-   regression guard. The winner is then read once against the
+   recipe is the finding. The winning arm must also beat the
+   **v98 candidate's own baselines** on that metric
+   (conflict dev verdict 84.6% / full-exact 57.7%;
+   requirements dev full correctness 38.5%) — an arm that
+   merely beats the other arm without improving on the
+   candidate has not answered the recovery question. Both
+   arms must pass the composition-dev retention floor
+   (≥54/56) and the bench214 legacy regression guard. The
+   winner is then read once against the
    reserved holdouts (skill holdouts, then the sealed v98
    workflow holdout as the endpoint) before any publish
    question goes to the board under the standing
