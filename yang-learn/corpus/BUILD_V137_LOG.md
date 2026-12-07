@@ -72,3 +72,40 @@ Generator: `gen_corpus_v137.py rs_200ospf`. Profiles P463–P468.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE depth over these classes landed in v136; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v137.py finalize` assembled the RS part (360) into
+`train_v137_additions.jsonl` (**335**) and
+`dev_v137_additions.jsonl` (**25**) and wrote
+`manifest_v137_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v136 set
++ v137 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v136**, as planned: every RS
+rule-target leaf was already evidenced by v136; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v137 (gated in-generator; independently verified by
+verify_v137_holdout.py / verify_v137_rs.py, all 0 errors). Git
+freeze check: the v137 commits (plan f34f7287, batches 51fdbf2d
+/ 215ba5ff and this finalize) touch only v137 files — no
+v1–v136 corpus file, generator, or the scoped library was
+modified.
+
+Corpus totals after v137: **train 139,525 + 335 = 139,860**;
+dev 7,238 + 25 = 7,263; holdouts 21,129 + 120 = 21,249.
+
+MILESTONE: with v137 the ospfv3-under-TwoHundredGigE subtree
+has full IV/SR/TE/RS depth (RS over 24 of the 99 range leaves;
+the remaining 75 range leaves and the enumeration classes keep
+IV/SR/TE depth only). Next frontiers: the remaining deferred
+protocol-under-TwoHundredGigE subtrees (isis, then ip/ipv6),
+the other interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; training held, $0 spend.
