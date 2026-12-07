@@ -63,3 +63,15 @@ Note: `gen_corpus_v133.py`, `verify_v133_holdout.py`,
 after the plan commit bcca93db and are committed with this batch
 (same as v20–v132 practice); no v133 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_50ipv6`)
+
+Generator: `gen_corpus_v133.py rs_50ipv6`. Profiles P447–P452.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed
+  228 / not_allowed 132 (v123: 227 / 133 — the delta is the
+  three disclosed process/instance re-targets)
+- independent verification `verify_v133_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
