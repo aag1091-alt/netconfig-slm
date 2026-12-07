@@ -47,3 +47,13 @@ Note: `gen_corpus_v116.py`, `verify_v116_holdout.py`,
 `verify_v116_common.py` were written after the plan commit
 2bfee4eb and are committed with this batch (same as v20–v115
 practice); no v116 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_fospf`)
+
+Generator: `gen_corpus_v116.py iv_fospf`. All 103 classes.
+
+- generated **903**; yangson drops **0**; prompt dedupes **0**
+- final **903**: splits train 876 / dev 27; verdicts invalid
+  404 / valid 499
+- independent verification `verify_v116_iv.py`: **903 checked,
+  0 errors** (first run clean)
