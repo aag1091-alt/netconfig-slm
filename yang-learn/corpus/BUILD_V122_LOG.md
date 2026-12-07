@@ -63,3 +63,64 @@ Generator: `gen_corpus_v122.py iv_fipv6`. All 11 classes.
 - independent verification `verify_v122_iv.py`: **89 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **42 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_fipv6`)
+
+Generator: `gen_corpus_v122.py srte_fipv6`. 10 eligible classes,
+op rotation set/add/unset, 4 variants per class.
+
+- generated **80**; yangson drops **0**; prompt dedupes **0**
+- final **80**: state_reconstruction 40 / typed_edit 40;
+  splits train 54 / dev 26 — exactly the v112 SR/TE shape (80)
+- independent verification `verify_v122_srte.py` (incl.
+  independent apply-check): **80 checked, 0 errors** (first run
+  clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v123; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-06)
+
+`gen_corpus_v122.py finalize` assembled the IV part (89) and the
+SR/TE part (80) into `train_v122_additions.jsonl` (**116**) and
+`dev_v122_additions.jsonl` (**53**) and wrote
+`manifest_v122_addendum.json`. By family: train = IV 62 / SR 27 /
+TE 27; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v121 set +
+v122 train/dev additions): **75,132 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,132 raw = 97.5% of the
+77,026-path 50% goal) — **+7 raw / flat normalized vs v121**:
+seven concrete ipv6-under-FortyGig leaf paths are direct-evidenced
+for the first time by these IV/SR/TE records, under normalized
+paths already covered (the v112 pattern, which also realized
++7 raw); the tranche is otherwise depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v122 (gated in-generator; independently verified by
+verify_v122_holdout.py / verify_v122_iv.py / verify_v122_srte.py,
+all 0 errors). Git freeze check: the v122 commits (plan ae0a7dda,
+batches 5a2a0f27 / 15a3f1fd / 44b37cbf and this finalize) touch
+only v122
+files — no v1–v121 corpus file, generator, or the scoped library
+was modified.
+
+Corpus totals after v122: **train 130,448 + 116 = 130,564**;
+dev 6,632 + 53 = 6,685; holdouts 18,531 + 42 = 18,573.
+
+MILESTONE: with v122 the ipv6-under-FortyGigabitEthernet subtree
+has IV/SR/TE depth (11 classes; SR/TE over the 10 eligible
+classes, mirroring v112's ipv6-under-TenGigabitEthernet), and with
+it every protocol subtree deferred in v114 has IV/SR/TE depth
+(ospfv3 v116, isis v118, ip v120, ipv6 v122). Next frontiers: RS
+profiles over these classes (v123), the other interface list
+types, cross-family compositions tranche 2+, or the held B1
+library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+NO_RENDERER); reserved pools stay holdout-only; training held,
+$0 spend.
