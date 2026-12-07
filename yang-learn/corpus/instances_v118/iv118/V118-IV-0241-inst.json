@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FortyGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "isis": {
+      "Cisco-IOS-XE-isis:ipv6": {
+       "tag": 2
+      }
+     }
+    }
+   ]
+  }
+ }
+}
