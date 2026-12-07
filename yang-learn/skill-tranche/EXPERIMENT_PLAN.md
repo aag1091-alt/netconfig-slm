@@ -5,7 +5,15 @@ and matching sections revised under board #280 (Codex) /
 #282 (Muse) — bench214 is the legacy regression check only,
 composition retention is measured on a separate verified
 multi-edit dev set, and arm matching is by substitution with
-supervised-token equality enforced at build time. **No
+supervised-token equality enforced at build time. Arm design
+revised again under board #283 (Codex) / #285 (Muse): the
+dialect audit (DIALECT_AUDIT.md) showed the requirements-dev
+0/32 delta failure is dominated by *missing key selectors*
+in emitted paths — address-incompleteness that mechanical
+path translation cannot repair (normalized recovery 0/32
+for both checkpoints) — so both arms now carry an identical
+dialect-teaching block (below) and differ only in the
+rule-bearing substitution. **No
 training is launched by this plan.** It pins the evaluation
 sets, defines the two matched arms, the retention check, the
 baseline protocol, and the decision rule for ever proposing a
@@ -27,7 +35,14 @@ corrections). This experiment separates **format discipline**
 from **rule content**: if a format-only arm recovers the dev
 metrics, the next run needs envelope data, not rule data; if
 only the rule-and-format arm does, the rule semantics are the
-active ingredient.
+active ingredient. The #283 dialect audit sharpened the
+dialect side of that question before any run: the delta
+failure is mostly *missing key selectors* in emitted paths —
+a form failure, but not one that notation translation
+between dialects can repair (0/32 cases recovered for both
+checkpoints; DIALECT_AUDIT.md). The arm design therefore
+teaches the task dialect identically in both arms, so the
+contrast measures rule content net of dialect exposure.
 
 ## Pinned evaluation sets (do not modify)
 
@@ -73,6 +88,12 @@ one way:
   (below), so the total count, steps, and format exposure are
   matched and the only difference is rule content.
 
+Both arms additionally contain the **dialect-teaching block**
+(next section): the same 120 records, in the same slots, in
+both arms. The block is part of N in both arms and is never
+substituted — dialect exposure is a held constant of the
+experiment, not a variable.
+
 **Matching is by substitution, never addition** (#280): the
 rule-bearing records *replace* matched format-only records; the
 rule arm is not the format arm plus extra data. Matching is
@@ -97,6 +118,71 @@ asserts all three before any run can be proposed:
 3. **Format exposure** — the rule arm keeps N − 360 of the
    format arm's exact records (same ids, same order slots), so
    envelope exposure differs only by the substituted slots.
+   The dialect-teaching block is likewise identical across
+   arms (same records, same slots, never substituted), and
+   supervised-token totals are computed over the whole arm
+   including the block: the block is identical so it cancels
+   in the cross-arm delta, but both totals are recorded whole
+   in the arm build manifest.
+
+### Dialect-teaching component (both arms, identical)
+
+The dialect audit (#283, DIALECT_AUDIT.md) found that the
+requirements-dev delta failure is not notation conversion:
+mechanically translating every emitted path recovers 0/32
+cases for both checkpoints, because the emitted paths *omit
+key selectors* — 74 of 79 v71 edits and 62 of 73 candidate
+edits in parseable delta outputs carry at least one list
+segment with no selector anywhere in its path, and
+completing those addresses would require inference, so the
+audit leaves them unresolved. The skill a run must teach is
+therefore **address completeness in the task dialect** — a
+selector on every list segment, `add_entry` with key-only
+`new`, sets addressed to full leaf paths. If only the rule
+arm taught that, its advantage over the format arm would be
+confounded by dialect exposure: the rule arm's reconcile
+records teach dialect and rules together. Both arms
+therefore include the same dialect block:
+
+- **Size / placement** — 120 records, identical in both arms
+  (same ids, same order slots), counted in N and in both
+  arms' supervised-token totals. Never substituted.
+- **Design — transcription examples.** Each prompt states
+  one edit *exactly* in prose ("create the configuration
+  entry for VLAN 932"; "set the access VLAN of
+  GigabitEthernet1/0/25 to 932") over a small state
+  fragment, and the target is that single edit written in
+  the task dialect: string path, positional `[key]`
+  selectors, `add_entry` with key-only `new`, the JSON edit
+  envelope. The answer is fully specified by the
+  instruction, so the examples teach notation and address
+  completeness only — no judgment, no outcome choice.
+- **No target semantics.** No requirements block, no
+  supplied-requirements reconciliation (nothing to
+  reconcile: the edit is given), no no-op/clarify outcomes,
+  no policy or conflict content. The block cannot teach
+  conflict order or reconciliation; it teaches only how to
+  *write* an edit in the dialect.
+- **Coverage** — every list/key shape in the reconcile
+  dialect: the six keyed lists (`GigabitEthernet`,
+  `TenGigabitEthernet`, `configuration-entry`, `route`
+  with its two positional keys, `extended`, `rule`),
+  ancestor selectors on nested paths, an `add_entry` at
+  each list, and a `set` on each leaf kind — each shape
+  exercised multiple times.
+- **Source** — generated at arm-build time by a small
+  deterministic generator (the batch generators' discipline:
+  entities drawn from pools disjoint from the dev/holdout
+  reservations in `reservation.json`). It is *not* drawn
+  from the reconcile train files: those are the rule arm's
+  substituted content and stay exclusive to it.
+- **Build-time checks** (assertions, as with the format
+  pool) — the standard overlap check (exact / normalized /
+  8-gram / Jaccard) of the block against the pinned dev
+  sets, the reserved holdouts, and NetConfEval; and a
+  content assertion that no record contains a REQUIRE line,
+  a requirements block, or conflict/policy vocabulary. A
+  block that fails either check does not ship.
 
 ### Rule-bearing source (rule-and-format arm only)
 
@@ -138,6 +224,25 @@ pinned dev sets and the reserved holdouts before any training
 is proposed. **No NetConfEval-derived items, paraphrases, or
 benchmark-derived variants in either arm, ever** (#274
 guardrail).
+
+Note what the format pool does *not* teach: its families
+write paths in the corpus dialects (segment lists,
+`/native` string paths), not in the reconcile dialect, and
+none of them teaches address completeness in the task
+dialect. That gap is exactly why the dialect block above
+exists as a separate, arm-common component rather than
+being folded into the format pool.
+
+**Interpretation.** With the dialect block held identical
+across arms, a dev delta between the arms is attributable
+to rule content, not dialect exposure. The three-way
+reading: if *both* arms recover the requirements-dev delta
+class, address completeness was the active ingredient and
+it is teachable without rule data; if *only* the rule arm
+recovers it, the reconciliation semantics carry the gain;
+if *neither* does, the dialect block's design (not the arm
+contrast) is what failed, and the experiment reports that
+instead of a winner.
 
 ## Retention check (composition must not regress)
 
