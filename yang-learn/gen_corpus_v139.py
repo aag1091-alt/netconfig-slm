@@ -479,7 +479,7 @@ def gen_finalize() -> dict:
                                    CORPUS / "dev_v139_additions.jsonl"],
                      "after139.json")
     addendum = {
-        "corpus":  "v139 additions (tranche 126, DEPTH, RS, "
+        "corpus":  "v139 additions (tranche 136, DEPTH, RS, "
                    "isis-under-TwoHundredGigE profiles P471-P476 only; "
                    "train/dev only; benchmark v1, corpora v1-v138 "
                    "and holdouts v3-v138 frozen, untouched; no new "
@@ -532,7 +532,7 @@ def gen_finalize() -> dict:
         "validation": "RS verdicts via in-generator declarative "
                       "predicates over pyang facts (v3-v5, v23, "
                       "v25, v27, v29, v31, v33, v44, v46, v62, v64, "
-                      "v66, v68, v70, v73, v75, v77, v79, v81, v83, v85, v87, v89, v91, v94, v96, v99, v101, v103, v105, v107, v109, v111, v113, v115, v117, v119, v121, v123, v125, v127 method); every batch independently "
+                      "v66, v68, v70, v73, v75, v77, v79, v81, v83, v85, v87, v89, v91, v94, v96, v99, v101, v103, v105, v107, v109, v111, v113, v115, v117, v119, v121, v123, v125, v127, v129, v131, v133, v135, v137 method); every batch independently "
                       "verified by fresh checker code "
                       "(verify_v139_rs.py, verify_v139_holdout.py) "
                       "that re-evaluates each verdict by parsing "
