@@ -57,3 +57,26 @@ Generator: `gen_corpus_v116.py iv_fospf`. All 103 classes.
   404 / valid 499
 - independent verification `verify_v116_iv.py`: **903 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_fospf`)
+
+Generator: `gen_corpus_v116.py srte_fospf`. The 67 eligible
+classes only.
+
+- generated **536**; yangson drops **32** (after 24 / before 8 —
+  the multi-area-id-cost classes whose leaf-omitted SR/TE states
+  yangson rejects, the v95-documented B1-adjacent behaviour;
+  dropped, never relabeled); prompt dedupes **0**
+- final **504**: SR 252 / TE 252; splits train 478 / dev 26
+- independent verification `verify_v116_srte.py`: **504
+  checked, 0 errors** (first run clean); holdout re-verified
+  after the train parts landed: **332 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 40 (holdout SR/TE 8, train SR/TE 32; IV 0)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v117 (the v114→v115 pattern); PM breadth exhausted at v21;
+  PV NO_RENDERER
