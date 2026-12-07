@@ -54,3 +54,15 @@ Note: `gen_corpus_v134.py`, `verify_v134_holdout.py`,
 `verify_v134_common.py` were written after the plan commit
 0e2b3aac and are committed with this batch (same as v124
 practice); no v134 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_200g`)
+
+Generator: `gen_corpus_v134.py iv_200g`. All 111 classes.
+
+- generated **889**; yangson drops **0**; prompt dedupes **0**
+- final **889**: valid 499 / invalid 390; splits train 862 /
+  dev 27 (the v124 IV shape, 907, minus the 18 records of the
+  two cts classes absent under TwoHundredGigE)
+- independent verification `verify_v134_iv.py`: **889 checked,
+  0 errors** (first run clean); holdout re-verified in the
+  finalize cross-checks below

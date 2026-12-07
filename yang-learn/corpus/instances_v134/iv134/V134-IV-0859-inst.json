@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/1",
+     "uplink-extension": {
+      "interface": {
+       "Loopback": -1
+      }
+     }
+    }
+   ]
+  }
+ }
+}

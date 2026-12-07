@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-l2vpn:evpn": {
+      "ethernet-segment": [
+       {
+        "es-value": 1,
+        "df-election-new": {
+         "df-wait-time": {
+          "wait-time": 10
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
