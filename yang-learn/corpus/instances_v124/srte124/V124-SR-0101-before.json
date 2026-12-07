@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FiftyGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-switch:l2protocol-tunnel": {
+      "drop-threshold": {
+       "point-to-point": {
+        "pagp": {
+         "pps_num": 2048
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

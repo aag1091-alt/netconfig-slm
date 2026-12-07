@@ -67,3 +67,25 @@ Generator: `gen_corpus_v124.py iv_50gi`. All 113 classes.
   0 errors** (first run clean); holdout re-verified in the
   finalize cross-checks below
 
+## Batch 3 — SR/TE (`srte_50gi`)
+
+Generator: `gen_corpus_v124.py srte_50gi`. The 77 eligible
+classes only.
+
+- generated **616**; yangson drops **0**; prompt dedupes **10**
+  (cross-variant prompt collisions of the established kind —
+  identical scenario prompts generated from different variant
+  pairs; dropped, never relabeled — the same count as v114)
+- final **606**: SR 303 / TE 303; splits train 580 / dev 26
+- independent verification `verify_v124_srte.py` (incl.
+  independent apply-check): **606 checked, 0 errors** (first
+  run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt-collision dedupes: **10** (all in SR/TE, above)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v125; PM breadth exhausted at v21; PV NO_RENDERER
+
