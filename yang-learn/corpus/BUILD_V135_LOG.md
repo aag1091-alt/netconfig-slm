@@ -78,3 +78,42 @@ Generator: `gen_corpus_v135.py rs_200g`. Profiles P455–P460.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE depth over these classes landed in v134; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v135.py finalize` assembled the RS part (360) into
+`train_v135_additions.jsonl` (**335**) and
+`dev_v135_additions.jsonl` (**25**) and wrote
+`manifest_v135_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v134 set
++ v135 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v134**, as planned: every RS
+rule-target leaf was already evidenced by v134; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v135 (gated in-generator; independently verified by
+verify_v135_holdout.py / verify_v135_rs.py, all 0 errors). Git
+freeze check: the v135 commits (plan 3f6fa9e6, batches 56771434
+/ fb79941a and this finalize) touch only v135 files — no
+v1–v134 corpus file, generator, or the scoped library was
+modified.
+
+Corpus totals after v135: **train 137,836 + 335 = 138,171**;
+dev 7,160 + 25 = 7,185; holdouts 20,677 + 120 = 20,797.
+
+MILESTONE: with v135 the TwoHundredGigE interface-native
+subtrees have full IV/SR/TE/RS depth (RS over 24 of the 84
+range leaves, incl. the substituted mpls traffic-eng
+administrative-weight leaf; the remaining 60 range leaves and
+the enumeration classes keep IV/SR/TE depth only). Next
+frontiers: the deferred protocol-under-TwoHundredGigE subtrees
+(ospfv3 first, the v95/v106/v116 order), the remaining interface
+list types, cross-family compositions tranche 2+, or the held
+B1 library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+NO_RENDERER); reserved pools stay holdout-only; training held,
+$0 spend.
