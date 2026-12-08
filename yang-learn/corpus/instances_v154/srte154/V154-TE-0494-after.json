@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-switch:srr-queue": {
+      "bandwidth": {
+       "share": {
+        "weight3": 128
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-crypto:crypto": {
+      "ipsec": {
+       "df-bit": "clear"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
