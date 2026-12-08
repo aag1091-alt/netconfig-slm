@@ -1,0 +1,530 @@
+{
+ "overall": {
+  "n": 56,
+  "pass": 56,
+  "pct": 100.0
+ },
+ "by_family": {
+  "typed_edit": {
+   "n": 56,
+   "pass": 56,
+   "pct": 100.0
+  }
+ },
+ "pass_when_stopped": {
+  "n": 56,
+  "pass": 56,
+  "pct": 100.0
+ },
+ "pass_when_not_stopped": {
+  "n": 0,
+  "pass": 0,
+  "pct": null
+ },
+ "rows": [
+  {
+   "id": "CDEV-003",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C4:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 649
+  },
+  {
+   "id": "CDEV-002",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C4:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 649
+  },
+  {
+   "id": "CDEV-001",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C4:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 647
+  },
+  {
+   "id": "CDEV-004",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C4:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 649
+  },
+  {
+   "id": "CDEV-008",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3a:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-007",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C4:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 649
+  },
+  {
+   "id": "CDEV-006",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C4:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 649
+  },
+  {
+   "id": "CDEV-005",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C4:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 647
+  },
+  {
+   "id": "CDEV-010",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3a:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-011",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3a:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-012",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3a:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-009",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3a:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-015",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3b:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 493
+  },
+  {
+   "id": "CDEV-014",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3a:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-013",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3a:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-016",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3b:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 493
+  },
+  {
+   "id": "CDEV-018",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3b:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 493
+  },
+  {
+   "id": "CDEV-017",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3b:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-020",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3b:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-019",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3b:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 493
+  },
+  {
+   "id": "CDEV-023",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3c:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 485
+  },
+  {
+   "id": "CDEV-021",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3b:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 495
+  },
+  {
+   "id": "CDEV-022",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3c:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 485
+  },
+  {
+   "id": "CDEV-024",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3c:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 485
+  },
+  {
+   "id": "CDEV-025",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3c:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 485
+  },
+  {
+   "id": "CDEV-026",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3c:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 485
+  },
+  {
+   "id": "CDEV-028",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3c:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 485
+  },
+  {
+   "id": "CDEV-027",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C3c:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 485
+  },
+  {
+   "id": "CDEV-031",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2a:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 339
+  },
+  {
+   "id": "CDEV-030",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2a:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "CDEV-032",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2a:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "CDEV-029",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2a:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "CDEV-036",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2b:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-033",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2a:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "CDEV-035",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2a:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "CDEV-034",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2a:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "CDEV-040",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2b:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-039",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2b:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-038",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2b:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-037",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2b:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-043",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2c:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 333
+  },
+  {
+   "id": "CDEV-042",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2b:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-041",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2b:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-044",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2c:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-047",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2c:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 333
+  },
+  {
+   "id": "CDEV-046",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2c:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 331
+  },
+  {
+   "id": "CDEV-045",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2c:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 333
+  },
+  {
+   "id": "CDEV-048",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2c:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 333
+  },
+  {
+   "id": "CDEV-052",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2d:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 343
+  },
+  {
+   "id": "CDEV-049",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2c:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 333
+  },
+  {
+   "id": "CDEV-051",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2d:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 343
+  },
+  {
+   "id": "CDEV-050",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2d:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 341
+  },
+  {
+   "id": "CDEV-055",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2d:v0",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 343
+  },
+  {
+   "id": "CDEV-054",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2d:v2",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 343
+  },
+  {
+   "id": "CDEV-053",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2d:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 343
+  },
+  {
+   "id": "CDEV-056",
+   "family": "typed_edit",
+   "scenario_group": "compdev:C2d:v1",
+   "pass": true,
+   "node_hit": null,
+   "stopped_cleanly": true,
+   "output_tokens": 343
+  }
+ ]
+}
