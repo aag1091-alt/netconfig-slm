@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/1",
+     "isis": {
+      "Cisco-IOS-XE-isis:ipv6": {
+       "fast-reroute": {
+        "protection": {
+         "fast-reroute-protection-list": [
+          {
+           "levels": "bogus-value"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

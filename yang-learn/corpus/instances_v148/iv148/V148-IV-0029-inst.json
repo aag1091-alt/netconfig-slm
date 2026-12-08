@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/1",
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "candidate": {
+        "fast-reroute-candidate-list": [
+         {
+          "levels": "level-1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
