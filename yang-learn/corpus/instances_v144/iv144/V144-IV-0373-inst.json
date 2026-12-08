@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/1",
+     "mpls": {
+      "Cisco-IOS-XE-mpls:traffic-eng": {
+       "backup-path": {
+        "Tunnel": [
+         {
+          "name": 2147483647
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -57,3 +57,17 @@ Note: `gen_corpus_v144.py`, `verify_v144_holdout.py`,
 `verify_v144_common.py` were written after the plan commit
 bcb7d045 and are committed with this batch (same as v134
 practice); no v144 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_400g`)
+
+Generator: `gen_corpus_v144.py iv_400g`. All 111 classes.
+
+- generated **889**; yangson drops **0**; prompt dedupes **0**
+- final **889**: valid 499 / invalid 390; splits train 857 /
+  dev 32 (record totals and verdicts identical to v134's IV
+  batch; the train/dev split differs slightly — 862/27 in
+  v134 — because split assignment follows the record ids,
+  which carry the version)
+- independent verification `verify_v144_iv.py`: **889 checked,
+  0 errors** (first run clean); holdout re-verified in the
+  finalize cross-checks below
