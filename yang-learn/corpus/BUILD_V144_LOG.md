@@ -94,3 +94,46 @@ classes only.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v145; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-07)
+
+`gen_corpus_v144.py finalize` assembled the IV part (889) and
+the SR/TE part (590) into `train_v144_additions.jsonl`
+(**1,421**) and `dev_v144_additions.jsonl` (**58**) and wrote
+`manifest_v144_addendum.json`. By family: train = IV 857 /
+SR 282 / TE 282; dev = IV 32 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v143 set
++ v144 train/dev additions): **75,134 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,134 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v143**, as expected for this
+depth tranche: every FourHundredGigE interface-native leaf was
+already direct-evidenced by the v5–v21 PM breadth records (the
+before/after coverage files both already carry the
+FourHundredGigE paths); the tranche is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v144 (gated in-generator; independently verified by
+verify_v144_holdout.py / verify_v144_iv.py / verify_v144_srte.py,
+all 0 errors). Git freeze check: the v144 commits (plan
+bcb7d045, batches cd3d39f1 / d36d63ac / c4f709a8 and this
+finalize) touch only v144 files — no v1–v143 corpus file,
+generator, or the scoped library was modified. (The
+tinker-v143 training logs changing in the working tree belong
+to the separately launched full-corpus training run, not to
+this tranche.)
+
+Corpus totals after v144: **train 141,891 + 1,421 = 143,312**;
+dev 7,500 + 58 = 7,558; holdouts 21,909 + 372 = 22,281.
+
+MILESTONE: with v144 the FourHundredGigE interface-native
+subtrees have IV/SR/TE depth (111 classes; SR/TE over the 75
+eligible classes — the same class set as TwoHundredGigE after
+list-type normalization, cts classes absent under both). Next
+frontiers: RS profiles over these classes (v145), the deferred
+protocol-under-FourHundredGigE subtrees (ospfv3 first), the
+remaining interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; no training launched by this tranche, $0 spend.
