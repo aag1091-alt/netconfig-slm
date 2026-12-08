@@ -8,3 +8,6 @@ outputs/hf-fullft/stage-model/
 
 # Publish scratch: LFS request payloads can carry auth headers
 outputs/hf-fullft/lfs-*.json
+
+# v141 combined snapshot: 190MB, over GitHub file limit; reproducible via committed builder
+/yang-learn/tinker-snapshot-v141/train_v141_combined.jsonl
