@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/1",
+     "isis": {
+      "Cisco-IOS-XE-isis:csnp-interval": {
+       "csnp-interval-list": [
+        {
+         "levels": "level-2"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

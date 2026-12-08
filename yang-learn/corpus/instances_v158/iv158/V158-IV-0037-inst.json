@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/1",
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "protection": {
+        "fast-reroute-protection-list": [
+         {
+          "levels": "level-1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
