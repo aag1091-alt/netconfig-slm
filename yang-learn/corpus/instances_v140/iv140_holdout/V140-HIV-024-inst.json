@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/24",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "query-interval": 3
+      }
+     }
+    }
+   ]
+  }
+ }
+}
