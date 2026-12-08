@@ -1,0 +1,59 @@
+# Corpus v144 build log — DEPTH tranche 141 (IV + SR/TE, /native/interface/FourHundredGigE, interface-native subtrees)
+
+Plan: `yang-learn/CORPUS_V144_PLAN.md` (commit bcb7d045, committed
+BEFORE any v144 generation). Built 2026-12-07 by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation
+runs freely; Codex acts as coordinator/reviewer on the Muse
+Board; generation never waits on the board. v143 completed every
+protocol subtree deferred in v134 under TwoHundredGigE; this
+tranche opens the next interface list type, FourHundredGigE,
+scoped exactly as v134 scoped TwoHundredGigE
+(interface-native subtrees only, RS deferred to v145). The
+full-corpus training run on the corrected v143 snapshot was
+launched at Avinash's word on 2026-12-07 and proceeds
+separately; this tranche launches NO training, spends $0, and
+publishes nothing to Hugging Face — its records land in later
+snapshots.
+
+Generator: `gen_corpus_v144.py` (adapted from gen_corpus_v134.py;
+disclosed adaptations per plan §3: TwoHundredGigE →
+FourHundredGigE in all paths, part naming 200g → 400g,
+version ids v134 → v144, holdout IP 10.134.0.1 → 10.144.0.1,
+tranche 131 → 141, class-count assertions UNCHANGED at 111/75 —
+the fresh v144 probe's GO/NO-GO/PRE_EXCLUDED sets are identical
+to v134's after list-type normalization, verified by direct set
+comparison of probe_v144_result.json against
+probe_v134_result.json (364 candidates, 303 GO / 61 NO-GO /
+1 PRE_EXCLUDED), the NO_GO set renamed only, finalize base-file
+set extended with the v134–v143 additions, NO-GO comment and
+blocker text updated with the v144 probe numbers). The adapted
+generator was diffed against gen_corpus_v134.py (normalizing the
+renamed tokens) before any generation: the only differences are
+the intended version/list-type changes above. All files passed
+py_compile before any generation; the generator's class
+derivation asserts exactly 111 classes / 75 SR/TE-eligible,
+matching the probe and plan §1.
+
+Baseline (counted on disk 2026-12-07, manifest accounting):
+train 141,891 / dev 7,500 / holdouts 21,909; coverage 75,134 raw
+/ 39,775 normalized (97.5% of the 77,026 goal).
+
+## Batch 1 — holdout-v144 (generated FIRST)
+
+Generator: `gen_corpus_v144.py holdout`. Reservations: interface
+name 1/0/24 + holdout IP 10.144.0.1 only.
+
+- generated **372**: IV 222 + SR 75 + TE 75
+- yangson drops **0**; prompt-overlap drops **0**
+- final **372**: IV 222 / SR 75 / TE 75, split held_out_v144 —
+  exactly the v134 holdout shape (the probe sets are identical
+  after list-type normalization)
+- independent verification `verify_v144_holdout.py`: **372
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v144.py`, `verify_v144_holdout.py`,
+`verify_v144_iv.py`, `verify_v144_srte.py` and
+`verify_v144_common.py` were written after the plan commit
+bcb7d045 and are committed with this batch (same as v134
+practice); no v144 generation preceded the plan commit.
