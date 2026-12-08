@@ -1,0 +1,66 @@
+# Corpus v145 build log — DEPTH tranche 142 (RS, /native/interface/FourHundredGigE interface-native profiles)
+
+Plan: `yang-learn/CORPUS_V145_PLAN.md` (commit 6e7f9032, committed
+BEFORE any v145 generation). Built 2026-12-07 by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation
+runs freely; the ONLY thing held is model TRAINING ($0 spend, no
+paid jobs, no Hugging Face publishing). Codex acts as
+coordinator/reviewer on the Muse Board; generation never waits
+on the board. v144 completed IV/SR/TE depth over the
+FourHundredGigE interface-native subtrees; this tranche supplies
+the RS profiles deferred there, mirroring v135's
+TwoHundredGigE RS tranche with the list type changed. The
+full-corpus training run on the corrected v143 snapshot was
+launched at Avinash's word on 2026-12-07 and proceeds
+separately; this tranche launches NO training, spends $0, and
+publishes nothing to Hugging Face.
+
+Generator: `gen_corpus_v145.py` (adapted from gen_corpus_v135.py;
+disclosed adaptations: TwoHundredGigE → FourHundredGigE in all
+rule-leaf paths, profile ids P495–P500 train / P501/P502 holdout
+continuing the global sequence, part name rs_400g, finalize
+base-file set extended with the v135–v144 additions, v145
+ids/groups/origins, blockers text updated with the v144 probe's
+61 NO-GO FourHundredGigE classes, and the validation-method list
+extended with v135–v143; the ONE disclosed leaf substitution is
+carried from v135 unchanged: the v125 rule leaf
+`cts/manual/policy/static/sgt` does not exist under
+FourHundredGigE (the whole cts subtree is absent, v144 plan §1),
+so P496 rule (1) stays re-targeted to
+`mpls/traffic-eng/administrative-weight` (uint32 0..4294967295)
+keeping the cap-32768 predicate and question values, all inside
+the leaf's range). Rule predicates, thresholds and question
+values are otherwise carried from v135 unchanged — the 24 rule
+leaves were re-verified before generation, twice: in the v144
+probe result (probe_v144_result.json, checked this run: 111
+interface-native GO classes, 84 range / 27 enumeration, all 24
+chosen paths present, ranges as in the plan §1) and by re-running
+the v144 generator's `classes()` derivation this run (exactly
+111 classes, 84 range / 27 enumeration, matching). The adapted
+generator was diffed against gen_corpus_v135.py (normalizing the
+renamed tokens) before any generation: the only differences are
+the intended version/scope changes above and the disclosed
+substitution. No generator bring-up fixes were needed; all files
+passed py_compile before any generation.
+
+Baseline (counted on disk 2026-12-07, manifest accounting):
+train 143,312 / dev 7,558 / holdouts 22,281; coverage 75,134 raw
+/ 39,775 normalized (97.5% of the 77,026 goal).
+
+## Batch 1 — holdout-v145 (generated FIRST)
+
+Generator: `gen_corpus_v145.py holdout`. Reservations: profiles
+P501/P502 only.
+
+- generated **120**: RS 120 (2 profiles × 4 rules × 15 questions)
+- prompt-overlap drops **0**
+- final **120**: split held_out_v145
+- independent verification `verify_v145_holdout.py`: **120
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v145.py`, `verify_v145_holdout.py`,
+`verify_v145_rs.py` and `verify_v145_common.py` were written
+after the plan commit 6e7f9032 and are committed with this batch
+(same as v20–v144 practice); no v145 generation preceded the plan
+commit.
