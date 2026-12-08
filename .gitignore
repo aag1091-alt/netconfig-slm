@@ -11,3 +11,7 @@ outputs/hf-fullft/lfs-*.json
 
 # v141 combined snapshot: 190MB, over GitHub file limit; reproducible via committed builder
 /yang-learn/tinker-snapshot-v141/train_v141_combined.jsonl
+
+# v143 combined snapshots: ~191MB, over GitHub file limit; reproducible via committed builders
+/yang-learn/tinker-snapshot-v143/train_v143_combined.jsonl
+/yang-learn/tinker-snapshot-v143/corrected/train_v143_combined_corrected.jsonl
