@@ -88,3 +88,43 @@ Generator: `gen_corpus_v155.py rs_fe`. Profiles P535–P540.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE depth over these classes landed in v154; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v155.py finalize` assembled the RS part (360) into
+`train_v155_additions.jsonl` (**335**) and
+`dev_v155_additions.jsonl` (**25**) and wrote
+`manifest_v155_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v154 set
++ v155 train/dev additions): **75,136 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,136 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v154**, as planned: every RS
+rule-target leaf was already evidenced by v154; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v155 (gated in-generator; independently verified by
+verify_v155_holdout.py / verify_v155_rs.py, all 0 errors;
+holdout re-verified after finalize: 120 checked, 0 errors). Git
+freeze check: the v155 commits (plan 79cc44ab5, batches b2d23942
+/ ee090280 and this finalize) touch only v155 files — no
+v1–v154 corpus file, generator, or the scoped library was
+modified. (The tinker-v143 training logs changing in the
+working tree belong to the separately launched full-corpus
+training run, not to this tranche.)
+
+Corpus totals after v155: **train 148,823 + 335 = 149,158**;
+dev 7,955 + 25 = 7,980; holdouts 23,893 + 120 = 24,013.
+
+MILESTONE: with v155 the FastEthernet interface-native
+subtrees have full IV/SR/TE/RS depth (RS over 24 of the 86
+range leaves; the remaining 62 range leaves and the enumeration
+classes keep IV/SR/TE depth only). Next frontiers: the deferred
+protocol-under-FastEthernet subtrees (ospfv3 first), the
+remaining interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; no training launched by this tranche, $0 spend.
