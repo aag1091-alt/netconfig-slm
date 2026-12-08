@@ -52,6 +52,11 @@ ARMS = {
     # on the bench214 subset, board #216 protocol.
     "candidate": ("tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58"
                   ":train:0/sampler_weights/final"),
+    # v143 full-corpus run (141,884 cleaned records, completed
+    # 2026-12-08, final session b4d9d509) — same pinned protocol
+    # as the v71/v98 evaluations.
+    "v143": ("tinker://b4d9d509-544c-57fd-b1ad-d3d8a51cacaf"
+             ":train:0/sampler_weights/final"),
 }
 
 PAYMENT_WORDS = ("payment", "billing", "insufficient", "paid plan",
