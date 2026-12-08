@@ -56,3 +56,26 @@ Note: `gen_corpus_v159.py`, `verify_v159_holdout.py`,
 after the plan commit ceffdae98 and are committed with this batch
 (same as v20–v158 practice); no v159 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_feisis`)
+
+Generator: `gen_corpus_v159.py rs_feisis`. Profiles P551–P556.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed
+  231 / not_allowed 129 (identical counts to v149's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v159_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (RS records carry no yangson arbitration —
+  profile rules, `validation: {tool: none}`, the v23–v157 RS
+  precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE depth over these classes landed in v158; PM breadth
+  exhausted at v21; PV NO_RENDERER
