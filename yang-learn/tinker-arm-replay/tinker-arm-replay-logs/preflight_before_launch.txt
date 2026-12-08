@@ -1,0 +1,12 @@
+/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-arm-replay/storage_preflight.py:46: FutureWarning: DEPRECATED: RestClient.get_current_checkpoint_storage_usage() is deprecated and will be removed in a future tinker SDK version. Use AdminClient.get_current_checkpoint_storage_usage() instead; AdminClient is constructed the same way as RestClient.
+  usage = client.get_current_checkpoint_storage_usage().result()
+account usage: 20 checkpoints, 59098707742 bytes (55.04 GiB), storage rate $0.0/GB-month, est. monthly cost $0.0
+listed: 20 checkpoints, 59098707742 bytes total
+  session 29f59deb..: 10 ckpts, 29549353853 bytes [v98 candidate (arm seed; final + resume periodics)] ['sampler_weights/002750', 'sampler_weights/003000', 'sampler_weights/003250', 'sampler_weights/003500', 'sampler_weights/final', 'weights/002750', 'weights/003000', 'weights/003250', 'weights/003500', 'weights/final']
+  session 34e5bd11..: 2 ckpts, 5909870785 bytes [v71 published final] ['sampler_weights/final', 'weights/final']
+  session 4b048051..: 2 ckpts, 5909870785 bytes [smoke final] ['sampler_weights/final', 'weights/final']
+  session 6f39d77d..: 2 ckpts, 5909870767 bytes [rule-and-format arm final] ['sampler_weights/final', 'weights/final']
+  session 9ea5fbc8..: 2 ckpts, 5909870785 bytes [format-only arm final] ['sampler_weights/final', 'weights/final']
+  session d84335be..: 2 ckpts, 5909870767 bytes  ['sampler_weights/002750', 'weights/002750']
+forecast peak with this arm's final pair: 65008578509 bytes (65.0 GB of ~100 GB pool)
+verdict: OK -- headroom sufficient
