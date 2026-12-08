@@ -67,3 +67,54 @@ Generator: `gen_corpus_v163.py rs_feipv6`. Profiles P567–P572.
 - independent verification `verify_v163_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (RS records carry no yangson arbitration —
+  profile rules, `validation: {tool: none}`, the v23–v161 RS
+  precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE depth over these classes landed in v162; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v163.py finalize` assembled the RS part (360) into
+`train_v163_additions.jsonl` (**335**) and
+`dev_v163_additions.jsonl` (**25**) and wrote
+`manifest_v163_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v162 set
++ v163 train/dev additions): **75,143 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,143 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v162**, as planned: every RS
+rule-target leaf was already evidenced by v162; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v163 (gated in-generator; independently verified by
+verify_v163_holdout.py / verify_v163_rs.py, all 0 errors). Git
+freeze check: the v163 commits (plan bf06ef5ac, batches
+fd7c7dc83 / de831cfef and this finalize) touch only v163 files —
+no v1–v162 corpus file, generator, or the scoped library was
+modified. (The tinker-v143 training logs changing in the
+working tree belong to the separately launched full-corpus
+training run, not to this tranche.)
+
+Corpus totals after v163: **train 152,530 + 335 = 152,865**;
+dev 8,266 + 25 = 8,291; holdouts 25,001 + 120 = 25,121.
+
+MILESTONE: with v163 the ipv6-under-FastEthernet subtree
+has full IV/SR/TE/RS depth (RS over all 9 range leaves; the
+remaining 2 enumeration classes keep IV/SR/TE depth only), and
+with it every protocol subtree deferred in v154 (ospfv3, isis,
+ip, ipv6 under FastEthernet) is complete — the FastEthernet
+interface-type map is at full depth. Next frontiers: the
+remaining interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; no training launched by this tranche, $0 spend.
