@@ -1,0 +1,1121 @@
+{
+ "snapshot": "v141-natural-mixture",
+ "purpose": "Frozen full-corpus mixture manifest at corpus v141 \u2014 preflight evidence for a future natural-mixture full-corpus training run. Data prep only; no training was run.",
+ "corpus_commit": "0641e34dc7ecd82aca240085bb8223a3b6ccf22d",
+ "combined_file": {
+  "path": "yang-learn/tinker-snapshot-v141/train_v141_combined.jsonl",
+  "records": 141422,
+  "bytes": 190334046,
+  "sha256": "86e1ce6915c7e2459a229c5d37899557c1705f38f171de3c0ba8417eba4dc92b",
+  "construction": "byte-preserving concatenation of corpus/train.jsonl + train_v*_additions in version order; source record format unchanged; no dedupe, no exclusions, no rebalancing",
+  "storage": "NOT committed to git: at 190,334,046 bytes it exceeds GitHub's 100 MB single-file limit and this repo uses no LFS (the v98 snapshot file, 67.6 MB, is committed; this one cannot be). The file lives on disk at the path above and is byte-identically reproducible from the committed sources with build_snapshot_data.py (verified: two runs, identical sha256). The manifest, summary and builder are committed.",
+  "missing_additions_versions": [
+   92
+  ]
+ },
+ "source_files": [
+  {
+   "file": "corpus/train.jsonl",
+   "version": 1,
+   "records": 1047,
+   "bytes": 2412100,
+   "sha256": "ff9dd20595f65e739be12a3c5ad9233346c3ff567fcef80ee26379e7f4aeebc2"
+  },
+  {
+   "file": "corpus/train_v2_additions.jsonl",
+   "version": 2,
+   "records": 371,
+   "bytes": 504355,
+   "sha256": "cc601021fc8427baf12621e348ab3f62802df898d7935ab602df3f72e2db8354"
+  },
+  {
+   "file": "corpus/train_v3_additions.jsonl",
+   "version": 3,
+   "records": 2782,
+   "bytes": 6319279,
+   "sha256": "67b392ad614fbefdbb263458868e3e7d8b770681566e1f441907acb811a99c2e"
+  },
+  {
+   "file": "corpus/train_v4_additions.jsonl",
+   "version": 4,
+   "records": 5213,
+   "bytes": 5814586,
+   "sha256": "4e3787768c986b8ddc0f0fbec744f1e2e90c53bbafd56c0c2776ca6bc0b0267c"
+  },
+  {
+   "file": "corpus/train_v5_additions.jsonl",
+   "version": 5,
+   "records": 22419,
+   "bytes": 21909563,
+   "sha256": "b9b335929ce612894458a4b1d838f0b347520c0ac0a1a1f054708ffe2fb630b5"
+  },
+  {
+   "file": "corpus/train_v6_additions.jsonl",
+   "version": 6,
+   "records": 19732,
+   "bytes": 18664891,
+   "sha256": "9404c6e6feeac5e8116e6c868039a3f261a3f6f307d781cceeb281fe59df8ef0"
+  },
+  {
+   "file": "corpus/train_v7_additions.jsonl",
+   "version": 7,
+   "records": 3562,
+   "bytes": 3449055,
+   "sha256": "ea4a19f4d249f26a9351b7ae246961a633fde3f00fc026ed775e9f1bf55de2bb"
+  },
+  {
+   "file": "corpus/train_v8_additions.jsonl",
+   "version": 8,
+   "records": 3508,
+   "bytes": 3401194,
+   "sha256": "8b0e3cba8040eb175b29f9b9031423e529243d5d788503520e2fa6c8985836ab"
+  },
+  {
+   "file": "corpus/train_v9_additions.jsonl",
+   "version": 9,
+   "records": 3283,
+   "bytes": 3214321,
+   "sha256": "534f090d5c945a3543e5f23c63ab581f794875dcceb32c8d4ccd17a61707511b"
+  },
+  {
+   "file": "corpus/train_v10_additions.jsonl",
+   "version": 10,
+   "records": 2833,
+   "bytes": 2808443,
+   "sha256": "ef8de5c759f2c90e62eb294142ca4c834cba33a39ee7469f1eb81044cde5a36a"
+  },
+  {
+   "file": "corpus/train_v11_additions.jsonl",
+   "version": 11,
+   "records": 2317,
+   "bytes": 2306481,
+   "sha256": "e8687ec299479db12b8b310427780c662c929fe981d6b70e8de4c4fcfaa20a14"
+  },
+  {
+   "file": "corpus/train_v12_additions.jsonl",
+   "version": 12,
+   "records": 1626,
+   "bytes": 1652984,
+   "sha256": "d821a6e48c70d48991a2f806261ccc3dec81f59a2130e654ba436bba6666a19e"
+  },
+  {
+   "file": "corpus/train_v13_additions.jsonl",
+   "version": 13,
+   "records": 1280,
+   "bytes": 1344321,
+   "sha256": "bb6fc93e2c335a5e60b1abf0450c76c85c212b8754be2b1fe180d52c0b047a57"
+  },
+  {
+   "file": "corpus/train_v14_additions.jsonl",
+   "version": 14,
+   "records": 1244,
+   "bytes": 1308130,
+   "sha256": "44f5e906acc26ce5d75e401e40c6b1d25826a57c71b2867b8c3b061aa081dad1"
+  },
+  {
+   "file": "corpus/train_v15_additions.jsonl",
+   "version": 15,
+   "records": 1244,
+   "bytes": 1308344,
+   "sha256": "f9244a7bee65eda4307c02a33b6439a5308c8f950321b49f5deea5973ef58959"
+  },
+  {
+   "file": "corpus/train_v16_additions.jsonl",
+   "version": 16,
+   "records": 1231,
+   "bytes": 1303265,
+   "sha256": "e4eaccb434e7ad3d85ff41d9cbb2893803d6ad76918c8113fa77841035ede34f"
+  },
+  {
+   "file": "corpus/train_v17_additions.jsonl",
+   "version": 17,
+   "records": 1217,
+   "bytes": 1287539,
+   "sha256": "90e327feaf268b33b3c9cc62892635d24953c26ad9518336608bd726396c200a"
+  },
+  {
+   "file": "corpus/train_v18_additions.jsonl",
+   "version": 18,
+   "records": 1203,
+   "bytes": 1271658,
+   "sha256": "0e92754a260ca7b6733af2e0b7a23211a3f211caf9a2cfd2ac660611c76559dd"
+  },
+  {
+   "file": "corpus/train_v19_additions.jsonl",
+   "version": 19,
+   "records": 968,
+   "bytes": 1001418,
+   "sha256": "800cb24eb9c146ac0c243098c9bd94ac2aea9315441369745a77b4f32127d542"
+  },
+  {
+   "file": "corpus/train_v20_additions.jsonl",
+   "version": 20,
+   "records": 217,
+   "bytes": 243227,
+   "sha256": "5a003ab298e63444ddfff7fd9ebbf4f5068087eaafd3f642fd1f9e8b1e46decf"
+  },
+  {
+   "file": "corpus/train_v21_additions.jsonl",
+   "version": 21,
+   "records": 20,
+   "bytes": 20145,
+   "sha256": "fd4c5fb9c234b8771cf6bd19597c1d91249af897f6335cee46a275fc12e48e5d"
+  },
+  {
+   "file": "corpus/train_v22_additions.jsonl",
+   "version": 22,
+   "records": 120,
+   "bytes": 178473,
+   "sha256": "315e1433b382f7f5e8ad6e4d34a2b7b0eb0b794f6e139ebabd80eb42ba861010"
+  },
+  {
+   "file": "corpus/train_v23_additions.jsonl",
+   "version": 23,
+   "records": 334,
+   "bytes": 350506,
+   "sha256": "bf09992ea30f1de5fe75706b6cb9b7bf58f8efc794b0a94f4efc11e20c9d2ef6"
+  },
+  {
+   "file": "corpus/train_v24_additions.jsonl",
+   "version": 24,
+   "records": 192,
+   "bytes": 294012,
+   "sha256": "50c872c7612af49b1ab291a019125b77f7751a69675f12aa43565491e049ee98"
+  },
+  {
+   "file": "corpus/train_v25_additions.jsonl",
+   "version": 25,
+   "records": 335,
+   "bytes": 362162,
+   "sha256": "d0eb25a8b5677e890a6156ae4c3c0ea63b807d7e054d83ced7a779ace56e3dcc"
+  },
+  {
+   "file": "corpus/train_v26_additions.jsonl",
+   "version": 26,
+   "records": 297,
+   "bytes": 504742,
+   "sha256": "77af6b49d4186ba23e5062716ef0a0c3cb35b0649a5666a86524d6c4898df861"
+  },
+  {
+   "file": "corpus/train_v27_additions.jsonl",
+   "version": 27,
+   "records": 335,
+   "bytes": 375570,
+   "sha256": "33d74a3b3681aacde763e28394181fd99c764c29d4280a28806f137f885d0f0f"
+  },
+  {
+   "file": "corpus/train_v28_additions.jsonl",
+   "version": 28,
+   "records": 426,
+   "bytes": 661573,
+   "sha256": "e33270c2cd2323e96232cf43b01f2ad662c09f39e5cda31753d709d106d9ea8d"
+  },
+  {
+   "file": "corpus/train_v29_additions.jsonl",
+   "version": 29,
+   "records": 335,
+   "bytes": 379459,
+   "sha256": "0c390c83db63107e48fdcdc8d00e95c2610fb2f2a3e4084cf49e4d4856c7d465"
+  },
+  {
+   "file": "corpus/train_v30_additions.jsonl",
+   "version": 30,
+   "records": 310,
+   "bytes": 480146,
+   "sha256": "a98dfe4d578f9073027640d20a1129fa0c822630c3008e7cafd6ebdf88078de8"
+  },
+  {
+   "file": "corpus/train_v31_additions.jsonl",
+   "version": 31,
+   "records": 335,
+   "bytes": 374355,
+   "sha256": "46c356b61ab2c3a2e5619d721c12309b9c66926eb1a057509e042ff86aca17eb"
+  },
+  {
+   "file": "corpus/train_v32_additions.jsonl",
+   "version": 32,
+   "records": 330,
+   "bytes": 494502,
+   "sha256": "25a70408a85a26b1f0ed372fcce53bcb67a3e248ae224f449496af7f2a6d51fb"
+  },
+  {
+   "file": "corpus/train_v33_additions.jsonl",
+   "version": 33,
+   "records": 335,
+   "bytes": 358914,
+   "sha256": "478b76601b73251e5c930be86ef195c05a97a5a6491cfddffaea642c22abe283"
+  },
+  {
+   "file": "corpus/train_v34_additions.jsonl",
+   "version": 34,
+   "records": 114,
+   "bytes": 180647,
+   "sha256": "0c588cd11e563815a381fa3026213178a0d6bd8115c37954ec8d86aa48293b7a"
+  },
+  {
+   "file": "corpus/train_v35_additions.jsonl",
+   "version": 35,
+   "records": 318,
+   "bytes": 563720,
+   "sha256": "27190f433a93630dea960fabe094b1932e36b982b99771e85ddf92164081dec5"
+  },
+  {
+   "file": "corpus/train_v36_additions.jsonl",
+   "version": 36,
+   "records": 335,
+   "bytes": 379293,
+   "sha256": "9c46cfbdefa68ea4e20840e3e98d29bcc12f3fde4852a065b096bc698b7e54b9"
+  },
+  {
+   "file": "corpus/train_v37_additions.jsonl",
+   "version": 37,
+   "records": 522,
+   "bytes": 864020,
+   "sha256": "36e574a2e8d45fde32521b44c6e7ab7af2c5a081c7f5c769b552af69805e12e9"
+  },
+  {
+   "file": "corpus/train_v38_additions.jsonl",
+   "version": 38,
+   "records": 335,
+   "bytes": 371414,
+   "sha256": "8e60a6e4b97d09d081140a19ab6234a66942ece1160538fe46f7a82a49b62f3d"
+  },
+  {
+   "file": "corpus/train_v39_additions.jsonl",
+   "version": 39,
+   "records": 522,
+   "bytes": 866286,
+   "sha256": "c2e6ae583cf20fbc14dbae9d8925355cab76754bdb80977b65b411d85a7a82f2"
+  },
+  {
+   "file": "corpus/train_v40_additions.jsonl",
+   "version": 40,
+   "records": 335,
+   "bytes": 379058,
+   "sha256": "d934f1cfe6174253b7fd6d78dab18588e4bb4323d2ccb9b64d0178e26b444a05"
+  },
+  {
+   "file": "corpus/train_v41_additions.jsonl",
+   "version": 41,
+   "records": 418,
+   "bytes": 765926,
+   "sha256": "6a3d23e6df45632cc9332f09e0d75819b02c795549c6ac7a4805b7ad9075e919"
+  },
+  {
+   "file": "corpus/train_v42_additions.jsonl",
+   "version": 42,
+   "records": 335,
+   "bytes": 407593,
+   "sha256": "300dfafa56cdaaec4bebd56244ea3a1b49fed1e2e82aab03951b2b51a02256fd"
+  },
+  {
+   "file": "corpus/train_v43_additions.jsonl",
+   "version": 43,
+   "records": 330,
+   "bytes": 532301,
+   "sha256": "ed50648f483cbcaf98e2ac0f296dee98e048fd8a6ecdf5e6acc063d8368e30c9"
+  },
+  {
+   "file": "corpus/train_v44_additions.jsonl",
+   "version": 44,
+   "records": 335,
+   "bytes": 387869,
+   "sha256": "d44384e5b42e1934a6af2d3a2998ec53adc76e804d88d5f56bc446cdbd951621"
+  },
+  {
+   "file": "corpus/train_v45_additions.jsonl",
+   "version": 45,
+   "records": 352,
+   "bytes": 564625,
+   "sha256": "7eaec5fa1300247df59e169799ac88ff54623a0a52608576c63a064bfa6344f9"
+  },
+  {
+   "file": "corpus/train_v46_additions.jsonl",
+   "version": 46,
+   "records": 335,
+   "bytes": 402496,
+   "sha256": "d08d632514706ad92cd511d60ce960ced09152a8fc1d80fc4d82f73d2ba812e6"
+  },
+  {
+   "file": "corpus/train_v47_additions.jsonl",
+   "version": 47,
+   "records": 422,
+   "bytes": 816001,
+   "sha256": "a0f8aadb072b05c11b6635e019fa12d5b5f1b2d6a9321e82655789b69a1317ff"
+  },
+  {
+   "file": "corpus/train_v48_additions.jsonl",
+   "version": 48,
+   "records": 335,
+   "bytes": 412557,
+   "sha256": "a96da690c522a738654d122c283e7bce189aa6423cc334f4d6b2e9d41df1f717"
+  },
+  {
+   "file": "corpus/train_v49_additions.jsonl",
+   "version": 49,
+   "records": 438,
+   "bytes": 843222,
+   "sha256": "fed32514159af52a089a64b428f72d6abd67bb22c73f6680e06746bca550b850"
+  },
+  {
+   "file": "corpus/train_v50_additions.jsonl",
+   "version": 50,
+   "records": 335,
+   "bytes": 415777,
+   "sha256": "1054fdbe787afdda09f39bc53e18e3d833eec062756203fe7de0f33c6fd27773"
+  },
+  {
+   "file": "corpus/train_v51_additions.jsonl",
+   "version": 51,
+   "records": 272,
+   "bytes": 694435,
+   "sha256": "c08109875a6eee8a24080dbfc31cdfeeb82ae1f3ef241b43cb4d2bf3e39155dc"
+  },
+  {
+   "file": "corpus/train_v52_additions.jsonl",
+   "version": 52,
+   "records": 182,
+   "bytes": 383813,
+   "sha256": "1d3e946bc8f04da1edfdcd09f6db6ed21e9c25998fd0bb645e8eab776a488fb4"
+  },
+  {
+   "file": "corpus/train_v53_additions.jsonl",
+   "version": 53,
+   "records": 2077,
+   "bytes": 4044178,
+   "sha256": "cb19fa28874c903615229138ebc0383590d1462de70ed33aff3b52f92a8789ed"
+  },
+  {
+   "file": "corpus/train_v54_additions.jsonl",
+   "version": 54,
+   "records": 335,
+   "bytes": 464794,
+   "sha256": "c373ada93e4ec7a3fcc44bf0d544fc0c7c52b4ba73f98c9e0a77a3dc1ec7d7b9"
+  },
+  {
+   "file": "corpus/train_v55_additions.jsonl",
+   "version": 55,
+   "records": 3184,
+   "bytes": 6512670,
+   "sha256": "ee65081d4b50a0fc9dc3aa2707afcca785a4c104d518a977346374bdfc56c4f8"
+  },
+  {
+   "file": "corpus/train_v56_additions.jsonl",
+   "version": 56,
+   "records": 335,
+   "bytes": 401927,
+   "sha256": "1d3a85e49d157b611d35ba215288c50a6e305ee25579c1a1d76951f35db22308"
+  },
+  {
+   "file": "corpus/train_v57_additions.jsonl",
+   "version": 57,
+   "records": 2185,
+   "bytes": 4461716,
+   "sha256": "dcf6143fb25d1f4c8f8429a6c169259d5d36d9517b7db0b688f77fe16e444b8c"
+  },
+  {
+   "file": "corpus/train_v58_additions.jsonl",
+   "version": 58,
+   "records": 335,
+   "bytes": 398529,
+   "sha256": "4a9e7fb610afaceddb2cc95faea0d18bc27094fb1e7c1cecdcbdb1042ce86a99"
+  },
+  {
+   "file": "corpus/train_v59_additions.jsonl",
+   "version": 59,
+   "records": 2503,
+   "bytes": 4342492,
+   "sha256": "b751d856c6fded85b8b146a293b6ae66d8b909fd59ef97260418a216457d5730"
+  },
+  {
+   "file": "corpus/train_v60_additions.jsonl",
+   "version": 60,
+   "records": 335,
+   "bytes": 398741,
+   "sha256": "2b6147cc65315bb28815bdb504c2e111e721c1483fa4d10dd340c438a1a9b6b4"
+  },
+  {
+   "file": "corpus/train_v61_additions.jsonl",
+   "version": 61,
+   "records": 1246,
+   "bytes": 2320261,
+   "sha256": "e67b63a7eccf6b770181b49dfa65c4fb5fa52e95ebceb9c7cf3613cf1e7245ea"
+  },
+  {
+   "file": "corpus/train_v62_additions.jsonl",
+   "version": 62,
+   "records": 335,
+   "bytes": 426417,
+   "sha256": "ceddbdc645b1e8fac14587f49cacb2d2bed28a99bcb59bc6681f02903bf6b63a"
+  },
+  {
+   "file": "corpus/train_v63_additions.jsonl",
+   "version": 63,
+   "records": 1008,
+   "bytes": 1899937,
+   "sha256": "60effd9599c3eea8f1f76ab4d4721882539b1990086712fd01b470f87f7a4032"
+  },
+  {
+   "file": "corpus/train_v64_additions.jsonl",
+   "version": 64,
+   "records": 335,
+   "bytes": 422925,
+   "sha256": "80f3a623137ba2051ca1bd896471b8f54416b63b86f51cd5b58ef4bd074dd6a8"
+  },
+  {
+   "file": "corpus/train_v65_additions.jsonl",
+   "version": 65,
+   "records": 1211,
+   "bytes": 2084157,
+   "sha256": "baf26393692769c06363807e5983e0ee81c6552394566d19182514d861613cb2"
+  },
+  {
+   "file": "corpus/train_v66_additions.jsonl",
+   "version": 66,
+   "records": 335,
+   "bytes": 408657,
+   "sha256": "63f2df49444c22b35f981d92e99afa3f5c14897c98be7295ff9542a6108aa07d"
+  },
+  {
+   "file": "corpus/train_v67_additions.jsonl",
+   "version": 67,
+   "records": 658,
+   "bytes": 1316488,
+   "sha256": "cc0af895eb07cfb648249d1c5ca4fd33ddf455d04efa762761ae08e34e89ccd3"
+  },
+  {
+   "file": "corpus/train_v68_additions.jsonl",
+   "version": 68,
+   "records": 335,
+   "bytes": 446909,
+   "sha256": "c3221c286c9f794029ea119b73a62a527b2c5ee2dd0ed89b11f9686c256ccc57"
+  },
+  {
+   "file": "corpus/train_v69_additions.jsonl",
+   "version": 69,
+   "records": 319,
+   "bytes": 497625,
+   "sha256": "235e356ea82014cb7c2047d2fb5d6fee5fe2ed840794ffd55194ab3b23de3eef"
+  },
+  {
+   "file": "corpus/train_v70_additions.jsonl",
+   "version": 70,
+   "records": 335,
+   "bytes": 378090,
+   "sha256": "dec31dec53719ab7a81756f024729e8ec0652c72d60347cf5af9f8d1a87e3ce3"
+  },
+  {
+   "file": "corpus/train_v71_additions.jsonl",
+   "version": 71,
+   "records": 429,
+   "bytes": 675053,
+   "sha256": "aee42a808a13a51245af2a66b8d298cd16f470afc070543af60b49480626f7de"
+  },
+  {
+   "file": "corpus/train_v72_additions.jsonl",
+   "version": 72,
+   "records": 1048,
+   "bytes": 1771619,
+   "sha256": "34b55f20f3cfe77db4202ee96d5b9404be79fa533ffa5a7bbe4467310495ee41"
+  },
+  {
+   "file": "corpus/train_v73_additions.jsonl",
+   "version": 73,
+   "records": 335,
+   "bytes": 388911,
+   "sha256": "c1dc93f8baa4c679b7ff2670cf0b06f4775c17ad32832bb8dc364519a3e38a0e"
+  },
+  {
+   "file": "corpus/train_v74_additions.jsonl",
+   "version": 74,
+   "records": 328,
+   "bytes": 507782,
+   "sha256": "dab3ab9e14c7f07df5d81984d2c2bfdbc888d04f5289c004c7d2afa718beefb2"
+  },
+  {
+   "file": "corpus/train_v75_additions.jsonl",
+   "version": 75,
+   "records": 335,
+   "bytes": 369083,
+   "sha256": "95f6f2a4580aa5a89ee3a2738f7ea7db5560c3a34fab9e3d1f4d0133a949960f"
+  },
+  {
+   "file": "corpus/train_v76_additions.jsonl",
+   "version": 76,
+   "records": 611,
+   "bytes": 1017857,
+   "sha256": "48a1d4ec17edda51b316e4fd3bd244087d0431b47ec9445de431ce99af84bc88"
+  },
+  {
+   "file": "corpus/train_v77_additions.jsonl",
+   "version": 77,
+   "records": 335,
+   "bytes": 379651,
+   "sha256": "0b3dc9094ef8aaf0f84718f0e8b9f14b49a5e5016fddb7cde0eec3234ff4c39b"
+  },
+  {
+   "file": "corpus/train_v78_additions.jsonl",
+   "version": 78,
+   "records": 485,
+   "bytes": 820643,
+   "sha256": "d8f8b2bcf2b6b89780c8ef5fc35ecf3b9ca9cd60eea96bac110b07b4c3bc95b7"
+  },
+  {
+   "file": "corpus/train_v79_additions.jsonl",
+   "version": 79,
+   "records": 335,
+   "bytes": 376456,
+   "sha256": "344f36db6f20f38b810df50c0999efa7ab1b75b2303a9feaf236f48b93403201"
+  },
+  {
+   "file": "corpus/train_v80_additions.jsonl",
+   "version": 80,
+   "records": 430,
+   "bytes": 668675,
+   "sha256": "a477abbb458f6b665946e3375ce363ec5c36d76a0b6b8774f1097ad8bb3bbd45"
+  },
+  {
+   "file": "corpus/train_v81_additions.jsonl",
+   "version": 81,
+   "records": 335,
+   "bytes": 375683,
+   "sha256": "441e85c9a8779def09415728bef0b562d32a9865b459088f6bbb8e872fa7bce8"
+  },
+  {
+   "file": "corpus/train_v82_additions.jsonl",
+   "version": 82,
+   "records": 118,
+   "bytes": 147962,
+   "sha256": "0fcaa2c65c4591831a16aa22c61186b709a943a362fc6156da8f26f25e54cb4c"
+  },
+  {
+   "file": "corpus/train_v83_additions.jsonl",
+   "version": 83,
+   "records": 335,
+   "bytes": 374537,
+   "sha256": "1609bc6f19b11136b54f0e11ba51ff614deb0ecdf064cbd384812a84fd4f45f5"
+  },
+  {
+   "file": "corpus/train_v84_additions.jsonl",
+   "version": 84,
+   "records": 567,
+   "bytes": 841350,
+   "sha256": "372b75a3509c886e8d2683df70e31e0342bcff2463f1486b1e2c2b9cda31f54c"
+  },
+  {
+   "file": "corpus/train_v85_additions.jsonl",
+   "version": 85,
+   "records": 335,
+   "bytes": 363721,
+   "sha256": "4e3c60ac37c96dd705a48c3edd600ec945dea777da6931533042da51e22359ba"
+  },
+  {
+   "file": "corpus/train_v86_additions.jsonl",
+   "version": 86,
+   "records": 403,
+   "bytes": 643235,
+   "sha256": "00c68168015c1876487a10cb829ba47247d76bd2a1756122380f68b360f6b6cd"
+  },
+  {
+   "file": "corpus/train_v87_additions.jsonl",
+   "version": 87,
+   "records": 335,
+   "bytes": 364942,
+   "sha256": "373995bf050a71dae9e896b0ecf8b1fddb83b8e5f39597523815f02d240efbc3"
+  },
+  {
+   "file": "corpus/train_v88_additions.jsonl",
+   "version": 88,
+   "records": 562,
+   "bytes": 871050,
+   "sha256": "c3d06ab0084a901344a4ff07da5a7a9537f7e66e0c4009bc97d5df456c7c203f"
+  },
+  {
+   "file": "corpus/train_v89_additions.jsonl",
+   "version": 89,
+   "records": 335,
+   "bytes": 363395,
+   "sha256": "582848e2125e1d4a75d538d0d24611e84a63b74cd1aaccb616503b446bc7ddab"
+  },
+  {
+   "file": "corpus/train_v90_additions.jsonl",
+   "version": 90,
+   "records": 703,
+   "bytes": 1021878,
+   "sha256": "0eefd3ed6a7ba2caf9f3b6dffc55dbe8eec5f7e867c1d9987d03bf302479cd37"
+  },
+  {
+   "file": "corpus/train_v91_additions.jsonl",
+   "version": 91,
+   "records": 335,
+   "bytes": 358285,
+   "sha256": "c5453f1def065ebcab6d8b2b3488c3fe146c32448b0c9c75fc43910a44350f5b"
+  },
+  {
+   "file": "corpus/train_v93_additions.jsonl",
+   "version": 93,
+   "records": 1461,
+   "bytes": 2840345,
+   "sha256": "afad0f2d81364be56322eb265bc309873df2ec04a39a5c5baa202138d12158bc"
+  },
+  {
+   "file": "corpus/train_v94_additions.jsonl",
+   "version": 94,
+   "records": 335,
+   "bytes": 365550,
+   "sha256": "dfb98dfc526be565da3f5dad71573328262bc57c97c0af62a40e76ed4eb2ca5b"
+  },
+  {
+   "file": "corpus/train_v95_additions.jsonl",
+   "version": 95,
+   "records": 1354,
+   "bytes": 2748269,
+   "sha256": "460b714a65de772176a18ebf5d0da30524cd3e48ef984f8e6e7f28961c9e47d3"
+  },
+  {
+   "file": "corpus/train_v96_additions.jsonl",
+   "version": 96,
+   "records": 335,
+   "bytes": 379379,
+   "sha256": "1bb3488f9d6b362ad3490757708e71687e6ebfdc3adefc4e6fa9ea411c4eae64"
+  },
+  {
+   "file": "corpus/train_v97_additions.jsonl",
+   "version": 97,
+   "records": 420,
+   "bytes": 964909,
+   "sha256": "5c0e9817cfb0d4b3da8f82751f9119a9b3526084e70fade2b22184637ea8dd38"
+  },
+  {
+   "file": "corpus/train_v98_additions.jsonl",
+   "version": 98,
+   "records": 416,
+   "bytes": 2174292,
+   "sha256": "c4ada78fb3064c7495d36690c3ef0a94897b609df038cc4c2184d9bea4342370"
+  },
+  {
+   "file": "corpus/train_v99_additions.jsonl",
+   "version": 99,
+   "records": 335,
+   "bytes": 410178,
+   "sha256": "c93e2bc6d5621c13c781e40b997bca2251c09d29f728ea30eaa71c3d16773373"
+  },
+  {
+   "file": "corpus/train_v100_additions.jsonl",
+   "version": 100,
+   "records": 476,
+   "bytes": 898624,
+   "sha256": "929fa9e87acf6793edc0ddead6b8fe0ad06f16ac43e2ee35cbbaafe4ed9c0996"
+  },
+  {
+   "file": "corpus/train_v101_additions.jsonl",
+   "version": 101,
+   "records": 335,
+   "bytes": 369428,
+   "sha256": "2b46234b6c6a1435602e9fbd057953781497490502e0899b2873e14493704251"
+  },
+  {
+   "file": "corpus/train_v102_additions.jsonl",
+   "version": 102,
+   "records": 111,
+   "bytes": 205636,
+   "sha256": "808e7543d25ea04acdefca99015ddd8d326a6f6e4c2b9221ec935cd7d79f7a38"
+  },
+  {
+   "file": "corpus/train_v103_additions.jsonl",
+   "version": 103,
+   "records": 335,
+   "bytes": 367724,
+   "sha256": "8d979ea5382e50c2142613226721b7ae54e6aa828aa51a999c7902e3288603f2"
+  },
+  {
+   "file": "corpus/train_v104_additions.jsonl",
+   "version": 104,
+   "records": 1455,
+   "bytes": 2876294,
+   "sha256": "e30de24bb486b1748e8c523dde3f294d6b38e9441b3d3b1a53bd3a9acc6540aa"
+  },
+  {
+   "file": "corpus/train_v105_additions.jsonl",
+   "version": 105,
+   "records": 335,
+   "bytes": 369904,
+   "sha256": "bb0f7d9cccd4e957e2c4d7ee7e6a6989f634939874ab97f5a1398738ed0c6320"
+  },
+  {
+   "file": "corpus/train_v106_additions.jsonl",
+   "version": 106,
+   "records": 1354,
+   "bytes": 2794559,
+   "sha256": "62c8f1efaa5540abba39fb3dbd5a042f1ea33b51ad372b9576e72deb14b57904"
+  },
+  {
+   "file": "corpus/train_v107_additions.jsonl",
+   "version": 107,
+   "records": 335,
+   "bytes": 382228,
+   "sha256": "0422882daa4f9ad4554917fe5d94ba9a008b5f96ab4b5eea3bdd140e8ffae5e5"
+  },
+  {
+   "file": "corpus/train_v108_additions.jsonl",
+   "version": 108,
+   "records": 421,
+   "bytes": 981599,
+   "sha256": "e01dd6f19570e6e7e1751a8e4b2ec6fdeecc892cf1b7f15d30f9af72e57c70d8"
+  },
+  {
+   "file": "corpus/train_v109_additions.jsonl",
+   "version": 109,
+   "records": 335,
+   "bytes": 413065,
+   "sha256": "bb68c23d8b551a21e4b282f0b689da83c7c0284b2e34cf260f798af7ad9b9086"
+  },
+  {
+   "file": "corpus/train_v110_additions.jsonl",
+   "version": 110,
+   "records": 469,
+   "bytes": 902204,
+   "sha256": "a48e2f0398ca26245cccf589aa12d2573eea264a208075ce1aca7da8fabd382e"
+  },
+  {
+   "file": "corpus/train_v111_additions.jsonl",
+   "version": 111,
+   "records": 335,
+   "bytes": 369764,
+   "sha256": "7baf05bb54de4f6860b7a6de0182d3fe5f04a758a8a6cdfd521b648882fd9391"
+  },
+  {
+   "file": "corpus/train_v112_additions.jsonl",
+   "version": 112,
+   "records": 116,
+   "bytes": 215789,
+   "sha256": "4c118e75d2e28d49054bfd2fef7c2126a2a659f2baee426e8f136d712ad524c5"
+  },
+  {
+   "file": "corpus/train_v113_additions.jsonl",
+   "version": 113,
+   "records": 335,
+   "bytes": 369482,
+   "sha256": "85e69c476f509d1e470b3090c8df8874198d64ff28ae570823235e63b04c3512"
+  },
+  {
+   "file": "corpus/train_v114_additions.jsonl",
+   "version": 114,
+   "records": 1443,
+   "bytes": 2882353,
+   "sha256": "3a7fdc2a25bab91b31e9476ada520c3851fd0ba3c00d0c7c93e4984343c831ce"
+  },
+  {
+   "file": "corpus/train_v115_additions.jsonl",
+   "version": 115,
+   "records": 335,
+   "bytes": 370979,
+   "sha256": "26972f2319feb7e801f4979aaa7df5ce107a01e20ce4916fe99a43bb5405b2c2"
+  },
+  {
+   "file": "corpus/train_v116_additions.jsonl",
+   "version": 116,
+   "records": 1354,
+   "bytes": 2814971,
+   "sha256": "1704c8574d5b8ca94236650bd0ebfce29fa863cf634864a029a67e4fce2a6272"
+  },
+  {
+   "file": "corpus/train_v117_additions.jsonl",
+   "version": 117,
+   "records": 335,
+   "bytes": 382657,
+   "sha256": "1769cbd297349709e07e526b1a9b36ee522160d881b98a4098f51e084e56476b"
+  },
+  {
+   "file": "corpus/train_v118_additions.jsonl",
+   "version": 118,
+   "records": 421,
+   "bytes": 994615,
+   "sha256": "29d6b2c2d199ad0e97985672d4f16d7b8b0f4b28acd026a6a438811dda91da8c"
+  },
+  {
+   "file": "corpus/train_v119_additions.jsonl",
+   "version": 119,
+   "records": 335,
+   "bytes": 412248,
+   "sha256": "3f205b97de2987189f352af68008bc3cd32f38b39a573a5330326ca4e3d59f38"
+  },
+  {
+   "file": "corpus/train_v120_additions.jsonl",
+   "version": 120,
+   "records": 476,
+   "bytes": 916375,
+   "sha256": "fccdcb8a0522a770801ea085298e0bdefdb0e34ff6bd3295db3853a322a848f9"
+  },
+  {
+   "file": "corpus/train_v121_additions.jsonl",
+   "version": 121,
+   "records": 335,
+   "bytes": 370631,
+   "sha256": "e2687e1967d23cca441452345f07a4e89a0be22e8b787e4eea4067d7a92d5aa4"
+  },
+  {
+   "file": "corpus/train_v122_additions.jsonl",
+   "version": 122,
+   "records": 116,
+   "bytes": 219751,
+   "sha256": "48d674f64a4dbd9da8bf358566dd9f98ab7489be1a9d200e07d011eced482270"
+  },
+  {
+   "file": "corpus/train_v123_additions.jsonl",
+   "version": 123,
+   "records": 335,
+   "bytes": 369753,
+   "sha256": "d317d3a42de30f7d1d78e55cd1764977d4574b533696fde68d741ed920bf7506"
+  },
+  {
+   "file": "corpus/train_v124_additions.jsonl",
+   "version": 124,
+   "records": 1460,
+   "bytes": 2914097,
+   "sha256": "51a630b9f129e976ad2f18dd4f6ca0834124414552f0469fda3cda482ebc52aa"
+  },
+  {
+   "file": "corpus/train_v125_additions.jsonl",
+   "version": 125,
+   "records": 335,
+   "bytes": 370087,
+   "sha256": "a81dbfc46596da767eea590cf7779fda078f10684c312d6b837830157fb660c5"
+  },
+  {
+   "file": "corpus/train_v126_additions.jsonl",
+   "version": 126,
+   "records": 1354,
+   "bytes": 2817656,
+   "sha256": "b819ad851d65aa469b55a5cb690a96fac84dbcfb9d75e16aa4ec86cef1ab32b7"
+  },
+  {
+   "file": "corpus/train_v127_additions.jsonl",
+   "version": 127,
+   "records": 335,
+   "bytes": 382069,
+   "sha256": "efcab34ea416e466d5512b824cda59538ec0a73ae679090b4e16d5fe13ad51e9"
+  },
+  {
+   "file": "corpus/train_v128_additions.jsonl",
+   "version": 128,
+   "records": 420,
+   "bytes": 981057,
+   "sha256": "a1ff2b05a491a93ef0e68e23117dff533966d2979bb083c4e3f7f57df4ef9728"
+  },
+  {
+   "file": "corpus/train_v129_additions.jsonl",
+   "version": 129,
+   "records": 335,
+   "bytes": 411517,
+   "sha256": "99a8e407902ed2f7dbd5d00aef6b74d4acf553945809bb45384ced39853a60bf"
+  },
+  {
+   "file": "corpus/train_v130_additions.jsonl",
+   "version": 130,
+   "records": 469,
+   "bytes": 909654,
+   "sha256": "389d97c6be5a09ca74b1c7107c3c084787381af6e16e27750b2860123757a115"
+  },
+  {
+   "file": "corpus/train_v131_additions.jsonl",
+   "version": 131,
+   "records": 335,
+   "bytes": 370791,
+   "sha256": "e96d47874e482da060c6df386fa20425311c7cef9c14a687363ec49e9767a606"
+  },
+  {
+   "file": "corpus/train_v132_additions.jsonl",
+   "version": 132,
+   "records": 133,
+   "bytes": 250382,
+   "sha256": "f4166ee9c55f65d3055f3bfd46d7fb2cb0f36938c4b3a324b05c90beb3752ec4"
+  },
+  {
+   "file": "corpus/train_v133_additions.jsonl",
+   "version": 133,
+   "records": 335,
+   "bytes": 367847,
+   "sha256": "5d19cd16cb2c4189b91481cd14181aaa9448034527e1ec3b936dc8059ed68fae"
+  },
+  {
+   "file": "corpus/train_v134_additions.jsonl",
+   "version": 134,
+   "records": 1426,
+   "bytes": 2771922,
+   "sha256": "3d981e392bdd89882ab1fec949edb6a5920368c691700934e1a61d7e95c28ff9"
+  },
+  {
+   "file": "corpus/train_v135_additions.jsonl",
+   "version": 135,
+   "records": 335,
+   "bytes": 368568,
+   "sha256": "12e2943b6c9e0be39dbe0141347431bcd2e454c06210aa9bcc723bcf346d5ec0"
+  },
+  {
+   "file": "corpus/train_v136_additions.jsonl",
+   "version": 136,
+   "records": 1354,
+   "bytes": 2750712,
+   "sha256": "d215d5c97a742ee5d85953cb0ac10a48ce5025928a4bcd590124c7a83209ab14"
+  },
+  {
+   "file": "corpus/train_v137_additions.jsonl",
+   "version": 137,
+   "records": 335,
+   "bytes": 379820,
+   "sha256": "28ef952c3f962e694bb992cb5e678888a99c04175dec12bc735a2db9f659a6ce"
+  },
+  {
+   "file": "corpus/train_v138_additions.jsonl",
+   "version": 138,
+   "records": 416,
+   "bytes": 965066,
+   "sha256": "e25ecc1610d95a0b4371d3d15866d584b15da4202725e6879098bd783b992229"
+  },
+  {
+   "file": "corpus/train_v139_additions.jsonl",
+   "version": 139,
+   "records": 335,
+   "bytes": 410785,
+   "sha256": "7f3935e169ffc021d1f5e21fe914f1f19583ba81efbbc998e9c06deb767ce070"
+  },
+  {
+   "file": "corpus/train_v140_additions.jsonl",
+   "version": 140,
+   "records": 476,
+   "bytes": 890803,
+   "sha256": "1b259075d27e1a47ec21c9b14c661d2ec71d1d219f953c095ab6b3be5a6ad67b"
+  },
+  {
+   "file": "corpus/train_v141_additions.jsonl",
+   "version": 141,
+   "records": 335,
+   "bytes": 368611,
+   "sha256": "1f7bfb3109a4fd804901685300a7ba968e4b7e00d841983af53b40a3d46a3117"
+  }
+ ],
+ "token_method": {
+  "renderer": "tml_v0",
+  "counter": "skill-tranche/build_arms.py make_token_counter (tinker_cookbook get_renderer, TrainOnWhat.ALL_ASSISTANT_MESSAGES, supervised = weights > 0)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "total_supervised_tokens": 6788077,
+  "total_tokens": 27744534
+ },
+ "families": {
+  "instance_validity": {
+   "records": 28495,
+   "record_share": 0.201489,
+   "supervised_tokens": 660830,
+   "supervised_token_share": 0.097352,
+   "total_tokens": 7386245,
+   "avg_supervised_tokens_per_record": 23.19
+  },
+  "paired_view": {
+   "records": 527,
+   "record_share": 0.003726,
+   "supervised_tokens": 115072,
+   "supervised_token_share": 0.016952,
+   "total_tokens": 216240,
+   "avg_supervised_tokens_per_record": 218.35
+  },
+  "path_meaning": {
+   "records": 72478,
+   "record_share": 0.512495,
+   "supervised_tokens": 2054844,
+   "supervised_token_share": 0.302714,
+   "total_tokens": 8419282,
+   "avg_supervised_tokens_per_record": 28.35
+  },
+  "revised_schema": {
+   "records": 20211,
+   "record_share": 0.142913,
+   "supervised_tokens": 724785,
+   "supervised_token_share": 0.106773,
+   "total_tokens": 3676788,
+   "avg_supervised_tokens_per_record": 35.86
+  },
+  "state_reconstruction": {
+   "records": 9705,
+   "record_share": 0.068624,
+   "supervised_tokens": 1441713,
+   "supervised_token_share": 0.212389,
+   "total_tokens": 3586401,
+   "avg_supervised_tokens_per_record": 148.55
+  },
+  "typed_edit": {
+   "records": 10006,
+   "record_share": 0.070753,
+   "supervised_tokens": 1790833,
+   "supervised_token_share": 0.26382,
+   "total_tokens": 4459578,
+   "avg_supervised_tokens_per_record": 178.98
+  }
+ },
+ "typed_edit_split": {
+  "records": 10006,
+  "supervised_tokens": 1790833,
+  "subforms": {
+   "keys_form": {
+    "records": 9349,
+    "record_share_of_typed_edit": 0.934339,
+    "supervised_tokens": 1712639,
+    "supervised_token_share_of_typed_edit": 0.956337
+   },
+   "negative_string_error": {
+    "records": 104,
+    "record_share_of_typed_edit": 0.010394,
+    "supervised_tokens": 7123,
+    "supervised_token_share_of_typed_edit": 0.003977
+   },
+   "plain_legacy": {
+    "records": 553,
+    "record_share_of_typed_edit": 0.055267,
+    "supervised_tokens": 71071,
+    "supervised_token_share_of_typed_edit": 0.039686
+   }
+  },
+  "detail_counts": {
+   "negative_string_error:invalid_key": 37,
+   "negative_string_error:target_not_found": 67,
+   "plain_legacy:keyless": 67,
+   "plain_legacy:with_key": 486
+  },
+  "classification": "skill-tranche/build_replay_manifest.py rules generalized to all typed_edit records: keys map on any edit or edit target -> keys_form; edits with no keys map -> plain_legacy (key_form detail from 'key' in target: with_key/keyless/mixed); string 'error' envelope -> negative_string_error (detail = error code); anything else -> other (detail = reason)"
+ },
+ "natural_mixture_statement": "The mixture below is the corpus exactly as generated \u2014 natural proportions, no rebalancing, no upsampling, no exclusions (the v98 EXCLUSION_LEDGER is not applied). Any future full-corpus run claiming to train on the natural mixture must reproduce these shares from this frozen file.",
+ "checks": {
+  "duplicate_prompt_completion_pairs": {
+   "duplicate_groups": 28,
+   "duplicate_records_beyond_first": 28,
+   "duplicate_groups_by_family": {
+    "instance_validity": 5,
+    "path_meaning": 2,
+    "state_reconstruction": 11,
+    "typed_edit": 10
+   },
+   "note": "counts duplicates present in the source files; concatenation introduced none and no source file was modified"
+  },
+  "prompt_overlap_dev": {
+   "dev_records": 7423,
+   "overlapping_prompts": 2,
+   "overlapping_train_record_ids": [
+    "C-SR-043",
+    "C-TE-035"
+   ],
+   "note": "both collisions are v1-era base-file records; C-TE-035 is the record the candidate-v98 EXCLUSION_LEDGER removed for colliding with dev C-TE-059"
+  },
+  "prompt_overlap_holdout": {
+   "holdout_records": 21743,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "accounting": "corpus/held_out_v3.jsonl + corpus/holdout_v4..v141.jsonl"
+  },
+  "prompt_overlap_base_held_out_file": {
+   "records": 8,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "note": "yang-learn/held_out.jsonl (8 records, v1-era) is outside the 21,743 corpus holdout accounting; checked separately"
+  }
+ }
+}
