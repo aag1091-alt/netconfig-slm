@@ -1,0 +1,18 @@
+[Unit]
+Description=Tinker v143 full-corpus training (supervised, free tier only)
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-v143
+EnvironmentFile=/etc/environment
+ExecStart=/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-v143/supervise_v143.sh
+StandardOutput=append:/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-v143/v143_run_supervised.log
+StandardError=append:/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-v143/v143_run_supervised.log
+Restart=on-failure
+RestartSec=20
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,5 @@
+# Training data file (87 MB) lives on disk only, byte-reproducible
+# from the committed builder + DATA_MANIFEST.json (output sha256
+# recorded there) -- same convention as the tinker-snapshot dirs.
+train_v143_chat.jsonl
+__pycache__/
