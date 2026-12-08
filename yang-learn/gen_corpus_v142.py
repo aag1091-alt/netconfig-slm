@@ -685,7 +685,7 @@ def _holdout_scenarios():
 
 # ------------------------------------------------------------ batches
 def gen_iv(force: bool = False) -> dict:
-    if not batch_guard("iv_200ipv6v6", force):
+    if not batch_guard("iv_200ipv6", force):
         return {"skipped": True}
     facts, revs = V4.wide_facts(), V4.mod_revisions()
     records = []
@@ -698,10 +698,10 @@ def gen_iv(force: bool = False) -> dict:
     kept, drops = V4.validate4(records, "iv142")
     kept, n_dedup = dedupe(kept, all_prompts(
         exclude=PARTS / "iv_200ipv6.jsonl"))
-    assert_train_clean(kept, "iv_200ipv6v6")
+    assert_train_clean(kept, "iv_200ipv6")
     assign_splits(kept, quota=26)
-    write_part("iv_200ipv6v6", kept)
-    return report("iv_200ipv6v6", {
+    write_part("iv_200ipv6", kept)
+    return report("iv_200ipv6", {
         "generated": len(records), "yangson_drops": drops,
         "deduped": n_dedup, "final": len(kept),
         "verdicts": dict(Counter(
@@ -710,7 +710,7 @@ def gen_iv(force: bool = False) -> dict:
 
 
 def gen_srte(force: bool = False) -> dict:
-    if not batch_guard("srte_200ipv6v6", force):
+    if not batch_guard("srte_200ipv6", force):
         return {"skipped": True}
     facts, revs = V4.wide_facts(), V4.mod_revisions()
     records = []
@@ -727,10 +727,10 @@ def gen_srte(force: bool = False) -> dict:
                                applier=V4.apply_edit)
     kept, n_dedup = dedupe(kept, all_prompts(
         exclude=PARTS / "srte_200ipv6.jsonl"))
-    assert_train_clean(kept, "srte_200ipv6v6")
+    assert_train_clean(kept, "srte_200ipv6")
     assign_splits(kept, quota=26)
-    write_part("srte_200ipv6v6", kept)
-    return report("srte_200ipv6v6", {
+    write_part("srte_200ipv6", kept)
+    return report("srte_200ipv6", {
         "generated": len(records), "yangson_drops": drops,
         "deduped": n_dedup, "final": len(kept),
         "families": dict(Counter(r["family"] for r in kept)),
@@ -790,7 +790,7 @@ def gen_holdout(force: bool = False) -> dict:
 
 
 # ------------------------------------------------------------ finalize
-PART_NAMES = ("iv_200ipv6v6", "srte_200ipv6v6")
+PART_NAMES = ("iv_200ipv6", "srte_200ipv6")
 
 
 def gen_finalize() -> dict:
@@ -952,8 +952,8 @@ def gen_finalize() -> dict:
                            after["covered_strict_normalized"]]})
 
 
-BATCHES = {"holdout": gen_holdout, "iv_200ipv6v6": gen_iv,
-           "srte_200ipv6v6": gen_srte}
+BATCHES = {"holdout": gen_holdout, "iv_200ipv6": gen_iv,
+           "srte_200ipv6": gen_srte}
 
 
 def main() -> int:
