@@ -3,7 +3,7 @@
 
 Measures how much of the IOS XE 26.2.1 native YANG surface (Catalyst 9K
 family set, YangModels/yang pinned bundle) the yang-learn corpus
-(base splits plus all versioned additions, currently through v146)
+(base splits plus all versioned additions, currently through v147)
 exercises, per canonical schema path.
 
 Method (see coverage/README.md for the full methodology):
@@ -783,7 +783,7 @@ def main() -> int:
 
     census = yang_set_classes(bundle)
     meta = {
-        "title": "IOS XE 26.2.1 YANG coverage — yang-learn corpus (through v146)",
+        "title": "IOS XE 26.2.1 YANG coverage — yang-learn corpus (through v147)",
         "scope": "Native model surface: the /native tree of "
                  "Cisco-IOS-XE-native with all Cisco-IOS-XE augments "
                  "applied. Schema coverage only — no device/XE "
@@ -802,11 +802,11 @@ def main() -> int:
             "skipped_unadvertised_deviation_files":
                 load_info["skipped_unadvertised_deviations"],
             "pyang_error_tags": load_info["pyang_error_tags"],
-            "corpus": "yang-learn corpus through v146: base splits "
+            "corpus": "yang-learn corpus through v147: base splits "
                       "(train/dev/test/benchmark, frozen at commit "
-                      "5189d33 for v1) plus all v2-v146 additions (v92 added no files) "
+                      "5189d33 for v1) plus all v2-v147 additions (v92 added no files) "
                       "files, + held_out.jsonl (8 hand-authored) and "
-                      "v3-v146 holdout files",
+                      "v3-v147 holdout files",
             "model_scores": "coverage/data/run1_scores.json — "
                             "snapshot of outputs/yang-learn-run1/"
                             "scores.json (bench v1, run 1, 217 items, "
