@@ -1,0 +1,9 @@
+### repo: /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm @ 8f5a9628e994258ceb7c87483946d51314c377c7
+modules: tinker_cookbook
+-- repo-wide (vs HEAD, staged+unstaged) --
+diff --git a/yang-learn/tinker-arm-replay/ensure_service.sh b/yang-learn/tinker-arm-replay/ensure_service.sh
+old mode 100644
+new mode 100755
+diff --git a/yang-learn/tinker-arm-replay/supervise_arm.sh b/yang-learn/tinker-arm-replay/supervise_arm.sh
+old mode 100644
+new mode 100755
