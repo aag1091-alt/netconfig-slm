@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-pnp:pnp": {
+      "startup-vlan": 2048
+     }
+    }
+   ]
+  }
+ }
+}
