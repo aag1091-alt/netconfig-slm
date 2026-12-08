@@ -78,3 +78,56 @@ classes only.
   independent apply-check): **606 checked, 0 errors** (first
   run clean)
 
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt-collision dedupes: **10** (all in SR/TE, above)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v155; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v154.py finalize` assembled the IV part (907) and
+the SR/TE part (606) into `train_v154_additions.jsonl`
+(**1,457**) and `dev_v154_additions.jsonl` (**56**) and wrote
+`manifest_v154_addendum.json`. By family: train = IV 877 /
+SR 290 / TE 290; dev = IV 30 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v153 set
++ v154 train/dev additions): **75,136 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,136 raw = 97.5% of the
+77,026-path 50% goal) — **+2 raw / flat normalized vs v153**:
+the two first-direct-evidence leaves are the FastEthernet
+switchport private-vlan primary-range leaves
+(/native/interface/FastEthernet/switchport-config/switchport/
+private-vlan/association/mapping/primary-range and
+.../private-vlan/mapping/primary-range), both under an
+already-covered normalized path; every other FastEthernet
+interface-native leaf was already direct-evidenced by the
+v5–v21 PM breadth records. The tranche is depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v154 (gated in-generator; independently verified by
+verify_v154_holdout.py / verify_v154_iv.py / verify_v154_srte.py,
+all 0 errors; holdout re-verified after finalize: 380 checked,
+0 errors). Git freeze check: the v154 commits (plan 959188e9,
+batches 6c263164 / ac60cb25 / b7230d5c and this finalize) touch
+only v154 files — no v1–v153 corpus file, generator, or the
+scoped library was modified. (The tinker-v143 training logs
+changing in the working tree belong to the separately launched
+full-corpus training run, not to this tranche.)
+
+Corpus totals after v154: **train 147,366 + 1,457 = 148,823**;
+dev 7,899 + 56 = 7,955; holdouts 23,513 + 380 = 23,893.
+
+MILESTONE: with v154 the FastEthernet interface-native subtrees
+have IV/SR/TE depth (113 classes; SR/TE over the 77 eligible
+classes — the same native class counts as GigabitEthernet v93).
+Next frontiers: RS profiles over these classes (v155), the
+deferred protocol-under-FastEthernet subtrees (ospfv3 first),
+the remaining interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; no training launched by this tranche, $0 spend.
