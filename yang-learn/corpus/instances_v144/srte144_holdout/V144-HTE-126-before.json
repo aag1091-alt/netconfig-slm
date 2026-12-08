@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/24",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:port-security-config": {
+        "port-security": {
+         "aging": {
+          "type": "absolute"
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

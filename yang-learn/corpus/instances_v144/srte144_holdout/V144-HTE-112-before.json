@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-ethernet:port-settings": {}
+    }
+   ]
+  }
+ }
+}

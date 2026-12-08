@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/24",
+     "backup": {
+      "interface": {
+       "CEM-ACR": -2
+      }
+     }
+    }
+   ]
+  }
+ }
+}
