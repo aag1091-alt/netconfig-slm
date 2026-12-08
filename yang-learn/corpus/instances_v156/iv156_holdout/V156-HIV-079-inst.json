@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 9000,
+        "database-filter": {
+         "all": "not-a-real-value"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
