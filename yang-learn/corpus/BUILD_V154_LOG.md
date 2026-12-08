@@ -64,3 +64,17 @@ Generator: `gen_corpus_v154.py iv_fe`. All 113 classes.
   0 errors** (first run clean); holdout re-verified in the
   finalize cross-checks below
 
+## Batch 3 — SR/TE (`srte_fe`)
+
+Generator: `gen_corpus_v154.py srte_fe`. The 77 eligible
+classes only.
+
+- generated **616**; yangson drops **0**; prompt dedupes **10**
+  (cross-variant prompt collisions of the established kind —
+  identical scenario prompts generated from different variant
+  pairs; dropped, never relabeled — the same count as v144/v134)
+- final **606**: SR 303 / TE 303; splits train 580 / dev 26
+- independent verification `verify_v154_srte.py` (incl.
+  independent apply-check): **606 checked, 0 errors** (first
+  run clean)
+

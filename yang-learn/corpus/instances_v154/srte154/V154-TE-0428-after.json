@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "queue_new": {
+         "strict-priority": {
+          "pause": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

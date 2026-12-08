@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/3",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:trunk": {
+        "encapsulation": "dot1q"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
