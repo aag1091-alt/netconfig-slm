@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/2",
+     "backup": {
+      "interface": {
+       "MFR": 2147483648
+      }
+     }
+    }
+   ]
+  }
+ }
+}
