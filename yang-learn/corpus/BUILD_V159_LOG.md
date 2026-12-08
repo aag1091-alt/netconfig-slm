@@ -79,3 +79,42 @@ Generator: `gen_corpus_v159.py rs_feisis`. Profiles P551–P556.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE depth over these classes landed in v158; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v159.py finalize` assembled the RS part (360) into
+`train_v159_additions.jsonl` (**335**) and
+`dev_v159_additions.jsonl` (**25**) and wrote
+`manifest_v159_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v158 set
++ v159 train/dev additions): **75,136 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,136 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v158**, as planned: every RS
+rule-target leaf was already evidenced by v158; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v159 (gated in-generator; independently verified by
+verify_v159_holdout.py / verify_v159_rs.py, all 0 errors). Git
+freeze check: the v159 commits (plan ceffdae98, batches 78164fc7d
+/ 5c24ec0fb and this finalize) touch only v159 files — no
+v1–v158 corpus file, generator, or the scoped library was
+modified. (The tinker-v143 training logs changing in the
+working tree belong to the separately launched full-corpus
+training run, not to this tranche.)
+
+Corpus totals after v159: **train 151,268 + 335 = 151,603**;
+dev 8,110 + 25 = 8,135; holdouts 24,595 + 120 = 24,715.
+
+MILESTONE: with v159 the isis-under-FastEthernet subtree
+has full IV/SR/TE/RS depth (RS over all 24 range leaves; the
+18 enumeration classes keep IV/SR/TE depth only). Next
+frontiers: the remaining deferred protocol-under-FastEthernet
+subtrees (ip, then ipv6), the other interface list types,
+cross-family compositions tranche 2+, or the held B1 library
+extension. Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER);
+reserved pools stay holdout-only; no training launched by this
+tranche, $0 spend.
