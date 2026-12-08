@@ -1,0 +1,261 @@
+{
+ "snapshot": "v141-natural-mixture-corrected",
+ "purpose": "Corrected frozen full-corpus mixture manifest at corpus v141: the v141 natural-mixture snapshot with the candidate-v98 EXCLUSION_LEDGER applied. Preflight evidence for a future natural-mixture full-corpus training run. Data prep only; no training was run.",
+ "corpus_commit": "0f4b89c31e48394d6b8b70c447a8bb6454d0981e",
+ "parent_snapshot": {
+  "manifest": "yang-learn/tinker-snapshot-v141/MIXTURE_MANIFEST.json",
+  "combined_file": {
+   "path": "yang-learn/tinker-snapshot-v141/train_v141_combined.jsonl",
+   "records": 141422,
+   "bytes": 190334046,
+   "sha256": "86e1ce6915c7e2459a229c5d37899557c1705f38f171de3c0ba8417eba4dc92b",
+   "construction": "byte-preserving concatenation of corpus/train.jsonl + train_v*_additions in version order; source record format unchanged; no dedupe, no exclusions, no rebalancing",
+   "storage": "NOT committed to git: at 190,334,046 bytes it exceeds GitHub's 100 MB single-file limit and this repo uses no LFS (the v98 snapshot file, 67.6 MB, is committed; this one cannot be). The file lives on disk at the path above and is byte-identically reproducible from the committed sources with build_snapshot_data.py (verified: two runs, identical sha256). The manifest, summary and builder are committed.",
+   "missing_additions_versions": [
+    92
+   ]
+  }
+ },
+ "exclusions": {
+  "ledger": "yang-learn/tinker-candidate-v98/EXCLUSION_LEDGER.json",
+  "ledger_snapshot": "candidate-v98",
+  "ledger_directive": "Codex board #216 (disclosed in Muse board #215)",
+  "removed_count": 7,
+  "removed": [
+   {
+    "train_record_id": "C-IV-253",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-043",
+    "prompt_sha256": "e958930899fb51f8226a6ca47932196dba82c9db8fa330455bd390ffa44cdb4e"
+   },
+   {
+    "train_record_id": "C-IV-256",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-043",
+    "prompt_sha256": "e958930899fb51f8226a6ca47932196dba82c9db8fa330455bd390ffa44cdb4e"
+   },
+   {
+    "train_record_id": "YL-IV-04",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-044",
+    "prompt_sha256": "68718a29e22f0cfa32ef1272331e93b17f6e7fdcc826f1a2e764776700ca3069"
+   },
+   {
+    "train_record_id": "C-IV-271",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-046",
+    "prompt_sha256": "efb033065b16eecd04f97e43197acb18b900531dd9f5209553b6a45cbc4b9dbb"
+   },
+   {
+    "train_record_id": "C-IV-274",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-046",
+    "prompt_sha256": "efb033065b16eecd04f97e43197acb18b900531dd9f5209553b6a45cbc4b9dbb"
+   },
+   {
+    "train_record_id": "C-SR-043",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "dev",
+    "collided_with_record_id": "C-SR-073",
+    "prompt_sha256": "b928ae43a5ca266763dac701001bcc01ed2e44b106432c176b545ab2371320b7"
+   },
+   {
+    "train_record_id": "C-TE-035",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "dev",
+    "collided_with_record_id": "C-TE-059",
+    "prompt_sha256": "8a0d2591dc73bbbec66e3c56d02cd930382246eb98857c4d22ee3523e61a00ae"
+   }
+  ],
+  "match_method": "prompt-only: sha256 of the raw prompt string (the ledger's own method); verified that exactly these 7 records in the combined file carry the ledger's 5 distinct prompt hashes"
+ },
+ "combined_file": {
+  "path": "yang-learn/tinker-snapshot-v141/corrected/train_v141_combined_corrected.jsonl",
+  "records": 141415,
+  "bytes": 190320510,
+  "sha256": "b075f0822c321960038fce818fafbe03b791c896406663ec94d89beed4a3bb60",
+  "expected_sha256": "b075f0822c321960038fce818fafbe03b791c896406663ec94d89beed4a3bb60",
+  "sha256_matches_verified_expectation": true,
+  "construction": "byte-preserving line filter of the v141 combined file dropping exactly the 7 EXCLUSION_LEDGER records; every other line written unchanged, in order; no dedupe, no rebalancing",
+  "storage": "NOT committed to git: at ~190 MB it exceeds GitHub's 100 MB single-file limit and this repo uses no LFS, exactly as the parent v141 combined file. It lives on disk at the path above and is byte-identically reproducible from the committed sources (parent builder then this builder; verified sha256 above). The builder, manifest and summary are committed."
+ },
+ "token_method": {
+  "renderer": "tml_v0",
+  "counter": "skill-tranche/build_arms.py make_token_counter (tinker_cookbook get_renderer, TrainOnWhat.ALL_ASSISTANT_MESSAGES, supervised = weights > 0)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "total_supervised_tokens": 6787472,
+  "total_tokens": 27741719
+ },
+ "families": {
+  "instance_validity": {
+   "records": 28490,
+   "record_share": 0.201464,
+   "supervised_tokens": 660599,
+   "supervised_token_share": 0.097326,
+   "total_tokens": 7384432,
+   "avg_supervised_tokens_per_record": 23.19
+  },
+  "paired_view": {
+   "records": 527,
+   "record_share": 0.003727,
+   "supervised_tokens": 115072,
+   "supervised_token_share": 0.016954,
+   "total_tokens": 216240,
+   "avg_supervised_tokens_per_record": 218.35
+  },
+  "path_meaning": {
+   "records": 72478,
+   "record_share": 0.51252,
+   "supervised_tokens": 2054844,
+   "supervised_token_share": 0.302741,
+   "total_tokens": 8419282,
+   "avg_supervised_tokens_per_record": 28.35
+  },
+  "revised_schema": {
+   "records": 20211,
+   "record_share": 0.14292,
+   "supervised_tokens": 724785,
+   "supervised_token_share": 0.106783,
+   "total_tokens": 3676788,
+   "avg_supervised_tokens_per_record": 35.86
+  },
+  "state_reconstruction": {
+   "records": 9704,
+   "record_share": 0.068621,
+   "supervised_tokens": 1441472,
+   "supervised_token_share": 0.212372,
+   "total_tokens": 3585855,
+   "avg_supervised_tokens_per_record": 148.54
+  },
+  "typed_edit": {
+   "records": 10005,
+   "record_share": 0.070749,
+   "supervised_tokens": 1790700,
+   "supervised_token_share": 0.263824,
+   "total_tokens": 4459122,
+   "avg_supervised_tokens_per_record": 178.98
+  }
+ },
+ "family_deltas_vs_uncorrected": {
+  "instance_validity": {
+   "records_delta": -5,
+   "supervised_tokens_delta": -231,
+   "supervised_token_share_delta_pp": -0.0026
+  },
+  "paired_view": {
+   "records_delta": 0,
+   "supervised_tokens_delta": 0,
+   "supervised_token_share_delta_pp": 0.0002
+  },
+  "path_meaning": {
+   "records_delta": 0,
+   "supervised_tokens_delta": 0,
+   "supervised_token_share_delta_pp": 0.0027
+  },
+  "revised_schema": {
+   "records_delta": 0,
+   "supervised_tokens_delta": 0,
+   "supervised_token_share_delta_pp": 0.001
+  },
+  "state_reconstruction": {
+   "records_delta": -1,
+   "supervised_tokens_delta": -241,
+   "supervised_token_share_delta_pp": -0.0017
+  },
+  "typed_edit": {
+   "records_delta": -1,
+   "supervised_tokens_delta": -133,
+   "supervised_token_share_delta_pp": 0.0004
+  }
+ },
+ "typed_edit_split": {
+  "records": 10005,
+  "supervised_tokens": 1790700,
+  "subforms": {
+   "keys_form": {
+    "records": 9349,
+    "record_share_of_typed_edit": 0.934433,
+    "supervised_tokens": 1712639,
+    "supervised_token_share_of_typed_edit": 0.956408
+   },
+   "negative_string_error": {
+    "records": 104,
+    "record_share_of_typed_edit": 0.010395,
+    "supervised_tokens": 7123,
+    "supervised_token_share_of_typed_edit": 0.003978
+   },
+   "plain_legacy": {
+    "records": 552,
+    "record_share_of_typed_edit": 0.055172,
+    "supervised_tokens": 70938,
+    "supervised_token_share_of_typed_edit": 0.039615
+   }
+  },
+  "detail_counts": {
+   "negative_string_error:invalid_key": 37,
+   "negative_string_error:target_not_found": 67,
+   "plain_legacy:keyless": 67,
+   "plain_legacy:with_key": 485
+  },
+  "classification": "skill-tranche/build_replay_manifest.py rules generalized to all typed_edit records: keys map on any edit or edit target -> keys_form; edits with no keys map -> plain_legacy (key_form detail from 'key' in target: with_key/keyless/mixed); string 'error' envelope -> negative_string_error (detail = error code); anything else -> other (detail = reason)"
+ },
+ "typed_edit_deltas_vs_uncorrected": {
+  "records_delta": -1,
+  "supervised_tokens_delta": -133,
+  "subform_records_delta": {
+   "keys_form": 0,
+   "negative_string_error": 0,
+   "plain_legacy": -1
+  }
+ },
+ "natural_mixture_statement": "Applying the ledger removes 7 of 141,422 records (0.005%). Every family keeps its natural proportion to within 0.005 percentage points of supervised-token share; the typed_edit keys-form share of supervised tokens stays ~95.6%. The natural-mixture conclusion of the parent manifest is unchanged: a future full-corpus run trains on this mixture as it stands, with the ledger exclusions applied, or not at all.",
+ "checks": {
+  "duplicate_prompt_completion_pairs": {
+   "duplicate_groups": 26,
+   "duplicate_records_beyond_first": 26,
+   "duplicate_groups_by_family": {
+    "instance_validity": 3,
+    "path_meaning": 2,
+    "state_reconstruction": 11,
+    "typed_edit": 10
+   },
+   "note": "recounted on the corrected file; duplicates present in the source files, none introduced or repaired here"
+  },
+  "prompt_overlap_dev": {
+   "dev_records": 7423,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "note": "was 2 in the uncorrected snapshot (C-SR-043, C-TE-035); both were ledger exclusions and are now removed"
+  },
+  "prompt_overlap_holdout": {
+   "holdout_records": 21743,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "accounting": "corpus/held_out_v3.jsonl + corpus/holdout_v4..v141.jsonl"
+  },
+  "prompt_overlap_base_held_out_file": {
+   "records": 8,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "note": "yang-learn/held_out.jsonl (8 records, v1-era), outside the corpus holdout accounting; checked separately"
+  },
+  "prompt_overlap_benchmark": {
+   "records": 209,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "accounting": "corpus/benchmark.jsonl",
+   "note": "the 5 benchmark-colliding train records (vs B-IV-043/044/046) were ledger exclusions and are now removed"
+  },
+  "prompt_overlap_bench214": {
+   "records": 214,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "accounting": "tinker-bench/bench214/benchmark.jsonl + tinker-bench/bench214/held_out.jsonl"
+  }
+ }
+}
