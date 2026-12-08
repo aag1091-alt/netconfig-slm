@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/24",
+     "ip": {
+      "Cisco-IOS-XE-ospf:router-ospf": {
+       "ospf": {
+        "message-digest-key": [
+         {
+          "id": 1,
+          "md5": {
+           "auth-type": 5
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
