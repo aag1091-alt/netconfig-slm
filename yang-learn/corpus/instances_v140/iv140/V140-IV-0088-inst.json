@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "TwoHundredGigE": [
+    {
+     "name": "1/0/2",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "proxy-report-interval": 9000
+      }
+     }
+    }
+   ]
+  }
+ }
+}
