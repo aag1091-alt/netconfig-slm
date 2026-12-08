@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-pnp:pnp": {
+      "startup-vlan": 4094
+     }
+    }
+   ]
+  }
+ }
+}

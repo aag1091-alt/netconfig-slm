@@ -53,3 +53,14 @@ Note: `gen_corpus_v154.py`, `verify_v154_holdout.py`,
 959188e9 and are committed with this batch (same as v144
 practice); no v154 generation preceded the plan commit.
 
+## Batch 2 — IV (`iv_fe`)
+
+Generator: `gen_corpus_v154.py iv_fe`. All 113 classes.
+
+- generated **907**; yangson drops **0**; prompt dedupes **0**
+- final **907**: splits train 877 / dev 30; verdicts invalid
+  398 / valid 509
+- independent verification `verify_v154_iv.py`: **907 checked,
+  0 errors** (first run clean); holdout re-verified in the
+  finalize cross-checks below
+

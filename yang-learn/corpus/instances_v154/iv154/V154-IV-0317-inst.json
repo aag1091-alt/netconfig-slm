@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ethernet:lacp": {
+      "port-priority": 65534
+     }
+    }
+   ]
+  }
+ }
+}
