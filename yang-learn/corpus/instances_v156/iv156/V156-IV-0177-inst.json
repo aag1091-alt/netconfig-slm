@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "multi-area-config": {
+       "multi-area-id-cost": [
+        {
+         "area-id": 1,
+         "cost": 1
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

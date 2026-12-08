@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost-config": {
+       "dynamic": {
+        "weight": {
+         "L2-factor": {
+          "value": 0
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
