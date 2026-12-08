@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FourHundredGigE": [
+    {
+     "name": "1/0/1",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "helper-address": {
+        "udl": {
+         "MFR": 2147483647
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
