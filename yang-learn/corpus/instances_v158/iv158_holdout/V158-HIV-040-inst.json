@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "FastEthernet": [
+    {
+     "name": "1/0/24",
+     "isis": {
+      "Cisco-IOS-XE-isis:ipv6": {
+       "fast-reroute": {
+        "candidate": {
+         "fast-reroute-candidate-list": [
+          {
+           "levels": "level-1"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
