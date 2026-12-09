@@ -72,3 +72,54 @@ Generator: `gen_corpus_v165.py rs_age`. Profiles P575–P580.
 - independent verification `verify_v165_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (RS records carry no yangson arbitration —
+  profile rules, `validation: {tool: none}`, the v23–v163 RS
+  precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE depth over these classes landed in v164; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v165.py finalize` assembled the RS part (360) into
+`train_v165_additions.jsonl` (**335**) and
+`dev_v165_additions.jsonl` (**25**) and wrote
+`manifest_v165_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v164 set
++ v165 train/dev additions): **75,147 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,147 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v164**, as planned: every RS
+rule-target leaf was already evidenced by v164; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v165 (gated in-generator; independently verified by
+verify_v165_holdout.py / verify_v165_rs.py, all 0 errors;
+holdout re-verified after finalize: 120 checked, 0 errors). Git
+freeze check: the v165 commits (plan ceb8bdb1d, batches 5b7db1167
+/ 86de5b774 and this finalize) touch only v165 files — no
+v1–v164 corpus file, generator, or the scoped library was
+modified. (The tinker-v143 training logs changing in the
+working tree belong to the separately launched full-corpus
+training run, not to this tranche.)
+
+Corpus totals after v165: **train 154,325 + 335 = 154,660**;
+dev 8,344 + 25 = 8,369; holdouts 25,501 + 120 = 25,621.
+
+MILESTONE: with v165 the AppGigabitEthernet interface-native
+subtrees have full IV/SR/TE/RS depth (RS over 24 of the 86
+range leaves; the remaining 62 range leaves and the enumeration
+classes keep IV/SR/TE depth only). Next frontiers: the deferred
+protocol-under-AppGigabitEthernet subtrees (ospfv3 first), the
+remaining interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; no training launched by this tranche, $0 spend.
