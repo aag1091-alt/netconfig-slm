@@ -63,3 +63,24 @@ Generator: `gen_corpus_v179.py rs_dialer`. Profiles P631–P636.
 - independent verification `verify_v179_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS batch landed: **120 checked, 0 errors**
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v179 120
+- corpus total after v179: **train 160,071** / dev 8,889 /
+  holdouts 27,289
+- coverage (strict, v3_coverage.py): before v179 75,154 raw /
+  39,775 normalized → after v179 additions **75,154 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v178; 97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v179_addendum.json`
+- git freeze check: no v1–v178 corpus file modified by this
+  build (all v179 work in new files)
+- MILESTONE: with v179 the Dialer interface-native subtrees
+  have full IV/RS depth over the v178 probe map (RS over all 6
+  in-scope range leaves; SR/TE empty by construction in v178).
+  Next frontier: the deferred Dialer protocol subtrees (ospfv3
+  first, then ip/ipv6 — 131 GO classes), then the remaining
+  non-reserved interface list types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
