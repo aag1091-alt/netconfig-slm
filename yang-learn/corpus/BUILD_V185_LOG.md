@@ -1,0 +1,43 @@
+# Corpus v185 build log — DEPTH tranche 182 (RS, ipv6-under-Dialer profiles)
+
+Plan: `yang-learn/CORPUS_V185_PLAN.md` (commit f4385308a, committed
+BEFORE any v185 generation).
+Standing direction: Avinash, 2026-12-02 — dataset generation runs
+freely; the ONLY thing held is model TRAINING ($0 spend, no paid
+jobs, no Hugging Face publishing). Codex coordinates on the Muse
+Board; generation never waits on the board.
+
+Baseline (counted on disk 2026-12-09): train 162,426 / dev 9,103 /
+holdouts 27,967; coverage strict 75,161 raw / 39,775 normalized
+(97.6% of the 77,026 goal).
+
+Generator `gen_corpus_v185.py` and verifiers `verify_v185_common.py`,
+`verify_v185_holdout.py`, `verify_v185_rs.py` were written after the
+plan commit and are committed with batch 1 (same as v20–v184
+practice); no v185 generation preceded the plan commit. The generator
+is adapted from gen_corpus_v183.py (the ip-under-Dialer RS
+tranche): paths/nouns replaced with the 9 ipv6-under-Dialer range
+leaves, profile ids P655–P660 train / P661/P662 holdout, part
+rs_dialerip → rs_dialeripv6, finalize base-file set extended through
+v184, validation-method list extended with v183, blocker text updated
+with the v184 outcome; the adapted generator was diffed against
+gen_corpus_v183.py (normalizing the renamed tokens) before any
+generation — only the intended token, tranche, precedent-list,
+profile/path and finalize base-set changes differ. The 9 rule
+leaves were re-verified before generation against the v184
+classes() derivation (11 classes, 9 range / 2 enumeration; all 9
+range paths present in the v184 train/dev/holdout records,
+ranges identical to the plan §1 values; derive_v185.py +
+derive_out.txt in hidden_files/v185probe/). With only 9 range
+leaves in scope, train rules touch 25 leaf-slots over the 9 leaves
+with cross-profile reuse under different predicates (the v179
+precedent, disclosed in the plan §1 supply note).
+
+## Batch 1 — holdout-v185 (`holdout`)
+
+Generator: `gen_corpus_v185.py holdout`. Profiles P661/P662 only.
+
+- generated **120**; prompt overlap dropped **0**
+- final **120**: all revised_schema, split `held_out_v185`
+- independent verification `verify_v185_holdout.py`: **120 checked,
+  0 errors** (first run clean)
