@@ -53,3 +53,33 @@ Generator: `gen_corpus_v183.py rs_dialerip`. Profiles P647–P652.
 - independent verification `verify_v183_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS tranche — profile rules, no yangson
+  arbitration; RS records carry `validation: {tool: none}`)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE for these classes landed in v182; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v183 120
+- corpus total after v183: **train 162,315** / dev 9,045 /
+  holdouts 27,925
+- coverage (strict, v3_coverage.py): before v183 75,154 raw /
+  39,775 normalized → after v183 additions **75,154 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v182; 97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v183_addendum.json`
+- git freeze check: no v1–v182 corpus file modified by this
+  build (all v183 work in new files)
+- MILESTONE: with v183 the ip-under-Dialer subtree has full
+  IV/SR/TE/RS depth over the v178 probe map (RS over all 17
+  range classes). Next frontier: the last deferred Dialer
+  protocol subtree (ipv6 — 11 GO classes, IV/SR/TE then RS),
+  then the remaining non-reserved interface list types.
+  Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
