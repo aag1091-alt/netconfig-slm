@@ -63,3 +63,30 @@ after the plan commit 52b8446b6 and are committed with this batch
 
 Generator: `gen_corpus_v173.py rs_ageipv6`.
 
+- generated **360**, prompt dedupes dropped **0** → **360 final**
+  RS records (train 335 / dev 25 by the quota-24 split rule)
+- verdicts: allowed 227 / not_allowed 133
+- independent verification `verify_v173_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the RS
+  batch landed: **120 checked, 0 errors**
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v173 120
+- corpus total after v173: **train 158,366** / dev 8,681 /
+  holdouts 26,729
+- coverage (strict, v3_coverage.py): before v173 75,154 raw /
+  39,775 normalized → after v173 additions **75,154 raw /
+  39,775 normalized** (flat by design — every RS rule-target leaf
+  was already evidenced by v172; 97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v173_addendum.json`
+- git freeze check: no v1–v172 corpus file modified by this
+  build (all v173 work in new files)
+- MILESTONE: with v173 the ipv6-under-AppGigabitEthernet subtree
+  has full IV/SR/TE/RS depth, every protocol subtree deferred in
+  v164 is complete, and the AppGigabitEthernet interface-type
+  map is at full depth. Next frontiers: the remaining interface
+  list types (same method), cross-family compositions tranche
+  2+, or the held B1 library extension. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
