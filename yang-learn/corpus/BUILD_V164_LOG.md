@@ -87,3 +87,56 @@ file (verified: no srte_age.jsonl, no process, no partial
 state); the batch was re-run once without the wrapper and
 completed as above. No records were generated twice — the
 killed run wrote nothing.
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches (IV 0, SR/TE 0, holdout
+  IV/SR/TE 0)
+- prompt dedupes: 10, all in SR/TE (cross-variant collisions,
+  dropped never relabeled — the v154 count exactly)
+- prompt-overlap drops in holdout: 0
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v165; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v164.py finalize` assembled the IV/SR/TE parts
+(1,513) into `train_v164_additions.jsonl` (**1,460**) and
+`dev_v164_additions.jsonl` (**53**) and wrote
+`manifest_v164_addendum.json`. By family: train = IV 880 /
+SR 290 / TE 290; dev = IV 27 / SR 13 / TE 13.
+
+Strict coverage (v3_coverage.py accounting, file set = v163 set
++ v164 train/dev additions): **75,147 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,147 raw = 97.5% of the
+77,026-path 50% goal) — **+4 raw / flat normalized vs v163**:
+four AppGigabitEthernet concrete paths first evidenced by
+IV/SR/TE records (the list was PM-covered in breadth, so most
+rule-target leaves were already evidenced; the tranche is
+depth, not breadth).
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v164 (gated in-generator; independently verified by
+verify_v164_holdout.py / verify_v164_iv.py / verify_v164_srte.py,
+all 0 errors). Git freeze check: the v164 commits (plan
+50d239307, batches 3adbfbc9e / 4c094c8d9 / 662b0c9c3 and this
+finalize) touch only v164 files — no v1–v163 corpus file,
+generator, or the scoped library was modified. (The
+tinker-v143 training logs changing in the working tree belong
+to the separately launched full-corpus training run, not to
+this tranche.)
+
+Corpus totals after v164: **train 152,865 + 1,460 = 154,325**;
+dev 8,291 + 53 = 8,344; holdouts 25,121 + 380 = 25,501.
+
+MILESTONE: with v164 the AppGigabitEthernet interface-native
+subtrees have IV/SR/TE depth (113 classes; RS deferred to
+v165). Next frontiers: RS profiles over these classes (v165),
+then the deferred protocol subtrees under AppGigabitEthernet
+(ospfv3, isis, ip, ipv6 — 191 GO classes), the remaining
+interface list types, cross-family compositions tranche 2+, or
+the held B1 library extension. Blockers unchanged (B1,
+VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+no training launched by this tranche, $0 spend.
