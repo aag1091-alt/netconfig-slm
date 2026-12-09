@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-l2vpn:xconnect": {
+      "vcid": 2147483648
+     }
+    }
+   ]
+  }
+ }
+}
