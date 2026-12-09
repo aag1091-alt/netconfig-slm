@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Dialer": [
+    {
+     "name": 1,
+     "ip": {
+      "Cisco-IOS-XE-ospf:router-ospf": {
+       "ospf": {
+        "delay": {
+         "normalize": {
+          "interval": 16777215
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

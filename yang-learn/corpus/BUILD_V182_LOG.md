@@ -60,3 +60,20 @@ Generator: `gen_corpus_v182.py iv_dialerip`. IV over all 17 classes.
   valid 85
 - independent verification `verify_v182_iv.py`: **153 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_dialerip`)
+
+Generator: `gen_corpus_v182.py srte_dialerip`. SR/TE over the 15
+eligible classes only.
+
+- generated **120**; yangson drops **0**; prompt dedupes **0**
+- final **120**: splits train 94 / dev 26; families
+  state_reconstruction 60 / typed_edit 60
+- independent verification `verify_v182_srte.py`: **120 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train parts landed in the finalize step
+- note: the multi-area/multi-area-id-cost/cost class's SR/TE
+  states were accepted by yangson as generated (0 drops) —
+  unlike the ospfv3 multi-area classes of v95/v106/v116/v126/
+  v136/v146/v156/v166/v180, whose leaf-omitted states rejected;
+  disclosed in CORPUS_V182_PLAN.md §1
