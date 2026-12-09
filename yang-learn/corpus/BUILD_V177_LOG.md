@@ -63,3 +63,24 @@ Generator: `gen_corpus_v177.py rs_atm`. Profiles P623–P628.
 - independent verification `verify_v177_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS batch landed: **120 checked, 0 errors**
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v177 120
+- corpus total after v177: **train 159,709** / dev 8,837 /
+  holdouts 27,157
+- coverage (strict, v3_coverage.py): before v177 75,154 raw /
+  39,775 normalized → after v177 additions **75,154 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v176; 97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v177_addendum.json`
+- git freeze check: no v1–v176 corpus file modified by this
+  build (all v177 work in new files)
+- MILESTONE: with v177 the ATM tree has full IV/SR/TE/RS
+  depth over the v176 probe map (RS over 23 of 29 range
+  leaves; the 4 enumeration classes and the 6 non-targeted
+  range leaves keep their v176 IV/SR/TE depth only). Next
+  frontier: the remaining non-reserved interface list types,
+  then cross-family compositions. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
