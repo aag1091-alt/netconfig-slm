@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-ethernet:carrier-delay": {
+      "up": {
+       "seconds": -2
+      }
+     }
+    }
+   ]
+  }
+ }
+}
