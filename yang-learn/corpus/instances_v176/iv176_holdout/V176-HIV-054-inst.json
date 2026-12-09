@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "ATM": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-atm:pvc": [
+      {
+       "local-vpi-vci": "1/0/24",
+       "xconnect": {
+        "backup": {
+         "peer": {
+          "priority": 3
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
