@@ -73,3 +73,24 @@ Generator: `gen_corpus_v175.py rs_cell`. Profiles P615–P620.
 - independent verification `verify_v175_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS batch landed: **120 checked, 0 errors**
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v175 120
+- corpus total after v175: **train 159,032** / dev 8,759 /
+  holdouts 26,941
+- coverage (strict, v3_coverage.py): before v175 75,154 raw /
+  39,775 normalized → after v175 additions **75,154 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v174; 97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v175_addendum.json`
+- git freeze check: no v1–v174 corpus file modified by this
+  build (all v175 work in new files)
+- MILESTONE: with v175 the Cellular tree has full IV/SR/TE/RS
+  depth over the v174 probe map (RS over 23 of 27 range
+  leaves; the 2 enumeration classes and the 4 non-targeted
+  range leaves keep their v174 IV/SR/TE depth only). Next
+  frontier: the remaining non-reserved interface list types,
+  then cross-family compositions. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
