@@ -63,3 +63,18 @@ Generator: `gen_corpus_v176.py iv_atm`. All 33 classes.
   124 / valid 153
 - independent verification `verify_v176_iv.py`: **277 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_atm`)
+
+Generator: `gen_corpus_v176.py srte_atm`. The 15 eligible
+classes only.
+
+- generated **120**; yangson drops **0**; prompt dedupes **2**
+  → **118 final**: SR 59 / TE 59; splits train 92 / dev 26
+  (the 2 dedupes are the small-enum variant collisions: with
+  2-member enumerations the v0/v2 variants share a train context
+  and an old→new pair, so their prompts coincide — dropped by
+  the dedupe gate, never relabeled or padded)
+- independent verification `verify_v176_srte.py`: **118
+  checked, 0 errors** (first run clean); holdout re-verified
+  after the SR/TE batch landed: **96 checked, 0 errors**

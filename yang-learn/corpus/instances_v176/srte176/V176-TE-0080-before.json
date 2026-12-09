@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "ATM": [
+    {
+     "name": "1/0/3",
+     "Cisco-IOS-XE-atm:pvc": [
+      {
+       "local-vpi-vci": "1/0/3",
+       "oam": {
+        "retry": {
+         "retry-count-UP": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
