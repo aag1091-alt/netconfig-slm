@@ -37,3 +37,14 @@ Generator: `gen_corpus_v167.py holdout`. Profiles P589/P590 only.
 - independent verification `verify_v167_holdout.py`: **120 checked,
   0 errors** (first run clean)
 
+## Batch 2 — RS (`rs_ageospf`)
+
+Generator: `gen_corpus_v167.py rs_ageospf`. Profiles P583–P588.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 233 /
+  not_allowed 127 (identical counts to v157's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v167_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
