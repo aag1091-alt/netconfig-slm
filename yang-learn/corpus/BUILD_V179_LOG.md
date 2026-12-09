@@ -52,3 +52,14 @@ Note: `gen_corpus_v179.py`, `verify_v179_holdout.py`,
 after the plan commit ae6eaeff7 and are committed with this
 batch (same as v20–v178 practice); no v179 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_dialer`)
+
+Generator: `gen_corpus_v179.py rs_dialer`. Profiles P631–P636.
+
+- generated **360**; prompt dedupes **0** → **360 final**:
+  splits train 335 / dev 25; verdicts allowed 231 / not_allowed
+  129
+- independent verification `verify_v179_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS batch landed: **120 checked, 0 errors**
