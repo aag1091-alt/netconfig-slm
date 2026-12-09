@@ -52,3 +52,14 @@ Note: `gen_corpus_v177.py`, `verify_v177_holdout.py`,
 after the plan commit e8160d433 and are committed with this
 batch (same as v20–v176 practice); no v177 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_atm`)
+
+Generator: `gen_corpus_v177.py rs_atm`. Profiles P623–P628.
+
+- generated **360**; prompt dedupes **0** → **360 final**:
+  splits train 335 / dev 25; verdicts allowed 231 / not_allowed
+  129
+- independent verification `verify_v177_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS batch landed: **120 checked, 0 errors**
