@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Cellular": [
+    {
+     "name": "1/0/24",
+     "Cisco-IOS-XE-l2vpn:xconnect": {
+      "encapsulation": "mpls"
+     }
+    }
+   ]
+  }
+ }
+}
