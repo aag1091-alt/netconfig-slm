@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "ATM": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-atm:atm": {
+      "bandwidth": "bogus-value"
+     }
+    }
+   ]
+  }
+ }
+}

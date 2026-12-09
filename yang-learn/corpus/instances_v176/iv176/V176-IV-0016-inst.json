@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "ATM": [
+    {
+     "name": "1/0/2",
+     "backup": {
+      "interface": {
+       "CEM-ACR": 254
+      }
+     }
+    }
+   ]
+  }
+ }
+}

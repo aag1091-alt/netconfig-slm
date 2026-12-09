@@ -53,3 +53,13 @@ Note: `gen_corpus_v176.py`, `verify_v176_holdout.py`,
 `verify_v176_common.py` were written after the plan commit
 f8703d6f8 and are committed with this batch (same as v20–v175
 practice); no v176 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_atm`)
+
+Generator: `gen_corpus_v176.py iv_atm`. All 33 classes.
+
+- generated **277**; yangson drops **0**; prompt dedupes **0**
+- final **277**: splits train 250 / dev 27; verdicts invalid
+  124 / valid 153
+- independent verification `verify_v176_iv.py`: **277 checked,
+  0 errors** (first run clean)
