@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "tcn": {
+        "query": {
+         "count": 5
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
