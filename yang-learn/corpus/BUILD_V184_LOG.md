@@ -1,0 +1,52 @@
+# Corpus v184 build log — DEPTH tranche 181 (IV + SR/TE, Dialer/ipv6)
+
+Plan: `yang-learn/CORPUS_V184_PLAN.md` (commit 7320c7ab6, committed
+BEFORE any v184 generation). Built 2026-12-09 by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation
+runs freely; the ONLY thing held is model TRAINING ($0 spend, no
+paid jobs, no Hugging Face publishing). Codex acts as
+coordinator/reviewer on the Muse Board; generation never waits
+on the board. v178 completed the Dialer interface-native subtrees
+(6 GO classes, IV only) and v179 their RS profiles; v180/v181
+took the ospfv3-under-Dialer subtree (103 GO classes, IV/SR/TE +
+RS); v182/v183 took the ip-under-Dialer subtree (17 GO classes,
+IV/SR/TE + RS); this tranche takes the LAST of the protocol
+subtrees v178 deferred — **ipv6 under Dialer** (11 GO classes in
+the v178 probe supply). RS profiles over these classes are
+deferred to v185. This tranche launches NO training, spends $0,
+and publishes nothing to Hugging Face — its records land in
+later snapshots.
+
+Generator: `gen_corpus_v184.py` (adapted from gen_corpus_v182.py;
+disclosed adaptations in CORPUS_V184_PLAN.md §3: scope subtree
+ip → ipv6 (SCOPE_SUBTREE = "ipv6", the v166/v180/v182 mechanism),
+class-count assertions 17/15 → 11/10, part names
+iv_dialerip/srte_dialerip → iv_dialeripv6/srte_dialeripv6,
+holdout IP 10.182.0.1 → 10.184.0.1, finalize base-file set
+extended through v183, RS deferral v183 → v185, tranche
+179 → 181). The adapted generator was diffed against
+gen_corpus_v182.py (normalizing the renamed tokens) before any
+generation: the only differences are the intended
+version/scope/count changes above. The class derivation was
+run pre-generation as a confirmation count on 2026-12-09
+(in-memory derivation from the transformed v182 generator;
+derive_v184.py + derive_out.txt in hidden_files/v184probe/):
+exactly 11 classes (9 range / 2 enumeration), 10
+SR/TE-eligible, 0 PRE_EXCLUDED — matching the v178 probe's
+ipv6-subtree GO count. No generator bring-up fixes were needed.
+
+Baseline (counted on disk 2026-12-09, manifest accounting):
+train 162,315 / dev 9,045 / holdouts 27,925; coverage 75,154 raw
+/ 39,775 normalized (97.5% of the 77,026 goal).
+
+## Batch 1 — holdout-v184 (`holdout`)
+
+Generator: `gen_corpus_v184.py holdout`. Reservations: interface
+name 24 + holdout IP 10.184.0.1 only (plan §2).
+
+- generated **42** (IV 22 / SR 10 / TE 10); yangson drops **0**
+  (IV 0, SR/TE 0); prompt overlap dropped **0**
+- final **42**: split `held_out_v184`
+- independent verification `verify_v184_holdout.py`: **42 checked,
+  0 errors** (first run clean)
