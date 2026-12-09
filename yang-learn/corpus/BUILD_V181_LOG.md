@@ -60,3 +60,24 @@ Generator: `gen_corpus_v181.py rs_dialerospf`. Profiles P639–P644.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE for these classes landed in v180; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v181 120
+- corpus total after v181: **train 161,760** / dev 8,967 /
+  holdouts 27,741
+- coverage (strict, v3_coverage.py): before v181 75,154 raw /
+  39,775 normalized → after v181 additions **75,154 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v180; 97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v181_addendum.json`
+- git freeze check: no v1–v180 corpus file modified by this
+  build (all v181 work in new files)
+- MILESTONE: with v181 the ospfv3-under-Dialer subtree has
+  full IV/SR/TE/RS depth over the v178 probe map (RS over 24
+  of the 99 range classes, mirroring v157/v167's ospfv3 RS
+  tranches). Next frontier: the remaining deferred Dialer
+  protocol subtrees (ip, then ipv6 — 28 GO classes), then the
+  remaining non-reserved interface list types. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools
+  stay holdout-only; training held, $0 spend.
