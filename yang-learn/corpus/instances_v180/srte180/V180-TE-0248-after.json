@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Dialer": [
+    {
+     "name": 3,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 3,
+        "ipv4": {
+         "cost": {
+          "dynamic": {
+           "weight": {
+            "throughput": {
+             "value": 99
+            }
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

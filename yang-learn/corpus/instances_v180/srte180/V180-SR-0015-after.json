@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Dialer": [
+    {
+     "name": 3,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost": {
+       "dynamic": {
+        "hysteresis": {
+         "percent": 2
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Dialer": [
+    {
+     "name": 3,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "multi-area-config": {
+       "multi-area-id-cost": [
+        {
+         "area-id": 1,
+         "cost": 2
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
