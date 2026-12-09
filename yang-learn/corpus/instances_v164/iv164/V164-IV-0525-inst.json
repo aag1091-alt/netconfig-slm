@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "ip": {
+          "dscp": {
+           "queue": "strict-priority"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

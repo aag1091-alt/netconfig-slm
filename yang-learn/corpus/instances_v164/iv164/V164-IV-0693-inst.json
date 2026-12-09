@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ethernet:port-settings": {
+      "speed": {
+       "speed-value": "auto-1000-high-ipg"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

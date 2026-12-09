@@ -53,3 +53,16 @@ Note: `gen_corpus_v164.py`, `verify_v164_holdout.py`,
 `verify_v164_common.py` were written after the plan commit
 50d239307 and are committed with this batch (same as v154
 practice); no v164 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_age`)
+
+Generator: `gen_corpus_v164.py iv_age`. All 113 classes.
+
+- generated **907**; yangson drops **0**; prompt dedupes **0**
+- final **907**: splits train 880 / dev 27; verdicts invalid
+  398 / valid 509 (the v154 verdict counts exactly; the split
+  differs from v154's 877 / 30 only through the hash-ordered
+  dev quota over the renamed v164 scenario groups)
+- independent verification `verify_v164_iv.py`: **907 checked,
+  0 errors** (first run clean); holdout re-verified in the
+  finalize cross-checks below
