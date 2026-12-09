@@ -41,3 +41,14 @@ Generator: `gen_corpus_v185.py holdout`. Profiles P661/P662 only.
 - final **120**: all revised_schema, split `held_out_v185`
 - independent verification `verify_v185_holdout.py`: **120 checked,
   0 errors** (first run clean)
+
+## Batch 2 — RS (`rs_dialeripv6`)
+
+Generator: `gen_corpus_v185.py rs_dialeripv6`. Profiles P655–P660.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 231 /
+  not_allowed 129
+- independent verification `verify_v185_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
