@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:trunk": {
+        "encapsulation": "dot1q"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

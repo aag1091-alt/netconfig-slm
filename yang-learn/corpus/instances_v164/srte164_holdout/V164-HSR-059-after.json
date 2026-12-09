@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/24",
+     "mpls": {
+      "Cisco-IOS-XE-mpls:ldp": {
+       "igp": {
+        "sync": {}
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
