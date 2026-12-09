@@ -58,3 +58,26 @@ Note: `gen_corpus_v169.py`, `verify_v169_holdout.py`,
 after the plan commit 11a6c13fa and are committed with this batch
 (same as v20–v168 practice); no v169 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_ageisis`)
+
+Generator: `gen_corpus_v169.py rs_ageisis`. Profiles P591–P596.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed
+  231 / not_allowed 129 (identical counts to v159's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v169_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (RS records carry no yangson arbitration —
+  profile rules, `validation: {tool: none}`, the v23–v167 RS
+  precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE depth over these classes landed in v168; PM breadth
+  exhausted at v21; PV NO_RENDERER
