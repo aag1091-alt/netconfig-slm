@@ -62,3 +62,14 @@ Note: `gen_corpus_v175.py`, `verify_v175_holdout.py`,
 after the plan commit c51185aeb and are committed with this
 batch (same as v20–v174 practice); no v175 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_cell`)
+
+Generator: `gen_corpus_v175.py rs_cell`. Profiles P615–P620.
+
+- generated **360**; prompt dedupes **0** → **360 final**:
+  splits train 335 / dev 25; verdicts allowed 228 / not_allowed
+  132
+- independent verification `verify_v175_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS batch landed: **120 checked, 0 errors**
