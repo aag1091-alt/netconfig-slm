@@ -60,3 +60,18 @@ Generator: `gen_corpus_v184.py iv_dialeripv6`. IV over all 11 classes.
   valid 49
 - independent verification `verify_v184_iv.py`: **89 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_dialeripv6`)
+
+Generator: `gen_corpus_v184.py srte_dialeripv6`. SR/TE over the 10
+eligible classes only. (First invocation was interrupted by a
+runtime restart after its instance files were written but before
+the part file landed; the batch was re-run — deterministic,
+batch-guarded by the absent part file — and completed cleanly.)
+
+- generated **80**; yangson drops **0**; prompt dedupes **0**
+- final **80**: splits train 54 / dev 26; families
+  state_reconstruction 40 / typed_edit 40
+- independent verification `verify_v184_srte.py`: **80 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train parts landed: **42 checked, 0 errors**
