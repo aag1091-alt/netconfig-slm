@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ethernet:carrier-delay": {
+      "down": {
+       "seconds": 61
+      }
+     }
+    }
+   ]
+  }
+ }
+}

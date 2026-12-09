@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 2,
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:private-vlan": {
+        "trunk": {
+         "native": {
+          "vlan": {
+           "vlans": 2
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 1,
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:private-vlan": {
+        "mapping": {
+         "primary-range": 2
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

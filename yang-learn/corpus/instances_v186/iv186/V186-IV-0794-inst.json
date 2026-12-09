@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 1,
+     "switchport-config": {
+      "switchport": {
+       "Cisco-IOS-XE-switch:trunk": {
+        "encapsulation": "isl"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

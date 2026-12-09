@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-switch:energywise": {
+      "level": [
+       {
+        "range": -1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
