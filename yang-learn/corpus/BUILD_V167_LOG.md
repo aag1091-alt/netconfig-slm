@@ -48,3 +48,53 @@ Generator: `gen_corpus_v167.py rs_ageospf`. Profiles P583–P588.
 - independent verification `verify_v167_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS tranche — profile rules, no yangson
+  arbitration; RS records carry `validation: {tool: none}`)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE for these classes landed in v166; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v167.py finalize` assembled the RS part (360) into
+`train_v167_additions.jsonl` (**335**) and
+`dev_v167_additions.jsonl` (**25**) and wrote
+`manifest_v167_addendum.json`. By family: all revised_schema.
+
+Strict coverage (v3_coverage.py accounting, file set = v166 set
++ v167 train/dev additions): **75,147 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,147 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v166**, the usual depth
+pattern: every ospfv3-under-AppGigabitEthernet leaf in scope was
+already direct-evidenced, so this tranche adds RS depth, not
+new paths.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v167 (gated in-generator; independently verified by
+verify_v167_holdout.py / verify_v167_rs.py, all 0 errors;
+holdout re-verified after finalize: 120 checked, 0 errors).
+Git freeze check: the v167 commits (plan 2346d852a, batches
+0d181a480 / 784da9b57 and this finalize) touch only v167 files —
+no v1–v166 corpus file, generator, or the scoped library was
+modified. (The tinker-v143 training logs changing in the
+working tree belong to the separately launched full-corpus
+training run, not to this tranche.)
+
+Corpus totals after v167: **train 156,014 + 335 = 156,349**;
+dev 8,422 + 25 = 8,447; holdouts 25,953 + 120 = 26,073.
+
+MILESTONE: with v167 the ospfv3-under-AppGigabitEthernet subtree
+has full IV/SR/TE/RS depth (RS over 24 of the 99 range classes,
+mirroring v157's ospfv3-under-FastEthernet). Next frontiers:
+the remaining deferred protocol-under-AppGigabitEthernet
+subtrees (isis, then ip/ipv6), the other interface list types,
+cross-family compositions tranche 2+, or the held B1 library
+extension. Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER);
+reserved pools stay holdout-only; no training launched by this
+tranche, $0 spend.
