@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Cellular": [
+    {
+     "name": "1/0/2",
+     "backup": {
+      "interface": {
+       "Loopback": -1
+      }
+     }
+    }
+   ]
+  }
+ }
+}

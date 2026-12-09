@@ -57,3 +57,28 @@ Note: `gen_corpus_v174.py`, `verify_v174_holdout.py`,
 `verify_v174_common.py` were written after the plan commit
 bbe695b8c and are committed with this batch (same as v20–v173
 practice); no v174 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_cell`)
+
+Generator: `gen_corpus_v174.py iv_cell`. All 29 classes.
+
+- generated **250**; yangson drops **0**; prompt dedupes **0**
+- final **250**: splits train 223 / dev 27; verdicts invalid
+  112 / valid 138
+- independent verification `verify_v174_iv.py`: **250 checked,
+  0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_cell`)
+
+Generator: `gen_corpus_v174.py srte_cell`. The 17 eligible
+classes only.
+
+- generated **136**; yangson drops **0**; prompt dedupes **2**
+  → **134 final**: SR 67 / TE 67; splits train 108 / dev 26
+  (the 2 dedupes are the small-enum variant collisions: with
+  2-member enumerations the v0/v2 variants share a train context
+  and an old→new pair, so their prompts coincide — dropped by
+  the dedupe gate, never relabeled or padded)
+- independent verification `verify_v174_srte.py`: **134
+  checked, 0 errors** (first run clean); holdout re-verified
+  after the SR/TE batch landed: **92 checked, 0 errors**
