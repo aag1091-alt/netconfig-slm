@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "ipv6": {
+      "nd": {
+       "Cisco-IOS-XE-nd:ra": {
+        "interval": {
+         "interval_sec": 3
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
