@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "ATM": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-atm:pvc": [
+      {
+       "local-vpi-vci": "1/0/1",
+       "encapsulation-pvc": {
+        "aal5mux": {
+         "ppp": {
+          "Virtual-Template": 0
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
