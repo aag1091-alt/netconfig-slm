@@ -82,3 +82,26 @@ classes only.
 - independent verification `verify_v174_srte.py`: **134
   checked, 0 errors** (first run clean); holdout re-verified
   after the SR/TE batch landed: **92 checked, 0 errors**
+
+## Finalize
+
+- additions: train +331 / dev +53; holdout-v174 92
+- corpus total after v174: **train 158,697** / dev 8,734 /
+  holdouts 26,821
+- coverage (strict, v3_coverage.py): before v174 75,154 raw /
+  39,775 normalized → after v174 additions **75,154 raw /
+  39,775 normalized** (flat by design — all 825
+  /native/interface/Cellular leaves were already evidenced by
+  the v5–v21 PM breadth; verified directly in the before/after
+  coverage files: 825 Cellular leaves covered in both, 0 new;
+  97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v174_addendum.json`
+- git freeze check: no v1–v173 corpus file modified by this
+  build (all v174 work in new files)
+- MILESTONE: with v174 the Cellular tree has IV/SR/TE depth
+  over the v174 probe map (all 29 GO classes; the 12
+  choice-ancestor classes have IV depth only). Next frontier:
+  RS profiles over the Cellular range classes (v175), then the
+  remaining non-reserved interface list types. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools
+  stay holdout-only; training held, $0 spend.
