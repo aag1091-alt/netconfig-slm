@@ -71,9 +71,40 @@ eligible classes only.
   state_reconstruction 60 / typed_edit 60
 - independent verification `verify_v182_srte.py`: **120 checked,
   0 errors** (first run clean); holdout re-verified after the
-  train parts landed in the finalize step
+  train parts landed: **64 checked, 0 errors**
 - note: the multi-area/multi-area-id-cost/cost class's SR/TE
   states were accepted by yangson as generated (0 drops) —
   unlike the ospfv3 multi-area classes of v95/v106/v116/v126/
   v136/v146/v156/v166/v180, whose leaf-omitted states rejected;
   disclosed in CORPUS_V182_PLAN.md §1
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v183 (the v180→v181 pattern); PM breadth exhausted at v21;
+  PV NO_RENDERER
+
+## Finalize
+
+- additions: train +220 / dev +53; holdout-v182 64
+- corpus total after v182: **train 161,980** / dev 9,020 /
+  holdouts 27,805
+- coverage (strict, v3_coverage.py): before v182 75,154 raw /
+  39,775 normalized → after v182 additions **75,154 raw /
+  39,775 normalized** (flat by design — every ip-under-Dialer
+  class leaf was already evidenced by the v5–v21 PM breadth;
+  depth, not breadth; 97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v182_addendum.json`
+- git freeze check: no v1–v181 corpus file modified by this
+  build (all v182 work in new files)
+- MILESTONE: with v182 the ip-under-Dialer subtree has
+  IV/SR/TE depth over the v178 probe map (17 GO classes, 15
+  SR/TE-eligible). Next frontier: RS profiles over the ip range
+  classes (v183), then the last deferred Dialer protocol
+  subtree (ipv6 — 11 GO classes, IV/SR/TE then RS), then the
+  remaining non-reserved interface list types. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools
+  stay holdout-only; training held, $0 spend.
