@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost": {
+       "dynamic": {
+        "weight": {
+         "throughput": {
+          "value": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
