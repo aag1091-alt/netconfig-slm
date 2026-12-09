@@ -66,3 +66,24 @@ Generator: `gen_corpus_v164.py iv_age`. All 113 classes.
 - independent verification `verify_v164_iv.py`: **907 checked,
   0 errors** (first run clean); holdout re-verified in the
   finalize cross-checks below
+
+## Batch 3 — SR/TE (`srte_age`)
+
+Generator: `gen_corpus_v164.py srte_age`. The 77 eligible
+classes only.
+
+- generated **616**; yangson drops **0**; prompt dedupes **10**
+  (cross-variant prompt collisions of the established kind —
+  identical scenario prompts generated from different variant
+  pairs; dropped, never relabeled — the same count as v154)
+- final **606**: SR 303 / TE 303; splits train 580 / dev 26
+- independent verification `verify_v164_srte.py` (incl.
+  independent apply-check): **606 checked, 0 errors** (first
+  run clean)
+
+Note: the first srte_age invocation in this run was killed by
+an external 280 s timeout wrapper before it wrote any part
+file (verified: no srte_age.jsonl, no process, no partial
+state); the batch was re-run once without the wrapper and
+completed as above. No records were generated twice — the
+killed run wrote nothing.
