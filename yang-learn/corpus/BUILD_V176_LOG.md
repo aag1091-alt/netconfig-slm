@@ -78,3 +78,27 @@ classes only.
 - independent verification `verify_v176_srte.py`: **118
   checked, 0 errors** (first run clean); holdout re-verified
   after the SR/TE batch landed: **96 checked, 0 errors**
+
+## Finalize
+
+- additions: train +342 / dev +53; holdout-v176 96
+- corpus total after v176: **train 159,374** / dev 8,812 /
+  holdouts 27,037
+- coverage (strict, v3_coverage.py): before v176 75,154 raw /
+  39,775 normalized → after v176 additions **75,154 raw /
+  39,775 normalized** (flat by design — all 848
+  /native/interface/ATM leaves were already evidenced by
+  the v5–v21 PM breadth; verified directly in the before/after
+  coverage files: 848 ATM leaves covered in both, 0 new;
+  97.5% of the 77,026 goal)
+- manifest: `corpus/manifest_v176_addendum.json`
+- git freeze check: no v1–v175 corpus file modified by this
+  build (all v176 work in new files)
+- MILESTONE: with v176 the ATM tree has IV/SR/TE depth
+  over the v176 probe map (all 33 GO classes; the 18
+  choice-ancestor / single-member-enum classes have IV depth
+  only). Next frontier: RS profiles over the ATM range
+  classes (v177), then the remaining non-reserved interface
+  list types. Blockers unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
