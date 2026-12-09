@@ -75,3 +75,36 @@ batch-guarded by the absent part file — and completed cleanly.)
 - independent verification `verify_v184_srte.py`: **80 checked,
   0 errors** (first run clean); holdout re-verified after the
   train parts landed: **42 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches (IV 0, SR/TE 0,
+  holdout IV 0, holdout SR/TE 0)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS Dialer/ipv6
+  profiles deferred to v185; PM breadth exhausted at v21;
+  PV NO_RENDERER
+
+## Finalize
+
+- additions: train +111 / dev +58; holdout-v184 42
+- corpus total after v184: **train 162,426** / dev 9,103 /
+  holdouts 27,967
+- coverage (strict, v3_coverage.py): before v184 75,154 raw /
+  39,775 normalized → after v184 additions **75,161 raw /
+  39,775 normalized** (+7 raw / flat normalized — the seven
+  first-direct-evidence raw leaves are Dialer-concrete forms of
+  normalized paths already evidenced under other interface
+  types; 97.6% of the 77,026 goal by raw count)
+- manifest: `corpus/manifest_v184_addendum.json`
+- git freeze check: no v1–v183 corpus file modified by this
+  build (all v184 work in new files)
+- MILESTONE: with v184 the ipv6-under-Dialer subtree has full
+  IV/SR/TE depth over the v178 probe map, and with it every
+  Dialer protocol subtree (ospfv3 v180, ip v182, ipv6 v184) has
+  IV/SR/TE depth. Next frontier: RS profiles over the
+  ipv6-under-Dialer classes (v185), then the remaining
+  non-reserved interface list types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
