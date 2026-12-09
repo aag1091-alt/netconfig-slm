@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "ATM": [
+    {
+     "name": "1/0/3",
+     "ipv6": {
+      "nd": {
+       "Cisco-IOS-XE-nd:ra": {
+        "interval": {}
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
