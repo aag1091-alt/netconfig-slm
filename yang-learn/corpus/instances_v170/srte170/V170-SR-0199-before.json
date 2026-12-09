@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "ip": {
+      "Cisco-IOS-XE-ospf:router-ospf": {
+       "ospf": {
+        "resync-timeout": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

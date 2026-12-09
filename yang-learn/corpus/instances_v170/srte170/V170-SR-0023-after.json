@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "limit-container": {}
+      }
+     }
+    }
+   ]
+  }
+ }
+}
