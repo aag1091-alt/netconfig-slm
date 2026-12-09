@@ -1,0 +1,68 @@
+# Corpus v186 build log — DEPTH tranche 183 (IV + SR/TE, Port-channel interface-native)
+
+Plan: `yang-learn/CORPUS_V186_PLAN.md` (commit f87bd388c, committed
+BEFORE any v186 generation). Built 2026-12-09 by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation
+runs freely; the ONLY thing held is model TRAINING ($0 spend, no
+paid jobs, no Hugging Face publishing). Codex acts as
+coordinator/reviewer on the Muse Board; generation never waits
+on the board. v185 completed the Dialer RS profiles (Dialer tree
+at full depth, eleventh interface type finished); this tranche
+continues the remaining interface list types with Port-channel —
+the largest remaining non-reserved list type, following the v93
+pattern: interface-native subtrees only (106 GO classes of the
+fresh v186 probe: 297 GO / 67 NO-GO / 1 PRE_EXCLUDED of 364
+candidates), the 191 protocol-subtree GO classes (ospfv3 103,
+isis 42, ip 35, ipv6 11) deferred to their own later tranches,
+RS profiles deferred to v187. This tranche launches NO training,
+spends $0, and publishes nothing to Hugging Face — its records
+land in later snapshots.
+
+Generator: `gen_corpus_v186.py` (adapted from gen_corpus_v178.py;
+disclosed adaptations in CORPUS_V186_PLAN.md §3: scope
+Dialer → Port-channel interface-native subtrees, NO_GO set
+replaced with the 67 v186-probe Port-channel NO-GO classes,
+class-count assertions 6/0 → 106/71, part names
+iv_dialer/srte_dialer → iv_portchannel/srte_portchannel, holdout
+IP 10.178.0.1 → 10.186.0.1, finalize base-file set extended
+through v185, probe references v178 → v186, RS deferral
+v179 → v187, tranche 175 → 183). The adapted generator was
+diffed against gen_corpus_v178.py (normalizing the renamed
+tokens) before any generation: the only differences are the
+intended version/scope/count changes above. The class
+derivation was run pre-generation as a confirmation count on
+2026-12-09: exactly 106 classes (79 range / 27 enumeration), 71
+SR/TE-eligible, 1 PRE_EXCLUDED (the evpn ethernet-segment
+identifier-type class, matching the probe) — identical to the
+v186 plan §1 scope. No generator bring-up fixes were needed;
+all files passed py_compile before any generation.
+
+Baseline (counted on disk 2026-12-09, manifest accounting):
+train 162,761 / dev 9,128 / holdouts 28,087; coverage 75,161 raw
+/ 39,775 normalized (97.6% of the 77,026 goal).
+
+## Batch 1 — holdout-v186 (generated FIRST)
+
+Generator: `gen_corpus_v186.py holdout`. Reservations:
+Port-channel name 24 only, holdout IP 10.186.0.1.
+
+- generated **354**; final **350**: IV 210, SR 70, TE 70
+  (split held_out_v186); prompt-overlap drops 0
+- yangson drops: **4** — IV 2 (both cases of one class:
+  /native/interface/Port-channel/lisp/mobility/dynamic-eid/
+  nbr-proxy-reply/requests — node-mismatch on the bad case,
+  verdict disagreement on the valid case, in the holdout
+  context) and SR/TE 2 (the same class's holdout scenario pair,
+  before-state invalid). Dropped, never relabeled (plan §3);
+  the class remains in scope for the train batches, whose
+  contexts yangson arbitrates independently (the v182
+  precedent)
+- independent verification `verify_v186_holdout.py`: **350
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v186.py`, `verify_v186_holdout.py`,
+`verify_v186_iv.py`, `verify_v186_srte.py` and
+`verify_v186_common.py` were written after the plan commit
+f87bd388c and are committed with this batch (same as v20–v185
+practice); no v186 generation preceded the plan commit.
