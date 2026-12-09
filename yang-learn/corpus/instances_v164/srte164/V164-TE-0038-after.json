@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "Cisco-IOS-XE-cts:cts": {
+      "role-based": {
+       "sgt-map": {
+        "sgt": 32760
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
