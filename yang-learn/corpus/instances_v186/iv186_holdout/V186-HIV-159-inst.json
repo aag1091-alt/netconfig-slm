@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-ethernet:port-settings": {
+      "duplex": "not-a-real-value"
+     }
+    }
+   ]
+  }
+ }
+}
