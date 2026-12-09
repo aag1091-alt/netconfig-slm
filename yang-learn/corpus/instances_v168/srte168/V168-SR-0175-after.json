@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/3",
+     "isis": {
+      "Cisco-IOS-XE-isis:isis-lan": {
+       "hello-multiplier-lan": {
+        "hello-multiplier": [
+         {
+          "levels": "level-1",
+          "value": 999
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
