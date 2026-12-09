@@ -81,3 +81,42 @@ Generator: `gen_corpus_v169.py rs_ageisis`. Profiles P591–P596.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE depth over these classes landed in v168; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v169.py finalize` assembled the RS part (360) into
+`train_v169_additions.jsonl` (**335**) and
+`dev_v169_additions.jsonl` (**25**) and wrote
+`manifest_v169_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v168 set
++ v169 train/dev additions): **75,147 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,147 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v168**, as planned: every RS
+rule-target leaf was already evidenced by v168; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v169 (gated in-generator; independently verified by
+verify_v169_holdout.py / verify_v169_rs.py, all 0 errors). Git
+freeze check: the v169 commits (plan 11a6c13fa, batches 87d4c300a
+/ 340e391e6 and this finalize) touch only v169 files — no
+v1–v168 corpus file, generator, or the scoped library was
+modified. (The tinker-v143 training logs changing in the
+working tree belong to the separately launched full-corpus
+training run, not to this tranche.)
+
+Corpus totals after v169: **train 156,769 + 335 = 157,104**;
+dev 8,500 + 25 = 8,525; holdouts 26,203 + 120 = 26,323.
+
+MILESTONE: with v169 the isis-under-AppGigabitEthernet subtree
+has full IV/SR/TE/RS depth (RS over all 24 range leaves; the
+18 enumeration classes keep IV/SR/TE depth only). Next
+frontiers: the remaining deferred
+protocol-under-AppGigabitEthernet subtrees (ip, then ipv6), the
+other interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; no training launched by this tranche, $0 spend.
