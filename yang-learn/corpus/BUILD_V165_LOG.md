@@ -60,3 +60,15 @@ Note: `gen_corpus_v165.py`, `verify_v165_holdout.py`,
 after the plan commit ceb8bdb1d and are committed with this batch
 (same as v20–v164 practice); no v165 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_age`)
+
+Generator: `gen_corpus_v165.py rs_age`. Profiles P575–P580.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed
+  231 / not_allowed 129 (identical counts to v155's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v165_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
