@@ -50,3 +50,13 @@ name 24 + holdout IP 10.182.0.1 only (plan §2).
 - final **64**: split `held_out_v182`
 - independent verification `verify_v182_holdout.py`: **64 checked,
   0 errors** (first run clean)
+
+## Batch 2 — IV (`iv_dialerip`)
+
+Generator: `gen_corpus_v182.py iv_dialerip`. IV over all 17 classes.
+
+- generated **153**; yangson drops **0**; prompt dedupes **0**
+- final **153**: splits train 126 / dev 27; verdicts invalid 68 /
+  valid 85
+- independent verification `verify_v182_iv.py`: **153 checked,
+  0 errors** (first run clean)
