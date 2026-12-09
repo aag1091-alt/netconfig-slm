@@ -57,3 +57,15 @@ Note: `gen_corpus_v171.py`, `verify_v171_holdout.py`,
 after the plan commit 4b3766cd2 and are committed with this batch
 (same as v20–v170 practice); no v171 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_ageip`)
+
+Generator: `gen_corpus_v171.py rs_ageip`. Profiles P599–P604.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed
+  231 / not_allowed 129 (identical counts to v161's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v171_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
