@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/1",
+     "ipv6": {
+      "Cisco-IOS-XE-ospfv3:ospf": {}
+     }
+    }
+   ]
+  }
+ }
+}
