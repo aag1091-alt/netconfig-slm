@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "tie-break": {
+        "fast-reroute-tie-break-list": [
+         {
+          "levels": "bogus-value"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

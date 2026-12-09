@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "AppGigabitEthernet": [
+    {
+     "name": "1/0/2",
+     "isis": {
+      "Cisco-IOS-XE-isis:delay": {
+       "normalize": {
+        "interval": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
