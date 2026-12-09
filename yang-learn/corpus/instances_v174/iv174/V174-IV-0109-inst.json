@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Cellular": [
+    {
+     "name": "1/0/1",
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "proxy-report-interval": 0
+      }
+     }
+    }
+   ]
+  }
+ }
+}
