@@ -69,3 +69,53 @@ Generator: `gen_corpus_v171.py rs_ageip`. Profiles P599–P604.
 - independent verification `verify_v171_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: 0 (RS records carry no yangson arbitration —
+  profile rules, `validation: {tool: none}`, the v23–v169 RS
+  precedent)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE depth over these classes landed in v170; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize (2026-12-08)
+
+`gen_corpus_v171.py finalize` assembled the RS part (360) into
+`train_v171_additions.jsonl` (**335**) and
+`dev_v171_additions.jsonl` (**25**) and wrote
+`manifest_v171_addendum.json`. By family: train = RS 335;
+dev = RS 25.
+
+Strict coverage (v3_coverage.py accounting, file set = v170 set
++ v171 train/dev additions): **75,147 raw / 39,775 normalized**
+(of 154,052 / 68,248 eligible; 75,147 raw = 97.5% of the
+77,026-path 50% goal) — **flat vs v170**, as planned: every RS
+rule-target leaf was already evidenced by v170; the tranche is
+depth, not breadth.
+
+Final cross-checks: additions contain 0 internal duplicate
+prompts and 0 prompts shared with any earlier file or with
+holdout-v171 (gated in-generator; independently verified by
+verify_v171_holdout.py / verify_v171_rs.py, all 0 errors). Git
+freeze check: the v171 commits (plan 4b3766cd2, batches 70a5d046e
+/ a543a281b and this finalize) touch only v171 files — no
+v1–v170 corpus file, generator, or the scoped library was
+modified. (The tinker-v143 training logs changing in the
+working tree belong to the separately launched full-corpus
+training run, not to this tranche.)
+
+Corpus totals after v171: **train 157,580 + 335 = 157,915**;
+dev 8,578 + 25 = 8,603; holdouts 26,447 + 120 = 26,567.
+
+MILESTONE: with v171 the ip-under-AppGigabitEthernet subtree
+has full IV/SR/TE/RS depth (RS over 24 of 35 range leaves; the
+remaining 11 range leaves keep IV/SR/TE depth only). Next
+frontiers: the remaining deferred
+protocol-under-AppGigabitEthernet subtree (ipv6), the
+other interface list types, cross-family compositions
+tranche 2+, or the held B1 library extension. Blockers
+unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+holdout-only; no training launched by this tranche, $0 spend.
