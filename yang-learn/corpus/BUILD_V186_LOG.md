@@ -66,3 +66,20 @@ Note: `gen_corpus_v186.py`, `verify_v186_holdout.py`,
 `verify_v186_common.py` were written after the plan commit
 f87bd388c and are committed with this batch (same as v20–v185
 practice); no v186 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_portchannel`)
+
+Generator: `gen_corpus_v186.py iv_portchannel`. All 106 in-scope classes.
+
+- generated **845**; yangson drops **9**; prompt dedupes **0**
+- the 9 drops are one class's full train rotation
+  (V186-IV-0278–0286): /native/interface/Port-channel/lisp/
+  mobility/dynamic-eid/nbr-proxy-reply/requests — the same
+  class whose holdout cases dropped in batch 1; yangson
+  disagrees with its intended labels in the train contexts
+  too (node-mismatch / verdict), so the class contributes no
+  v186 records. Dropped, never relabeled (plan §3)
+- final **836**: splits train 809 / dev 27; verdicts invalid
+  366 / valid 470
+- independent verification `verify_v186_iv.py`: **836 checked,
+  0 errors** (first run clean)
