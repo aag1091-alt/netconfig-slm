@@ -42,3 +42,14 @@ Generator: `gen_corpus_v187.py holdout`. Profiles P669/P670 only.
 - final **120**: all revised_schema, split `held_out_v187`
 - independent verification `verify_v187_holdout.py`: **120 checked,
   0 errors** (first run clean)
+
+## Batch 2 — RS (`rs_portchannel`)
+
+Generator: `gen_corpus_v187.py rs_portchannel`. Profiles P663–P668.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 238 /
+  not_allowed 122
+- independent verification `verify_v187_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
