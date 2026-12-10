@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 2,
+        "ipv6": {
+         "dead-interval": 32768
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
