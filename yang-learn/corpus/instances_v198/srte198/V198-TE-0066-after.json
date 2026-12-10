@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {}
+    }
+   ]
+  }
+ }
+}

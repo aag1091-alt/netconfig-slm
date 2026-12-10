@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "multi-area-config": {
+       "multi-area-id-cost": [
+        {
+         "area-id": 1,
+         "cost": 32768
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
