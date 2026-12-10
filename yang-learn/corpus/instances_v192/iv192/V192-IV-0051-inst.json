@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 2,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "limit-container": {
+        "limit": 64001
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
