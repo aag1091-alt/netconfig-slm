@@ -559,7 +559,7 @@ def gen_finalize() -> dict:
             "multi-area-id-cost classes reject leaf-omitted "
             "SR/TE states (v95/v106/v116/v126/v136/v146/v156/v166), and the isis authentication-lan "
             "mode/options class rejects SR/TE after-states "
-            "(v97; repeated in v108/v118/v128/v138/v148/v158/v168/v178/v190), and the 81 NO-GO "
+            "(v97; repeated in v108/v118/v128/v138/v148/v158/v168/v178/v190), and the 101 NO-GO "
             "Virtual-Template classes of the v206 probe were "
             "excluded at plan time. Extending the library requires "
             "re-validating all prior verdicts and was NOT done.",
