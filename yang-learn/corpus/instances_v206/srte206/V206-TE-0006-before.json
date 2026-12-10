@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-crypto:crypto": {
+      "ipsec": {
+       "df-bit": "set"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
