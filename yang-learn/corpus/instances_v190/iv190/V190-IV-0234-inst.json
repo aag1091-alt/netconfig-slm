@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 1,
+     "isis": {
+      "Cisco-IOS-XE-isis:ipv6": {
+       "tag": 0
+      }
+     }
+    }
+   ]
+  }
+ }
+}

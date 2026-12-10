@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 2,
+     "isis": {
+      "Cisco-IOS-XE-isis:delay": {
+       "normalize": {
+        "interval": 16777214
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
