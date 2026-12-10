@@ -78,3 +78,16 @@ Generator: `gen_corpus_v196.py iv_tunnel`. All 40 classes.
 - independent verification `verify_v196_iv.py`: **332 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **108 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_tunnel`)
+
+Generator: `gen_corpus_v196.py srte_tunnel`. The 16 eligible
+classes, 4 variants each.
+
+- generated **128**; yangson drops **8** — all 8 records (4
+  SR/TE pairs) of the lisp nbr-proxy-reply/requests class
+  (before:invalid; same class as batches 1–2, dropped never
+  relabeled); prompt dedupes **2**
+- final **118**: SR 59 / TE 59; splits train 92 / dev 26
+- independent verification `verify_v196_srte.py`: **118
+  checked, 0 errors** (first run clean)
