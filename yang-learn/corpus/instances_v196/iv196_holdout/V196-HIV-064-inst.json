@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-tunnel:tunnel": {
+      "udlr-config": {
+       "receive-only": {
+        "CEM-ACR": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
