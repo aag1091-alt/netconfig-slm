@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "ip": {
+          "precedence": {
+           "precedence-value6": 2
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
