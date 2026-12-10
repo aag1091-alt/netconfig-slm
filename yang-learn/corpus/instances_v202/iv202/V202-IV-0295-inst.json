@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 2,
+     "ip": {
+      "Cisco-IOS-XE-ospf:router-ospf": {
+       "ospf": {
+        "retransmit-interval": 65534
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
