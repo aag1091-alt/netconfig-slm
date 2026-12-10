@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 2,
+     "uplink-extension": {
+      "interface": {
+       "MFR": 2147483646
+      }
+     }
+    }
+   ]
+  }
+ }
+}

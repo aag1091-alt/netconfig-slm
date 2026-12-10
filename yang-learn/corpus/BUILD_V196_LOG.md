@@ -64,3 +64,17 @@ Note: `gen_corpus_v196.py`, `verify_v196_common.py`,
 `verify_v196_srte.py` were written after the plan commit
 50907dfee and are committed with this batch (same as v186–v195
 practice); no v196 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_tunnel`)
+
+Generator: `gen_corpus_v196.py iv_tunnel`. All 40 classes.
+
+- generated **341**; yangson drops **9** — all 9 records of the
+  lisp mobility/dynamic-eid/nbr-proxy-reply/requests class
+  (node-mismatch 4 / verdict 5; the v186 precedent for this
+  class, dropped never relabeled); prompt dedupes **0**
+- final **332**: splits train 301 / dev 31; verdicts
+  invalid 148 / valid 184
+- independent verification `verify_v196_iv.py`: **332 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **108 checked, 0 errors**

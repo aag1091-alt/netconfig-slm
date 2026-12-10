@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 1,
+     "mpls": {
+      "Cisco-IOS-XE-mpls:label": {
+       "protocol": "ldp"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

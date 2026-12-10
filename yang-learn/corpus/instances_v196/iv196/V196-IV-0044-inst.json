@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-cts:cts": {
+      "role-based": {
+       "sgt-map": {
+        "sgt": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
