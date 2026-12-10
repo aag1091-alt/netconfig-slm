@@ -67,3 +67,33 @@ Generator: `gen_corpus_v203.py rs_tunnelip`. Profiles P727–P732.
 - independent verification `verify_v203_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS tranche — profile rules, no yangson
+  arbitration; RS records carry `validation: {tool: none}`)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE for these classes landed in v202; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v203 120
+- corpus total after v203: **train 172,113** / dev 9,853 /
+  holdouts 30,843
+- coverage (strict, v3_coverage.py): before v203 75,168 raw /
+  39,775 normalized → after v203 additions **75,168 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v202; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v203_addendum.json`
+- git freeze check: no v1–v202 corpus file modified by this
+  build (all v203 work in new files)
+- MILESTONE: with v203 the ip-under-Tunnel subtree has full
+  IV/SR/TE/RS depth over the v196 probe map (RS over 24 of 35
+  range classes). Next frontier: the remaining deferred Tunnel
+  protocol subtree (ipv6 — 11 GO classes), then the remaining
+  non-reserved interface list types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
