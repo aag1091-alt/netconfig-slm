@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 3,
+     "Cisco-IOS-XE-l2vpn:xconnect": {}
+    }
+   ]
+  }
+ }
+}

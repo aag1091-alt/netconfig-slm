@@ -1,0 +1,12 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ethernet:port-settings": {}
+    }
+   ]
+  }
+ }
+}

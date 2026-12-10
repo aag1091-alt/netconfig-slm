@@ -83,3 +83,18 @@ Generator: `gen_corpus_v186.py iv_portchannel`. All 106 in-scope classes.
   366 / valid 470
 - independent verification `verify_v186_iv.py`: **836 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_portchannel`)
+
+Generator: `gen_corpus_v186.py srte_portchannel`. The 71 eligible classes only.
+
+- generated **568**; yangson drops **8**; prompt dedupes **10**
+- the 8 drops are 4 scenarios (V186-SR/TE-0169–0176, all
+  before-state invalid): the lisp/mobility/dynamic-eid/
+  nbr-proxy-reply/requests class's SR/TE variants — the same
+  class dropped in batches 1–2; it contributes no v186
+  records in any family. Dropped, never relabeled (plan §3)
+- final **550**: splits train 524 / dev 26; families SR 275 /
+  TE 275
+- independent verification `verify_v186_srte.py`: **550
+  checked, 0 errors** (first run clean)
