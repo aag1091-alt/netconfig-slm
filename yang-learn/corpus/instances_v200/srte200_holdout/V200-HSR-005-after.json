@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 24,
+     "isis": {
+      "Cisco-IOS-XE-isis:delay": {
+       "normalize": {}
+      }
+     }
+    }
+   ]
+  }
+ }
+}

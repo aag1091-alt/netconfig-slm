@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 24,
+     "isis": {
+      "Cisco-IOS-XE-isis:isis-serial": {
+       "authentication-serial": {
+        "authentication": {
+         "mode": {
+          "mode-options": "md5"
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
