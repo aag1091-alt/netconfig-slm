@@ -70,3 +70,34 @@ Generator: `gen_corpus_v205.py rs_tunnelipv6`. Profiles P735–P740.
 - independent verification `verify_v205_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS tranche — profile rules, no yangson
+  arbitration; RS records carry `validation: {tool: none}`)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE for these classes landed in v204; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v205 120
+- corpus total after v205: **train 172,559** / dev 9,936 /
+  holdouts 31,005
+- coverage (strict, v3_coverage.py): before v205 75,175 raw /
+  39,775 normalized → after v205 additions **75,175 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v204; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v205_addendum.json`
+- git freeze check: no v1–v204 corpus file modified by this
+  build (all v205 work in new files)
+- MILESTONE: with v205 the ipv6-under-Tunnel subtree has full
+  IV/SR/TE/RS depth over the v196 probe map (RS over all 9 range
+  leaves), completing all four deferred Tunnel protocol
+  subtrees (ospfv3 v198/v199, isis v200/v201, ip v202/v203,
+  ipv6 v204/v205). Next frontier: the remaining non-reserved
+  interface list types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
