@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-tunnel:tunnel": {
+      "udlr-config": {
+       "send-only": {
+        "Loopback": -1
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

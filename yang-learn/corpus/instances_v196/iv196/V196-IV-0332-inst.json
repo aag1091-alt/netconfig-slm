@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 2,
+     "uplink-extension": {
+      "interface": {
+       "Loopback": 2147483646
+      }
+     }
+    }
+   ]
+  }
+ }
+}

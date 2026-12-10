@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-tunnel:tunnel": {
+      "protection": {
+       "Cisco-IOS-XE-crypto:dike": {
+        "profile": {
+         "remote1": {
+          "remote": 65535
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

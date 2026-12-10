@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-tunnel:tunnel": {
+      "raw-packet-interface-config": {
+       "MFR": 1
+      }
+     }
+    }
+   ]
+  }
+ }
+}

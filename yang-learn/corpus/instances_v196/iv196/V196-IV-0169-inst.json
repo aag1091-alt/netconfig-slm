@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-tunnel:tunnel": {
+      "protection": {
+       "Cisco-IOS-XE-crypto:dike": {
+        "profile": {
+         "local": 2
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

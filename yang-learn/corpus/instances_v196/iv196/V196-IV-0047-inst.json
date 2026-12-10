@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-cts:cts": {
+      "role-based": {
+       "sgt-map": {
+        "vlanid": [
+         {
+          "id": 4095
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
