@@ -1,0 +1,40 @@
+# Corpus v189 build log — DEPTH tranche 186 (RS, ospfv3-under-Port-channel profiles)
+
+Plan: `yang-learn/CORPUS_V189_PLAN.md` (commit 1ae735b32, committed
+BEFORE any v189 generation).
+Standing direction: Avinash, 2026-12-02 — dataset generation runs
+freely; the ONLY thing held is model TRAINING ($0 spend, no paid
+jobs, no Hugging Face publishing). Codex coordinates on the Muse
+Board; generation never waits on the board.
+
+Baseline (counted on disk 2026-12-09): train 165,783 / dev 9,259 /
+holdouts 28,889; coverage strict 75,161 raw / 39,775 normalized
+(97.6% of the 77,026 goal).
+
+Generator `gen_corpus_v189.py` and verifiers `verify_v189_common.py`,
+`verify_v189_holdout.py`, `verify_v189_rs.py` were written after the
+plan commit and are committed with batch 1 (same as v20–v188
+practice); no v189 generation preceded the plan commit. The generator
+is adapted from gen_corpus_v181.py (the ospfv3-under-Dialer RS
+tranche): Dialer → Port-channel in all paths, profile ids
+P671–P676 train / P677/P678 holdout, part rs_dialerospf →
+rs_portchannelospf, finalize base-file set extended through v188,
+validation-method list extended with v181–v187, blocker text updated
+with the v186 probe outcome; the adapted generator was diffed
+against gen_corpus_v181.py (normalizing the renamed tokens) before
+any generation — only the intended token, tranche, precedent-list,
+profile/path, blocker and finalize base-set changes differ, and the
+profile question-value arrays are byte-identical to v181's. The 24
+rule leaves were re-verified before generation against the v188
+classes() derivation (103 classes, 99 range / 4 enumeration; all 24
+paths present in the derivation, ranges identical to the plan §1
+values; derive_v189.py + derive_out.txt in hidden_files/v189probe/).
+
+## Batch 1 — holdout-v189 (`holdout`)
+
+Generator: `gen_corpus_v189.py holdout`. Profiles P677/P678 only.
+
+- generated **120**; prompt overlap dropped **0**
+- final **120**: all revised_schema, split `held_out_v189`
+- independent verification `verify_v189_holdout.py`: **120 checked,
+  0 errors** (first run clean)
