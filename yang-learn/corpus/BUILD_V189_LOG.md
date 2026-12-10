@@ -38,3 +38,16 @@ Generator: `gen_corpus_v189.py holdout`. Profiles P677/P678 only.
 - final **120**: all revised_schema, split `held_out_v189`
 - independent verification `verify_v189_holdout.py`: **120 checked,
   0 errors** (first run clean)
+
+## Batch 2 — RS (`rs_portchannelospf`)
+
+Generator: `gen_corpus_v189.py rs_portchannelospf`. Profiles
+P671–P676.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 233 /
+  not_allowed 127 (identical counts to v181's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v189_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
