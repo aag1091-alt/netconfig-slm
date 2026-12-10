@@ -59,3 +59,14 @@ Note: `gen_corpus_v205.py`, `verify_v205_common.py`,
 after the plan commit 9f19062b4 and are committed with this batch
 (same as v20–v204 practice); no v205 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_tunnelipv6`)
+
+Generator: `gen_corpus_v205.py rs_tunnelipv6`. Profiles P735–P740.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 227 /
+  not_allowed 133
+- independent verification `verify_v205_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
