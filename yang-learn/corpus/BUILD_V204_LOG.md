@@ -74,3 +74,34 @@ classes only.
 - final **80**: splits train 54 / dev 26; families SR 40 / TE 40
 - independent verification `verify_v204_srte.py`: **80 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v205; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +111 / dev +58; holdout-v204 42
+- corpus total after v204: **train 172,224** / dev 9,911 /
+  holdouts 30,885
+- coverage (strict, v3_coverage.py): before v204 75,168 raw /
+  39,775 normalized → after v204 additions **75,175 raw /
+  39,775 normalized** (+7 raw / +0 normalized; 97.6% of the
+  77,026 goal) — the +7 raw leaves are concrete ipv6-under-Tunnel
+  paths first directly evidenced by these IV/SR/TE records,
+  under already-covered normalized paths
+- manifest: `corpus/manifest_v204_addendum.json`
+- git freeze check: no v1–v203 corpus file modified by this
+  build (all v204 work in new files)
+- MILESTONE: with v204 the ipv6-under-Tunnel subtree has
+  IV/SR/TE depth over the v196 probe map, completing all four
+  deferred Tunnel protocol subtrees (ospfv3 v198/v199, isis
+  v200/v201, ip v202/v203, ipv6 v204). Next frontier: RS
+  profiles over the ipv6 classes (v205), then the remaining
+  non-reserved interface list types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
