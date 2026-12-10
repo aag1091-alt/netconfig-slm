@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 24,
+     "isis": {
+      "Cisco-IOS-XE-isis:ipv6": {
+       "fast-reroute": {
+        "exclude": {
+         "fast-reroute-exclude-list": [
+          {
+           "levels": "not-a-real-value"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
