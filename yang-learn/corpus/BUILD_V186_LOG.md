@@ -98,3 +98,43 @@ Generator: `gen_corpus_v186.py srte_portchannel`. The 71 eligible classes only.
   TE 275
 - independent verification `verify_v186_srte.py`: **550
   checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 21 total (holdout 4, IV 9, SR/TE 8) — every
+  drop is the single class /native/interface/Port-channel/
+  lisp/mobility/dynamic-eid/nbr-proxy-reply/requests, whose
+  intended labels yangson disagrees with in every context
+  probed here despite its 2/2 GO in the v186 probe's first
+  bad/valid pair; dropped, never relabeled, so the class
+  contributes no v186 records
+- prompt-collision dedupes: 10 (all in the SR/TE batch)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v187; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +1,333 / dev +53; holdout-v186 350
+- corpus total after v186: **train 164,094** / dev 9,181 /
+  holdouts 28,437
+- coverage (strict, v3_coverage.py): before v186 75,161 raw /
+  39,775 normalized → after v186 additions **75,161 raw /
+  39,775 normalized** (flat by design — every
+  /native/interface/Port-channel leaf was already evidenced
+  by the v5–v21 PM breadth; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v186_addendum.json`
+- git freeze check: no v1–v185 corpus file modified by this
+  build (all v186 work in new files)
+- holdout re-verified after all train parts landed: **350
+  checked, 0 errors**
+- MILESTONE: with v186 the Port-channel interface-native
+  subtrees have full IV/SR/TE depth over the v186 probe map
+  (105 of 106 GO classes evidenced; the lisp nbr-proxy-reply
+  class dropped in full, above). Next frontier: RS profiles
+  over the Port-channel range classes (v187), then the
+  deferred Port-channel protocol subtrees (ospfv3 first,
+  then isis/ip/ipv6 — 191 GO classes) and the remaining
+  non-reserved interface list types. Blockers unchanged
+  (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
