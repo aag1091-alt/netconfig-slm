@@ -64,3 +64,13 @@ Generator: `gen_corpus_v204.py iv_tunnelipv6`. All 11 classes.
 - independent verification `verify_v204_iv.py`: **89 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **42 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_tunnelipv6`)
+
+Generator: `gen_corpus_v204.py srte_tunnelipv6`. The 10 eligible
+classes only.
+
+- generated **80**; yangson drops **0**; prompt dedupes **0**
+- final **80**: splits train 54 / dev 26; families SR 40 / TE 40
+- independent verification `verify_v204_srte.py`: **80 checked,
+  0 errors** (first run clean)
