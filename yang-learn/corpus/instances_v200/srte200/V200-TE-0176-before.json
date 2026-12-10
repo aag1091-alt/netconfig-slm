@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 3,
+     "isis": {
+      "Cisco-IOS-XE-isis:isis-serial": {
+       "hello-multiplier-serial": {
+        "hello-multiplier": 4
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
