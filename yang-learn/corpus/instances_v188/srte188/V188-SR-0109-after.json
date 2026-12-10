@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "priority": 127
+     }
+    }
+   ]
+  }
+ }
+}

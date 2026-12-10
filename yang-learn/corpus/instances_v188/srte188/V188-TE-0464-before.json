@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 3,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 3,
+        "ipv6": {
+         "transmit-delay": 2
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
