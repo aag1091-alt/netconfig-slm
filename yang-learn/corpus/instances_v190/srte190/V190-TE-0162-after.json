@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 1,
+     "isis": {
+      "Cisco-IOS-XE-isis:isis-lan": {
+       "authentication-lan": {
+        "authentication": {
+         "mode": [
+          {
+           "levels": "level-1"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
