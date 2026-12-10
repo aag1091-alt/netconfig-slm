@@ -53,3 +53,14 @@ Note: `gen_corpus_v197.py`, `verify_v197_common.py`,
 after the plan commit 386d80a93 and are committed with this batch
 (same as v20–v196 practice); no v197 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_tunnel`)
+
+Generator: `gen_corpus_v197.py rs_tunnel`. Profiles P703–P708.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 231 /
+  not_allowed 129
+- independent verification `verify_v197_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
