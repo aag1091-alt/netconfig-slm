@@ -91,3 +91,41 @@ classes, 4 variants each.
 - final **118**: SR 59 / TE 59; splits train 92 / dev 26
 - independent verification `verify_v196_srte.py`: **118
   checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **21** — holdout 4, IV 9, SR/TE 8; every drop
+  is the lisp mobility/dynamic-eid/nbr-proxy-reply/requests
+  class (the v186 precedent class: its fuller train/holdout
+  states yangson rejects at a node other than the target leaf
+  or as before:invalid, although its 2 probe cases arbitrated
+  GO); dropped, never relabeled
+- prompt-collision dedupes: 2 (both SR/TE)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v197; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +393 / dev +57; holdout-v196 108
+- corpus total after v196: **train 168,512** / dev 9,591 /
+  holdouts 29,773
+- coverage (strict, v3_coverage.py): before v196 75,168 raw /
+  39,775 normalized → after v196 additions **75,168 raw /
+  39,775 normalized** (flat — every in-scope leaf was already
+  evidenced by the v5–v21 PM breadth; 97.6% of the 77,026 goal;
+  the v186 Port-channel-native tranche was likewise flat)
+- manifest: `corpus/manifest_v196_addendum.json`
+- git freeze check: no v1–v195 corpus file modified by this
+  build (all v196 work in new files)
+- MILESTONE: with v196 the Tunnel interface-native subtrees
+  have IV/SR/TE depth over the v196 probe map (40 GO classes;
+  the lisp nbr-proxy-reply class keeps probe-level evidence
+  only — all its generated records yangson-dropped, as in
+  v186). Next frontier: RS profiles over these classes (v197),
+  then the deferred Tunnel protocol subtrees (ospfv3 first —
+  190 GO classes), the remaining non-reserved interface list
+  types, cross-family compositions, or the held B1 library
+  extension. Blockers unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
