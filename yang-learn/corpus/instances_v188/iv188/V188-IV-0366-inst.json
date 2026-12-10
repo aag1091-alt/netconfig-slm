@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 2,
+        "hello-interval": 65534
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost": {
+       "dynamic": {
+        "weight": {
+         "L2-factor": {
+          "value": 101
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

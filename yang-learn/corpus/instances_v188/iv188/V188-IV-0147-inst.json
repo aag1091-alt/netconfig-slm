@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "database-filter": {
+       "all": "bogus-value"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
