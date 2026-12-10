@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 24,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "tcn": {
+        "query": {
+         "interval": 253
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
