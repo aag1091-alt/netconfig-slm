@@ -58,3 +58,14 @@ Note: `gen_corpus_v201.py`, `verify_v201_common.py`,
 after the plan commit d25bd4f5e and are committed with this batch
 (same as v20–v200 practice); no v201 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_tunnelisis`)
+
+Generator: `gen_corpus_v201.py rs_tunnelisis`. Profiles P719–P724.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 231 /
+  not_allowed 129
+- independent verification `verify_v201_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
