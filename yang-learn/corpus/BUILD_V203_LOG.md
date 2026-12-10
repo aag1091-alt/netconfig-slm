@@ -56,3 +56,14 @@ Note: `gen_corpus_v203.py`, `verify_v203_common.py`,
 after the plan commit 368d9dd50 and are committed with this batch
 (same as v20–v202 practice); no v203 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_tunnelip`)
+
+Generator: `gen_corpus_v203.py rs_tunnelip`. Profiles P727–P732.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 233 /
+  not_allowed 127
+- independent verification `verify_v203_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
