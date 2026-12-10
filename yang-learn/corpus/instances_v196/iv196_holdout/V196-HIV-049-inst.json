@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-tunnel:tunnel": {
+      "protection": {
+       "Cisco-IOS-XE-crypto:ipsec": {
+        "local-address": {
+         "Loopback": -2
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

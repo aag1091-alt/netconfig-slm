@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-tunnel:tunnel": {
+      "raw-packet-interface-config": {
+       "Loopback": 2
+      }
+     }
+    }
+   ]
+  }
+ }
+}
