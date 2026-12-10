@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 3,
+     "ipv6": {
+      "nd": {
+       "Cisco-IOS-XE-nd:ra": {
+        "specific-route": [
+         {
+          "specific-route": "2001:db8::/32"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
