@@ -56,3 +56,14 @@ Note: `gen_corpus_v199.py`, `verify_v199_common.py`,
 after the plan commit 3dd8e87f0 and are committed with this batch
 (same as v20–v198 practice); no v199 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_tunnelospf`)
+
+Generator: `gen_corpus_v199.py rs_tunnelospf`. Profiles P711–P716.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 233 /
+  not_allowed 127
+- independent verification `verify_v199_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
