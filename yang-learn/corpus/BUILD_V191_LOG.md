@@ -61,3 +61,24 @@ P679–P684.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE for these classes landed in v190; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v191 120
+- corpus total after v191: **train 166,869** / dev 9,366 /
+  holdouts 29,259
+- coverage (strict, v3_coverage.py): before v191 75,161 raw /
+  39,775 normalized → after v191 additions **75,161 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v190; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v191_addendum.json`
+- git freeze check: no v1–v190 corpus file modified by this
+  build (all v191 work in new files)
+- MILESTONE: with v191 the isis-under-Port-channel subtree has
+  full IV/SR/TE/RS depth over the v186 probe map (RS over all
+  24 range classes, mirroring v159/v169's isis RS tranches).
+  Next frontier: the remaining deferred Port-channel protocol
+  subtrees (ip, then ipv6 — 46 GO classes), then the remaining
+  non-reserved interface list types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
