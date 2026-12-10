@@ -80,3 +80,29 @@ P695–P700.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE for these classes landed in v194; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v195 120
+- corpus total after v195: **train 168,119** / dev 9,534 /
+  holdouts 29,665
+- coverage (strict, v3_coverage.py): before v195 75,168 raw /
+  39,775 normalized → after v195 additions **75,168 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v194; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v195_addendum.json`
+- git freeze check: no v1–v194 corpus file modified by this
+  build (all v195 work in new files)
+- MILESTONE: with v195 the ipv6-under-Port-channel subtree has
+  full IV/SR/TE/RS depth over the v186 probe map (RS over all 9
+  range leaves, cross-profile reuse per the v83/v103
+  small-supply pattern; the 2 enumeration leaves keep their
+  v194 IV/SR/TE depth only), and with it ALL FOUR deferred
+  Port-channel protocol subtrees (ospfv3 v188/v189, isis
+  v190/v191, ip v192/v193, ipv6 v194/v195) are complete — the
+  Port-channel tree is mined out on the current probe map.
+  Next frontier: the remaining non-reserved interface list
+  types, cross-family compositions, or the held B1 library
+  extension. Blockers unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
