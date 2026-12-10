@@ -38,3 +38,26 @@ Generator: `gen_corpus_v191.py holdout`. Profiles P685/P686 only.
 - final **120**: all revised_schema, split `held_out_v191`
 - independent verification `verify_v191_holdout.py`: **120 checked,
   0 errors** (first run clean)
+
+## Batch 2 — RS (`rs_portchannelisis`)
+
+Generator: `gen_corpus_v191.py rs_portchannelisis`. Profiles
+P679–P684.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 231 /
+  not_allowed 129 (identical counts to v169's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v191_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS tranche — profile rules, no yangson
+  arbitration; RS records carry `validation: {tool: none}`)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE for these classes landed in v190; PM breadth
+  exhausted at v21; PV NO_RENDERER
