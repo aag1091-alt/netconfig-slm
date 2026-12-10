@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Tunnel": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost-config": {
+       "dynamic": {
+        "hysteresis": {
+         "threshold": 32767
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
