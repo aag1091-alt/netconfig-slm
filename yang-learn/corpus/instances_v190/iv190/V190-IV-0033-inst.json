@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel": [
+    {
+     "name": 1,
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "exclude": {
+        "fast-reroute-exclude-list": [
+         {
+          "levels": "level-1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
