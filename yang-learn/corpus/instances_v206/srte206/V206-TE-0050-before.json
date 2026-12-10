@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ethernet:pagp": {
+      "timer": 45
+     }
+    }
+   ]
+  }
+ }
+}
