@@ -57,3 +57,18 @@ Note: `gen_corpus_v209.py`, `verify_v209_common.py`,
 after the plan commit 7d16ba11d and are committed with this batch
 (same as v20–v208 practice); no v209 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_virtualtemplateospf`)
+
+Generator: `gen_corpus_v209.py rs_virtualtemplateospf`. Profiles P751–P756.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 233 /
+  not_allowed 127
+- independent verification `verify_v209_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+- One cosmetic verifier fix, disclosed: the adapted
+  `verify_v209_rs.py` initially carried the v199 check label
+  ("rs_v199") in its summary line; corrected to "rs_v209" and
+  re-verified clean — no data changed.
