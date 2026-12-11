@@ -65,3 +65,14 @@ Note: `gen_corpus_v213.py`, `verify_v213_common.py`,
 after the plan commit ea5c305d6 and are committed with this batch
 (same as v20–v212 practice); no v213 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_virtualtemplateip`)
+
+Generator: `gen_corpus_v213.py rs_virtualtemplateip`. Profiles P767–P772.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 243 /
+  not_allowed 117
+- independent verification `verify_v213_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
