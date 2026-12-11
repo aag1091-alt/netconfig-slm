@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 9000,
+        "ipv4": {
+         "cost": {
+          "dynamic": {
+           "weight": {
+            "throughput": {
+             "value": 98
+            }
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
