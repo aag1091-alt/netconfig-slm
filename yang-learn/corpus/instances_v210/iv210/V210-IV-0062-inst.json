@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 2,
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "ti-lfa": {
+        "protection": {
+         "fast-reroute-tilfa-list": [
+          {
+           "levels": "level-1",
+           "maximum-metric": 2147483648
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -58,3 +58,15 @@ Note: `gen_corpus_v210.py`, `verify_v210_common.py`,
 `verify_v210_srte.py` were written after the plan commit
 b96c18a03 and are committed with this batch (same as v186–v209
 practice); no v210 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_virtualtemplateisis`)
+
+Generator: `gen_corpus_v210.py iv_virtualtemplateisis`. All 42
+classes.
+
+- generated **289**; yangson drops **0**; prompt dedupes **0**
+- final **289**: splits train 263 / dev 26; verdicts
+  invalid 132 / valid 157
+- independent verification `verify_v210_iv.py`: **289 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **132 checked, 0 errors**
