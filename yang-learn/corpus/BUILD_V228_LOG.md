@@ -81,3 +81,29 @@ ospfv3 classes.
 - independent verification `verify_v228_iv.py`: **903 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **332 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_loopbackospf`)
+
+Generator: `gen_corpus_v228.py srte_loopbackospf`. SR/TE over the
+67 eligible classes only.
+
+- generated **536**; yangson drops **32** (after:invalid 24 /
+  before:invalid 8 — the known ospfv3 classes whose SR/TE
+  states yangson rejects, cf. the v218/v208/v198 logs; dropped,
+  never relabeled); prompt dedupes **0**
+- final **504**: splits train 478 / dev 26; SR 252 / TE 252
+- independent verification `verify_v228_srte.py`: **504 checked,
+  0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **40** — holdout SR/TE 8 (after 6 / before 2)
+  + SR/TE 32 (after 24 / before 8), all the known ospfv3
+  classes whose SR/TE before/after states yangson rejects
+  (the multi-area-id-cost and related classes of the
+  v95/v106/v116/v126/v136/v146/v156/v166/v208/v218 logs);
+  IV drops 0. Dropped, never relabeled.
+- prompt-collision dedupes: 0
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v229; PM breadth exhausted at v21; PV NO_RENDERER

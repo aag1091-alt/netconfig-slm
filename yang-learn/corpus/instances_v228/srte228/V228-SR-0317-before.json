@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 1,
+        "ipv4": {
+         "retransmit-interval": 32768
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
