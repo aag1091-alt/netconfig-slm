@@ -74,3 +74,26 @@ Generator: `gen_corpus_v219.py rs_vlanospf`. Profiles P791–P796,
 - relabels: 0; padding: none
 - IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
   were v218; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v219 120
+- corpus total after v219: **train 180,043** / dev 10,481 /
+  holdouts 33,199
+- coverage (strict, v3_coverage.py): before v219 75,175 raw /
+  39,775 normalized → after v219 additions **75,175 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v218; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v219_addendum.json`
+- git freeze check: no v1–v218 corpus file modified by this
+  build (all v219 work in new files)
+- MILESTONE: with v219 the ospfv3-under-Vlan subtree has
+  full IV/SR/TE/RS depth over the v216 probe map (103 GO classes,
+  RS over 24 of the 99 range leaves; the remaining 75 range
+  leaves and the 4 enumeration leaves keep their v218 IV/SR/TE
+  depth only). Next frontier: the deferred Vlan protocol
+  subtrees (isis 42, then ip/ipv6 — 88 GO classes), the remaining
+  non-reserved interface list types, cross-family compositions,
+  or the held B1 library extension. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay holdout-only;
+  training held, $0 spend.
