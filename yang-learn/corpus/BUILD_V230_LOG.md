@@ -90,3 +90,24 @@ isis classes.
 - independent verification `verify_v230_iv.py`: **22 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **14 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_loopbackisis`)
+
+Generator: `gen_corpus_v230.py srte_loopbackisis`. SR/TE over
+the 3 eligible classes only.
+
+- generated **24**; yangson drops **0**; prompt dedupes **2**
+- final **22**: splits train 0 / dev 22 (same whole-group
+  dev-quota effect as batch 2 — the part totals 22 records,
+  under the 26 quota, so every scenario group lands in dev;
+  established method, no hand moves); SR 11 / TE 11
+- independent verification `verify_v230_srte.py`: **22 checked,
+  0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **0**
+- prompt-collision dedupes: 2 (SR/TE batch; IV and holdout 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v231; PM breadth exhausted at v21; PV NO_RENDERER
