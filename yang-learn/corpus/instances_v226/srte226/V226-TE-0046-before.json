@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 1,
+     "mpls": {
+      "Cisco-IOS-XE-mpls:label": {
+       "protocol": "tdp"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
