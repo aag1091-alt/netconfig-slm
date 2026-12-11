@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 1,
+     "isis": {
+      "Cisco-IOS-XE-isis:circuit-type": {
+       "levels": "level-1-2"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
