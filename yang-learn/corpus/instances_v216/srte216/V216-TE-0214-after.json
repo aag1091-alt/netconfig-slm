@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 1,
+     "mpls": {
+      "Cisco-IOS-XE-mpls:ldp": {
+       "igp": {
+        "sync": {}
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -99,3 +99,29 @@ Generator: `gen_corpus_v216.py iv_vlan`. All 94 classes.
 - independent verification `verify_v216_iv.py`: **747 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **302 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_vlan`)
+
+Generator: `gen_corpus_v216.py srte_vlan`. The 59
+eligible classes, 4 variants each.
+
+- generated **472**; yangson drops **8** — 4 scenario pairs
+  (before: invalid), all 4 variants of the same lisp class
+  as batches 1–2 (`/native/interface/Vlan/lisp/mobility/dynamic-eid/nbr-proxy-reply/requests`);
+  the class contributes no SR/TE records to v216 either
+- prompt dedupes **6**
+- final **458**: SR 229 / TE 229; splits train 432 / dev 26
+- independent verification `verify_v216_srte.py`: **458
+  checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **21** — holdout 4, IV 9, SR/TE 8, every
+  one from the single lisp nbr-proxy-reply/requests class
+  disclosed in each batch above; that class has no v216
+  depth (its minimal probe cases passed, its fuller
+  generator states do not — dropped, never relabeled)
+- prompt-collision dedupes: 6 (all SR/TE)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v217; PM breadth exhausted at v21; PV NO_RENDERER

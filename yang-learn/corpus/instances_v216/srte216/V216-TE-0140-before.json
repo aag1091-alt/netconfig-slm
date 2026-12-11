@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-switch:l2protocol-tunnel": {
+      "shutdown-threshold": {
+       "point-to-point": {
+        "lacp": {
+         "pps_num": 4096
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
