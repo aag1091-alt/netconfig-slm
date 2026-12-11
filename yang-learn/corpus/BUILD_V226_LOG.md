@@ -117,3 +117,28 @@ eligible classes, 4 variants each.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred
   to v227; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +109 / dev +58; holdout-v226 42
+- corpus total after v226: **train 182,156** / dev 10,786 /
+  holdouts 33,897
+- coverage (strict, v3_coverage.py): before v226 75,182 raw /
+  39,775 normalized → after v226 additions **75,182 raw /
+  39,775 normalized** (flat by design — every in-scope
+  Loopback leaf was already evidenced by PM breadth; 97.6% of
+  the 77,026 goal)
+- manifest: `corpus/manifest_v226_addendum.json`
+- git freeze check: no v1–v225 corpus file modified by this
+  build (all v226 work in new files)
+- MILESTONE: with v226 the Loopback interface-native subtrees
+  have full IV/SR/TE depth over the v226 probe map (14 of 15
+  classes evidenced; the lisp nbr-proxy-reply/requests class
+  arbitrated GO in the probe's minimal states but drops in
+  every fuller generator context, as in v216). Next frontier:
+  RS profiles over the Loopback native classes (v227), then
+  the deferred Loopback protocol subtrees (ospfv3 first),
+  the other non-reserved interface list types, cross-family
+  compositions, or the held B1 library extension. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools
+  stay holdout-only; training held, $0 spend.
