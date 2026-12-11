@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 2,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "limit-container": {
+        "limit": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
