@@ -74,3 +74,25 @@ classes.
 - independent verification `verify_v208_iv.py`: **903 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **332 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_virtualtemplateospf`)
+
+Generator: `gen_corpus_v208.py srte_virtualtemplateospf`. The 67
+eligible classes, 4 variants each.
+
+- generated **536**; yangson drops **32** (before 8, after 24 —
+  dropped, never relabeled); prompt dedupes **0**
+- final **504**: SR 252 / TE 252; splits train 478 / dev 26
+- independent verification `verify_v208_srte.py`: **504
+  checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **40** — holdout 8 (SR/TE), IV 0, SR/TE 32;
+  every dropped record's intended label was disagreed by
+  yangson on its fuller generated state; dropped, never
+  relabeled
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v209; PM breadth exhausted at v21; PV NO_RENDERER
