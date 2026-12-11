@@ -70,3 +70,21 @@ ipv6 classes.
 - independent verification `verify_v224_iv.py`: **89 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **42 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_vlanipv6`)
+
+Generator: `gen_corpus_v224.py srte_vlanipv6`. SR/TE over the
+10 eligible classes only.
+
+- generated **80**; yangson drops **0**; prompt dedupes **0**
+- final **80**: splits train 54 / dev 26; SR 40 / TE 40
+- independent verification `verify_v224_srte.py`: **80
+  checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v225; PM breadth exhausted at v21; PV NO_RENDERER
