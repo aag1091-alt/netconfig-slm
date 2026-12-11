@@ -69,3 +69,35 @@ Generator: `gen_corpus_v225.py rs_vlanipv6`. Profiles P815–P820.
 - independent verification `verify_v225_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS tranche — profile rules, no yangson
+  arbitration; RS records carry `validation: {tool: none}`)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE for these classes landed in v224; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v225 120
+- corpus total after v225: **train 182,047** / dev 10,728 /
+  holdouts 33,855
+- coverage (strict, v3_coverage.py): before v225 75,182 raw /
+  39,775 normalized → after v225 additions **75,182 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v224; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v225_addendum.json`
+- git freeze check: no v1–v224 corpus file modified by this
+  build (all v225 work in new files)
+- MILESTONE: with v225 the ipv6-under-Vlan subtree has full
+  IV/SR/TE/RS depth over the v216 probe map (RS over all 9 range
+  leaves), completing all four deferred Vlan protocol subtrees
+  (ospfv3 v218/v219, isis v220/v221, ip v222/v223, ipv6
+  v224/v225) — the Vlan map is complete. Next frontier: the
+  remaining non-reserved interface list types, cross-family
+  compositions, or the held B1 library extension. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools
+  stay holdout-only; training held, $0 spend.
