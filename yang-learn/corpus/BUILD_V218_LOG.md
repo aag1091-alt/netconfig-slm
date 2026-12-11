@@ -92,3 +92,41 @@ Generator: `gen_corpus_v218.py srte_vlanospf`. SR/TE over the
 - final **504**: splits train 478 / dev 26; SR 252 / TE 252
 - independent verification `verify_v218_srte.py`: **504
   checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **40** — holdout SR/TE 8 (after 6 / before 2)
+  + SR/TE 32 (after 24 / before 8), all the known ospfv3
+  classes whose SR/TE before/after states yangson rejects
+  (the multi-area-id-cost and related classes of the
+  v95/v106/v116/v126/v136/v146/v156/v166/v208 logs);
+  IV drops 0. Dropped, never relabeled.
+- prompt-collision dedupes: 0
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v219; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +1,351 / dev +56; holdout-v218 332
+- corpus total after v218: **train 179,708** / dev 10,456 /
+  holdouts 33,079
+- coverage (strict, v3_coverage.py): before v218 75,175 raw /
+  39,775 normalized → after v218 additions **75,175 raw /
+  39,775 normalized** (flat — every in-scope leaf was already
+  evidenced by the v5–v21 PM breadth; 97.6% of the 77,026 goal;
+  depth tranches over interface subtrees are flat by design)
+- manifest: `corpus/manifest_v218_addendum.json`
+- git freeze check: no v1–v217 corpus file modified by this
+  build (all v218 work in new files)
+- MILESTONE: with v218 the ospfv3-under-Vlan classes have
+  IV/SR/TE depth over the v216 probe map (103 GO classes;
+  SR/TE depth realized over the classes whose states yangson
+  accepts, the rejecting classes' pairs dropped and disclosed
+  above). Next frontier: RS profiles over these classes
+  (v219), then the deferred Vlan protocol subtrees (isis,
+  then ip/ipv6 — 88 GO classes), the remaining non-reserved
+  interface list types, cross-family compositions, or the
+  held B1 library extension. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
