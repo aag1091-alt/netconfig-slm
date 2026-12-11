@@ -72,3 +72,34 @@ Generator: `gen_corpus_v209.py rs_virtualtemplateospf`. Profiles P751–P756.
   `verify_v209_rs.py` initially carried the v199 check label
   ("rs_v199") in its summary line; corrected to "rs_v209" and
   re-verified clean — no data changed.
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS tranche — profile rules, no yangson
+  arbitration; RS records carry `validation: {tool: none}`)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE for these classes landed in v208; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v209 120
+- corpus total after v209: **train 175,235** / dev 10,095 /
+  holdouts 31,761
+- coverage (strict, v3_coverage.py): before v209 75,175 raw /
+  39,775 normalized → after v209 additions **75,175 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v208; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v209_addendum.json`
+- git freeze check: no v1–v208 corpus file modified by this
+  build (all v209 work in new files)
+- MILESTONE: with v209 the ospfv3-under-Virtual-Template subtree
+  has full IV/SR/TE/RS depth over the v206 probe map (RS over 24
+  of the 99 range classes). Next frontier: the remaining
+  deferred Virtual-Template protocol subtrees (isis 42, ip 18,
+  ipv6 3 GO classes), the remaining non-reserved interface list
+  types, cross-family compositions, or the held B1 library
+  extension. Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; training held, $0 spend.
