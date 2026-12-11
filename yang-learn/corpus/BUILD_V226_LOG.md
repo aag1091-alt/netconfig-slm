@@ -90,3 +90,30 @@ Generator: `gen_corpus_v226.py iv_loopback`. All 15 classes.
 - independent verification `verify_v226_iv.py`: **113 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **42 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_loopback`)
+
+Generator: `gen_corpus_v226.py srte_loopback`. The 8
+eligible classes, 4 variants each.
+
+- generated **64**; yangson drops **8** — 4 scenario pairs
+  (before: invalid), all 4 variants of the same lisp class
+  as batches 1–2 (`/native/interface/Loopback/lisp/mobility/dynamic-eid/nbr-proxy-reply/requests`);
+  the class contributes no SR/TE records to v226 either
+- prompt dedupes **2** — the crypto/ipsec/fragmentation v2
+  scenario pair (group accounting: every other eligible class
+  retains all 4 variants)
+- final **54**: SR 27 / TE 27; splits train 28 / dev 26
+- independent verification `verify_v226_srte.py`: **54
+  checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **21** — holdout 4, IV 9, SR/TE 8, every
+  one from the single lisp nbr-proxy-reply/requests class
+  (the v216 Vlan precedent: the same class dropped in every
+  context there too; dropped, never relabeled)
+- prompt dedupes: **2** (SR/TE fragmentation v2 pair)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v227; PM breadth exhausted at v21; PV NO_RENDERER
