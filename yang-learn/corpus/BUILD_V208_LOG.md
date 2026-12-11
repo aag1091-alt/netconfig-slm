@@ -96,3 +96,26 @@ eligible classes, 4 variants each.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v209; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +1,354 / dev +53; holdout-v208 332
+- corpus total after v208: **train 174,900** / dev 10,070 /
+  holdouts 31,641
+- coverage (strict, v3_coverage.py): before v208 75,175 raw /
+  39,775 normalized → after v208 additions **75,175 raw /
+  39,775 normalized** (flat by design — every ospfv3-under-
+  Virtual-Template leaf was already evidenced by the v5–v21 PM
+  breadth; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v208_addendum.json`
+- git freeze check: no v1–v207 corpus file modified by this
+  build (all v208 work in new files)
+- MILESTONE: with v208 the ospfv3-under-Virtual-Template subtree
+  has IV/SR/TE depth over the v206 probe map (103 GO classes).
+  Next frontier: RS profiles over these classes (v209), then
+  the remaining deferred Virtual-Template protocol subtrees
+  (isis, ip, ipv6 — 63 GO classes), the remaining non-reserved
+  interface list types, cross-family compositions, or the held
+  B1 library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
