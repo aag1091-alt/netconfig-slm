@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 1,
+     "isis": {
+      "Cisco-IOS-XE-isis:authentication-lan": {
+       "authentication": {
+        "key-chain": [
+         {
+          "levels": "level-2"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

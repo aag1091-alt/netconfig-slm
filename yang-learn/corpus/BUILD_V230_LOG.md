@@ -71,3 +71,22 @@ Note: `gen_corpus_v230.py`, `verify_v230_common.py`,
 `verify_v230_srte.py` were written after the plan commit
 23c33baf1 and are committed with this batch (same as v20–v229
 practice); no v230 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_loopbackisis`)
+
+Generator: `gen_corpus_v230.py iv_loopbackisis`. IV over all 4
+isis classes.
+
+- generated **22**; yangson drops **0**; prompt dedupes **0**
+- final **22**: splits train 0 / dev 22; verdicts
+  invalid 10 / valid 12
+- split note: the per-part dev quota (26) is filled with whole
+  scenario groups (the v3/v4 `assign_splits` discipline), and
+  this small part's groups total 22 records — under the quota —
+  so the whole IV part lands in dev. No records were moved by
+  hand; this is the established method applied to a 4-class
+  tranche, disclosed here (compare the SR/TE part below, whose
+  groups cross the quota and split train/dev normally).
+- independent verification `verify_v230_iv.py`: **22 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **14 checked, 0 errors**
