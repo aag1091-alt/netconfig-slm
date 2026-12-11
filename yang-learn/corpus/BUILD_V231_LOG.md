@@ -94,3 +94,26 @@ the 27 eligible classes only.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v232; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +476 / dev +53; holdout-v231 124
+- corpus total after v231: **train 184,656** / dev 10,986 /
+  holdouts 34,607
+- coverage (strict, v3_coverage.py): before v231 75,182 raw /
+  39,775 normalized → after v231 additions **75,182 raw /
+  39,775 normalized** (flat — every in-scope leaf was already
+  evidenced by the v5–v21 PM breadth; 97.6% of the 77,026 goal;
+  depth tranches over interface subtrees are flat by design)
+- manifest: `corpus/manifest_v231_addendum.json`
+- git freeze check: no v1–v230 corpus file modified by this
+  build (all v231 work in new files)
+- MILESTONE: with v231 the ip-under-Loopback classes have
+  full IV/SR/TE depth over the v226 probe map (35 GO classes).
+  Next frontier: RS profiles over these classes (v232 — 35
+  range leaves, ample supply for the standard 24-rule shape),
+  then the deferred Loopback protocol subtree (ipv6 — 11 GO
+  classes), the remaining non-reserved interface list types,
+  cross-family compositions, or the held B1 library extension.
+  Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
