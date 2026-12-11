@@ -81,3 +81,36 @@ adapted gen_rs still called the v225 profile function name
 `_rs_profiles227` in the adaptation script and the generator
 regenerated (that one-line change is committed with this batch);
 no labels changed.
+
+## Drops summary (whole build)
+
+- yangson drops: n/a (RS tranche — profile rules, no yangson
+  arbitration; RS records carry `validation: {tool: none}`)
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE for these classes landed in v226; PM breadth
+  exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v227 120
+- corpus total after v227: **train 182,491** / dev 10,811 /
+  holdouts 34,017
+- coverage (strict, v3_coverage.py): before v227 75,182 raw /
+  39,775 normalized → after v227 additions **75,182 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v226; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v227_addendum.json`
+- git freeze check: no v1–v226 corpus file modified by this
+  build (all v227 work in new files)
+- MILESTONE: with v227 the Loopback interface-native subtrees
+  have full IV/SR/TE/RS depth over the v226 probe map (RS over
+  10 of the 12 range leaves; the 3 enumeration classes, the
+  key-target Tunnel name leaf and the ungrounded lisp requests
+  leaf keep their v226 depth only). Next frontier: the deferred
+  Loopback protocol subtrees (ospfv3 first, then isis/ip/ipv6 —
+  153 GO classes), the other non-reserved interface list types,
+  cross-family compositions, or the held B1 library extension.
+  Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
