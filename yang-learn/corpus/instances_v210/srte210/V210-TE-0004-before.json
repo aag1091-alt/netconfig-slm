@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 2,
+     "isis": {
+      "Cisco-IOS-XE-isis:authentication-lan": {
+       "authentication": {
+        "mode": [
+         {
+          "levels": "level-1",
+          "options": "text"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

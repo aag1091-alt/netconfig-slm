@@ -70,3 +70,13 @@ classes.
 - independent verification `verify_v210_iv.py`: **289 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **132 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_virtualtemplateisis`)
+
+Generator: `gen_corpus_v210.py srte_virtualtemplateisis`. The 24
+eligible classes only.
+
+- generated **192**; yangson drops **0**; prompt dedupes **2**
+- final **190**: SR 95 / TE 95; splits train 164 / dev 26
+- independent verification `verify_v210_srte.py`: **190 checked,
+  0 errors** (first run clean)
