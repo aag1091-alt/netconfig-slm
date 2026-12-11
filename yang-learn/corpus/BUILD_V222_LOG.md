@@ -62,3 +62,15 @@ Note: `gen_corpus_v222.py`, `verify_v222_common.py`,
 `verify_v222_srte.py` were written after the plan commit
 e49d8388c and are committed with this batch (same as v20–v221
 practice); no v222 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_vlanip`)
+
+Generator: `gen_corpus_v222.py iv_vlanip`. IV over all 35
+ip classes.
+
+- generated **313**; yangson drops **0**; prompt dedupes **0**
+- final **313**: splits train 279 / dev 34; verdicts
+  invalid 140 / valid 173
+- independent verification `verify_v222_iv.py`: **313 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **124 checked, 0 errors**
