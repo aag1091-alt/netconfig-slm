@@ -77,3 +77,26 @@ isis classes.
 - independent verification `verify_v220_iv.py`: **289 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **130 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_vlanisis`)
+
+Generator: `gen_corpus_v220.py srte_vlanisis`. SR/TE over the
+24 eligible classes only.
+
+- generated **192**; yangson drops **8** (after:invalid ×8 —
+  4 pairs from classes whose SR/TE after-states yangson
+  rejects; dropped, never relabeled); prompt dedupes **0**
+- final **184**: splits train 158 / dev 26; SR 92 / TE 92
+- independent verification `verify_v220_srte.py`: **184
+  checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **10** — holdout SR/TE 2 (after:invalid,
+  1 pair) + SR/TE 8 (after:invalid, 4 pairs), all classes
+  whose SR/TE after-states yangson rejects; IV drops 0.
+  Dropped, never relabeled.
+- prompt-collision dedupes: 0
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v221; PM breadth exhausted at v21; PV NO_RENDERER

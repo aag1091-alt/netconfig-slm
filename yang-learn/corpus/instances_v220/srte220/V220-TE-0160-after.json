@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 3,
+     "isis": {
+      "Cisco-IOS-XE-isis:ipv6": {
+       "tag": 2
+      }
+     }
+    }
+   ]
+  }
+ }
+}
