@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 2,
+        "ipv6": {
+         "cost": {
+          "value": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 2,
+        "dead-interval": 65536
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
