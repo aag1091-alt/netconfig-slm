@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 2,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "v3-query-max-response-time": 2
+      }
+     }
+    }
+   ]
+  }
+ }
+}

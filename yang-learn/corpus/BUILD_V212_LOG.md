@@ -64,3 +64,15 @@ Note: `gen_corpus_v212.py`, `verify_v212_common.py`,
 `verify_v212_srte.py` were written after the plan commit
 67bae5c18 and are committed with this batch (same as v186–v211
 practice); no v212 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_virtualtemplateip`)
+
+Generator: `gen_corpus_v212.py iv_virtualtemplateip`. All 18
+classes.
+
+- generated **160**; yangson drops **0**; prompt dedupes **0**
+- final **160**: splits train 133 / dev 27; verdicts
+  invalid 72 / valid 88
+- independent verification `verify_v212_iv.py`: **160 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **60 checked, 0 errors**
