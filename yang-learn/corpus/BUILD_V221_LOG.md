@@ -57,3 +57,46 @@ Note: `gen_corpus_v221.py`, `verify_v221_common.py`,
 after the plan commit ea76eeae4 and are committed with this
 batch (same as v20–v220 practice); no v221 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_vlanisis`)
+
+Generator: `gen_corpus_v221.py rs_vlanisis`. Profiles P799–P804,
+24 distinct range leaves.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 231 / not_allowed 129
+- independent verification `verify_v221_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** — RS records carry no yangson arbitration
+  (profile rules, `validation: {tool: none}`)
+- prompt-collision dedupes: 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  were v220; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v221 120
+- corpus total after v221: **train 180,791** / dev 10,566 /
+  holdouts 33,449
+- coverage (strict, v3_coverage.py): before v221 75,175 raw /
+  39,775 normalized → after v221 additions **75,175 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v220; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v221_addendum.json`
+- git freeze check: no v1–v220 corpus file modified by this
+  build (all v221 work in new files)
+- MILESTONE: with v221 the isis-under-Vlan subtree has
+  full IV/SR/TE/RS depth over the v216 probe map (42 GO classes,
+  RS over all 24 range leaves; the remaining 18 enumeration
+  leaves keep their v220 IV/SR/TE depth only). Next frontier: the
+  deferred Vlan protocol subtrees (ip, then ipv6 — 46 GO
+  classes), the remaining non-reserved interface list types,
+  cross-family compositions, or the held B1 library extension.
+  Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
