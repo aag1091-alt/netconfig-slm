@@ -80,3 +80,32 @@ eligible classes only.
 - final **190**: SR 95 / TE 95; splits train 164 / dev 26
 - independent verification `verify_v210_srte.py`: **190 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 2 (both SR/TE batch 3)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v211; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +427 / dev +52; holdout-v210 132
+- corpus total after v210: **train 175,662** / dev 10,147 /
+  holdouts 31,893
+- coverage (strict, v3_coverage.py): before v210 75,175 raw /
+  39,775 normalized → after v210 additions **75,175 raw /
+  39,775 normalized** (flat by design — every IV/SR/TE
+  rule-target leaf was already evidenced; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v210_addendum.json`
+- git freeze check: no v1–v209 corpus file modified by this
+  build (all v210 work in new files)
+- MILESTONE: with v210 the isis-under-Virtual-Template subtree
+  has IV/SR/TE depth over the v206 probe map. Next frontier: RS
+  profiles over these classes (v211), then the remaining deferred
+  Virtual-Template protocol subtrees (ip 18, ipv6 3 GO classes),
+  the remaining non-reserved interface list types, cross-family
+  compositions, or the held B1 library extension. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
