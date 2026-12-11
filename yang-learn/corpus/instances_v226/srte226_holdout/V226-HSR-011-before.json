@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 24,
+     "mpls": {
+      "Cisco-IOS-XE-mpls:label": {
+       "protocol": "both"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
