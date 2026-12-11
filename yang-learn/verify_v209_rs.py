@@ -18,7 +18,7 @@ def main() -> int:
         exclude_names={"train_v209_additions.jsonl",
                        "dev_v209_additions.jsonl"},
         exclude_part_dirs={"parts_v209"})
-    return check_rs_records(records, "rs_v199", others,
+    return check_rs_records(records, "rs_v209", others,
                             {"P751", "P752", "P753", "P754", "P755",
                              "P756"})
 
