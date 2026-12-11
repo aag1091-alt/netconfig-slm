@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "map": {
+         "cos": {
+          "cos-range": {
+           "start-range-val": 7
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

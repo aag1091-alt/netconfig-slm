@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 3,
+     "Cisco-IOS-XE-ethernet:plim": {
+      "qos": {
+       "input": {
+        "queue_new": {
+         "zero": {
+          "pause": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

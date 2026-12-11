@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-l2vpn:xconnect": {
+      "vcid": 4294967295
+     }
+    }
+   ]
+  }
+ }
+}

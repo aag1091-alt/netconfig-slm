@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 3,
+     "Cisco-IOS-XE-lisp:lisp": {
+      "mobility": {
+       "dynamic-eid": [
+        {
+         "dynamic-eid-name": 3,
+         "nbr-proxy-reply": {}
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
