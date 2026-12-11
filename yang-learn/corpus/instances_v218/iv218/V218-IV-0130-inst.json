@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "cost": {
+       "dynamic": {
+        "weight": {
+         "throughput": {
+          "value": 100
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

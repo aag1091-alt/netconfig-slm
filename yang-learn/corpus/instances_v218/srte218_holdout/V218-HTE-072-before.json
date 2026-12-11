@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 9000,
+        "ipv4": {
+         "multi-area-config": {
+          "multi-area-id-cost": [
+           {
+            "area-id": 1,
+            "cost": 3
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
