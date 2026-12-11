@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-lisp:lisp": {
+      "mobility": {
+       "liveness": {
+        "ttl": 254
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

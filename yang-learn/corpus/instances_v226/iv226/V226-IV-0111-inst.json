@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 2,
+     "uplink-extension": {
+      "interface": {
+       "Loopback": 1073741823
+      }
+     }
+    }
+   ]
+  }
+ }
+}
