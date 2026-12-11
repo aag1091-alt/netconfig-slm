@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 24,
+     "isis": {
+      "Cisco-IOS-XE-isis:hello-multiplier-lan": {
+       "hello-multiplier": [
+        {
+         "levels": "level-1",
+         "value": 998
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

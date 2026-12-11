@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 24,
+     "isis": {
+      "Cisco-IOS-XE-isis:remote-psnp-delay": {}
+     }
+    }
+   ]
+  }
+ }
+}
