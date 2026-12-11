@@ -58,3 +58,14 @@ Note: `gen_corpus_v225.py`, `verify_v225_common.py`,
 after the plan commit 576e27935 and are committed with this batch
 (same as v20–v224 practice); no v225 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_vlanipv6`)
+
+Generator: `gen_corpus_v225.py rs_vlanipv6`. Profiles P815–P820.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 227 /
+  not_allowed 133
+- independent verification `verify_v225_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
