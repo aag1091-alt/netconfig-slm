@@ -86,3 +86,32 @@ eligible classes only.
 - final **96**: SR 48 / TE 48; splits train 70 / dev 26
 - independent verification `verify_v212_srte.py`: **96 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v213; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +203 / dev +53; holdout-v212 60
+- corpus total after v212: **train 176,200** / dev 10,225 /
+  holdouts 32,073
+- coverage (strict, v3_coverage.py): before v212 75,175 raw /
+  39,775 normalized → after v212 additions **75,175 raw /
+  39,775 normalized** (flat by design — every IV/SR/TE
+  rule-target leaf was already evidenced; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v212_addendum.json`
+- git freeze check: no v1–v211 corpus file modified by this
+  build (all v212 work in new files)
+- MILESTONE: with v212 the ip-under-Virtual-Template subtree
+  has IV/SR/TE depth over the v206 probe map. Next frontier: RS
+  profiles over these classes (v213), then the last deferred
+  Virtual-Template protocol subtree (ipv6, 3 GO classes), the
+  remaining non-reserved interface list types, cross-family
+  compositions, or the held B1 library extension. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
