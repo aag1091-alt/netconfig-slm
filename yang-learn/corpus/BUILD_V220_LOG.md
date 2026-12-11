@@ -100,3 +100,28 @@ Generator: `gen_corpus_v220.py srte_vlanisis`. SR/TE over the
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v221; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +413 / dev +60; holdout-v220 130
+- corpus total after v220: **train 180,456** / dev 10,541 /
+  holdouts 33,329
+- coverage (strict, v3_coverage.py): before v220 75,175 raw /
+  39,775 normalized → after v220 additions **75,175 raw /
+  39,775 normalized** (flat — every in-scope leaf was already
+  evidenced by the v5–v21 PM breadth; 97.6% of the 77,026 goal;
+  depth tranches over interface subtrees are flat by design)
+- manifest: `corpus/manifest_v220_addendum.json`
+- git freeze check: no v1–v219 corpus file modified by this
+  build (all v220 work in new files)
+- MILESTONE: with v220 the isis-under-Vlan classes have
+  IV/SR/TE depth over the v216 probe map (42 GO classes;
+  SR/TE depth realized over the classes whose states yangson
+  accepts, the rejecting classes' pairs dropped and disclosed
+  above). Next frontier: RS profiles over these classes
+  (v221), then the deferred Vlan protocol subtrees (ip, then
+  ipv6 — 46 GO classes), the remaining non-reserved interface
+  list types, cross-family compositions, or the held B1
+  library extension. Blockers unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
