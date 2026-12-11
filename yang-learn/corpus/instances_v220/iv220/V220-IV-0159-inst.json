@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 1,
+     "isis": {
+      "Cisco-IOS-XE-isis:ipv6": {
+       "fast-reroute": {
+        "ti-lfa": {
+         "protection": {
+          "fast-reroute-tilfa-list": [
+           {
+            "levels": "level-1",
+            "ti-lfa-maximum-metric": 4294967296
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

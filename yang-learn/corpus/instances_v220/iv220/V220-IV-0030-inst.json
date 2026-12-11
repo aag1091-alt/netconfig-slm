@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 1,
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "candidate": {
+        "fast-reroute-candidate-list": [
+         {
+          "levels": "level-2"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

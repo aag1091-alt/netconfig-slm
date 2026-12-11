@@ -65,3 +65,15 @@ Note: `gen_corpus_v220.py`, `verify_v220_common.py`,
 `verify_v220_srte.py` were written after the plan commit
 65c443c6e and are committed with this batch (same as v20–v219
 practice); no v220 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_vlanisis`)
+
+Generator: `gen_corpus_v220.py iv_vlanisis`. IV over all 42
+isis classes.
+
+- generated **289**; yangson drops **0**; prompt dedupes **0**
+- final **289**: splits train 255 / dev 34; verdicts
+  invalid 132 / valid 157
+- independent verification `verify_v220_iv.py`: **289 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **130 checked, 0 errors**
