@@ -111,3 +111,35 @@ the 3 eligible classes only.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v231; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +0 / dev +44; holdout-v230 14
+- corpus total after v230: **train 184,180** / dev 10,933 /
+  holdouts 34,483
+- train +0 is the whole-group dev-quota outcome disclosed in
+  batches 2–3 (both parts total 22 records, under the 26
+  quota): every v230 train/dev record lands in dev, and
+  `train_v230_additions.jsonl` is an empty file by construction.
+  The tranche's gain is IV/SR/TE depth in the dev/holdout
+  splits over the 4 isis-under-Loopback classes, reported as
+  such — not padded, not hand-moved into train.
+- coverage (strict, v3_coverage.py): before v230 75,182 raw /
+  39,775 normalized → after v230 additions **75,182 raw /
+  39,775 normalized** (flat — every in-scope leaf was already
+  evidenced by the v5–v21 PM breadth; 97.6% of the 77,026 goal;
+  depth tranches over interface subtrees are flat by design)
+- manifest: `corpus/manifest_v230_addendum.json`
+- git freeze check: no v1–v229 corpus file modified by this
+  build (all v230 work in new files)
+- MILESTONE: with v230 the isis-under-Loopback classes have
+  full IV/SR/TE depth over the v226 probe map (4 GO classes).
+  Next frontier: RS profiles over these classes (v231 — thin
+  supply: only 1 range leaf, so the v231 plan must choose a
+  reduced profile shape or fold isis RS into a later combined
+  tranche, as flagged in the v230 plan §5), then the deferred
+  Loopback protocol subtrees (ip, then ipv6 — 46 GO classes),
+  the remaining non-reserved interface list types,
+  cross-family compositions, or the held B1 library extension.
+  Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
