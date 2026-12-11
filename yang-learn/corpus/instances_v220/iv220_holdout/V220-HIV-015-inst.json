@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 24,
+     "isis": {
+      "Cisco-IOS-XE-isis:fast-reroute": {
+       "remote-lfa": {
+        "protection": {
+         "fast-reroute-remote-lfa-list": [
+          {
+           "levels": "not-a-real-value"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
