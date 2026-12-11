@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 1,
+     "ipv6": {
+      "nd": {
+       "Cisco-IOS-XE-nd:ra": {
+        "specific-route": [
+         {
+          "specific-route": "2001:db8::/32",
+          "preference": "Low"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
