@@ -79,3 +79,16 @@ ospfv3 classes.
 - independent verification `verify_v218_iv.py`: **903 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **332 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_vlanospf`)
+
+Generator: `gen_corpus_v218.py srte_vlanospf`. SR/TE over the
+67 eligible classes only.
+
+- generated **536**; yangson drops **32** (after:invalid 24 /
+  before:invalid 8 — the known ospfv3 classes whose SR/TE
+  states yangson rejects, cf. the v208/v198 logs; dropped,
+  never relabeled); prompt dedupes **0**
+- final **504**: splits train 478 / dev 26; SR 252 / TE 252
+- independent verification `verify_v218_srte.py`: **504
+  checked, 0 errors** (first run clean)
