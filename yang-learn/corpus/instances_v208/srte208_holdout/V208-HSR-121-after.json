@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 9000,
+        "multi-area": {
+         "cost": 65533
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
