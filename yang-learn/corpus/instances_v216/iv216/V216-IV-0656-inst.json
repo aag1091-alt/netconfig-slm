@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ethernet:port-settings": {
+      "duplex": "bogus-value"
+     }
+    }
+   ]
+  }
+ }
+}

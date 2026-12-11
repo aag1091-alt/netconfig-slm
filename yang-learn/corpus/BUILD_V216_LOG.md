@@ -79,3 +79,23 @@ Note: `gen_corpus_v216.py`, `verify_v216_common.py`,
 `verify_v216_srte.py` were written after the plan commit
 6e43378f1 and are committed with this batch (same as v20–v215
 practice); no v216 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_vlan`)
+
+Generator: `gen_corpus_v216.py iv_vlan`. All 94 classes.
+
+- generated **756**; yangson drops **9** — all 9 are the
+  train cases of the same lisp class as the holdout drops
+  (`/native/interface/Vlan/lisp/mobility/dynamic-eid/nbr-proxy-reply/requests`,
+  record IDs V216-IV-0319–0327: 4 node-mismatch / 5 verdict);
+  its fuller generator states are rejected by yangson in
+  every context, so the class contributes no IV records to
+  v216 — dropped, never relabeled, disclosed here (the
+  established drop mechanism; cf. the SR/TE drop precedents
+  in earlier tranches)
+- prompt dedupes **0**
+- final **747**: splits train 720 / dev 27; verdicts
+  invalid 326 / valid 421
+- independent verification `verify_v216_iv.py`: **747 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **302 checked, 0 errors**
