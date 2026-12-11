@@ -72,3 +72,23 @@ Generator: `gen_corpus_v214.py iv_virtualtemplateipv6`. All 3 classes.
 - independent verification `verify_v214_iv.py`: **23 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **12 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_virtualtemplateipv6`)
+
+Generator: `gen_corpus_v214.py srte_virtualtemplateipv6`. The 3 eligible
+classes only.
+
+- generated **24**; yangson drops **0**; prompt dedupes **0**
+- final **24**: splits train 0 / dev 24; families SR 12 / TE 12
+  (same disclosed whole-group quota outcome as batch 2: 12 scenario
+  groups totalling 24 records, all under the quota 26)
+- independent verification `verify_v214_srte.py`: **24 checked,
+  0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: 0 across all batches
+- prompt-collision dedupes: 0 across all batches
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v215; PM breadth exhausted at v21; PV NO_RENDERER
