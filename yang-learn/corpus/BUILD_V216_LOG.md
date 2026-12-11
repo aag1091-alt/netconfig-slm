@@ -125,3 +125,28 @@ eligible classes, 4 variants each.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v217; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +1,152 / dev +53; holdout-v216 302
+- corpus total after v216: **train 178,022** / dev 10,375 /
+  holdouts 32,627
+- coverage (strict, v3_coverage.py): before v216 75,175 raw /
+  39,775 normalized → after v216 additions **75,175 raw /
+  39,775 normalized** (flat — every in-scope leaf was already
+  evidenced by the v5–v21 PM breadth; 97.6% of the 77,026 goal;
+  the v206 Virtual-Template-native tranche was likewise flat)
+- manifest: `corpus/manifest_v216_addendum.json`
+- git freeze check: no v1–v215 corpus file modified by this
+  build (all v216 work in new files)
+- MILESTONE: with v216 the Vlan interface-native subtrees have
+  IV/SR/TE depth over the v216 probe map (94 GO classes, one
+  class — lisp nbr-proxy-reply/requests — contributing no
+  records after yangson drops, disclosed above). Next
+  frontier: RS profiles over these classes (v217), then the
+  deferred Vlan protocol subtrees (ospfv3 first — 191 GO
+  classes), the remaining non-reserved interface list types,
+  cross-family compositions, or the held B1 library
+  extension. Blockers unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
