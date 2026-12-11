@@ -58,3 +58,17 @@ Note: `gen_corpus_v214.py`, `verify_v214_common.py`,
 `verify_v214_srte.py` were written after the plan commit
 7bd84e0e5 and are committed with this batch (same as v20–v213
 practice); no v214 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_virtualtemplateipv6`)
+
+Generator: `gen_corpus_v214.py iv_virtualtemplateipv6`. All 3 classes.
+
+- generated **23**; yangson drops **0**; prompt dedupes **0**
+- final **23**: splits train 0 / dev 23; verdicts invalid 10 / valid 13
+  (split outcome disclosed: the per-part dev quota 26 with
+  whole-group assignment — 3 scenario groups totalling 23 records,
+  all under the quota — puts every IV record in dev; the quota was
+  carried unchanged from v212 per the plan, not adjusted)
+- independent verification `verify_v214_iv.py`: **23 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **12 checked, 0 errors**
