@@ -64,3 +64,15 @@ Note: `gen_corpus_v231.py`, `verify_v231_common.py`,
 `verify_v231_srte.py` were written after the plan commit
 1bdc0a75e and are committed with this batch (same as v20–v230
 practice); no v231 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_loopbackip`)
+
+Generator: `gen_corpus_v231.py iv_loopbackip`. IV over all 35
+ip classes.
+
+- generated **313**; yangson drops **0**; prompt dedupes **0**
+- final **313**: splits train 286 / dev 27; verdicts
+  invalid 140 / valid 173
+- independent verification `verify_v231_iv.py`: **313 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **124 checked, 0 errors**

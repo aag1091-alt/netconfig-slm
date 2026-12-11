@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 2,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "last-member-query-interval": 25501
+      }
+     }
+    }
+   ]
+  }
+ }
+}
