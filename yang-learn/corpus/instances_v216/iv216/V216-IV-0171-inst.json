@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-vlan:glbp": {
+      "range": [
+       {
+        "range": 1,
+        "timers": {
+         "msec": {
+          "range": [
+           {
+            "range": 50,
+            "range0": 181
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
