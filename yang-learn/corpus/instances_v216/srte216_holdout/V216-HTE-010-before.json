@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-vlan:glbp": {
+      "range": [
+       {
+        "range": 1,
+        "preempt": {
+         "delay": {}
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

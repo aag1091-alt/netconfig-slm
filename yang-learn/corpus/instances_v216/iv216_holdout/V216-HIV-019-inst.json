@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-crypto:crypto": {
+      "ipsec": {
+       "df-bit": "not-a-real-value"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

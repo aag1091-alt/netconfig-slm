@@ -1,0 +1,22 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 24,
+     "mpls": {
+      "Cisco-IOS-XE-mpls:traffic-eng": {
+       "backup-path": {
+        "Tunnel": [
+         {
+          "name": 2
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
