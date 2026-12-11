@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 24,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "tcn": {
+        "query": {
+         "count": 3
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
