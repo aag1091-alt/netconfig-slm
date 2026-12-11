@@ -58,3 +58,15 @@ Note: `gen_corpus_v224.py`, `verify_v224_common.py`,
 `verify_v224_srte.py` were written after the plan commit
 c32535e15 and are committed with this batch (same as v20–v223
 practice); no v224 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_vlanipv6`)
+
+Generator: `gen_corpus_v224.py iv_vlanipv6`. IV over all 11
+ipv6 classes.
+
+- generated **89**; yangson drops **0**; prompt dedupes **0**
+- final **89**: splits train 63 / dev 26; verdicts
+  invalid 40 / valid 49
+- independent verification `verify_v224_iv.py`: **89 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **42 checked, 0 errors**
