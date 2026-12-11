@@ -70,3 +70,23 @@ Note: `gen_corpus_v226.py`, `verify_v226_common.py`,
 057814589 and are committed with this batch (same as
 v20–v225 practice); no v226 generation preceded the plan
 commit.
+
+## Batch 2 — IV (`iv_loopback`)
+
+Generator: `gen_corpus_v226.py iv_loopback`. All 15 classes.
+
+- generated **122**; yangson drops **9** — all 9 are the
+  train cases of the same lisp class as the holdout drops
+  (`/native/interface/Loopback/lisp/mobility/dynamic-eid/nbr-proxy-reply/requests`,
+  record IDs V226-IV-0037–0045: 4 node-mismatch / 5 verdict);
+  its fuller generator states are rejected by yangson in
+  every context, so the class contributes no IV records to
+  v226 — dropped, never relabeled, disclosed here (the
+  established drop mechanism; cf. the v216 precedent, where
+  the same class dropped identically under Vlan)
+- prompt dedupes **0**
+- final **113**: splits train 81 / dev 32; verdicts
+  invalid 50 / valid 63
+- independent verification `verify_v226_iv.py`: **113 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **42 checked, 0 errors**
