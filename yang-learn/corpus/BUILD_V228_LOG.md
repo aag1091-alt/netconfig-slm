@@ -107,3 +107,28 @@ Generator: `gen_corpus_v228.py srte_loopbackospf`. SR/TE over the
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v229; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +1,354 / dev +53; holdout-v228 332
+- corpus total after v228: **train 183,845** / dev 10,864 /
+  holdouts 34,349
+- coverage (strict, v3_coverage.py): before v228 75,182 raw /
+  39,775 normalized → after v228 additions **75,182 raw /
+  39,775 normalized** (flat — every in-scope leaf was already
+  evidenced by the v5–v21 PM breadth; 97.6% of the 77,026 goal;
+  depth tranches over interface subtrees are flat by design)
+- manifest: `corpus/manifest_v228_addendum.json`
+- git freeze check: no v1–v227 corpus file modified by this
+  build (all v228 work in new files)
+- MILESTONE: with v228 the ospfv3-under-Loopback classes have
+  IV/SR/TE depth over the v226 probe map (103 GO classes;
+  SR/TE depth realized over the classes whose states yangson
+  accepts, the rejecting classes' pairs dropped and disclosed
+  above). Next frontier: RS profiles over these classes
+  (v229), then the deferred Loopback protocol subtrees (isis,
+  then ip/ipv6 — 50 GO classes), the remaining non-reserved
+  interface list types, cross-family compositions, or the
+  held B1 library extension. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
