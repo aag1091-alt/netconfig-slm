@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 2,
+        "manet": {
+         "peering": {
+          "link-metrics-config": {
+           "link-metrics-value": 65534
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

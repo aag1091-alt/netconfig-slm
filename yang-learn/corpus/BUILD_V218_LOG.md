@@ -67,3 +67,15 @@ Note: `gen_corpus_v218.py`, `verify_v218_common.py`,
 `verify_v218_srte.py` were written after the plan commit
 940ca12f9 and are committed with this batch (same as v20–v217
 practice); no v218 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_vlanospf`)
+
+Generator: `gen_corpus_v218.py iv_vlanospf`. IV over all 103
+ospfv3 classes.
+
+- generated **903**; yangson drops **0**; prompt dedupes **0**
+- final **903**: splits train 873 / dev 30; verdicts
+  invalid 404 / valid 499
+- independent verification `verify_v218_iv.py`: **903 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **332 checked, 0 errors**
