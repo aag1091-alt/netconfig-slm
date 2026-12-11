@@ -81,3 +81,24 @@ Generator: `gen_corpus_v211.py rs_virtualtemplateisis`. Profiles P759–P764.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE for these classes landed in v210; PM breadth
   exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v211 120
+- corpus total after v211: **train 175,997** / dev 10,172 /
+  holdouts 32,013
+- coverage (strict, v3_coverage.py): before v211 75,175 raw /
+  39,775 normalized → after v211 additions **75,175 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v210; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v211_addendum.json`
+- git freeze check: no v1–v210 corpus file modified by this
+  build (all v211 work in new files)
+- MILESTONE: with v211 the isis-under-Virtual-Template subtree
+  has full IV/SR/TE/RS depth over the v206 probe map (RS over
+  all 24 range classes). Next frontier: the remaining deferred
+  Virtual-Template protocol subtrees (ip 18, ipv6 3 GO classes),
+  the remaining non-reserved interface list types, cross-family
+  compositions, or the held B1 library extension. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
