@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "multi-area-config": {
+       "multi-area-id-cost": [
+        {
+         "area-id": 1,
+         "cost": 65536
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

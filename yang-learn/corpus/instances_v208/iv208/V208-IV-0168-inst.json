@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Virtual-Template": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "manet": {
+       "peering": {
+        "link-metrics-config": {
+         "link-metrics-value": 0
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
