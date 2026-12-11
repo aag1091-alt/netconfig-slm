@@ -361,7 +361,7 @@ def gen_rs(force: bool = False) -> dict:
     if not batch_guard("rs_loopback", force):
         return {"skipped": True}
     facts, revs = V4.wide_facts(), V4.mod_revisions()
-    records = _rs_records(_rs_profiles225(), "V227-RS", "rs227",
+    records = _rs_records(_rs_profiles227(), "V227-RS", "rs227",
                           "template_instance_v227", facts, revs)
     records, n_dedup = dedupe(records, all_prompts(
         exclude=PARTS / "rs_loopback.jsonl"))

@@ -62,3 +62,22 @@ Note: `gen_corpus_v227.py`, `verify_v227_common.py`,
 after the plan commit 6b7c54463 and are committed with this batch
 (same as v20–v226 practice); no v227 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_loopback`)
+
+Generator: `gen_corpus_v227.py rs_loopback`. Profiles P823–P828.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts allowed 230 /
+  not_allowed 130
+- independent verification `verify_v227_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+One generator fix disclosed: the first `rs_loopback` invocation
+failed with a NameError before any record was written — the
+adapted gen_rs still called the v225 profile function name
+(`_rs_profiles225`); the call was corrected to
+`_rs_profiles227` in the adaptation script and the generator
+regenerated (that one-line change is committed with this batch);
+no labels changed.
