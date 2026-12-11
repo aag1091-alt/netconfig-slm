@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "priority": 2
+     }
+    }
+   ]
+  }
+ }
+}
