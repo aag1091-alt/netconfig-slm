@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 1,
+     "ip": {
+      "Cisco-IOS-XE-ospf:router-ospf": {
+       "ospf": {
+        "authentication-key": {
+         "auth-type": 7
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

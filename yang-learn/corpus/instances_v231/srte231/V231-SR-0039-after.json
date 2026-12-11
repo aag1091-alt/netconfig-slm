@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 3,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "querier-timeout": 61
+      }
+     }
+    }
+   ]
+  }
+ }
+}
