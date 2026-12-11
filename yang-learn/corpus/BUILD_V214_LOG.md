@@ -92,3 +92,29 @@ classes only.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v215; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +0 / dev +47; holdout-v214 12
+  (train +0 is the disclosed whole-group quota outcome of
+  batches 2–3 — every IV/SR/TE record in this 3-class tranche
+  landed in dev; no record was moved or relabelled to change it)
+- corpus total after v214: **train 176,535** / dev 10,297 /
+  holdouts 32,205
+- coverage (strict, v3_coverage.py): before v214 75,175 raw /
+  39,775 normalized → after v214 additions **75,175 raw /
+  39,775 normalized** (flat — the 3 ipv6-under-Virtual-Template
+  leaves were already directly evidenced by PM breadth;
+  97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v214_addendum.json`
+- git freeze check: no v1–v213 corpus file modified by this
+  build (all v214 work in new files)
+- MILESTONE: with v214 the ipv6-under-Virtual-Template subtree
+  has IV/SR/TE depth over the v206 probe map, completing all
+  four deferred Virtual-Template protocol subtrees (ospfv3
+  v208/v209, isis v210/v211, ip v212/v213, ipv6 v214). Next
+  frontier: RS profiles over the ipv6 classes (v215), the
+  remaining non-reserved interface list types, cross-family
+  compositions, or the held B1 library extension. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
