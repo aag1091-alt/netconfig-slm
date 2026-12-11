@@ -53,3 +53,24 @@ Note: `gen_corpus_v219.py`, `verify_v219_common.py`,
 after the plan commit 4ad3c4242 and are committed with this
 batch (same as v20–v218 practice); no v219 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_vlanospf`)
+
+Generator: `gen_corpus_v219.py rs_vlanospf`. Profiles P791–P796,
+24 distinct range leaves.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 233 / not_allowed 127
+- independent verification `verify_v219_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** — RS records carry no yangson arbitration
+  (profile rules, `validation: {tool: none}`)
+- prompt-collision dedupes: 0
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  were v218; PM breadth exhausted at v21; PV NO_RENDERER
