@@ -1,0 +1,24 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 1,
+     "isis": {
+      "Cisco-IOS-XE-isis:isis-lan": {
+       "authentication-lan": {
+        "authentication": {
+         "key-chain": [
+          {
+           "levels": "level-1"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
