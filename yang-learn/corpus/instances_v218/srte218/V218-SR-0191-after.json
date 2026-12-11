@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Vlan": [
+    {
+     "name": 3,
+     "Cisco-IOS-XE-ospfv3:ospfv3": {
+      "process-id": [
+       {
+        "id": 3
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
