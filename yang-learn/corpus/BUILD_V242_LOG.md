@@ -76,3 +76,20 @@ Generator: `gen_corpus_v242.py iv_ucse`. All 68 classes.
 - independent verification `verify_v242_iv.py`: **531 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV train part landed: **210 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_ucse`)
+
+Generator: `gen_corpus_v242.py srte_ucse`. The 37 eligible classes.
+
+- generated **296**; yangson drops **0**; prompt dedupes **4**
+- final **292**: SR 146 / TE 146; splits train 266 / dev 26
+- independent verification `verify_v242_srte.py`: **292 checked,
+  0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **4** (all in SR/TE; IV 0, holdout 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v243; PM breadth exhausted at v21; PV NO_RENDERER
