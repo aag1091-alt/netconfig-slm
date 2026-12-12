@@ -65,3 +65,14 @@ Note: `gen_corpus_v242.py`, `verify_v242_common.py`,
 `verify_v242_srte.py` were written after the plan commit
 c4e407d3e and are committed with this batch (same as v93–v241
 practice); no v242 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_ucse`)
+
+Generator: `gen_corpus_v242.py iv_ucse`. All 68 classes.
+
+- generated **531**; yangson drops **0**; prompt dedupes **0**
+- final **531**: splits train 500 / dev 31; verdicts
+  invalid 230 / valid 301
+- independent verification `verify_v242_iv.py`: **531 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV train part landed: **210 checked, 0 errors**
