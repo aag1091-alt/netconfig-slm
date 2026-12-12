@@ -60,3 +60,14 @@ Note: `gen_corpus_v246.py`, `verify_v246_common.py`,
 `verify_v246_srte.py` were written after the plan commit
 bd8e31cd7 and are committed with this batch (same as v20–v245
 practice); no v246 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_serial`)
+
+Generator: `gen_corpus_v246.py iv_serial`. All 28 classes.
+
+- generated **243**; yangson drops **0**; prompt dedupes **0**
+- final **243**: splits train 216 / dev 27; verdicts
+  invalid 108 / valid 135
+- independent verification `verify_v246_iv.py`: **243 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV train part landed: **96 checked, 0 errors**
