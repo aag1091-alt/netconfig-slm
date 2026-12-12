@@ -91,3 +91,48 @@ eligible classes, 4 variants each.
 - independent verification `verify_v244_srte.py`: **24 checked,
   0 errors** (first run clean); holdout re-verified after the
   SR/TE train part landed: **12 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0**
+- prompt dedupes: **0**
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v245; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +0 / dev +47; holdout-v244 12
+- corpus total after v244: **train 188,375** / dev 11,451 /
+  holdouts 35,837
+- train +0 is the whole-group dev-quota outcome disclosed in
+  batches 2–3 (both parts total 47 records in groups under
+  the 26 quota): every v244 train/dev record lands in dev, and
+  `train_v244_additions.jsonl` is an empty file by
+  construction. The tranche's gain is IV/SR/TE depth in the
+  dev/holdout splits over the 3 ipv6-under-ucse classes,
+  reported as such — not padded, not hand-moved into train
+  (the v230/v240 precedent).
+- coverage (strict, v3_coverage.py): before v244 75,189 raw /
+  39,775 normalized → after v244 additions **75,189 raw /
+  39,775 normalized** (flat by design — every in-scope
+  ucse/ipv6 leaf was already evidenced by PM breadth; 97.6%
+  of the 77,026 goal)
+- manifest: `corpus/manifest_v244_addendum.json`
+- git freeze check: no v1–v243 corpus file modified by this
+  build (all v244 work in new files; v235 added no files)
+- MILESTONE: with v244 the ucse tree is complete on the v242
+  probe map — interface-native (v242/v243) and ipv6 (v244)
+  all have depth; no protocol-subtree GO classes remain
+  deferred for ucse. Next frontier: RS profiles over the
+  ucse/ipv6 classes (v245 — very thin supply: only 2 range
+  leaves, so the v245 plan must choose a reduced profile
+  shape or fold ipv6 RS into a later combined tranche, as
+  flagged in the v244 plan §5), then the other remaining
+  non-reserved single-level interface list types (Serial,
+  vmi, LISP, Multilink, Vif, overlay and smaller types),
+  cross-family compositions, or a planned companion-state
+  extension for the v235 Port-channel-subinterface ground.
+  Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER,
+  PCS_PARENT_MUST); reserved pools stay holdout-only;
+  training held, $0 spend.
