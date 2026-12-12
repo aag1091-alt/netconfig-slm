@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "VirtualPortGroup": [
+    {
+     "name": 2,
+     "backup": {
+      "interface": {
+       "Loopback": 2147483646
+      }
+     }
+    }
+   ]
+  }
+ }
+}

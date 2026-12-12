@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "VirtualPortGroup": [
+    {
+     "name": 1,
+     "uplink-extension": {
+      "interface": {
+       "MFR": -1
+      }
+     }
+    }
+   ]
+  }
+ }
+}

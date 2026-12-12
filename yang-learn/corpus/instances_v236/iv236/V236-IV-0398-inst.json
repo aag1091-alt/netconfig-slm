@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "VirtualPortGroup": [
+    {
+     "name": 1,
+     "Cisco-IOS-XE-ethernet:port-settings": {
+      "duplex": "full"
+     }
+    }
+   ]
+  }
+ }
+}
