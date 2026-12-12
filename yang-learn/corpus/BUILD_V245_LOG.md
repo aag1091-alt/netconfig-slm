@@ -56,3 +56,14 @@ Note: `gen_corpus_v245.py`, `verify_v245_common.py`,
 after the plan commit 23c4a5fc7 and are committed with this batch
 (same as v20–v244 practice); no v245 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_ucseipv6`)
+
+Generator: `gen_corpus_v245.py rs_ucseipv6`. Profiles P887–P892.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 232 / not_allowed 128
+- independent verification `verify_v245_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS train part landed: **120 checked, 0 errors**
