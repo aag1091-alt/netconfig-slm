@@ -71,3 +71,12 @@ Generator: `gen_corpus_v246.py iv_serial`. All 28 classes.
 - independent verification `verify_v246_iv.py`: **243 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV train part landed: **96 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_serial`)
+
+Generator: `gen_corpus_v246.py srte_serial`. The 20 eligible classes.
+
+- generated **160**; yangson drops **0**; prompt dedupes **2**
+- final **158**: SR 79 / TE 79; splits train 132 / dev 26
+- independent verification `verify_v246_srte.py`: **158 checked,
+  0 errors** (first run clean)
