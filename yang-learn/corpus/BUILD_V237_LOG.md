@@ -69,3 +69,35 @@ Generator: `gen_corpus_v237.py rs_vpg`. Profiles P855–P860,
 - independent verification `verify_v237_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS carries validation tool none, per
+  method)
+- prompt dedupes: **0**
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
+  depth landed in v236; PM breadth exhausted at v21; PV
+  NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v237 120
+- corpus total after v237: **train 186,401** / dev 11,172 /
+  holdouts 35,183
+- coverage (strict, v3_coverage.py): before v237 75,189 raw /
+  39,775 normalized → after v237 additions **75,189 raw /
+  39,775 normalized** (flat by design — every RS rule-target leaf
+  was already evidenced by v236; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v237_addendum.json`
+- git freeze check: no v1–v236 corpus file modified by this
+  build (all v237 work in new files; v235 added no files)
+- Next frontier: the deferred VirtualPortGroup protocol
+  subtrees (ip first, then ipv6 — 21 GO classes of the v236
+  probe), then the other remaining non-reserved single-level
+  interface list types (ucse, Serial, vmi, LISP, Multilink, Vif,
+  overlay and smaller types), cross-family compositions, or a
+  planned companion-state extension for the v235
+  Port-channel-subinterface ground. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved pools
+  stay holdout-only; training held, $0 spend.
