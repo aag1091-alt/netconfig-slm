@@ -57,3 +57,22 @@ Note: `gen_corpus_v244.py`, `verify_v244_common.py`,
 7aa5f9f65 and are committed with this batch (same as
 v20–v243 practice); no v244 generation preceded the plan
 commit.
+
+## Batch 2 — IV (`iv_ucseipv6`)
+
+Generator: `gen_corpus_v244.py iv_ucseipv6`. All 3 classes.
+
+- generated **23**; yangson drops **0**
+- prompt dedupes **0**
+- final **23**: splits train 0 / dev 23; verdicts
+  invalid 10 / valid 13
+- split note: the per-part dev quota (26) is filled with whole
+  scenario groups (the v3/v4 `assign_splits` discipline), and
+  this small part's groups total 23 records — under the quota —
+  so the whole IV part lands in dev. No records were moved by
+  hand; this is the established method applied to a 3-class
+  tranche, disclosed here (the v230/v240 precedent, predicted
+  in plan §2).
+- independent verification `verify_v244_iv.py`: **23 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **12 checked, 0 errors**
