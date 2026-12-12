@@ -112,3 +112,40 @@ eligible classes, 4 variants each.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred
   to v241; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +0 / dev +47; holdout-v240 12
+- corpus total after v240: **train 186,939** / dev 11,297 /
+  holdouts 35,375
+- train +0 is the whole-group dev-quota outcome disclosed in
+  batches 2–3 (both parts total 47 records in groups under
+  the 26 quota): every v240 train/dev record lands in dev, and
+  `train_v240_additions.jsonl` is an empty file by
+  construction. The tranche's gain is IV/SR/TE depth in the
+  dev/holdout splits over the 3 ipv6-under-VirtualPortGroup
+  classes, reported as such — not padded, not hand-moved into
+  train (the v230 precedent).
+- coverage (strict, v3_coverage.py): before v240 75,189 raw /
+  39,775 normalized → after v240 additions **75,189 raw /
+  39,775 normalized** (flat by design — every in-scope
+  VirtualPortGroup/ipv6 leaf was already evidenced by PM
+  breadth; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v240_addendum.json`
+- git freeze check: no v1–v239 corpus file modified by this
+  build (all v240 work in new files; v235 added no files)
+- MILESTONE: with v240 the VirtualPortGroup tree is complete
+  on the v236 probe map — interface-native (v236/v237), ip
+  (v238/v239) and ipv6 (v240) all have depth; no
+  protocol-subtree GO classes remain deferred. Next frontier:
+  RS profiles over the VirtualPortGroup/ipv6 classes (v241 —
+  very thin supply: only 2 range leaves, so the v241 plan must
+  choose a reduced profile shape or fold ipv6 RS into a later
+  combined tranche, as flagged in the v240 plan §5), then the
+  other remaining non-reserved single-level interface list
+  types (ucse, Serial, vmi, LISP, Multilink, Vif, overlay and
+  smaller types), cross-family compositions, or a planned
+  companion-state extension for the v235
+  Port-channel-subinterface ground. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved pools
+  stay holdout-only; training held, $0 spend.

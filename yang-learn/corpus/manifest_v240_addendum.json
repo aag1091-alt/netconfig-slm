@@ -1,0 +1,57 @@
+{
+ "corpus": "v240 additions (tranche 237, DEPTH, IV + SR/TE, /native/interface/VirtualPortGroup/ipv6 only (3 ipv6 GO classes of the 2026-12-12 v236 fresh probe; no protocol-subtree GO classes remain deferred (ipv6 was the last), 3 ipv6 NO-GO excluded at plan time); train/dev only; benchmark v1, corpora v1-v239 and holdouts v3-v239 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v240.py",
+ "plan": "yang-learn/CORPUS_V240_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V240_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 0,
+   "by_family": {},
+   "by_part": {
+    "iv_vpgipv6": 0,
+    "srte_vpgipv6": 0
+   }
+  },
+  "dev_additions": {
+   "total": 47,
+   "by_family": {
+    "instance_validity": 23,
+    "state_reconstruction": 12,
+    "typed_edit": 12
+   },
+   "by_part": {
+    "iv_vpgipv6": 23,
+    "srte_vpgipv6": 24
+   }
+  }
+ },
+ "held_out_v240": {
+  "total": 12,
+  "by_family": {
+   "instance_validity": 6,
+   "state_reconstruction": 3,
+   "typed_edit": 3
+  },
+  "file": "holdout_v240.jsonl",
+  "overlap": "zero prompts shared with any v1-v240 train/dev file, holdout-v3..v239 or benchmark v1 (gated in-generator; independently verified by verify_v240_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68248,
+  "before_v240_raw": 75189,
+  "before_v240_normalized": 39775,
+  "with_v240_additions_raw": 75189,
+  "with_v240_additions_normalized": 39775,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v239): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v240_holdout.py, verify_v240_iv.py, verify_v240_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella (probed 2026-12-04 in v61/v65/v76) and for Cisco-IOS-XE-mdns-gateway (v76) and for Cisco-IOS-XE-track (v78). The v80 fresh probe additionally found three radius-server classes NO-GO with minimal chain states (v80 plan section 1), the v84 probe five snmp pimstdmib period classes NO-GO, the v86 probe all 19 buffers candidates NO-GO / PRE_EXCLUDED, and the v88 probe four mac classes and two system mmode classes NO-GO, and the v92 probe the whole /native/ip + /native/ipv6 trees NO-GO (195 classes, RawMemberError). The v236 fresh probe of the VirtualPortGroup slice (91 candidates) found 78 GO / 13 NO-GO / 0 PRE_EXCLUDED with the unqualified-interface encoding (v240 plan section 1); the 13 NO-GO classes are excluded at plan time; in v240 the three ipv6 NO-GO classes are excluded via NO_GO and the 3 ipv6 GO classes are in scope (no protocol-subtree GO classes remain deferred after this tranche \u2014 ipv6 was the last, the v93 pattern). Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v240: VirtualPortGroup/ipv6 RS profiles are deferred to v241 (plan section 5)."
+ ]
+}
