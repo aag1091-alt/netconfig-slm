@@ -56,3 +56,14 @@ Note: `gen_corpus_v241.py`, `verify_v241_common.py`,
 after the plan commit f0a89c218 and are committed with this batch
 (same as v20–v240 practice); no v241 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_vpgipv6`)
+
+Generator: `gen_corpus_v241.py rs_vpgipv6`. Profiles P871–P876.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 232 / not_allowed 128
+- independent verification `verify_v241_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS train part landed: **120 checked, 0 errors**
