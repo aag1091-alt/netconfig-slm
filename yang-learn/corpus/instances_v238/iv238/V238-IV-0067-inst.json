@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "VirtualPortGroup": [
+    {
+     "name": 1,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "mroute-proxy": {
+        "Loopback": 2147483647
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
