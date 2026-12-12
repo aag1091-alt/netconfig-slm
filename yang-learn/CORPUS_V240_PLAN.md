@@ -15,8 +15,8 @@ of the protocol subtrees v236 deferred: **ipv6 under
 VirtualPortGroup only**, mirroring v238's ip-under-VirtualPortGroup
 tranche with the subtree changed, and v233's ipv6-under-Loopback
 tranche in shape. RS over these classes is deferred to v241 (the
-v238→v239 pattern) — noting the supply is very thin (3 range
-leaves only), so v241 will need the small-supply pattern or a
+v238→v239 pattern) — noting the supply is very thin (2 range
+leaves plus 1 enumeration), so v241 will need the small-supply pattern or a
 disclosed alternative, the v233 §5 precedent.
 This tranche launches NO training, spends $0, and publishes nothing
 to Hugging Face — its records land in later snapshots.
@@ -48,16 +48,31 @@ pre-generation as a confirmation count on 2026-12-12
 in-memory transformation of the v236 generator — NO_GO replaced
 by the three VirtualPortGroup ipv6 entries, the scope filter
 replaced by the ipv6 scope) and derived **exactly 3 classes
-(3 range / 0 enumeration), 3 SR/TE-eligible, 0 PRE_EXCLUDED** —
+(2 range / 1 enumeration), 3 SR/TE-eligible, 0 PRE_EXCLUDED** —
 matching the probe. The 3 classes are:
 
-- range, eligible: `ipv6/ospf/cost` uint16 1..65535
-- range, eligible: `ipv6/ospf/packet-size` uint32 576..10000
-- range, eligible: `ipv6/ospf/transmit-delay` uint32 1..65535
+- range, eligible: `ipv6/nd/ra/interval/interval_sec` uint16 4..65535
+- range, eligible: `ipv6/nd/ra/specific-route/lifetime` uint32 0..4294967295
+- enum, eligible: `ipv6/nd/ra/specific-route/preference` {High, Medium, Low}
+
+CORRECTION (2026-12-12, before any v240 generation landed): the
+initial plan commit d8ddac8e3 listed three ipv6/ospf classes
+here in error — written from the Loopback/ipv6 pattern before
+the derivation output was read. The derivation above is the
+authoritative supply (the generator derives the same classes at
+runtime and asserts 3 / 3). A first holdout attempt started
+under the uncorrected plan was stopped before completion; no
+v240 corpus records were generated or committed under it, its
+partial instance files were deleted, and generation restarts
+from this corrected plan. Note the enum GO leaf
+`specific-route/preference` is a DIFFERENT leaf from the NO-GO
+`ipv6/nd/router-preference` (same enum values, different path):
+the probe arbitrated the former GO and the latter NO-GO.
 
 SR/TE eligibility by the established rule (not key-target, no
 choice/case ancestor, not a single-member enumeration): **3
-classes** (all three). The generator asserts 3 / 3. The three
+classes** (all three; the enumeration has three members, so it
+is not a single-member exclusion). The generator asserts 3 / 3. The three
 ipv6 NO-GO classes of the probe (ipv6/nd/ns-interval,
 ipv6/nd/reachable-time, ipv6/nd/router-preference) stay excluded;
 the generator's NO_GO set is exactly those three VirtualPortGroup
@@ -167,8 +182,8 @@ With v240 the ipv6-under-VirtualPortGroup classes have IV/SR/TE
 depth over the v236 probe map (3 GO classes), completing all
 deferred VirtualPortGroup protocol subtrees and the
 VirtualPortGroup map. RS profiles over these classes follow in
-v241 — noting the RS supply is very thin here (only 3 range
-leaves; the standard RS shape needs 24 leaf-disjoint train rules,
+v241 — noting the RS supply is very thin here (only 2 range
+leaves, the third class being an enumeration; the standard RS shape needs 24 leaf-disjoint train rules,
 so v241 will need the small-supply pattern pushed further or a
 disclosed alternative — that call belongs to the v241 plan, the
 v233 §5 precedent). What remains after that: the other remaining
