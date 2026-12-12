@@ -57,3 +57,14 @@ Note: `gen_corpus_v243.py`, `verify_v243_common.py`,
 after the plan commit 2ca7e59e7 and are committed with this batch
 (same as v20–v242 practice); no v243 generation preceded the plan
 commit.
+
+## Batch 2 — RS (`rs_ucse`)
+
+Generator: `gen_corpus_v243.py rs_ucse`. Profiles P879–P884.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 172 / not_allowed 188
+- independent verification `verify_v243_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS train part landed: **120 checked, 0 errors**
