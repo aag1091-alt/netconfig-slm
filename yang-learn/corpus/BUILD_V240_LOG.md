@@ -70,3 +70,22 @@ d8ddac8e3 and are committed with this batch (same as
 v20–v239 practice); no v240 generation preceded the plan
 commit, and no generation landed before the §1 correction
 commit 6ff2a2cd5.
+
+## Batch 2 — IV (`iv_vpgipv6`)
+
+Generator: `gen_corpus_v240.py iv_vpgipv6`. All 3 classes.
+
+- generated **23**; yangson drops **0**
+- prompt dedupes **0**
+- final **23**: splits train 0 / dev 23; verdicts
+  invalid 10 / valid 13
+- split note: the per-part dev quota (26) is filled with whole
+  scenario groups (the v3/v4 `assign_splits` discipline), and
+  this small part's groups total 23 records — under the quota —
+  so the whole IV part lands in dev. No records were moved by
+  hand; this is the established method applied to a 3-class
+  tranche, disclosed here (the v230 precedent, predicted in
+  plan §2).
+- independent verification `verify_v240_iv.py`: **23 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  IV part landed: **12 checked, 0 errors**
