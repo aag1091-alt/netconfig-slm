@@ -56,3 +56,15 @@ Note: `gen_corpus_v238.py`, `verify_v238_common.py`,
 `verify_v238_srte.py` were written after the plan commit
 63686c75f and are committed with this batch (same as
 v20–v237 practice); no v238 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_vpgip`)
+
+Generator: `gen_corpus_v238.py iv_vpgip`. All 18 classes.
+
+- generated **160**; yangson drops **0**
+- prompt dedupes **0**
+- final **160**: splits train 133 / dev 27; verdicts
+  invalid 72 / valid 88
+- independent verification `verify_v238_iv.py`: **160 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  SR/TE train part landed (see batch 3)

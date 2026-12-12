@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "VirtualPortGroup": [
+    {
+     "name": 2,
+     "ip": {
+      "Cisco-IOS-XE-igmp:igmp": {
+       "robustness-variable": 2
+      }
+     }
+    }
+   ]
+  }
+ }
+}
