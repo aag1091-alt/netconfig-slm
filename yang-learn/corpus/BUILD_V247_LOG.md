@@ -54,3 +54,14 @@ Note: `gen_corpus_v247.py`, `verify_v247_common.py`,
 after the plan commit 67f33a8db and are committed with this
 batch (same as v20–v246 practice); no v247 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_serial`)
+
+Generator: `gen_corpus_v247.py rs_serial`. Profiles P895–P900.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 182 / not_allowed 178
+- independent verification `verify_v247_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS part landed: **120 checked, 0 errors**
