@@ -57,3 +57,15 @@ Note: `gen_corpus_v237.py`, `verify_v237_common.py`,
 after the plan commit 88df319ef and are committed with this batch
 (same as v20–v236 practice); no v237 generation preceded the
 plan commit.
+
+## Batch 2 — RS (`rs_vpg`)
+
+Generator: `gen_corpus_v237.py rs_vpg`. Profiles P855–P860,
+24 distinct range leaves (plan §1).
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 178 / not_allowed 182
+- independent verification `verify_v237_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS train part landed: **120 checked, 0 errors**
