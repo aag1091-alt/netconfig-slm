@@ -93,3 +93,30 @@ Generator: `gen_corpus_v242.py srte_ucse`. The 37 eligible classes.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred to
   v243; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +766 / dev +57; holdout-v242 210
+- corpus total after v242: **train 188,040** / dev 11,379 /
+  holdouts 35,705
+- coverage (strict, v3_coverage.py): before v242 75,189 raw /
+  39,775 normalized → after v242 additions **75,189 raw /
+  39,775 normalized** (flat — every in-scope ucse leaf was
+  already evidenced by the v5–v21 PM breadth and earlier depth;
+  97.6% of the 77,026 goal). This tranche's gain is IV/SR/TE
+  depth over 68 classes, reported as such.
+- manifest: `corpus/manifest_v242_addendum.json`
+- git freeze check: no v1–v241 corpus file modified by this
+  build (all v242 work in new files)
+- MILESTONE: with v242 the ucse interface-native subtrees have
+  IV/SR/TE depth over the v242 probe map — ucse is the
+  eighteenth interface type opened. Next frontier: RS profiles
+  over the ucse native classes (v243), then the deferred
+  ucse/ipv6 subtree (3 GO classes), the other remaining
+  non-reserved single-level interface list types (Serial, vmi,
+  LISP, Multilink, Vif, overlay and smaller types),
+  cross-family compositions, or a planned companion-state
+  extension for the v235 Port-channel-subinterface ground.
+  Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER,
+  PCS_PARENT_MUST); reserved pools stay holdout-only;
+  training held, $0 spend.
