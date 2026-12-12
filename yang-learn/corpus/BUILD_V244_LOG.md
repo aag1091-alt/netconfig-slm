@@ -76,3 +76,18 @@ Generator: `gen_corpus_v244.py iv_ucseipv6`. All 3 classes.
 - independent verification `verify_v244_iv.py`: **23 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **12 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_ucseipv6`)
+
+Generator: `gen_corpus_v244.py srte_ucseipv6`. The 3
+eligible classes, 4 variants each.
+
+- generated **24**; yangson drops **0**
+- prompt dedupes **0**
+- final **24**: SR 12 / TE 12; splits train 0 / dev 24 (same
+  whole-group dev-quota effect as batch 2 — the part totals 24
+  records, under the 26 quota, so every scenario group lands
+  in dev; established method, no hand moves)
+- independent verification `verify_v244_srte.py`: **24 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  SR/TE train part landed: **12 checked, 0 errors**
