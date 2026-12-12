@@ -88,3 +88,28 @@ eligible classes, 4 variants each.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred
   to v239; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +203 / dev +53; holdout-v238 60
+- corpus total after v238: **train 186,604** / dev 11,225 /
+  holdouts 35,243
+- coverage (strict, v3_coverage.py): before v238 75,189 raw /
+  39,775 normalized → after v238 additions **75,189 raw /
+  39,775 normalized** (flat by design — every in-scope
+  VirtualPortGroup/ip leaf was already evidenced by PM breadth;
+  97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v238_addendum.json`
+- git freeze check: no v1–v237 corpus file modified by this
+  build (all v238 work in new files; v235 added no files)
+- Next frontier: RS profiles over the VirtualPortGroup/ip
+  classes (v239 — 18 range leaves, below the standard 24-rule
+  shape, so the small-supply pattern of v234 or a disclosed
+  alternative), then the deferred VirtualPortGroup/ipv6 subtree
+  (3 GO classes), the other remaining non-reserved single-level
+  interface list types (ucse, Serial, vmi, LISP, Multilink, Vif,
+  overlay and smaller types), cross-family compositions, or a
+  planned companion-state extension for the v235
+  Port-channel-subinterface ground. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved pools
+  stay holdout-only; training held, $0 spend.
