@@ -1,0 +1,20 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Loopback": [
+    {
+     "name": 1,
+     "ipv6": {
+      "nd": {
+       "Cisco-IOS-XE-nd:ra": {
+        "interval": {
+         "interval_sec": 65536
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
