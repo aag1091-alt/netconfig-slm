@@ -89,3 +89,26 @@ Generator: `gen_corpus_v240.py iv_vpgipv6`. All 3 classes.
 - independent verification `verify_v240_iv.py`: **23 checked,
   0 errors** (first run clean); holdout re-verified after the
   IV part landed: **12 checked, 0 errors**
+
+## Batch 3 — SR/TE (`srte_vpgipv6`)
+
+Generator: `gen_corpus_v240.py srte_vpgipv6`. The 3
+eligible classes, 4 variants each.
+
+- generated **24**; yangson drops **0**
+- prompt dedupes **0**
+- final **24**: SR 12 / TE 12; splits train 0 / dev 24 (same
+  whole-group dev-quota effect as batch 2 — the part totals 24
+  records, under the 26 quota, so every scenario group lands
+  in dev; established method, no hand moves)
+- independent verification `verify_v240_srte.py`: **24 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  SR/TE train part landed: **12 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0**
+- prompt dedupes: **0**
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v241; PM breadth exhausted at v21; PV NO_RENDERER
