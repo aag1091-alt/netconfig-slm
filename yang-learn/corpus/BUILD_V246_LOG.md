@@ -80,3 +80,36 @@ Generator: `gen_corpus_v246.py srte_serial`. The 20 eligible classes.
 - final **158**: SR 79 / TE 79; splits train 132 / dev 26
 - independent verification `verify_v246_srte.py`: **158 checked,
   0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **2** (all in SR/TE; IV 0, holdout 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v247; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +348 / dev +53; holdout-v246 96
+- corpus total after v246: **train 189,058** / dev 11,529 /
+  holdouts 36,053
+- coverage (strict, v3_coverage.py): before v246 75,189 raw /
+  39,775 normalized → after v246 additions **75,189 raw /
+  39,775 normalized** (flat — every in-scope Serial leaf was
+  already evidenced by the v5–v21 PM breadth and earlier depth;
+  97.6% of the 77,026 goal). This tranche's gain is IV/SR/TE
+  depth over 28 classes, reported as such.
+- manifest: `corpus/manifest_v246_addendum.json`
+- git freeze check: no v1–v245 corpus file modified by this
+  build (all v246 work in new files)
+- MILESTONE: with v246 the Serial tree has IV/SR/TE depth over
+  the v246 probe map — Serial is the nineteenth interface type
+  opened. Next frontier: RS profiles over the Serial classes
+  (v247), then the other remaining non-reserved single-level
+  interface list types (vmi, LISP, Multilink, Vif, overlay and
+  smaller types), cross-family compositions, or a planned
+  companion-state extension for the v235
+  Port-channel-subinterface ground. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved pools
+  stay holdout-only; training held, $0 spend.
