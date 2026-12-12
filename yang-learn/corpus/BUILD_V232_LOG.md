@@ -78,3 +78,31 @@ Generator: `gen_corpus_v232.py rs_loopbackip`. Profiles P839–P844,
 - relabels: 0; padding: none
 - IV / SR / TE / PM / PV: not generated in this tranche — IV/SR/TE
   were v231; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v232 120
+- corpus total after v232: **train 184,991** / dev 11,011 /
+  holdouts 34,727
+- coverage (strict, v3_coverage.py): before v232 75,182 raw /
+  39,775 normalized → after v232 additions **75,182 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v231; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v232_addendum.json`
+- git freeze check: no v1–v231 corpus file modified by this
+  build (all v232 work in new files)
+- note: the first finalize invocation was interrupted by a
+  service restart after the additions files were written and
+  the before-coverage was computed; finalize was re-run once
+  (it is idempotent — additions rewritten identically, sorted
+  by id) and completed cleanly with the counts above; no batch
+  was regenerated.
+- MILESTONE: with v232 the ip-under-Loopback subtree has
+  full IV/SR/TE/RS depth over the v226 probe map (35 GO classes,
+  RS over 24 of the 35 range leaves; the remaining 11 range
+  leaves keep their v231 IV/SR/TE depth only). Next frontier:
+  the last deferred Loopback protocol subtree (ipv6 — 11 GO
+  classes), the remaining non-reserved interface list types,
+  cross-family compositions, or the held B1 library extension.
+  Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
