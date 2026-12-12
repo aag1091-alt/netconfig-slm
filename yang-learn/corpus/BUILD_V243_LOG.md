@@ -68,3 +68,38 @@ Generator: `gen_corpus_v243.py rs_ucse`. Profiles P879–P884.
 - independent verification `verify_v243_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS carries validation tool none, per
+  method)
+- prompt dedupes: **0**
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE landed in v242; PM breadth exhausted at v21;
+  PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v243 120
+- corpus total after v243: **train 188,375** / dev 11,404 /
+  holdouts 35,825
+- coverage (strict, v3_coverage.py): before v243 75,189 raw /
+  39,775 normalized → after v243 additions **75,189 raw /
+  39,775 normalized** (flat by design — every RS rule-target
+  leaf was already evidenced by v242; 97.6% of the 77,026 goal)
+- manifest: `corpus/manifest_v243_addendum.json`
+- git freeze check: no v1–v242 corpus file modified by this
+  build (all v243 work in new files)
+- MILESTONE: with v243 the ucse interface-native subtrees have
+  full IV/SR/TE/RS depth over the v242 probe map (RS over 24 of
+  47 range leaves; the 23 remaining range leaves and the 21
+  enumeration classes keep their v242 IV/SR/TE depth only).
+  Next frontier: the deferred ucse/ipv6 subtree (3 GO classes,
+  IV/SR/TE then RS), then the other remaining non-reserved
+  single-level interface list types (Serial, vmi, LISP,
+  Multilink, Vif, overlay and smaller types), cross-family
+  compositions, or a planned companion-state extension for the
+  v235 Port-channel-subinterface ground. Blockers unchanged
+  (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved
+  pools stay holdout-only; training held, $0 spend.
