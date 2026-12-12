@@ -1,0 +1,14 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "VirtualPortGroup": [
+    {
+     "name": 2,
+     "Cisco-IOS-XE-ethernet:carrier-delay": {
+      "msec": 1
+     }
+    }
+   ]
+  }
+ }
+}

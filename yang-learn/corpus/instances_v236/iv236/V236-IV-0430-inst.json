@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "VirtualPortGroup": [
+    {
+     "name": 1,
+     "uplink-extension": {
+      "interface": {
+       "Loopback": 2147483648
+      }
+     }
+    }
+   ]
+  }
+ }
+}
