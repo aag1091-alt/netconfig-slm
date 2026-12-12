@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "VirtualPortGroup": [
+    {
+     "name": 24,
+     "Cisco-IOS-XE-ethernet:loopback": {
+      "phy": {
+       "external": "not-a-real-value"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
