@@ -79,3 +79,35 @@ classes only, op rotation set/add/unset by class index,
 - independent verification `verify_v250_srte.py`: **504
   checked, 0 errors** (first run clean); holdout re-verified
   after both train parts landed: **332 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **40** (holdout SR/TE 8 — before 2 / after 6;
+  IV 0; SR/TE 32 — before 8 / after 24); dropped records are
+  never relabeled
+- prompt dedupes: **0** (holdout 0, IV 0, SR/TE 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v251; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +1,354 / dev +53; holdout-v250 332
+- corpus total after v250: **train 191,109** / dev 11,659 /
+  holdouts 36,637
+- coverage (strict, v3_coverage.py): before v250 75,189 raw /
+  39,775 normalized → after v250 additions **75,189 raw /
+  39,775 normalized** (flat — every IV/SR/TE target leaf was
+  already evidenced by PM breadth; 97.6% of the 77,026 goal).
+  This tranche's gain is IV/SR/TE depth over 103 classes,
+  reported as such.
+- manifest: `corpus/manifest_v250_addendum.json`
+- git freeze check: no v1–v249 corpus file modified by this
+  build (all v250 work in new files)
+- MILESTONE: with v250 the vmi ospfv3 subtree has IV/SR/TE
+  depth over the v248 probe map (103 GO classes, 67
+  SR/TE-eligible). Next frontier: RS profiles over the v250
+  range classes (v251); then LISP, Multilink, Vif, overlay and
+  smaller types. Blockers unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER, PCS_PARENT_MUST); reserved pools stay
+  holdout-only; training held, $0 spend.
