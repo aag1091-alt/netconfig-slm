@@ -55,3 +55,14 @@ Note: `gen_corpus_v250.py`, `verify_v250_common.py`,
 3f2e91372 and are committed with this batch (same as
 v20–v249 practice); no v250 generation preceded the plan
 commit.
+
+## Batch 2 — IV (`iv_vmiospf`)
+
+Generator: `gen_corpus_v250.py iv_vmiospf`. All 103 classes.
+
+- generated **903**; yangson drops **0**; prompt dedupes **0**
+- final **903**: splits train 876 / dev 27; verdicts
+  invalid 404 / valid 499
+- independent verification `verify_v250_iv.py`: **903 checked,
+  0 errors** (first run clean); holdout re-verified in the
+  finalize session
