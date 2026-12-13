@@ -74,3 +74,37 @@ Generator: `gen_corpus_v259.py rs_multilink`. Profiles P943–P948.
 - independent verification `verify_v259_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches (RS carries
+  `validation: {tool: none}` — profile rules, no yangson
+  arbitration, per the RS method)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV was supplied by v258 (SR/TE empty by construction);
+  PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v259 120
+- corpus total after v259: **train 193,300** / dev 11,968 /
+  holdouts 37,423
+- coverage (strict, v3_coverage.py): before v259 75,189 raw /
+  39,775 normalized → after v259 additions **75,189 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v258; 97.6% of the 77,026 goal). This
+  tranche's gain is RS depth over 6 classes, reported as such.
+- manifest: `corpus/manifest_v259_addendum.json`
+- git freeze check: no v1–v258 corpus file modified by this
+  build (all v259 work in new files)
+- MILESTONE: with v259 the Multilink interface-native subtrees have
+  full IV/RS depth over the v258 probe map — RS over all 6
+  in-scope range leaves; SR/TE empty by construction in v258.
+  Next frontier: the deferred Multilink ip subtree (18 GO
+  classes, 12 SR/TE-eligible) and ipv6 subtree (3 GO classes)
+  in their own IV/SR/TE + RS tranches; then Vif, overlay and
+  smaller types. Blockers unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER, PCS_PARENT_MUST); reserved pools stay
+  holdout-only; training held, $0 spend.
