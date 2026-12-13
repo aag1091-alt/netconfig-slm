@@ -64,3 +64,13 @@ Note: `gen_corpus_v260.py`, `verify_v260_common.py`,
 `verify_v260_srte.py` were written after the plan commit
 c7b7a52f1 and are committed with this batch (same as v20–v259
 practice); no v260 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_multilinkip`)
+
+Generator: `gen_corpus_v260.py iv_multilinkip`. All 18 in-scope classes.
+
+- generated **160**; yangson drops **0**; prompt dedupes **0**
+- final **160**: splits train 133 / dev 27; verdicts
+  invalid 72 / valid 88
+- independent verification `verify_v260_iv.py`: **160 checked,
+  0 errors** (first run clean)
