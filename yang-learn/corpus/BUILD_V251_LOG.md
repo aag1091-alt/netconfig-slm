@@ -56,3 +56,14 @@ Note: `gen_corpus_v251.py`, `verify_v251_common.py`,
 after the plan commit 6ca64c70d and are committed with this
 batch (same as v20–v250 practice); no v251 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_vmiospf`)
+
+Generator: `gen_corpus_v251.py rs_vmiospf`. Profiles P911–P916.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 232 / not_allowed 128
+- independent verification `verify_v251_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS part landed: **120 checked, 0 errors**
