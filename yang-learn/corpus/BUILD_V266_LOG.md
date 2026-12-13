@@ -65,3 +65,26 @@ Note: `gen_corpus_v266.py`, `verify_v266_common.py`,
 `verify_v266_srte.py` were written after the plan commit
 970872f37 and are committed with this batch (same as v20–v265
 practice); no v266 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_vifip`)
+
+Generator: `gen_corpus_v266.py iv_vifip`. All 18 in-scope classes.
+
+- generated **160**; yangson drops **0**; prompt dedupes **0**
+- final **160**: splits train 126 / dev 34; verdicts
+  invalid 72 / valid 88
+- independent verification `verify_v266_iv.py`: **160 checked,
+  0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_vifip`)
+
+Generator: `gen_corpus_v266.py srte_vifip`. The 12 eligible
+classes only.
+
+- generated **96**; yangson drops **0**; prompt dedupes **0**
+- final **96**: splits train 70 / dev 26; families
+  state_reconstruction 48 / typed_edit 48
+- independent verification `verify_v266_srte.py`: **96 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train parts landed:
+  **60 checked, 0 errors**
