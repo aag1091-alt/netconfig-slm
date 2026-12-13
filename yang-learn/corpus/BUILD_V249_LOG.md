@@ -64,3 +64,36 @@ Generator: `gen_corpus_v249.py rs_vmi`. Profiles P903–P908.
 - independent verification `verify_v249_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches (RS carries
+  `validation: {tool: none}` — profile rules, no yangson
+  arbitration, per the RS method)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV was supplied by v248 (SR/TE empty by construction);
+  PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v249 120
+- corpus total after v249: **train 189,755** / dev 11,606 /
+  holdouts 36,305
+- coverage (strict, v3_coverage.py): before v249 75,189 raw /
+  39,775 normalized → after v249 additions **75,189 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v248; 97.6% of the 77,026 goal). This
+  tranche's gain is RS depth over 6 classes, reported as such.
+- manifest: `corpus/manifest_v249_addendum.json`
+- git freeze check: no v1–v248 corpus file modified by this
+  build (all v249 work in new files)
+- MILESTONE: with v249 the vmi interface-native subtrees have
+  full IV/RS depth over the v248 probe map — the twentieth
+  interface type's native ground is complete. Next frontier:
+  the deferred vmi ospfv3 subtree (103 GO classes, 68
+  SR/TE-eligible) in its own IV/SR/TE + RS tranches; then
+  LISP, Multilink, Vif, overlay and smaller types. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST);
+  reserved pools stay holdout-only; training held, $0 spend.
