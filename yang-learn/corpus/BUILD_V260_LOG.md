@@ -95,3 +95,26 @@ classes only.
 - RS / PM / PV: not generated in this tranche —
   RS deferred to v261; PM breadth exhausted at v21;
   PV NO_RENDERER
+
+## Finalize
+
+- additions: train +203 / dev +53; holdout-v260 60
+- corpus total after v260: **train 193,503** / dev 12,021 /
+  holdouts 37,483
+- coverage (strict, v3_coverage.py): before v260 75,189 raw /
+  39,775 normalized → after v260 additions **75,189 raw /
+  39,775 normalized** (flat — every IV/SR/TE target leaf was
+  already evidenced by PM breadth; 97.6% of the 77,026 goal).
+  This tranche's gain is IV/SR/TE depth over 18 classes,
+  reported as such.
+- manifest: `corpus/manifest_v260_addendum.json`
+- git freeze check: no v1–v259 corpus file modified by this
+  build (all v260 work in new files)
+- MILESTONE: with v260 the Multilink ip subtree has full
+  IV/SR/TE depth over the v258 probe map (18 classes, 12
+  SR/TE-eligible). Next frontier: RS profiles over the ip
+  range classes (v261), then the deferred Multilink ipv6
+  subtree (3 GO classes) in its own IV/SR/TE + RS tranches;
+  then Vif, overlay and smaller types. Blockers unchanged
+  (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved
+  pools stay holdout-only; training held, $0 spend.
