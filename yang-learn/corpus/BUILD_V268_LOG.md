@@ -76,3 +76,25 @@ Generator: `gen_corpus_v268.py iv_vifipv6`. All 3 in-scope classes.
   re-split or padded); verdicts invalid 10 / valid 13
 - independent verification `verify_v268_iv.py`: **23 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_vifipv6`)
+
+Generator: `gen_corpus_v268.py srte_vifipv6`. The 3 eligible
+classes only.
+
+- generated **24**; yangson drops **0**; prompt dedupes **0**
+- final **24**: splits train 0 / dev 24 (whole-group dev quota,
+  same disclosed outcome as batch 2); families
+  state_reconstruction 12 / typed_edit 12
+- independent verification `verify_v268_srte.py`: **24 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train parts landed: **12 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **0** (holdout 0, IV 0, SR/TE 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche —
+  RS deferred to v269; PM breadth exhausted at v21;
+  PV NO_RENDERER
