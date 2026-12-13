@@ -64,3 +64,28 @@ Note: `gen_corpus_v264.py`, `verify_v264_common.py`,
 `verify_v264_srte.py` were written after the plan commit
 3b9b3bbc0 and are committed with this batch (same as v20–v263
 practice); no v264 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_vif`)
+
+Generator: `gen_corpus_v264.py iv_vif`. All 6 in-scope classes.
+
+- generated **54**; yangson drops **0**; prompt dedupes **0**
+- final **54**: splits train 27 / dev 27; verdicts
+  invalid 24 / valid 30
+- independent verification `verify_v264_iv.py`: **54 checked,
+  0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_vif`)
+
+Generator: `gen_corpus_v264.py srte_vif`. The 0 eligible
+classes only — all 6 in-scope classes sit under a choice (the
+backup/interface and uplink-extension/interface choices), so
+no class is SR/TE-eligible and the batch is empty by
+construction (the v178/v248/v258 precedent).
+
+- generated **0**; final **0** (empty part file, produced so
+  finalize's part set is complete)
+- independent verification `verify_v264_srte.py`: no records
+  found, 0 errors
+- holdout re-verified after the train parts landed:
+  **12 checked, 0 errors**
