@@ -83,3 +83,40 @@ classes only, op rotation set/add/unset by class index,
   (whole-group quota, same disclosed outcome as batch 2)
 - independent verification `verify_v256_srte.py`: **24
   checked, 0 errors** (first run clean)
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (IV 0, SR/TE 0, holdout 0)
+- prompt dedupes: **0** (holdout 0, IV 0, SR/TE 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v257; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +0 / dev +47; holdout-v256 12
+- corpus total after v256: **train 192,603** / dev 11,891 /
+  holdouts 37,171
+- split note: the whole-group dev quota (26 per part, the v93
+  lineage) landed both parts' whole groups in dev for this
+  3-class tranche — train additions are 0, exactly the v240 /
+  v244 disclosed outcome for small class sets; the 47 records
+  are full IV/SR/TE depth over the 3 classes and land in dev,
+  reported as such, not padded or re-split.
+- coverage (strict, v3_coverage.py): before v256 75,189 raw /
+  39,775 normalized → after v256 additions **75,189 raw /
+  39,775 normalized** (flat — every rule-target leaf was
+  already evidenced by earlier LISP tranches; 97.6% of the
+  77,026 goal). This tranche's gain is IV/SR/TE depth over
+  3 classes, reported as such.
+- manifest: `corpus/manifest_v256_addendum.json`
+- git freeze check: no v1–v255 corpus file modified by this
+  build (all v256 work in new files)
+- MILESTONE: with v256 the LISP ipv6 ground has IV/SR/TE
+  depth and the whole LISP tree is complete on the v252 probe
+  map (interface-native v252/v253, isis v254/v255, ipv6
+  v256). Next frontier: RS profiles over the 2 ipv6 range
+  leaves (v257, small-supply v179/v249 pattern), then
+  Multilink, Vif, overlay and smaller types. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST);
+  reserved pools stay holdout-only; training held, $0 spend.
