@@ -64,5 +64,18 @@ Generator: `gen_corpus_v250.py iv_vmiospf`. All 103 classes.
 - final **903**: splits train 876 / dev 27; verdicts
   invalid 404 / valid 499
 - independent verification `verify_v250_iv.py`: **903 checked,
-  0 errors** (first run clean); holdout re-verified in the
-  finalize session
+  0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_vmiospf`)
+
+Generator: `gen_corpus_v250.py srte_vmiospf`. The 67 eligible
+classes only, op rotation set/add/unset by class index,
+4 variants per class.
+
+- generated **536**; yangson drops **32** (before:invalid 8,
+  after:invalid 24 — dropped, never relabeled); prompt
+  dedupes **0**
+- final **504**: SR 252 / TE 252; splits train 478 / dev 26
+- independent verification `verify_v250_srte.py`: **504
+  checked, 0 errors** (first run clean); holdout re-verified
+  after both train parts landed: **332 checked, 0 errors**
