@@ -78,3 +78,25 @@ Generator: `gen_corpus_v253.py rs_lisp`. Profiles P919–P924.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE were supplied by v252; PM breadth exhausted at
   v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v253 120
+- corpus total after v253: **train 191,846** / dev 11,762 /
+  holdouts 36,907
+- coverage (strict, v3_coverage.py): before v253 75,189 raw /
+  39,775 normalized → after v253 additions **75,189 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v252; 97.6% of the 77,026 goal). This
+  tranche's gain is RS depth over 9 classes, reported as such.
+- manifest: `corpus/manifest_v253_addendum.json`
+- git freeze check: no v1–v252 corpus file modified by this
+  build (all v253 work in new files)
+- MILESTONE: with v253 the LISP interface-native ground has
+  full IV/SR/TE/RS depth over the v252 probe map (11 GO
+  classes; RS over all 9 range leaves). Next frontier: the
+  deferred LISP isis subtree (42 GO classes) and ipv6 subtree
+  (3 GO classes) in their own IV/SR/TE + RS tranches; then
+  Multilink, Vif, overlay and smaller types. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST);
+  reserved pools stay holdout-only; training held, $0 spend.
