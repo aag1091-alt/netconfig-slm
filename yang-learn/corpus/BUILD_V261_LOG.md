@@ -84,3 +84,25 @@ Generator: `gen_corpus_v261.py rs_multilinkip`. Profiles P951–P956.
 - IV / SR / TE / PM / PV: not generated in this tranche —
   IV/SR/TE were supplied by v260; PM breadth exhausted at v21;
   PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v261 120
+- corpus total after v261: **train 193,838** / dev 12,046 /
+  holdouts 37,603
+- coverage (strict, v3_coverage.py): before v261 75,189 raw /
+  39,775 normalized → after v261 additions **75,189 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v260; 97.6% of the 77,026 goal). This
+  tranche's gain is RS depth over 18 classes, reported as such.
+- manifest: `corpus/manifest_v261_addendum.json`
+- git freeze check: no v1–v260 corpus file modified by this
+  build (all v261 work in new files)
+- MILESTONE: with v261 the Multilink ip subtree has full
+  IV/SR/TE/RS depth over the v258 probe map — RS over all 18
+  in-scope range leaves. Next frontier: the deferred Multilink
+  ipv6 subtree (3 GO classes) in its own IV/SR/TE + RS
+  tranches, completing Multilink on the v258 probe map; then
+  Vif, overlay and smaller types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved pools
+  stay holdout-only; training held, $0 spend.
