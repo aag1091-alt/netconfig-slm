@@ -80,3 +80,35 @@ classes only, op rotation set/add/unset by class index,
 - independent verification `verify_v254_srte.py`: **190
   checked, 0 errors** (first run clean); holdout re-verified
   after both train parts landed: **132 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches (holdout 0, IV 0,
+  SR/TE 0); dropped records are never relabeled
+- prompt dedupes: **2** (holdout 0, IV 0, SR/TE 2)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v255; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +422 / dev +57; holdout-v254 132
+- corpus total after v254: **train 192,268** / dev 11,819 /
+  holdouts 37,039
+- coverage (strict, v3_coverage.py): before v254 75,189 raw /
+  39,775 normalized → after v254 additions **75,189 raw /
+  39,775 normalized** (flat — every IV/SR/TE target leaf was
+  already evidenced by PM breadth; 97.6% of the 77,026 goal).
+  This tranche's gain is IV/SR/TE depth over 42 classes,
+  reported as such.
+- manifest: `corpus/manifest_v254_addendum.json`
+- git freeze check: no v1–v253 corpus file modified by this
+  build (all v254 work in new files)
+- MILESTONE: with v254 the LISP isis ground has IV/SR/TE
+  depth over the v252 probe map (42 GO classes, 24
+  SR/TE-eligible). Next frontier: RS profiles over the v254
+  range classes (v255); then the deferred LISP ipv6 subtree
+  (3 GO classes), then Multilink, Vif, overlay and smaller
+  types. Blockers unchanged (B1, VRF_DEF_MUST, NO_RENDERER,
+  PCS_PARENT_MUST); reserved pools stay holdout-only;
+  training held, $0 spend.
