@@ -56,3 +56,25 @@ Note: `gen_corpus_v253.py`, `verify_v253_common.py`,
 after the plan commit 1fa62c10f and are committed with this
 batch (same as v20–v252 practice); no v253 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_lisp`)
+
+Generator: `gen_corpus_v253.py rs_lisp`. Profiles P919–P924.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 232 / not_allowed 128
+- independent verification `verify_v253_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  RS part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches (RS carries
+  `validation: {tool: none}` — profile rules, no yangson
+  arbitration, per the RS method)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE were supplied by v252; PM breadth exhausted at
+  v21; PV NO_RENDERER
