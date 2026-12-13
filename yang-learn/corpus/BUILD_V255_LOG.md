@@ -53,3 +53,15 @@ Note: `gen_corpus_v255.py`, `verify_v255_common.py`,
 after the plan commit eaa0a79 and are committed with this batch
 (same as v20–v254 practice); no v255 generation preceded the
 plan commit.
+
+## Batch 2 — RS (`rs_lispisis`)
+
+Generator: `gen_corpus_v255.py rs_lispisis`. Profiles
+P927–P932 over all 24 range classes, leaf-disjoint.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 232 / not_allowed 128
+- independent verification `verify_v255_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
