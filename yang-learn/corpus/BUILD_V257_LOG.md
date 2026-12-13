@@ -80,3 +80,24 @@ plus one pair rule over the two range leaves).
 - relabels: 0; padding: none
 - IV / SR / TE / PM / PV: not generated in this tranche — RS
   only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v257 120
+- corpus total after v257: **train 192,938** / dev 11,916 /
+  holdouts 37,291
+- coverage (strict, v3_coverage.py): before v257 75,189 raw /
+  39,775 normalized → after v257 additions **75,189 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v256; 97.6% of the 77,026 goal). This
+  tranche's gain is RS depth over 3 classes, reported as such.
+- manifest: `corpus/manifest_v257_addendum.json`
+- git freeze check: no v1–v256 corpus file modified by this
+  build (all v257 work in new files)
+- MILESTONE: with v257 the LISP ipv6 ground has full
+  IV/SR/TE/RS depth and the whole LISP tree is complete on the
+  v252 probe map (interface-native v252/v253, isis v254/v255,
+  ipv6 v256/v257). Next frontier: Multilink, Vif, overlay and
+  smaller remaining non-reserved interface types. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST);
+  reserved pools stay holdout-only; training held, $0 spend.
