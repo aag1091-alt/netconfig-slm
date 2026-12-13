@@ -59,3 +59,13 @@ Note: `gen_corpus_v252.py`, `verify_v252_common.py`,
 2ee2f9c99 and are committed with this batch (same as
 v20–v251 practice); no v252 generation preceded the plan
 commit.
+
+## Batch 2 — IV (`iv_lisp`)
+
+Generator: `gen_corpus_v252.py iv_lisp`. All 11 classes.
+
+- generated **90**; yangson drops **0**; prompt dedupes **0**
+- final **90**: splits train 63 / dev 27; verdicts
+  invalid 40 / valid 50
+- independent verification `verify_v252_iv.py`: **90 checked,
+  0 errors** (first run clean)
