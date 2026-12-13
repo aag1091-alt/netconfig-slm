@@ -450,7 +450,7 @@ def gen_finalize() -> dict:
                                    CORPUS / "dev_v265_additions.jsonl"],
                      "after265.json")
     addendum = {
-        "corpus":  "v265 additions (tranche 256, DEPTH, RS, "
+        "corpus":  "v265 additions (tranche 262, DEPTH, RS, "
                    "Vif profiles P967-P972 only; "
                    "train/dev only; benchmark v1, corpora v1-v264 "
                    "and holdouts v3-v264 frozen, untouched; no new "
