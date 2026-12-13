@@ -74,3 +74,33 @@ plus one pair rule over the two range leaves).
 - independent verification `verify_v263_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v262 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v263 120
+- corpus total after v263: **train 194,173** / dev 12,118 /
+  holdouts 37,735
+- coverage (strict, v3_coverage.py): before v263 75,189 raw /
+  39,775 normalized → after v263 additions **75,189 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v262; 97.6% of the 77,026 goal). This
+  tranche's gain is RS depth over 3 classes, reported as such.
+- manifest: `corpus/manifest_v263_addendum.json`
+- git freeze check: no v1–v262 corpus file modified by this
+  build (all v263 work in new files)
+- MILESTONE: with v263 the Multilink ipv6 ground has full
+  IV/SR/TE/RS depth and the whole Multilink tree is complete on
+  the v258 probe map (interface-native v258/v259, ip v260/v261,
+  ipv6 v262/v263). Next frontier: Vif, overlay and smaller
+  remaining non-reserved interface types. Blockers unchanged
+  (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved
+  pools stay holdout-only; training held, $0 spend.
