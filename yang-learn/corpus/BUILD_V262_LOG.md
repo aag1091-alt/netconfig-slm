@@ -65,3 +65,15 @@ Note: `gen_corpus_v262.py`, `verify_v262_common.py`,
 `verify_v262_srte.py` were written after the plan commit
 2c041c95d and are committed with this batch (same as v20–v261
 practice); no v262 generation preceded the plan commit.
+
+## Batch 2 — IV (`iv_multilinkipv6`)
+
+Generator: `gen_corpus_v262.py iv_multilinkipv6`. All 3 in-scope classes.
+
+- generated **23**; yangson drops **0**; prompt dedupes **0**
+- final **23**: splits train 0 / dev 23 (the whole-group dev
+  quota landed the whole part in dev — the v256 disclosed
+  outcome for a 3-class tranche, carried unchanged, not
+  re-split or padded); verdicts invalid 10 / valid 13
+- independent verification `verify_v262_iv.py`: **23 checked,
+  0 errors** (first run clean)
