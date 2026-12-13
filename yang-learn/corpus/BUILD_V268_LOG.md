@@ -98,3 +98,28 @@ classes only.
 - RS / PM / PV: not generated in this tranche —
   RS deferred to v269; PM breadth exhausted at v21;
   PV NO_RENDERER
+
+## Finalize
+
+- additions: train +0 / dev +47; holdout-v268 12
+- corpus total after v268: **train 195,066** / dev 12,302 /
+  holdouts 38,059
+- coverage (strict, v3_coverage.py): before v268 75,189 raw /
+  39,775 normalized → after v268 additions **75,189 raw /
+  39,775 normalized** (flat — every IV/SR/TE target leaf was
+  already evidenced by PM breadth; 97.6% of the 77,026 goal).
+  This tranche's gain is IV/SR/TE depth over 3 classes,
+  reported as such. The train +0 / dev +47 split is the v256/v262
+  disclosed whole-group-quota outcome for a 3-class tranche,
+  reported as-is (not re-split, not padded).
+- manifest: `corpus/manifest_v268_addendum.json`
+- git freeze check: no v1–v267 corpus file modified by this
+  build (all v268 work in new files)
+- MILESTONE: with v268 the Vif ipv6 subtree has full
+  IV/SR/TE depth over the v264 probe map (3 classes, 3
+  SR/TE-eligible). Next frontier: RS profiles over the ipv6
+  range classes (v269) completes Vif on the v264 probe
+  map; then overlay and smaller remaining non-reserved
+  interface types. Blockers unchanged
+  (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST);
+  reserved pools stay holdout-only; training held, $0 spend.
