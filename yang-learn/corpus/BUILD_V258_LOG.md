@@ -1,0 +1,69 @@
+# Corpus v258 build log — DEPTH tranche 255 (IV + SR/TE, Multilink interface-native)
+
+Plan: `yang-learn/CORPUS_V258_PLAN.md` (commit 131567dae,
+committed BEFORE any v258 generation). Built 2026-12-13 by the
+hourly self-check (netconfig-dataset-hourly-progress) under
+Avinash's standing direction as clarified 2026-12-02: dataset
+generation runs freely; the ONLY thing held is model TRAINING
+($0 spend, no paid jobs, no Hugging Face publishing). Codex acts
+as coordinator/reviewer on the Muse Board; generation never
+waits on the board. v257 completed the LISP tree on the v252
+probe map and named the next frontier: Multilink, Vif, overlay
+and smaller remaining non-reserved interface types. This tranche
+opens Multilink — the largest of those (819 wide facts) — with
+its interface-native subtrees only (6 GO classes), the v178
+Dialer / v248 vmi pattern: the 18 ip-subtree and 3 ipv6-subtree
+GO classes are deferred to their own later tranches and RS
+profiles are deferred to v259. This tranche launches NO
+training, spends $0, and publishes nothing to Hugging Face —
+its records land in later snapshots.
+
+Generator: `gen_corpus_v258.py` (adapted from
+gen_corpus_v248.py; disclosed adaptations in
+CORPUS_V258_PLAN.md §3: scope vmi/interface-native →
+Multilink/interface-native, version v248 → v258, NO_GO replaced
+with the 9 v258-probe Multilink NO-GO classes, DEFERRED_SUBTREES
+unchanged ("ospfv3", "isis", "ip", "ipv6"), assertions 6/0
+unchanged, part names iv_vmi/srte_vmi →
+iv_multilink/srte_multilink, holdout IP 10.248.0.1 → 10.99.58.1
+(the v256 pattern — the version-based 10.<v>.0.1 pool cannot
+extend past 255), finalize base-file set extended through v257,
+coverage dir v248cov → v258cov, tranche 245 → 255, RS deferral
+v249 → v259, denominator_normalized 68248 → 68250, finalize
+blocker text updated for the v258 probe (36 candidates, 27 GO /
+9 NO-GO)). The adapted generator was diffed against
+gen_corpus_v248.py (normalizing the renamed tokens) before any
+generation: the only differences are the intended
+version/scope/profile changes above (the adapted verifiers
+diffed identically clean in kind). One adaptation bug was
+caught by that diff BEFORE any generation: the token sweep had
+turned the holdout IP into the invalid 10.258.0.1 — corrected
+to 10.99.58.1 in the generator and the holdout verifier, no
+records written before the fix. The class derivation was
+re-run pre-generation on 2026-12-13 (derive_v258.py +
+derive_out.txt in hidden_files/v258probe/): exactly 6 classes
+(6 range / 0 enumeration), 0 SR/TE-eligible, 0 PRE_EXCLUDED —
+identical to plan §1. All files passed py_compile before any
+generation.
+
+Baseline (counted on disk 2026-12-13, manifest accounting):
+train 192,938 / dev 11,916 / holdouts 37,291; coverage 75,189
+raw / 39,775 normalized (97.6% of the 77,026 goal).
+
+## Batch 1 — holdout-v258 (generated FIRST)
+
+Generator: `gen_corpus_v258.py holdout`. Reservations:
+Multilink name 24 only, holdout IP 10.99.58.1.
+
+- generated **12**: IV 12 (6 classes × 1 bad + 1 valid;
+  SR/TE holdout scenarios 0 — no eligible class)
+- yangson drops **0**; prompt-overlap drops **0**
+- final **12**: split held_out_v258
+- independent verification `verify_v258_holdout.py`: **12
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v258.py`, `verify_v258_common.py`,
+`verify_v258_holdout.py`, `verify_v258_iv.py` and
+`verify_v258_srte.py` were written after the plan commit
+131567dae and are committed with this batch (same as v20–v257
+practice); no v258 generation preceded the plan commit.
