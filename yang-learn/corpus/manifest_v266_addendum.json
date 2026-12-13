@@ -1,0 +1,61 @@
+{
+ "corpus": "v266 additions (tranche 263, DEPTH, IV + SR/TE, /native/interface/Vif/ip only (18 ip-subtree GO classes of the 2026-12-13 v264 fresh probe; 6 interface-native GO classes built in v264/v265, 3 ipv6-subtree GO classes deferred (v93 pattern), 5 NO-GO excluded at plan time); train/dev only; benchmark v1, corpora v1-v265 and holdouts v3-v265 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v266.py",
+ "plan": "yang-learn/CORPUS_V266_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V266_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 196,
+   "by_family": {
+    "instance_validity": 126,
+    "state_reconstruction": 35,
+    "typed_edit": 35
+   },
+   "by_part": {
+    "iv_vifip": 126,
+    "srte_vifip": 70
+   }
+  },
+  "dev_additions": {
+   "total": 60,
+   "by_family": {
+    "instance_validity": 34,
+    "state_reconstruction": 13,
+    "typed_edit": 13
+   },
+   "by_part": {
+    "iv_vifip": 34,
+    "srte_vifip": 26
+   }
+  }
+ },
+ "held_out_v266": {
+  "total": 60,
+  "by_family": {
+   "instance_validity": 36,
+   "state_reconstruction": 12,
+   "typed_edit": 12
+  },
+  "file": "holdout_v266.jsonl",
+  "overlap": "zero prompts shared with any v1-v266 train/dev file, holdout-v3..v265 or benchmark v1 (gated in-generator; independently verified by verify_v266_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68250,
+  "before_v266_raw": 75189,
+  "before_v266_normalized": 39775,
+  "with_v266_additions_raw": 75189,
+  "with_v266_additions_normalized": 39775,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v265): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "verdicts via yangson against the scoped library (unmodified) for every IV/SR/TE record; SR/TE additionally apply-checked with the v4 transparent-path applier; every batch independently verified by fresh checker code (verify_v266_holdout.py, verify_v266_iv.py, verify_v266_srte.py); all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella (probed 2026-12-04 in v61/v65/v76) and for Cisco-IOS-XE-mdns-gateway (v76) and for Cisco-IOS-XE-track (v78). The v80 fresh probe additionally found three radius-server classes NO-GO with minimal chain states (v80 plan section 1), the v84 probe five snmp pimstdmib period classes NO-GO, the v86 probe all 19 buffers candidates NO-GO / PRE_EXCLUDED, and the v88 probe four mac classes and two system mmode classes NO-GO, and the v92 probe the whole /native/ip + /native/ipv6 trees NO-GO (195 classes, RawMemberError). The v264 fresh probe of the Vif slice (32 candidates) found 27 GO / 5 NO-GO / 0 PRE_EXCLUDED with the unqualified-interface encoding (v264 plan section 1); the 5 NO-GO classes are excluded at plan time and the 18 ip-subtree GO classes are in scope (the 6 interface-native GO classes were built in v264/v265 and the 3 ipv6-subtree GO classes stay deferred to their own later tranche, the v93 pattern). Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them. RS was also skipped in v266: Vif ip RS profiles are deferred to v267 (plan section 5)."
+ ]
+}

@@ -88,3 +88,34 @@ classes only.
   0 errors** (first run clean)
 - holdout re-verified after the train parts landed:
   **60 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **0** (holdout 0, IV 0, SR/TE 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v267; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +196 / dev +60; holdout-v266 60
+- corpus total after v266: **train 194,731** / dev 12,230 /
+  holdouts 37,927
+- coverage (strict, v3_coverage.py): before v266 75,189 raw /
+  39,775 normalized → after v266 additions **75,189 raw /
+  39,775 normalized** (flat — every IV/SR/TE-evidenced leaf was
+  already evidenced by PM breadth; 97.6% of the 77,026 goal).
+  This tranche's gain is IV/SR/TE depth over 18 classes,
+  reported as such.
+- manifest: `corpus/manifest_v266_addendum.json`
+- git freeze check: no v1–v265 corpus file modified by this
+  build (all v266 work in new files)
+- MILESTONE: with v266 the Vif ip ground has IV/SR/TE depth.
+  Next frontier: RS profiles over the 18 Vif ip classes
+  (v267), then the deferred Vif ipv6 subtree (3 GO classes)
+  in its own IV/SR/TE + RS tranches, completing Vif on the
+  v264 probe map; then overlay and smaller remaining
+  non-reserved interface types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved pools
+  stay holdout-only; training held, $0 spend.
