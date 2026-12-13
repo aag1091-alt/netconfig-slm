@@ -55,3 +55,15 @@ Note: `gen_corpus_v265.py`, `verify_v265_common.py`,
 after the plan commit 8f8b839d3 and are committed with this
 batch (same as v20–v264 practice); no v265 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_vif`)
+
+Generator: `gen_corpus_v265.py rs_vif`. Profiles P967–P972.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 231 / not_allowed 129
+- independent verification `verify_v265_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
