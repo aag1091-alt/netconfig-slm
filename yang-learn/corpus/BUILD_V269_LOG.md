@@ -74,3 +74,47 @@ Generator: `gen_corpus_v269.py rs_vifipv6`. Profiles P983–P988.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v268 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v269 120
+- corpus total after v269: **train 195,401** / dev 12,327 /
+  holdouts 38,179
+- coverage (strict, v3_coverage.py accounting): before v269
+  75,189 raw / 39,775 normalized → after v269 additions
+  **75,189 raw / 39,775 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v268; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  3 classes, reported as such. DISCLOSED DEVIATION: the stock
+  v3_coverage.py run was OOM-killed twice in this run's
+  memory-shared cell (it loads all ~207k records plus the
+  125 MB cache at once); the before/after counts were computed
+  with a chunked streaming variant using v3_coverage.py's own
+  logic (strict_paths / extract_record_paths / resolve,
+  record-by-record, state carried on disk across 6 chunks;
+  before-state totals 207,080 records → 75,189, matching the
+  v268 manifest exactly, after-state 207,440 records →
+  75,189), and the generator's finalize was then run with its
+  coverage subprocess redirected to those precomputed results
+  (generator on disk untouched; manifest produced by
+  gen_corpus_v269.py itself).
+- manifest: `corpus/manifest_v269_addendum.json`
+- git freeze check: no v1–v268 corpus file modified by this
+  build (all v269 work in new files)
+- MILESTONE: with v269 the Vif ipv6 ground has full
+  IV/SR/TE/RS depth and the whole Vif tree is complete on
+  the v264 probe map (interface-native v264/v265, ip
+  v266/v267, ipv6 v268/v269). Next frontier: overlay and
+  smaller remaining non-reserved interface types, then
+  cross-family compositions. Blockers unchanged
+  (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST);
+  reserved pools stay holdout-only; training held, $0 spend.
