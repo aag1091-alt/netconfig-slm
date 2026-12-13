@@ -57,3 +57,26 @@ Note: `gen_corpus_v257.py`, `verify_v257_common.py`,
 after the plan commit fb2c9d1 and are committed with this batch
 (same as v20–v256 practice); no v257 generation preceded the
 plan commit.
+
+## Batch 2 — RS (`rs_lispipv6`)
+
+Generator: `gen_corpus_v257.py rs_lispipv6`. Profiles
+P935–P940 over all 3 classes (2 range leaves + the preference
+enumeration leaf; per profile: one single-leaf rule per leaf
+plus one pair rule over the two range leaves).
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 232 / not_allowed 128
+- independent verification `verify_v257_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v256 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
