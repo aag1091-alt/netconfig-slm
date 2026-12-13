@@ -60,3 +60,17 @@ Note: `gen_corpus_v263.py`, `verify_v263_common.py`,
 after the plan commit fb9b5bea5 and are committed with this batch
 (same as v20–v262 practice); no v263 generation preceded the
 plan commit.
+
+## Batch 2 — RS (`rs_multilinkipv6`)
+
+Generator: `gen_corpus_v263.py rs_multilinkipv6`. Profiles
+P959–P964 over all 3 classes (2 range leaves + the preference
+enumeration leaf; per profile: one single-leaf rule per leaf
+plus one pair rule over the two range leaves).
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 232 / not_allowed 128
+- independent verification `verify_v263_rs.py`: **360 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train part landed: **120 checked, 0 errors**
