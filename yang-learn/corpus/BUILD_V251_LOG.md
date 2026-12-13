@@ -67,3 +67,39 @@ Generator: `gen_corpus_v251.py rs_vmiospf`. Profiles P911–P916.
 - independent verification `verify_v251_rs.py`: **360 checked,
   0 errors** (first run clean); holdout re-verified after the
   RS part landed: **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches (RS carries
+  `validation: {tool: none}` — profile rules, no yangson
+  arbitration, per the RS method)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR / TE / PM / PV: not generated in this tranche —
+  IV/SR/TE were supplied by v250; PM breadth exhausted at v21;
+  PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v251 120
+- corpus total after v251: **train 191,444** / dev 11,684 /
+  holdouts 36,757
+- coverage (strict, v3_coverage.py): before v251 75,189 raw /
+  39,775 normalized → after v251 additions **75,189 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v250; 97.6% of the 77,026 goal). This
+  tranche's gain is RS depth over 24 classes, reported as such.
+- manifest: `corpus/manifest_v251_addendum.json`
+- git freeze check: no v1–v250 corpus file modified by this
+  build (all v251 work in new files)
+- MILESTONE: with v251 the vmi ospfv3 subtree has full
+  IV/SR/TE/RS depth over the v248 probe map (103 GO classes;
+  RS over 24 of the 99 range leaves, leaf-disjoint) and the
+  vmi tree is complete on the current probe map. Next
+  frontier: the other remaining non-reserved single-level
+  interface list types (LISP, Multilink, Vif, overlay and
+  smaller types), cross-family compositions, or a planned
+  companion-state methodology extension for the
+  Port-channel-subinterface ground. Blockers unchanged
+  (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved
+  pools stay holdout-only; training held, $0 spend.
