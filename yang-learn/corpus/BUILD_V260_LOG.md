@@ -74,3 +74,24 @@ Generator: `gen_corpus_v260.py iv_multilinkip`. All 18 in-scope classes.
   invalid 72 / valid 88
 - independent verification `verify_v260_iv.py`: **160 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_multilinkip`)
+
+Generator: `gen_corpus_v260.py srte_multilinkip`. The 12 eligible
+classes only.
+
+- generated **96**; yangson drops **0**; prompt dedupes **0**
+- final **96**: splits train 70 / dev 26; families
+  state_reconstruction 48 / typed_edit 48
+- independent verification `verify_v260_srte.py`: **96 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train parts landed: **60 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **0** (holdout 0, IV 0, SR/TE 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche —
+  RS deferred to v261; PM breadth exhausted at v21;
+  PV NO_RENDERER
