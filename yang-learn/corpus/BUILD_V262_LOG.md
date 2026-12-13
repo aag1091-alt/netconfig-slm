@@ -90,3 +90,36 @@ classes only.
 - independent verification `verify_v262_srte.py`: **24 checked,
   0 errors** (first run clean); holdout re-verified after the
   train parts landed: **12 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **0** (holdout 0, IV 0, SR/TE 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche —
+  RS deferred to v263; PM breadth exhausted at v21;
+  PV NO_RENDERER
+
+## Finalize
+
+- additions: train +0 / dev +47; holdout-v262 12
+- corpus total after v262: **train 193,838** / dev 12,093 /
+  holdouts 37,615
+- coverage (strict, v3_coverage.py): before v262 75,189 raw /
+  39,775 normalized → after v262 additions **75,189 raw /
+  39,775 normalized** (flat — every IV/SR/TE target leaf was
+  already evidenced by PM breadth; 97.6% of the 77,026 goal).
+  This tranche's gain is IV/SR/TE depth over 3 classes,
+  reported as such. The train +0 / dev +47 split is the v256
+  disclosed whole-group-quota outcome for a 3-class tranche,
+  reported as-is (not re-split, not padded).
+- manifest: `corpus/manifest_v262_addendum.json`
+- git freeze check: no v1–v261 corpus file modified by this
+  build (all v262 work in new files)
+- MILESTONE: with v262 the Multilink ipv6 subtree has full
+  IV/SR/TE depth over the v258 probe map (3 classes, 3
+  SR/TE-eligible). Next frontier: RS profiles over the ipv6
+  range classes (v263) completes Multilink on the v258 probe
+  map; then Vif, overlay and smaller types. Blockers unchanged
+  (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved
+  pools stay holdout-only; training held, $0 spend.
