@@ -59,3 +59,15 @@ Note: `gen_corpus_v256.py`, `verify_v256_common.py`,
 c575e30 and are committed with this batch (same as
 v20–v255 practice); no v256 generation preceded the plan
 commit.
+
+## Batch 2 — IV (`iv_lispipv6`)
+
+Generator: `gen_corpus_v256.py iv_lispipv6`. All 3 classes.
+
+- generated **23**; yangson drops **0**; prompt dedupes **0**
+- final **23**: splits train 0 / dev 23 (the whole-group quota
+  of the v93 lineage lands whole groups in dev for a 3-class
+  set — the v244 disclosed outcome, carried unchanged);
+  verdicts invalid 10 / valid 13
+- independent verification `verify_v256_iv.py`: **23 checked,
+  0 errors** (first run clean)
