@@ -69,3 +69,15 @@ Generator: `gen_corpus_v252.py iv_lisp`. All 11 classes.
   invalid 40 / valid 50
 - independent verification `verify_v252_iv.py`: **90 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_lisp`)
+
+Generator: `gen_corpus_v252.py srte_lisp`. The 4 eligible
+classes only, op rotation set/add/unset by class index,
+4 variants per class.
+
+- generated **32**; yangson drops **0**; prompt dedupes **2**
+- final **30**: SR 15 / TE 15; splits train 4 / dev 26
+- independent verification `verify_v252_srte.py`: **30
+  checked, 0 errors** (first run clean); holdout re-verified
+  after both train parts landed: **30 checked, 0 errors**
