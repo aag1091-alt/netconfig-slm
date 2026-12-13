@@ -92,3 +92,35 @@ construction (the v178/v248 precedent).
   found, 0 errors
 - holdout re-verified after the train parts landed:
   **12 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **0** (holdout 0, IV 0, SR/TE 0)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v259; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +27 / dev +27; holdout-v258 12
+- corpus total after v258: **train 192,965** / dev 11,943 /
+  holdouts 37,303
+- coverage (strict, v3_coverage.py): before v258 75,189 raw /
+  39,775 normalized → after v258 additions **75,189 raw /
+  39,775 normalized** (flat — every IV-evidenced leaf was
+  already evidenced by PM breadth; 97.6% of the 77,026 goal).
+  This tranche's gain is IV depth over 6 classes, reported
+  as such.
+- manifest: `corpus/manifest_v258_addendum.json`
+- git freeze check: no v1–v257 corpus file modified by this
+  build (all v258 work in new files)
+- MILESTONE: with v258 the Multilink interface-native ground
+  has IV depth (SR/TE empty by construction — no eligible
+  class). Next frontier: RS profiles over the 6 Multilink
+  native classes (v259), then the deferred Multilink ip
+  subtree (18 GO classes, 12 SR/TE-eligible) and ipv6 subtree
+  (3 GO classes) in their own IV/SR/TE + RS tranches; then
+  Vif, overlay and smaller types. Blockers unchanged (B1,
+  VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST); reserved pools
+  stay holdout-only; training held, $0 spend.
