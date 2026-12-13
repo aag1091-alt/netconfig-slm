@@ -67,3 +67,41 @@ Generator: `gen_corpus_v265.py rs_vif`. Profiles P967–P972.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: n/a for RS (profile rules, `validation:
+  {tool: none}` — v23–v263 RS precedent)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — IV
+  depth landed in v264 (SR/TE empty by construction there);
+  PM breadth exhausted at v21; PV NO_RENDERER
+
+One generator fix disclosed: the finalize addendum's corpus
+string initially carried the source generator's stale
+"tranche 256" label; corrected to tranche 262 in
+gen_corpus_v265.py and finalize re-run — additions, counts and
+coverage identical, no labels changed.
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v265 120
+- corpus total after v265: **train 194,535** / dev 12,170 /
+  holdouts 37,867
+- coverage (strict, v3_coverage.py): before v265 75,189 raw /
+  39,775 normalized → after v265 additions **75,189 raw /
+  39,775 normalized** (flat — every RS rule-target leaf was
+  already evidenced by v264; 97.6% of the 77,026 goal). This
+  tranche's gain is RS depth over 6 classes, reported as such.
+- manifest: `corpus/manifest_v265_addendum.json`
+- git freeze check: no v1–v264 corpus file modified by this
+  build (all v265 work in new files)
+- MILESTONE: with v265 the Vif interface-native ground has
+  full IV/SR/TE/RS depth (SR/TE empty by construction in
+  v264). Next frontier: the deferred Vif ip subtree (18 GO
+  classes, 12 SR/TE-eligible) and ipv6 subtree (3 GO classes)
+  in their own IV/SR/TE + RS tranches, then overlay and
+  smaller remaining non-reserved interface types. Blockers
+  unchanged (B1, VRF_DEF_MUST, NO_RENDERER, PCS_PARENT_MUST);
+  reserved pools stay holdout-only; training held, $0 spend.
