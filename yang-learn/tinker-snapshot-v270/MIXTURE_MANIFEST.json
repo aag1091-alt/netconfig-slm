@@ -1,0 +1,332 @@
+{
+ "snapshot": "v270-natural-mixture",
+ "purpose": "Frozen full-corpus mixture manifest at corpus v270 -- the training snapshot for the v270 full-corpus Tinker run authorized by Avinash in chat Dec 13, 2026. Exclusions are applied in corrected/ (candidate-v98 EXCLUSION_LEDGER), as in the v143 line.",
+ "corpus_commit": "241a61afac874bbdc5487ba0c8870ef68c6322c5",
+ "combined_file": {
+  "path": "yang-learn/tinker-snapshot-v270/train_v270_combined.jsonl",
+  "records": 195642,
+  "bytes": 278933861,
+  "sha256": "0337233371a33ad92c6d92a0ab775e355bd46acd0a58ec528cbe5703f1d7dde8",
+  "construction": "byte-preserving concatenation of the v247 release-candidate freeze (release-candidate-v247/train_v247_combined.jsonl, sha256 asserted) + corpus/train_v248..v270 additions in version order; source record format unchanged; no dedupe, no exclusions, no rebalancing",
+  "storage": "NOT committed to git: it exceeds GitHub's 100 MB single-file limit and this repo uses no LFS (same as the v143 snapshot). It lives on disk at the path above and is byte-identically reproducible from the committed sources with build_snapshot_data.py."
+ },
+ "source_files": [
+  {
+   "file": "release-candidate-v247/train_v247_combined.jsonl",
+   "version": "v247-freeze",
+   "records": 189393,
+   "bytes": 269758439,
+   "sha256": "52340ec06c66fa6eb4c721f65a7ed0e837d2bb291eb12ef5370bca6a5693d238"
+  },
+  {
+   "file": "corpus/train_v248_additions.jsonl",
+   "version": 248,
+   "records": 27,
+   "bytes": 39433,
+   "sha256": "9ca685d20c0f85dd4c45499958d9669c91bf530191ea0b2d665bf5a8297f8bd2"
+  },
+  {
+   "file": "corpus/train_v249_additions.jsonl",
+   "version": 249,
+   "records": 335,
+   "bytes": 390203,
+   "sha256": "a18733306991032b05959737bbe9f5f47c86879edf52219d06fcba74761202fb"
+  },
+  {
+   "file": "corpus/train_v250_additions.jsonl",
+   "version": 250,
+   "records": 1354,
+   "bytes": 2590325,
+   "sha256": "6482965be76e502895240ab883e4ab820925b121d7576a685f3bc0ebcb068d02"
+  },
+  {
+   "file": "corpus/train_v251_additions.jsonl",
+   "version": 251,
+   "records": 335,
+   "bytes": 379910,
+   "sha256": "a454774448579ad768a4c699d32eceb375bd7f3c899cb9efcb39bb137368b41b"
+  },
+  {
+   "file": "corpus/train_v252_additions.jsonl",
+   "version": 252,
+   "records": 67,
+   "bytes": 103739,
+   "sha256": "0c1454c6feb90248779f619473298e796ffcbc9eff4f8805861a9fe56a1fca0d"
+  },
+  {
+   "file": "corpus/train_v253_additions.jsonl",
+   "version": 253,
+   "records": 335,
+   "bytes": 387822,
+   "sha256": "c8589c04f662db2911cf3d856998e47a4498b3c2a9d76e3111437ed3b8b9cd1a"
+  },
+  {
+   "file": "corpus/train_v254_additions.jsonl",
+   "version": 254,
+   "records": 422,
+   "bytes": 928441,
+   "sha256": "1dd73915873f33c6a4093fb6d50ec9d5438d7df82a01df3004221eac55fa952f"
+  },
+  {
+   "file": "corpus/train_v255_additions.jsonl",
+   "version": 255,
+   "records": 335,
+   "bytes": 425159,
+   "sha256": "2cd5101a718abb5ca5e1fa1280921462ce909b418114da9573197bd8e9bdceae"
+  },
+  {
+   "file": "corpus/train_v256_additions.jsonl",
+   "version": 256,
+   "records": 0,
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "corpus/train_v257_additions.jsonl",
+   "version": 257,
+   "records": 335,
+   "bytes": 398040,
+   "sha256": "1de3f8123d7a700e7091222683827ab77f7c3af6ff2fd972f12a24432c876910"
+  },
+  {
+   "file": "corpus/train_v258_additions.jsonl",
+   "version": 258,
+   "records": 27,
+   "bytes": 41721,
+   "sha256": "8a3f03366581a15deb6ab52abef5f30b2a172f9a187633933f38c4dde2621e9b"
+  },
+  {
+   "file": "corpus/train_v259_additions.jsonl",
+   "version": 259,
+   "records": 335,
+   "bytes": 394754,
+   "sha256": "bc2fbfde04c9a9163400722724db17a9784868af68151ece761f964ae4106108"
+  },
+  {
+   "file": "corpus/train_v260_additions.jsonl",
+   "version": 260,
+   "records": 203,
+   "bytes": 341741,
+   "sha256": "6f3e86df0cc3c878be3777bf43dfcc484f5d24b4f60515d92cf697ddab3e868b"
+  },
+  {
+   "file": "corpus/train_v261_additions.jsonl",
+   "version": 261,
+   "records": 335,
+   "bytes": 396290,
+   "sha256": "8d02abd4eea3c913cb12299f0a4220867f13e26ae5db115a7baf0cfbb9a8aeda"
+  },
+  {
+   "file": "corpus/train_v262_additions.jsonl",
+   "version": 262,
+   "records": 0,
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "corpus/train_v263_additions.jsonl",
+   "version": 263,
+   "records": 335,
+   "bytes": 401730,
+   "sha256": "33e089e7f7c060f622e667a436df405abf811b20fb3bec7e86201a83677d7c54"
+  },
+  {
+   "file": "corpus/train_v264_additions.jsonl",
+   "version": 264,
+   "records": 27,
+   "bytes": 40093,
+   "sha256": "6f6c7919946e49b42fd65ff4b760bfe408b144e89a6e679809241e3d01281588"
+  },
+  {
+   "file": "corpus/train_v265_additions.jsonl",
+   "version": 265,
+   "records": 335,
+   "bytes": 389274,
+   "sha256": "75347212290e354fa5f112a9622c1e06e9ead3a3bb435d6216c3c9d3260434b4"
+  },
+  {
+   "file": "corpus/train_v266_additions.jsonl",
+   "version": 266,
+   "records": 196,
+   "bytes": 321574,
+   "sha256": "fec0a22d663f0b3ca4f0f0ec7a3250f10f4c896970254179ba77f138e2b5747c"
+  },
+  {
+   "file": "corpus/train_v267_additions.jsonl",
+   "version": 267,
+   "records": 335,
+   "bytes": 379688,
+   "sha256": "d61ac23ece7283cd5030fae6e3e837541225c11647d94f3255b1b34de4ce458f"
+  },
+  {
+   "file": "corpus/train_v268_additions.jsonl",
+   "version": 268,
+   "records": 0,
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "corpus/train_v269_additions.jsonl",
+   "version": 269,
+   "records": 335,
+   "bytes": 397609,
+   "sha256": "a8553b5e7351302c331eab7a96573f9d9f109d40f40d6af276e21e54c3310c52"
+  },
+  {
+   "file": "corpus/train_v270_additions.jsonl",
+   "version": 270,
+   "records": 241,
+   "bytes": 427876,
+   "sha256": "f29e4c6c3c77c3389b956a5328dc9f153b51a3953e859abf657766183d4c8933"
+  }
+ ],
+ "token_method": {
+  "renderer": "tml_v0",
+  "counter": "skill-tranche/build_arms.py make_token_counter (tinker_cookbook get_renderer, TrainOnWhat.ALL_ASSISTANT_MESSAGES, supervised = weights > 0)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "total_supervised_tokens": 9971133,
+  "total_tokens": 41604481
+ },
+ "families": {
+  "instance_validity": {
+   "records": 49426,
+   "record_share": 0.252635,
+   "supervised_tokens": 1159894,
+   "supervised_token_share": 0.116325,
+   "total_tokens": 12771945,
+   "avg_supervised_tokens_per_record": 23.47
+  },
+  "paired_view": {
+   "records": 527,
+   "record_share": 0.002694,
+   "supervised_tokens": 115072,
+   "supervised_token_share": 0.011541,
+   "total_tokens": 216240,
+   "avg_supervised_tokens_per_record": 218.35
+  },
+  "path_meaning": {
+   "records": 72478,
+   "record_share": 0.370462,
+   "supervised_tokens": 2054844,
+   "supervised_token_share": 0.206079,
+   "total_tokens": 8419282,
+   "avg_supervised_tokens_per_record": 28.35
+  },
+  "revised_schema": {
+   "records": 41316,
+   "record_share": 0.211182,
+   "supervised_tokens": 1484937,
+   "supervised_token_share": 0.148924,
+   "total_tokens": 7518855,
+   "avg_supervised_tokens_per_record": 35.94
+  },
+  "state_reconstruction": {
+   "records": 15797,
+   "record_share": 0.080744,
+   "supervised_tokens": 2269942,
+   "supervised_token_share": 0.227651,
+   "total_tokens": 5713972,
+   "avg_supervised_tokens_per_record": 143.69
+  },
+  "typed_edit": {
+   "records": 16098,
+   "record_share": 0.082283,
+   "supervised_tokens": 2886444,
+   "supervised_token_share": 0.28948,
+   "total_tokens": 6964187,
+   "avg_supervised_tokens_per_record": 179.3
+  }
+ },
+ "typed_edit_split": {
+  "records": 16098,
+  "supervised_tokens": 2886444,
+  "subforms": {
+   "keys_form": {
+    "records": 15441,
+    "record_share_of_typed_edit": 0.959187,
+    "supervised_tokens": 2808250,
+    "supervised_token_share_of_typed_edit": 0.97291
+   },
+   "negative_string_error": {
+    "records": 104,
+    "record_share_of_typed_edit": 0.00646,
+    "supervised_tokens": 7123,
+    "supervised_token_share_of_typed_edit": 0.002468
+   },
+   "plain_legacy": {
+    "records": 553,
+    "record_share_of_typed_edit": 0.034352,
+    "supervised_tokens": 71071,
+    "supervised_token_share_of_typed_edit": 0.024622
+   }
+  },
+  "detail_counts": {
+   "negative_string_error:invalid_key": 37,
+   "negative_string_error:target_not_found": 67,
+   "plain_legacy:keyless": 67,
+   "plain_legacy:with_key": 486
+  },
+  "classification": "v143 snapshot builder rules (imported from tinker-snapshot-v143/build_snapshot_data.py): keys map on any edit or edit target -> keys_form; edits with no keys map -> plain_legacy (key_form detail from 'key' in target: with_key/keyless/mixed); string 'error' envelope -> negative_string_error (detail = error code); anything else -> other (detail = reason)"
+ },
+ "natural_mixture_statement": "The mixture below is the corpus exactly as generated through v270 -- natural proportions, no rebalancing, no upsampling, no exclusions (the EXCLUSION_LEDGER is applied only in corrected/).",
+ "checks": {
+  "duplicate_prompt_completion_pairs": {
+   "duplicate_groups": 28,
+   "duplicate_records_beyond_first": 28,
+   "duplicate_groups_by_family": {
+    "instance_validity": 5,
+    "path_meaning": 2,
+    "state_reconstruction": 11,
+    "typed_edit": 10
+   },
+   "note": "counts duplicates present in the source files; concatenation introduced none and no source file was modified; kept with multiplicities per Codex #414"
+  },
+  "prompt_overlap_dev": {
+   "dev_records": 12380,
+   "overlapping_prompts": 2,
+   "overlapping_train_record_ids": [
+    "C-SR-043",
+    "C-TE-035"
+   ],
+   "note": "the known pre-existing v1-era collisions; both records are EXCLUSION_LEDGER entries and are removed in corrected/"
+  },
+  "prompt_overlap_holdout": {
+   "holdout_records": 38251,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "accounting": "corpus/held_out_v3.jsonl + corpus/holdout_v4..v270.jsonl; hash-only, holdout content never retained"
+  },
+  "prompt_overlap_base_held_out_file": {
+   "records": 8,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "note": "yang-learn/held_out.jsonl (8 records, v1-era) is outside the corpus holdout accounting; checked separately"
+  },
+  "prompt_overlap_bench_v1": {
+   "records": 209,
+   "overlapping_prompts": 3,
+   "overlapping_train_record_ids": [
+    "C-IV-253",
+    "C-IV-256",
+    "C-IV-271",
+    "C-IV-274",
+    "YL-IV-04"
+   ],
+   "accounting": "corpus/benchmark.jsonl",
+   "note": "the known pre-existing v1-era collisions; the colliding records are EXCLUSION_LEDGER entries and are removed in corrected/"
+  },
+  "prompt_overlap_bench214_unsealed": {
+   "records": 206,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": [],
+   "accounting": "tinker-bench/bench214/benchmark.jsonl only; the sealed 8 (bench214/held_out.jsonl) were not read"
+  },
+  "prompt_overlap_netconfeval": {
+   "translation_records": 1665,
+   "translation_overlapping_prompts": 0,
+   "conflict_records": 1680,
+   "conflict_overlapping_prompts": 0,
+   "accounting": "benchmarks/netconfeval/step_1_spec_translation.jsonl + step_1_spec_conflict.jsonl, human_language field, sha256 intersection (v247 audit method)"
+  }
+ }
+}
