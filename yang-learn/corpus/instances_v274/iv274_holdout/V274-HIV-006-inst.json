@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Serial-subinterface": {
+    "Serial": [
+     {
+      "name": "24.1",
+      "backup": {
+       "interface": {
+        "MFR": 2
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
