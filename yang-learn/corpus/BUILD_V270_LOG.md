@@ -93,3 +93,15 @@ Generator: `gen_corpus_v270.py iv_cemacr`. All 24 in-scope classes.
   invalid 90 / valid 110
 - independent verification `verify_v270_iv.py`: **200 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_cemacr`)
+
+Generator: `gen_corpus_v270.py srte_cemacr`. The 12 eligible
+classes only.
+
+- generated **96**; yangson drops **0**; prompt dedupes **2**
+- final **94**: splits train 68 / dev 26; families
+  state_reconstruction 47 / typed_edit 47
+- independent verification `verify_v270_srte.py`: **94 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train parts landed: **72 checked, 0 errors**
