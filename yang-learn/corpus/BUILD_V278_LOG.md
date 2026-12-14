@@ -95,3 +95,38 @@ classes only.
   0 errors** (first run clean)
 - holdout re-verified after the train parts landed:
   **72 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **2** (holdout 0, IV 0, SR/TE 2 — the
+  route-bridged set-pair disclosed in batch 3)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred to
+  v279; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +241 / dev +53; holdout-v278 72
+- corpus total after v278: **train 197,660** / dev 12,693 /
+  holdouts 38,947
+- coverage (strict, v3_coverage.py accounting): before v278
+  75,189 raw / 39,775 normalized → after v278 additions
+  **75,189 raw / 39,775 normalized** (flat — every
+  ATM-ACRsubinterface leaf was already evidenced by PM breadth;
+  97.6% of the 77,026 goal). This tranche's gain is IV/SR/TE
+  depth over 24 classes, reported as such.
+- manifest: `corpus/manifest_v278_addendum.json`
+- git freeze check: no v1–v277 corpus file modified by this
+  build (all v278 work in new files)
+- MILESTONE: with v278 the ATM-ACRsubinterface tree has
+  IV/SR/TE depth on the v272 probe map (24 GO classes, 12
+  SR/TE-eligible) — the twenty-eighth interface type with
+  depth and the fourth nested two-level subinterface type.
+  Next frontier: RS profiles over the ATM-ACRsubinterface
+  supply (v279), then cross-family compositions or a planned
+  companion-state methodology extension for the
+  Port-channel-subinterface / L2LISP-subinterface /
+  MFR-subinterface ground. Blockers unchanged (B1,
+  VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
