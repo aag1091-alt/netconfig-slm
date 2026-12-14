@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "9.9",
+      "Cisco-IOS-XE-ospfv3:ospfv3": {
+       "manet": {
+        "peering": {
+         "link-metrics-config": {
+          "link-metrics-value": -2
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 9
+    }
+   ]
+  }
+ }
+}

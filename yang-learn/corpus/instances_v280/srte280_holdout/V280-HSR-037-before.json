@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "9.9",
+      "ip": {
+       "Cisco-IOS-XE-ospf:router-ospf": {
+        "ospf": {
+         "message-digest-key": [
+          {
+           "id": 1,
+           "md5": {
+            "auth-type": 2
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 9
+    }
+   ]
+  }
+ }
+}

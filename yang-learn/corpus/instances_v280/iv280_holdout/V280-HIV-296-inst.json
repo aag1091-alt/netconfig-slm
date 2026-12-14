@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "9.9",
+      "Cisco-IOS-XE-ospfv3:ospfv3": {
+       "process-id": [
+        {
+         "id": 9000,
+         "cost-config": {
+          "dynamic": {
+           "hysteresis": {
+            "percent": 3
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 9
+    }
+   ]
+  }
+ }
+}
