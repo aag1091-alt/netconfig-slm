@@ -395,6 +395,73 @@ Error causes in Experiment~B are tagged with the taxonomy of Table~\ref{tab:caus
 
 Step-down results (correct change, clarification recall/precision, and membership shortfall at 4B, 1.7B, and 0.6B for the winning arm): \tbd{}. Data-scaling results (the same metrics at 25\%, 50\%, and 100\% of slice training rows): \tbd{}. On-switch measurements (peak RSS, cold start, p95 latency, control-plane CPU on the selected SKU): \tbd{}.
 
+\subsection{Experiment F: corpus scaling under a natural mixture}
+\label{sec:expf}
+
+To test whether corpus scale alone improves a schema-supervised model, we
+trained four LoRA checkpoints of the same base model (Inkling~2~Mini,
+26.4B total / 3.4B active parameters) under an identical recipe
+(rank~32, $\alpha$~32, batch~32, learning rate $5.4\times10^{-4}$ linear,
+one epoch) on natural-mixture snapshots of the YANG-derived corpus at
+105{,}406 (v71), 118{,}325 (v98), 141{,}884 (v143), and 195{,}635 (v270)
+records. The corpus is generated from the device YANG schema with
+verifier-checked labels (instance validity, state reconstruction, typed
+edits, path meaning, revised schema); no teacher model is used. All four
+checkpoints were evaluated under one pinned protocol (greedy decoding,
+fixed seed) on an in-distribution benchmark (bench214), composition and
+skill dev sets, and the external NetConfEval translation and conflict
+suites~\cite{netconfeval} at full size ($n=1{,}665$ and $n=1{,}680$).
+
+\begin{table*}[t]
+\centering
+\caption{Experiment F: four checkpoints, one recipe, natural-mixture
+corpus scaling. In-distribution scores saturate; external conflict
+performance degrades monotonically with scale.}
+\label{tab:expf}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Suite} & \textbf{v71 (105k)} & \textbf{v98 (118k)} &
+\textbf{v143 (142k)} & \textbf{v270 (196k)} \\
+\midrule
+bench214 (214) & 203 & 203 & \textbf{204} & 203 \\
+Composition dev strict (56) & 0 & \textbf{56} & \textbf{56} & \textbf{56} \\
+NetConfEval translation mean & \textbf{0.982} & 0.963 & 0.912 & 0.960 \\
+NetConfEval translation exact \% & \textbf{94.2} & 87.3 & 76.0 & 50.9 \\
+NetConfEval conflict mean & \textbf{0.946} & 0.707 & 0.705 & 0.347 \\
+NetConfEval conflict flag acc. & \textbf{0.971} & 0.704 & 0.656 & 0.344 \\
+Conflict format errors (of 1{,}680) & \textbf{27} & 422 & 352 & 1{,}080 \\
+Conflict-order dev verdict \% (52) & 59.6 & \textbf{84.6} & 50.0 & 46.2 \\
+Requirements dev class acc. \% (52) & 73.1 & 82.7 & \textbf{94.2} & 67.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:expf} shows a split result. In-distribution, scale buys
+almost nothing after the first checkpoint: bench214 is flat at
+203--204/214 across a near-doubling of training records, and composition
+reaches ceiling at v98 and stays there. Externally, scale is actively
+harmful on the conflict task. Flag accuracy falls monotonically
+($0.971 \rightarrow 0.344$) not because the model stops detecting
+conflicts---false positives remain zero in every arm---but because the
+required \texttt{\{"conflict": \ldots, "spec": \ldots\}} envelope is
+progressively displaced by bare-verdict answers (\texttt{No conflict.},
+\texttt{Conflict.}), which the scorer cannot read: format errors rise
+from 27 to 1{,}080 of 1{,}680 outputs. Translation shows the same
+signature in milder form: mean per-entry accuracy recovers to 0.960 at
+v270 while whole-spec exact-match falls to 50.9\%, the worst of the four
+arms, with the most spurious entries emitted. The model gets broadly
+righter in content and less exact in form.
+
+We read this as a mixture effect, not a capacity effect. Under natural
+proportions, the families that dominate the added records teach short
+verdict-style answers, and each scale-up strengthens that dialect at the
+expense of the envelope discipline external tasks require. The practical
+consequence is that the smallest checkpoint remains the recommended
+default, and the next experiment is a mixture intervention
+(envelope-discipline data in our own generated format families), not a
+larger corpus. Corpus scale is not a substitute for mixture design.
+
 \section{Discussion}
 \label{sec:discussion}
 
@@ -418,7 +485,7 @@ Network configuration by language model should be evaluated as what it operation
 \section{Artifacts and Reproducibility}
 \label{sec:artifacts}
 
-All artifacts are public. The datasets (v1.0 and v1.1; v1.2 on completion of Batch~9 validation) are at \url{https://huggingface.co/datasets/aag1091/netconfig-slm-dataset}; the published model, including the Q4\_K\_M GGUF used for local inference, is at \url{https://huggingface.co/aag1091/netconfig-slm-qwen3-4b}; the code---generators, intent-match checker, validation runners, the plan engine, the golden and contrast sets, and all scoring code---is at \url{https://github.com/aag1091-alt/netconfig-slm}; a public generation log is maintained at \url{https://slm.aag1091.com}. The total compute spend for the project to date is approximately \$19.88, of which the published model accounts for \$3.19; the pipeline, the diagnosis, and the benchmark are all reproducible at costs of the same order, which we regard as part of the result: work in this area does not require industrial-scale resources to do carefully.
+All artifacts are public. The datasets (v1.0 and v1.1; v1.2 on completion of Batch~9 validation) are at \url{https://huggingface.co/datasets/aag1091/netconfig-slm-dataset}; the published model, including the Q4\_K\_M GGUF used for local inference, is at \url{https://huggingface.co/aag1091/netconfig-slm-qwen3-4b}; the code---generators, intent-match checker, validation runners, the plan engine, the golden and contrast sets, and all scoring code---is at \url{https://github.com/aag1091-alt/netconfig-slm}; a public generation log is maintained at \url{https://slm.aag1091.com}. The stateful-edit benchmark is archived at Zenodo (DOI: 10.5281/zenodo.24982529). The Experiment~F checkpoints (v71, v98, v143, v270) are published as subfolders of \url{https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini}; all Experiment~F training and evaluation ran on a free tier at \$0 cost. The total compute spend for the project to date is approximately \$19.88, of which the published model accounts for \$3.19; the pipeline, the diagnosis, and the benchmark are all reproducible at costs of the same order, which we regard as part of the result: work in this area does not require industrial-scale resources to do carefully.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
