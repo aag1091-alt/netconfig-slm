@@ -1,0 +1,54 @@
+{
+ "corpus": "v289 additions (tranche 286, DEPTH, RS, Port-channel-subinterface profiles P1095-P1100 only; train/dev only; benchmark v1, corpora v1-v287 and holdouts v3-v287 frozen, untouched; no new combined file \u2014 the v3 combined train remains the checkpoint)",
+ "generator": "gen_corpus_v289.py",
+ "plan": "yang-learn/CORPUS_V289_PLAN.md",
+ "build_log": "yang-learn/corpus/BUILD_V289_LOG.md",
+ "splits": {
+  "train_additions": {
+   "total": 335,
+   "by_family": {
+    "revised_schema": 335
+   },
+   "by_part": {
+    "rs_pcsub": 335
+   }
+  },
+  "dev_additions": {
+   "total": 25,
+   "by_family": {
+    "revised_schema": 25
+   },
+   "by_part": {
+    "rs_pcsub": 25
+   }
+  }
+ },
+ "held_out_v289": {
+  "total": 120,
+  "by_family": {
+   "revised_schema": 120
+  },
+  "file": "holdout_v289.jsonl",
+  "overlap": "zero prompts shared with any v1-v289 train/dev file, holdout-v3..v289 or benchmark v1 (gated in-generator; independently verified by verify_v289_holdout.py)"
+ },
+ "coverage_strict": {
+  "rule": "v3_coverage.py direct-evidence accounting",
+  "denominator_raw": 154052,
+  "denominator_normalized": 68250,
+  "before_v289_raw": 75194,
+  "before_v289_normalized": 39780,
+  "with_v289_additions_raw": 75194,
+  "with_v289_additions_normalized": 39780,
+  "goal_raw_50pct": 77026
+ },
+ "tokens": {
+  "note": "not computed in this build (same as v4-v289): the Qwen tokenizer file used for v3 counts no longer exists on this VM; record counts and coverage are the reported metrics"
+ },
+ "validation": "RS verdicts via in-generator declarative predicates over pyang facts (v3-v5, v23, v25, v27, v29, v31, v33, v44, v46, v62, v64, v66, v68, v70, v73, v75, v77, v79, v81, v83, v85, v87, v89, v91, v94, v96, v99, v101, v103, v105, v107, v109, v111, v113, v115, v117, v119, v121, v123, v125, v127, v129, v131, v133, v135, v137, v139, v141, v143, v145, v147, v149, v151, v153, v155, v157, v159, v161, v163, v165, v167, v169, v171, v173, v175, v177, v179-v289 method); every batch independently verified by fresh checker code (verify_v289_rs.py, verify_v289_holdout.py) that re-evaluates each verdict by parsing the rule text and tested value(s) out of the prompt; all additions prompt-deduped against every earlier split, part and holdout",
+ "blockers": [
+  "B1: Cisco-IOS-XE-bgp (and Cisco-IOS-XE-rip) are absent from the scoped yangson library, so no BGP/RIP instance could be arbitrated; BGP/RIP remain PM-only. The same absence holds for Cisco-IOS-XE-eigrp, Cisco-IOS-XE-nhrp, Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella and for Cisco-IOS-XE-mdns-gateway (v76) and for Cisco-IOS-XE-track (v78), and the v92 probe found the whole /native/ip + /native/ipv6 trees NO-GO (195 classes, RawMemberError), and the four ospfv3 multi-area-id-cost classes reject leaf-omitted SR/TE states (v95/v106/v116/v126/v136/v146), and the isis authentication-lan mode/options class rejects SR/TE after-states (v97; repeated in v108/v118/v128/v138/v148/v158/v168), and the 55 NO-GO Port-channel-subinterface classes of the v280 companion probe were excluded at plan time and 24 further selected range classes are in scope for RS in v289 (ninth RS pass; v281+v282+v283+v284+v285+v286+v287+v288 covered the first 192, the 285 GO classes were built for IV/SR/TE in v280; the other 22 range classes and the 47 enumeration classes keep that depth and are not RS targets here). Extending the library requires re-validating all prior verdicts and was NOT done.",
+  "VRF_DEF_MUST: static routes under ip/route/vrf require a full /native/vrf definition subtree to satisfy a cross-tree must; VRF route variants remain out of IV/SR/TE scope.",
+  "PCS_PARENT_MUST: resolved for Port-channel-subinterface by the v280 companion-state extension; remains in force for L2LISP-subinterface / MFR-subinterface (companion parents are reserved holdout lists).",
+  "NO_RENDERER: no deterministic CLI renderer exists for the new families, so PV was skipped for them."
+ ]
+}

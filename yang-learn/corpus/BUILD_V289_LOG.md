@@ -90,3 +90,40 @@ P1095–P1100.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v280 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v289 120
+- corpus total after v289: **train 204,784** / dev 12,995 /
+  holdouts 41,087
+- coverage (strict, v3_coverage.py accounting): before v289
+  75,194 raw / 39,780 normalized → after v289 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v280; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 further classes, reported as such.
+- manifest: `corpus/manifest_v289_addendum.json`
+- git freeze check: no v1–v288 corpus file modified by this
+  build (all v289 work in new files)
+- MILESTONE: with v289 the Port-channel-subinterface tree has
+  RS depth over 216 of the 238 v280 range classes cumulatively
+  (24 each in v281, v282, v283, v284, v285, v286, v287, v288 and
+  here); the other 22 range classes and the 47 enumeration
+  classes keep their v280 IV/SR/TE depth. The remaining range
+  classes are one further partial pass under this tranche's
+  selection rule (4 remain eligible — srr-queue share
+  weight2/weight3/weight4 and the switchport priority extend
+  cos leaf, a smaller-than-standard tranche shape), the
+  width-2 / multi-range / typedef-chained leaves (18, excluded
+  until a rule covers them), then cross-family compositions;
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists).
