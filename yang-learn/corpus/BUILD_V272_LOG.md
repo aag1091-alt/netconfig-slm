@@ -75,3 +75,13 @@ Note: `gen_corpus_v272.py`, `verify_v272_common.py`,
 62a32d59f and are committed with this batch (same as
 v20–v271 practice); no v272 generation preceded the plan
 commit.
+
+## Batch 2 — IV (`iv_atmsub`)
+
+Generator: `gen_corpus_v272.py iv_atmsub`. All 33 in-scope classes.
+
+- generated **277**; yangson drops **0**; prompt dedupes **0**
+- final **277**: splits train 250 / dev 27; verdicts
+  invalid 124 / valid 153
+- independent verification `verify_v272_iv.py`: **277 checked,
+  0 errors** (first run clean)
