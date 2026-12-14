@@ -1,0 +1,1 @@
+{"name": "000250", "batch": 250, "epoch": 0, "state_path": "tinker://64d1deb0-cb1a-5d81-aaf2-19225e136aca:train:0/weights/000250", "sampler_path": "tinker://64d1deb0-cb1a-5d81-aaf2-19225e136aca:train:0/sampler_weights/000250", "elapsed_tokens": 1694051}
