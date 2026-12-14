@@ -75,3 +75,16 @@ Note: `gen_corpus_v288.py`, `verify_v288_common.py`,
 after the plan commit 04a643d34 and are committed with this
 batch (same as v20–v287 practice); no v288 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_pcsub`)
+
+Generator: `gen_corpus_v288.py rs_pcsub`. Profiles
+P1087–P1092.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 228 / not_allowed 132
+- independent verification `verify_v288_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
