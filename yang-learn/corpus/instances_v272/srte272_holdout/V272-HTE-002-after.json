@@ -1,0 +1,16 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "ATM-subinterface": {
+    "ATM": [
+     {
+      "name": "24.1",
+      "Cisco-IOS-XE-atm:atm": {
+       "route-bridged": "ip"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
