@@ -82,3 +82,39 @@ P1031–P1036.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v280 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v281 120
+- corpus total after v281: **train 202,104** / dev 12,795 /
+  holdouts 40,127
+- coverage (strict, v3_coverage.py accounting): before v281
+  75,194 raw / 39,780 normalized → after v281 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v280; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 classes, reported as such.
+- manifest: `corpus/manifest_v281_addendum.json`
+- git freeze check: no v1–v280 corpus file modified by this
+  build (all v281 work in new files)
+- MILESTONE: with v281 the Port-channel-subinterface tree has
+  full IV/SR/TE/RS depth on the v280 probe map (285 GO
+  classes, RS over 24 selected range classes; the other 214
+  range classes and the 47 enumeration classes keep their
+  v280 IV/SR/TE depth) — the twenty-ninth interface type
+  completed and the first completed under the companion-state
+  extension. Next frontier: cross-family compositions;
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists).
+  Blockers otherwise unchanged (B1, VRF_DEF_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held for this tranche, $0 spend.
