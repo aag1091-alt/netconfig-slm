@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "9.9",
+      "switchport-config": {
+       "switchport": {
+        "Cisco-IOS-XE-switch:trunk": {
+         "encapsulation": "dot1q"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 9
+    }
+   ]
+  }
+ }
+}

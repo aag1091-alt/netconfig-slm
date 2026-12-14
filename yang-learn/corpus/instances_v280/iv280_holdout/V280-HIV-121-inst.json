@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "9.9",
+      "isis": {
+       "Cisco-IOS-XE-isis:csnp-interval": {
+        "csnp-interval-list": [
+         {
+          "levels": "not-a-real-value"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 9
+    }
+   ]
+  }
+ }
+}

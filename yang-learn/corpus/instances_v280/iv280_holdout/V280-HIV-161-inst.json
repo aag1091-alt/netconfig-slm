@@ -1,0 +1,31 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "9.9",
+      "isis": {
+       "Cisco-IOS-XE-isis:ipv6": {
+        "fast-reroute": {
+         "protection": {
+          "fast-reroute-protection-list": [
+           {
+            "levels": "not-a-real-value"
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 9
+    }
+   ]
+  }
+ }
+}
