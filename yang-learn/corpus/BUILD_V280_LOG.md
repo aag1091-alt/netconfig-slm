@@ -127,3 +127,31 @@ classes only.
 - relabels: 0; padding: none
 - RS / PM / PV: not generated in this tranche — RS deferred
   to v281; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +3774 / dev +52; holdout-v280 940
+- corpus total after v280: **train 201,769** (crosses 200k) /
+  dev 12,770 / holdouts 40,007
+- coverage (strict, v3_coverage.py accounting): before v280
+  75,189 raw / 39,775 normalized → after v280 additions
+  **75,194 raw / 39,780 normalized** (+5/+5 first-direct-evidence
+  leaves — the companion parent leaf
+  /native/interface/Port-channel/Port-channel/name among them;
+  97.6% of the 77,026 goal). This tranche's main gain is
+  IV/SR/TE depth over 285 classes, reported as such.
+- manifest: `corpus/manifest_v280_addendum.json`
+- git freeze check: no v1–v279 corpus file modified by this
+  build (all v280 work in new files)
+- MILESTONE: with v280 the Port-channel-subinterface tree has
+  IV/SR/TE depth under the companion-state extension (285 GO
+  classes, 187 SR/TE-eligible; the two precedent classes keep
+  IV depth only for their SR/TE-rejected state shapes) — the
+  twenty-ninth interface type with depth and the first built
+  under the companion-state extension; PCS_PARENT_MUST is
+  resolved for this type. Next frontier: RS profiles over the
+  v280 range classes (v281), then cross-family compositions;
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  otherwise unchanged (B1, VRF_DEF_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; training held, $0 spend.
