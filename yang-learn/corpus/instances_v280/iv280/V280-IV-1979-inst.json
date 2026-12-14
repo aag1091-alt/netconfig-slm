@@ -1,0 +1,31 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "2.1",
+      "Cisco-IOS-XE-ethernet:plim": {
+       "qos": {
+        "input": {
+         "map": {
+          "cos": {
+           "cos-range": {
+            "start-range-val": 8
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 2
+    }
+   ]
+  }
+ }
+}

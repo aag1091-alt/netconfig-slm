@@ -1,0 +1,23 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "1.1",
+      "Cisco-IOS-XE-switch:srr-queue": {
+       "bandwidth": {
+        "share": {}
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 1
+    }
+   ]
+  }
+ }
+}

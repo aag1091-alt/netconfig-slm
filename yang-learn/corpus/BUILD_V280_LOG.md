@@ -84,3 +84,46 @@ Note: `gen_corpus_v280.py`, `verify_v280_common.py`,
 89eeecc60 and are committed with this batch (same as
 v20–v279 practice); no v280 generation preceded the plan
 commit.
+
+## Batch 2 — IV (`iv_pcsub`)
+
+Generator: `gen_corpus_v280.py iv_pcsub`. All 285 classes.
+
+- generated **2350**; yangson drops **0**; prompt dedupes **0**
+- final **2350**: splits train 2324 / dev 26; verdicts
+  valid 1304 / invalid 1046
+- independent verification `verify_v280_iv.py`: **2350 checked,
+  0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_pcsub`)
+
+Generator: `gen_corpus_v280.py srte_pcsub`. The 187 eligible
+classes only.
+
+- generated **1496**; yangson drops **16**; prompt dedupes **4**
+- final **1476**: SR 738 / TE 738; splits train 1450 / dev 26
+- the 16 yangson drops are all 8 scenarios of the same two
+  precedent classes already dropped in holdout batch 1 —
+  isis isis-lan authentication-lan mode/options (class 94;
+  before:invalid, the v97-precedent shape) and ospfv3
+  process-id ipv6 multi-area-id-cost cost (class 211;
+  after:invalid, the v95-precedent leaf-omitted shape);
+  dropped, never relabeled
+- the 4 dedupes are one variant scenario (SR+TE pair) each in
+  port-settings auto-negotiation (class 259, add template) and
+  switchport port-security aging type (class 269, unset
+  template): a variant context repeats an earlier variant's
+  old/new pair, the v278-disclosed dedupe shape
+- independent verification `verify_v280_srte.py`: **1476
+  checked, 0 errors** (first run clean)
+- holdout overlap is re-gated by the SR/TE verifier's prior
+  prompt set (holdout-v280 included): 0 overlaps
+
+## Drops summary (whole build)
+
+- yangson drops: **20** (holdout SR/TE 4, IV 0, SR/TE 16 — all
+  on the two precedent classes named above)
+- prompt dedupes: **4** (holdout 0, IV 0, SR/TE 4)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche — RS deferred
+  to v281; PM breadth exhausted at v21; PV NO_RENDERER

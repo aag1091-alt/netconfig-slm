@@ -1,0 +1,19 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "3.1",
+      "Cisco-IOS-XE-ethernet:port-settings": {}
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 3
+    }
+   ]
+  }
+ }
+}

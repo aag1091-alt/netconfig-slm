@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "2.1",
+      "isis": {
+       "Cisco-IOS-XE-isis:isis-lan": {
+        "hello-multiplier-lan": {
+         "hello-multiplier": [
+          {
+           "levels": "bogus-value"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 2
+    }
+   ]
+  }
+ }
+}

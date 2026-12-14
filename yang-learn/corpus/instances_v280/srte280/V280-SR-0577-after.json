@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "1.1",
+      "Cisco-IOS-XE-switch:l2protocol-tunnel": {
+       "shutdown-threshold": {
+        "point-to-point": {
+         "pagp": {
+          "pps_num": 4096
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 1
+    }
+   ]
+  }
+ }
+}

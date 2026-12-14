@@ -1,0 +1,32 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "2.1",
+      "isis": {
+       "Cisco-IOS-XE-isis:fast-reroute": {
+        "tie-break": {
+         "fast-reroute-tie-break-list": [
+          {
+           "levels": "level-1",
+           "tie-break-grouping": {
+            "node-protecting": 254
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 2
+    }
+   ]
+  }
+ }
+}

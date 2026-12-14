@@ -1,0 +1,28 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "2.1",
+      "isis": {
+       "Cisco-IOS-XE-isis:priority": {
+        "priority-list": [
+         {
+          "levels": "level-1",
+          "value": 127
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 2
+    }
+   ]
+  }
+ }
+}
