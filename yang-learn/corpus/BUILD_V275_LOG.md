@@ -88,3 +88,31 @@ P1007–P1012.
 - relabels: 0; padding: none
 - IV / SR/TE / PM / PV: not generated in this tranche — RS
   only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v275 120
+- corpus total after v275: **train 197,034** / dev 12,564 /
+  holdouts 38,731
+- coverage (strict, v3_coverage.py accounting): before v275
+  75,189 raw / 39,775 normalized → after v275 additions
+  **75,189 raw / 39,775 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v274; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  8 classes, reported as such.
+- manifest: `corpus/manifest_v275_addendum.json`
+- git freeze check: no v1–v274 corpus file modified by this
+  build (all v275 work in new files)
+- MILESTONE: with v275 the Serial-subinterface tree has full
+  IV/SR/TE/RS depth on the v272 probe map (9 GO classes, RS
+  over all 8 range classes; the 1 enumeration class keeps its
+  v274 IV/SR/TE depth) — the twenty-sixth interface type
+  completed and the second nested two-level subinterface type
+  completed. Next frontier: the remaining newly arbitrable
+  subinterface types (LISP-subinterface 9 GO,
+  ATM-ACRsubinterface 24 GO), then cross-family compositions
+  or a planned companion-state methodology extension for the
+  Port-channel-subinterface / L2LISP-subinterface /
+  MFR-subinterface ground. Blockers unchanged (B1,
+  VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
