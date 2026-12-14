@@ -56,3 +56,16 @@ Note: `gen_corpus_v282.py`, `verify_v282_common.py`,
 after the plan commit 9f12b4f6f and are committed with this
 batch (same as v20–v281 practice); no v282 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_pcsub`)
+
+Generator: `gen_corpus_v282.py rs_pcsub`. Profiles
+P1039–P1044.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 228 / not_allowed 132
+- independent verification `verify_v282_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
