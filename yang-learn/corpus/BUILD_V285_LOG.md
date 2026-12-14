@@ -85,3 +85,38 @@ P1063–P1068.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v280 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v285 120
+- corpus total after v285: **train 203,444** / dev 12,895 /
+  holdouts 40,607
+- coverage (strict, v3_coverage.py accounting): before v285
+  75,194 raw / 39,780 normalized → after v285 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v280; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 further classes, reported as such.
+- manifest: `corpus/manifest_v285_addendum.json`
+- git freeze check: no v1–v284 corpus file modified by this
+  build (all v285 work in new files)
+- MILESTONE: with v285 the Port-channel-subinterface tree has
+  RS depth over 120 of the 238 v280 range classes cumulatively
+  (24 each in v281, v282, v283, v284 and here); the other 118
+  range classes and the 47 enumeration classes keep their v280
+  IV/SR/TE depth. The remaining range classes are further
+  passes under this tranche's selection rule (the bulk are
+  ospfv3-subtree classes, now admitted), the width-2 /
+  multi-range / typedef-chained leaves (excluded until a
+  rule covers them), then cross-family compositions;
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists).
