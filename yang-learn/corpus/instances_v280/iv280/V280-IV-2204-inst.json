@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "1.1",
+      "switchport-config": {
+       "switchport": {
+        "Cisco-IOS-XE-switch:mode": {
+         "private-vlan": {
+          "trunk": {
+           "trunk-config": "promiscuous"
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "3.1",
+      "ipv6": {
+       "nd": {
+        "Cisco-IOS-XE-nd:ra": {
+         "interval": {
+          "interval_sec": 5
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 3
+    }
+   ]
+  }
+ }
+}

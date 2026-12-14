@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "2.1",
+      "mpls": {
+       "Cisco-IOS-XE-mpls:traffic-eng": {
+        "backup-path": {
+         "Tunnel": [
+          {
+           "name": 2147483646
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 2
+    }
+   ]
+  }
+ }
+}

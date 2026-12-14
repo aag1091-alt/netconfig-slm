@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "1.1",
+      "mpls": {
+       "Cisco-IOS-XE-mpls:ldp": {
+        "igp": {
+         "sync": {
+          "delay": 61
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 1
+    }
+   ]
+  }
+ }
+}

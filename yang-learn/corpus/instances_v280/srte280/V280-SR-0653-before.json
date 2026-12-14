@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "1.1",
+      "Cisco-IOS-XE-ospfv3:ospfv3": {
+       "cost": {
+        "dynamic": {
+         "hysteresis": {
+          "threshold": 32767
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 1
+    }
+   ]
+  }
+ }
+}

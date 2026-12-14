@@ -1,0 +1,25 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "1.1",
+      "ip": {
+       "Cisco-IOS-XE-ospf:router-ospf": {
+        "ospf": {
+         "retransmit-interval": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 1
+    }
+   ]
+  }
+ }
+}

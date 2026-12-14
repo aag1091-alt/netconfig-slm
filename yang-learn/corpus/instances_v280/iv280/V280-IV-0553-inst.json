@@ -1,0 +1,31 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "1.1",
+      "isis": {
+       "Cisco-IOS-XE-isis:fast-reroute": {
+        "remote-lfa": {
+         "protection": {
+          "fast-reroute-remote-lfa-list": [
+           {
+            "levels": "bogus-value"
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 1
+    }
+   ]
+  }
+ }
+}

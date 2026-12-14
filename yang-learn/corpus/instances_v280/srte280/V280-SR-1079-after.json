@@ -1,0 +1,26 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "3.1",
+      "Cisco-IOS-XE-ospfv3:ospfv3": {
+       "process-id": [
+        {
+         "id": 3,
+         "ipv6": {}
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 3
+    }
+   ]
+  }
+ }
+}

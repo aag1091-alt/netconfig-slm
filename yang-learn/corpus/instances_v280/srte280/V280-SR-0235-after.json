@@ -1,0 +1,29 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "2.1",
+      "ipv6": {
+       "nd": {
+        "Cisco-IOS-XE-nd:ra": {
+         "specific-route": [
+          {
+           "specific-route": "2001:db8::/32"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 2
+    }
+   ]
+  }
+ }
+}

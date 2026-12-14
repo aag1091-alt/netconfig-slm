@@ -1,0 +1,27 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "Port-channel-subinterface": {
+    "Port-channel": [
+     {
+      "name": "3.1",
+      "ip": {
+       "Cisco-IOS-XE-igmp:igmp": {
+        "tcn": {
+         "query": {
+          "interval": 254
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "Port-channel": [
+    {
+     "name": 3
+    }
+   ]
+  }
+ }
+}
