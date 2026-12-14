@@ -102,3 +102,29 @@ Generator: `gen_corpus_v290.py rs_pcsub`. Profile P1103.
 - relabels: 0; padding: none
 - IV / SR/TE / PM / PV: not generated in this tranche — RS
   only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +55 / dev +5; holdout-v290 60
+- corpus total after v290: **train 204,839** / dev 13,000 /
+  holdouts 41,147
+- coverage (strict, v3_coverage.py accounting): before v290
+  75,194 raw / 39,780 normalized → after v290 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v280; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  4 further classes, reported as such.
+- manifest: `corpus/manifest_v290_addendum.json`
+- git freeze check: no v1–v289 corpus file modified by this
+  build (all v290 work in new files)
+- MILESTONE: with v290 the Port-channel-subinterface tree has
+  RS depth over 220 of the 238 v280 range classes cumulatively
+  (24 each in v281, v282, v283, v284, v285, v286, v287, v288,
+  v289 and 4 here), and the eligible RS supply under the
+  established selection rule is EXHAUSTED; the other 18 range
+  classes and the 47 enumeration classes keep their v280
+  IV/SR/TE depth. What remains: the width-2 / multi-range /
+  typedef-chained leaves (18, excluded until a rule covers
+  them), then cross-family compositions;
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists).
