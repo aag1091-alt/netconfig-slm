@@ -105,3 +105,43 @@ classes only.
 - independent verification `verify_v270_srte.py`: **94 checked,
   0 errors** (first run clean); holdout re-verified after the
   train parts landed: **72 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches (the 44 IV + 22 SR/TE
+  drops of the discarded first holdout invocation were the
+  disclosed `_dummy_for` string-key bug, fixed pre-commit;
+  the regenerated build dropped nothing)
+- prompt dedupes: **2** (holdout 0, IV 0, SR/TE 2)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche —
+  RS deferred to v271; PM breadth exhausted at v21;
+  PV NO_RENDERER
+
+## Finalize
+
+- additions: train +241 / dev +53; holdout-v270 72
+- corpus total after v270: **train 195,642** / dev 12,380 /
+  holdouts 38,251
+- coverage (strict, v3_coverage.py accounting): before v270
+  75,189 raw / 39,775 normalized → after v270 additions
+  **75,189 raw / 39,775 normalized** (flat — every IV/SR/TE
+  target leaf was already evidenced by PM breadth; 97.6% of
+  the 77,026 goal). This tranche's gain is IV/SR/TE depth over
+  24 classes, reported as such.
+- manifest: `corpus/manifest_v270_addendum.json`
+- git freeze check: no v1–v269 corpus file modified by this
+  build (all v270 work in new files)
+- MILESTONE: with v270 the CEM-ACR tree has full IV/SR/TE
+  depth on the v270 probe map (24 GO classes, 12 SR/TE-eligible)
+  — the twenty-fourth interface type completed, and the LAST
+  single-level interface list type with arbitrable ground on
+  the current probe map (overlay 0/63, pseudowire 0/1,
+  ATM-ACR 0/45, CEM 0/45, TwentyFiveGigabitEthernet
+  0 candidates, all probed in this tranche's round). Next
+  frontier: RS profiles over the CEM-ACR classes (v271), then
+  cross-family compositions or a planned companion-state
+  methodology extension for the Port-channel-subinterface
+  ground. Blockers unchanged (B1, VRF_DEF_MUST,
+  PCS_PARENT_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
