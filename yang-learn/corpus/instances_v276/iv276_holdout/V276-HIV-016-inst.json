@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "LISP-subinterface": {
+    "LISP": [
+     {
+      "name": "24.1",
+      "uplink-extension": {
+       "interface": {
+        "Loopback": 2
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
