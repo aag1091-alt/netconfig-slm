@@ -57,6 +57,11 @@ ARMS = {
     # as the v71/v98 evaluations.
     "v143": ("tinker://b4d9d509-544c-57fd-b1ad-d3d8a51cacaf"
              ":train:0/sampler_weights/final"),
+    # v270 full-corpus run (195,635 corrected records, completed
+    # 2026-12-14, final session d00ed6aa after supervisor resumes)
+    # — same pinned protocol as the v71/v98/v143 evaluations.
+    "v270": ("tinker://d00ed6aa-7215-5986-98c5-d03eca6e4a0e"
+             ":train:0/sampler_weights/final"),
 }
 
 PAYMENT_WORDS = ("payment", "billing", "insufficient", "paid plan",
