@@ -67,3 +67,15 @@ Note: `gen_corpus_v273.py`, `verify_v273_common.py`,
 after the plan commit 1106e9dfb and are committed with this
 batch (same as v20–v272 practice); no v273 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_atmsub`)
+
+Generator: `gen_corpus_v273.py rs_atmsub`. Profiles P999–P1004.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 231 / not_allowed 129
+- independent verification `verify_v273_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
