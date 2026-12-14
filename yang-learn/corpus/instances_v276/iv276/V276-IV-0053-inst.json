@@ -1,0 +1,18 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "LISP-subinterface": {
+    "LISP": [
+     {
+      "name": "1.1",
+      "uplink-extension": {
+       "interface": {
+        "CEM-ACR": 0
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
