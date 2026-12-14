@@ -85,3 +85,15 @@ Generator: `gen_corpus_v272.py iv_atmsub`. All 33 in-scope classes.
   invalid 124 / valid 153
 - independent verification `verify_v272_iv.py`: **277 checked,
   0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_atmsub`)
+
+Generator: `gen_corpus_v272.py srte_atmsub`. The 15 eligible
+classes only.
+
+- generated **120**; yangson drops **0**; prompt dedupes **2**
+- final **118**: splits train 92 / dev 26; families
+  state_reconstruction 59 / typed_edit 59
+- independent verification `verify_v272_srte.py`: **118 checked,
+  0 errors** (first run clean); holdout re-verified after the
+  train parts landed: **96 checked, 0 errors**
