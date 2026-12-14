@@ -95,7 +95,7 @@ list prefix
 - `ip/router-ospf/ospf/dead-interval` — uint16 1..65535
 - `ip/router-ospf/ospf/hello-interval` — uint32 1..65535
 - `ip/router-ospf/ospf/message-digest-key/id` — uint8 1..255
-- `ip/router-ospf/ospf/packet-size` — uint16 576..10000
+- `ip/router-ospf/ospf/packet-size` — uint32 576..10000
 - `ip/router-ospf/ospf/priority` — uint8 0..255
 - `isis/priority/priority-list/value` — uint8 0..127
 - `isis/isis-lan/hello-multiplier-lan/hello-multiplier/value` — uint16 3..1000
