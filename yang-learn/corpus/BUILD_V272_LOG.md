@@ -97,3 +97,42 @@ classes only.
 - independent verification `verify_v272_srte.py`: **118 checked,
   0 errors** (first run clean); holdout re-verified after the
   train parts landed: **96 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** across all batches
+- prompt dedupes: **2** (holdout 0, IV 0, SR/TE 2)
+- relabels: 0; padding: none
+- RS / PM / PV: not generated in this tranche —
+  RS deferred to v273; PM breadth exhausted at v21;
+  PV NO_RENDERER
+
+## Finalize
+
+- additions: train +342 / dev +53; holdout-v272 96
+- corpus total after v272: **train 196,319** / dev 12,458 /
+  holdouts 38,467
+- coverage (strict, v3_coverage.py accounting): before v272
+  75,189 raw / 39,775 normalized → after v272 additions
+  **75,189 raw / 39,775 normalized** (flat — every IV/SR/TE
+  target leaf was already evidenced by PM breadth; 97.6% of
+  the 77,026 goal). This tranche's gain is IV/SR/TE depth over
+  33 classes, reported as such.
+- manifest: `corpus/manifest_v272_addendum.json`
+- git freeze check: no v1–v271 corpus file modified by this
+  build (all v272 work in new files)
+- MILESTONE: with v272 the ATM-subinterface tree has full
+  IV/SR/TE depth on the v272 probe map (33 GO classes, 15
+  SR/TE-eligible) — the twenty-fifth interface type completed
+  and the first nested two-level subinterface type, arbitrated
+  under the established chain-only method because its nested
+  list key carries no cross-tree must. Next frontier: RS
+  profiles over the ATM-subinterface classes (v273), then the
+  other newly arbitrable subinterface types
+  (Serial-subinterface 9 GO, LISP-subinterface 9 GO,
+  ATM-ACRsubinterface 24 GO), then cross-family compositions
+  or a planned companion-state methodology extension for the
+  Port-channel-subinterface / L2LISP-subinterface /
+  MFR-subinterface ground. Blockers unchanged (B1,
+  VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER); reserved
+  pools stay holdout-only; training held, $0 spend.
