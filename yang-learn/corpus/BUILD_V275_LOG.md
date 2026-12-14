@@ -66,3 +66,25 @@ Note: `gen_corpus_v275.py`, `verify_v275_common.py`,
 after the plan commit c81fe5686 and are committed with this
 batch (same as v20–v274 practice); no v275 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_serialsub`)
+
+Generator: `gen_corpus_v275.py rs_serialsub`. Profiles
+P1007–P1012.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25; verdicts
+  allowed 232 / not_allowed 128
+- independent verification `verify_v275_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v274 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
