@@ -68,3 +68,30 @@ Note: `gen_corpus_v278.py`, `verify_v278_common.py`,
 81b6bd42e and are committed with this batch (same as
 v20–v277 practice); no v278 generation preceded the plan
 commit.
+
+## Batch 2 — IV (`iv_atmacrsub`)
+
+Generator: `gen_corpus_v278.py iv_atmacrsub`. All 24 classes.
+
+- generated **200**; yangson drops **0**; prompt dedupes **0**
+- final **200**: splits train 173 / dev 27; verdicts valid 110 /
+  invalid 90
+- independent verification `verify_v278_iv.py`: **200 checked,
+  0 errors** (first run clean)
+
+## Batch 3 — SR/TE (`srte_atmacrsub`)
+
+Generator: `gen_corpus_v278.py srte_atmacrsub`. The 12 eligible
+classes only.
+
+- generated **96**; yangson drops **0**; prompt dedupes **2**
+- final **94**: SR 47 / TE 47; splits train 68 / dev 26
+- the 2 dedupes are the route-bridged "set" v2 SR/TE pair: the
+  enumeration pool has only 2 members, so v2 repeats v0's
+  old/new pair under a VARIANT_CTXS entry identical to v0's —
+  the same disclosed outcome as v272 batch 3 (2 prompt dedupes
+  on the identical class shape in ATM-subinterface)
+- independent verification `verify_v278_srte.py`: **94 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train parts landed:
+  **72 checked, 0 errors**
