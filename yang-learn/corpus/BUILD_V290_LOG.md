@@ -80,3 +80,25 @@ Note: `gen_corpus_v290.py`, `verify_v290_common.py`,
 after the plan commit dfd991084 and are committed with this
 batch (same as v20–v289 practice); no v290 generation preceded
 the plan commit.
+
+## Batch 2 — RS (`rs_pcsub`)
+
+Generator: `gen_corpus_v290.py rs_pcsub`. Profile P1103.
+
+- generated **60**; prompt dedupes **0**
+- final **60**: splits train 55 / dev 5 (exactly the split
+  predicted in plan §3 for the reduced quota 4); verdicts
+  allowed 38 / not_allowed 22
+- independent verification `verify_v290_rs.py`: **60 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **60 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v280 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
