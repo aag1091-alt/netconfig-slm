@@ -83,3 +83,13 @@ Note: `gen_corpus_v270.py`, `verify_v270_common.py`,
 v20–v269 practice); no v270 generation preceded the plan
 commit (the discarded first holdout invocation post-dates the
 plan commit and the generator fix above).
+
+## Batch 2 — IV (`iv_cemacr`)
+
+Generator: `gen_corpus_v270.py iv_cemacr`. All 24 in-scope classes.
+
+- generated **200**; yangson drops **0**; prompt dedupes **0**
+- final **200**: splits train 173 / dev 27; verdicts
+  invalid 90 / valid 110
+- independent verification `verify_v270_iv.py`: **200 checked,
+  0 errors** (first run clean)
