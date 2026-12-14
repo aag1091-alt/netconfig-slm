@@ -1,0 +1,161 @@
+{
+ "name": "v247-clean-candidate",
+ "board": "Codex #414 spec; authorized by Avinash directly in Muse chat 2026-12-13; prep only \u2014 no training, no publishing, $0",
+ "input_freeze": {
+  "file": "train_v247_combined.jsonl",
+  "records": 189393,
+  "sha256": "52340ec06c66fa6eb4c721f65a7ed0e837d2bb291eb12ef5370bca6a5693d238",
+  "preserved_byte_for_byte": true,
+  "unique_prompt_hashes": 189360,
+  "duplicate_prompt_completion_pairs": 28
+ },
+ "ledger": {
+  "file": "yang-learn/tinker-candidate-v98/EXCLUSION_LEDGER.json",
+  "directive": "Codex board #216 (disclosed in Muse board #215)",
+  "distinct_prompt_hashes": 5,
+  "ledger_records_at_v98_v143_scope": 7
+ },
+ "recomputed_collisions_vs_audit": {
+  "counts": {
+   "dev": 2,
+   "bench_v1": 3,
+   "bench214": 0,
+   "holdouts": 0,
+   "nce_translation": 0,
+   "nce_conflict": 0
+  },
+  "matches_LEAKAGE_AUDIT_V247": true,
+  "colliding_hashes_beyond_ledger": []
+ },
+ "exclusions": {
+  "total_records_removed": 7,
+  "by_reason": {
+   "ledger:benchmark": 5,
+   "ledger:dev": 2
+  },
+  "records": [
+   {
+    "train_record_id": "C-IV-253",
+    "family": "instance_validity",
+    "prompt_sha256": "e958930899fb51f8226a6ca47932196dba82c9db8fa330455bd390ffa44cdb4e",
+    "reason_source": "v98 EXCLUSION_LEDGER (Codex #216), applied to the corrected v143 snapshot; applied here per #414",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-043"
+   },
+   {
+    "train_record_id": "C-IV-256",
+    "family": "instance_validity",
+    "prompt_sha256": "e958930899fb51f8226a6ca47932196dba82c9db8fa330455bd390ffa44cdb4e",
+    "reason_source": "v98 EXCLUSION_LEDGER (Codex #216), applied to the corrected v143 snapshot; applied here per #414",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-043"
+   },
+   {
+    "train_record_id": "C-IV-271",
+    "family": "instance_validity",
+    "prompt_sha256": "efb033065b16eecd04f97e43197acb18b900531dd9f5209553b6a45cbc4b9dbb",
+    "reason_source": "v98 EXCLUSION_LEDGER (Codex #216), applied to the corrected v143 snapshot; applied here per #414",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-046"
+   },
+   {
+    "train_record_id": "C-IV-274",
+    "family": "instance_validity",
+    "prompt_sha256": "efb033065b16eecd04f97e43197acb18b900531dd9f5209553b6a45cbc4b9dbb",
+    "reason_source": "v98 EXCLUSION_LEDGER (Codex #216), applied to the corrected v143 snapshot; applied here per #414",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-046"
+   },
+   {
+    "train_record_id": "C-SR-043",
+    "family": "state_reconstruction",
+    "prompt_sha256": "b928ae43a5ca266763dac701001bcc01ed2e44b106432c176b545ab2371320b7",
+    "reason_source": "v98 EXCLUSION_LEDGER (Codex #216), applied to the corrected v143 snapshot; applied here per #414",
+    "collided_with_set": "dev",
+    "collided_with_record_id": "C-SR-073"
+   },
+   {
+    "train_record_id": "C-TE-035",
+    "family": "typed_edit",
+    "prompt_sha256": "8a0d2591dc73bbbec66e3c56d02cd930382246eb98857c4d22ee3523e61a00ae",
+    "reason_source": "v98 EXCLUSION_LEDGER (Codex #216), applied to the corrected v143 snapshot; applied here per #414",
+    "collided_with_set": "dev",
+    "collided_with_record_id": "C-TE-059"
+   },
+   {
+    "train_record_id": "YL-IV-04",
+    "family": "instance_validity",
+    "prompt_sha256": "68718a29e22f0cfa32ef1272331e93b17f6e7fdcc826f1a2e764776700ca3069",
+    "reason_source": "v98 EXCLUSION_LEDGER (Codex #216), applied to the corrected v143 snapshot; applied here per #414",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-044"
+   }
+  ]
+ },
+ "duplicates_kept": {
+  "policy": "within-train duplicate prompt+completion pairs kept WITH multiplicities (no dedupe), per #414",
+  "pairs_in_input": 28,
+  "pairs_in_output": 26
+ },
+ "output": {
+  "file": "train_v247_clean_candidate.jsonl",
+  "records": 189386,
+  "bytes": 269744903,
+  "sha256": "5de42fdc78ddfe7e542a9a1bf3ca518664f53f0d96ad42daeb691fcb2ccbc6e8",
+  "unique_prompt_hashes": 189355,
+  "construction": "byte-preserving line filter of the raw freeze dropping exactly the excluded records; every other line unchanged, in order; natural mixture, no rebalancing",
+  "storage": "NOT committed to git: at ~270 MB it exceeds GitHub's 100 MB single-file limit and this repo uses no LFS (same as the raw freeze and the v143 combined files). It lives on disk here and is byte-identically reproducible from the raw freeze with build_clean_candidate_v247.py. The builder, this manifest and CLEAN_CANDIDATE_V247.md are committed."
+ },
+ "families_output": {
+  "instance_validity": {
+   "records": 47711,
+   "record_share": 0.251925,
+   "char_share_pct": 30.15
+  },
+  "paired_view": {
+   "records": 527,
+   "record_share": 0.002783,
+   "char_share_pct": 0.49
+  },
+  "path_meaning": {
+   "records": 72478,
+   "record_share": 0.3827,
+   "char_share_pct": 20.52
+  },
+  "revised_schema": {
+   "records": 37631,
+   "record_share": 0.1987,
+   "char_share_pct": 20.17
+  },
+  "state_reconstruction": {
+   "records": 15369,
+   "record_share": 0.081152,
+   "char_share_pct": 12.76
+  },
+  "typed_edit": {
+   "records": 15670,
+   "record_share": 0.082741,
+   "char_share_pct": 15.91
+  }
+ },
+ "overlap_checks_output": {
+  "method": "sha256(prompt) set intersection vs clean candidate; holdout content hashed only, never copied/printed; bench214 sealed 8 not read",
+  "sets": {
+   "dev_v247": 11554,
+   "bench_v1": 209,
+   "bench214_unsealed_206": 206,
+   "corpus_holdouts_v3_v247": 36173,
+   "netconfeval_translation": 1665,
+   "netconfeval_conflict": 1680
+  },
+  "prompt_overlap": {
+   "dev_v247": 0,
+   "bench_v1": 0,
+   "bench214_unsealed_206": 0,
+   "corpus_holdouts_v3_v247": 0,
+   "netconfeval_translation": 0,
+   "netconfeval_conflict": 0
+  }
+ },
+ "gates": "prep only; training launch and any publishing remain gated on Avinash's direct word + Codex default-vs-experimental call"
+}
