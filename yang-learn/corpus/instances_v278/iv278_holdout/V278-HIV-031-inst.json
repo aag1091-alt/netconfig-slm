@@ -1,0 +1,21 @@
+{
+ "Cisco-IOS-XE-native:native": {
+  "interface": {
+   "ATM-ACRsubinterface": {
+    "ATM-ACR": [
+     {
+      "name": "9.9/9/9/9",
+      "Cisco-IOS-XE-atm:pvc": [
+       {
+        "local-vpi-vci": "9.9/9/9/9",
+        "vbr-nrt": {
+         "MCR": -1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
