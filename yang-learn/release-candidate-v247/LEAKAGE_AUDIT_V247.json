@@ -1,0 +1,39 @@
+{
+ "method": "sha256(prompt) set intersection vs frozen train; holdout content hashed only, never copied/printed; bench214 sealed 8 not read",
+ "train_records": 189393,
+ "train_unique_prompt_hashes": 189360,
+ "train_duplicate_prompt_completion_pairs": 28,
+ "train_duplicate_ids": 0,
+ "overlap": {
+  "dev_v247": {
+   "records": 11554,
+   "unique_prompt_hashes": 11554,
+   "prompt_overlap_with_train": 2
+  },
+  "corpus_holdouts_v3_v247": {
+   "records": 36173,
+   "unique_prompt_hashes": 36173,
+   "prompt_overlap_with_train": 0
+  },
+  "bench_v1": {
+   "records": 209,
+   "unique_prompt_hashes": 209,
+   "prompt_overlap_with_train": 3
+  },
+  "bench214_unsealed_206": {
+   "records": 206,
+   "unique_prompt_hashes": 206,
+   "prompt_overlap_with_train": 0
+  },
+  "netconfeval_step_1_spec_translation": {
+   "records": 1665,
+   "unique_prompt_hashes": 1635,
+   "prompt_overlap_with_train": 0
+  },
+  "netconfeval_step_1_spec_conflict": {
+   "records": 1680,
+   "unique_prompt_hashes": 1667,
+   "prompt_overlap_with_train": 0
+  }
+ }
+}
