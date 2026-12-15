@@ -60,3 +60,39 @@ Generator: `gen_corpus_v302.py rs_tospf`. Profiles P1184–P1189.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v106 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v302 120
+- corpus total after v302: **train 208,279** / dev 13,265 /
+  holdouts 42,512
+- coverage (strict, v3_coverage.py accounting): before v302
+  75,194 raw / 39,780 normalized → after v302 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v106; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 further classes, reported as such.
+- manifest: `corpus/manifest_v302_addendum.json`
+- git freeze check: no v1–v301 corpus file modified by this
+  build (all v302 work in new files)
+- MILESTONE: with v302 the ospfv3-under-TenGigabitEthernet
+  tree has RS depth over 96 of its 99 v106 range classes
+  cumulatively (24 in v107, 24 in v300, 24 in v301, 24 here) — 3 eligible range
+  classes remain for a later final RS pass over this supply, plus
+  the 4 enumeration classes (v106 IV/SR/TE depth only); then
+  the remaining protocol-under-TenGigabitEthernet RS second
+  passes (isis, ip, ipv6 supplies) and cross-family
+  compositions; L2LISP-subinterface / MFR-subinterface remain
+  blocked (companion parents are reserved holdout lists).
+  Blockers unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
