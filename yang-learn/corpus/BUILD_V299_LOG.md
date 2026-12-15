@@ -64,3 +64,42 @@ Generator: `gen_corpus_v299.py rs_tengig`. Profiles P1160–P1165.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v104 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +290 / dev +25; holdout-v299 120
+- corpus total after v299: **train 207,274** / dev 13,190 /
+  holdouts 42,152
+- coverage (strict, v3_coverage.py accounting): before v299
+  75,194 raw / 39,780 normalized → after v299 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v104; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  21 further classes, reported as such.
+- manifest: `corpus/manifest_v299_addendum.json`
+- git freeze check: no v1–v298 corpus file modified by this
+  build (all v299 work in new files)
+- MILESTONE: with v299 the TenGigabitEthernet interface-native
+  tree has RS depth over 69 of its 69 eligible v104 range
+  classes cumulatively (24 in v105, 24 in v298, 21 here) —
+  every range class eligible under the established selection
+  rule now has RS depth, and the eligible RS supply of this
+  tree is EXHAUSTED. What remains on this supply: the 17
+  width<6 / multi-range / typedef-chained leaves (excluded
+  until a rule covers them) and the 27 enumeration classes
+  (v104 IV/SR/TE depth only); then the deferred
+  protocol-under-TenGigabitEthernet subtrees and
+  cross-family compositions;
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; training held, $0 spend.
