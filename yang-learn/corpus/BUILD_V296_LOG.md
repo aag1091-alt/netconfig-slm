@@ -54,3 +54,16 @@ generic version-token replacement had also bumped four
 previous-pass references (v295) inside the new supply paragraph
 and paths comment; they were restored to v295 — no code or data
 affected.
+
+## Batch 2 — RS (`rs_gi`)
+
+Generator: `gen_corpus_v296.py rs_gi`. Profile P1145.
+
+- generated **45**; prompt dedupes **0**
+- final **45**: splits train 40 / dev 5 (exactly the
+  split predicted in plan §3 for quota 3); verdicts allowed 30 /
+  not_allowed 15
+- independent verification `verify_v296_rs.py`: **45 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **45 checked, 0 errors**
