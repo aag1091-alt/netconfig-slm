@@ -74,3 +74,36 @@ Generator: `gen_corpus_v304.py rs_tip`. Profiles P1194–P1196.
 - relabels: 0; padding: none
 - IV / SR/TE / PM / PV: not generated in this tranche — RS
   only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +140 / dev +10; holdout-v304 120
+- corpus total after v304: **train 208,459** / dev 13,280 /
+  holdouts 42,677
+- coverage (strict, v3_coverage.py accounting): before v304
+  75,194 raw / 39,780 normalized → after v304 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v110; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  10 further classes, reported as such.
+- manifest: `corpus/manifest_v304_addendum.json`
+- git freeze check: no v1–v303 corpus file modified by this
+  build (all v304 work in new files)
+- MILESTONE: with v304 the ip-under-TenGigabitEthernet
+  tree has RS depth over ALL 34 of its 35 v110 range classes
+  cumulatively (24 in v111, 10 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the width<6 igmp/version range class (v110 IV/SR/TE
+  depth only); then
+  the remaining protocol-under-TenGigabitEthernet RS second
+  pass (the ipv6 supply — its 9 range leaves were all
+  RS-covered in the v113 first pass, so it is expected to be
+  confirmed exhausted by derivation rather than a new pass)
+  and the other interface list types' supplies in first-pass
+  order, then cross-family
+  compositions; L2LISP-subinterface / MFR-subinterface remain
+  blocked (companion parents are reserved holdout lists).
+  Blockers unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
