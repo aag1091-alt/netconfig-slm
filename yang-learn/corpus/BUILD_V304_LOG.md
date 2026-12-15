@@ -52,3 +52,25 @@ gen_corpus_v303.py (disclosed adaptations in CORPUS_V304_PLAN.md
 before any generation; the only differences are the intended
 version/profile/supply/shape changes. No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_tip`)
+
+Generator: `gen_corpus_v304.py rs_tip`. Profiles P1194–P1196.
+
+- generated **150**; prompt dedupes **0**
+- final **150**: splits train 140 / dev 10 (exactly the
+  split predicted in plan §3 for quota 10); verdicts allowed 99 /
+  not_allowed 51
+- independent verification `verify_v304_rs.py`: **150 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v110 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
