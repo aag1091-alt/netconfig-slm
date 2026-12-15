@@ -29,9 +29,9 @@ train part and its profile ids never appear in train/dev
 (the v23 P32 collision lesson). Supply note (plan §1): the v116 GO
 set carries 103 classes (99 range / 4 enumeration); this
 tranche is the FIFTH and FINAL RS pass over that supply (the
-v282–v310 multi-pass precedent): it RS-targets ALL 3
+v282–v309 multi-pass precedent): it RS-targets ALL 3
 eligible range classes remaining after the v117 first pass,
-the v307 second pass, the v308 third pass and the v310 fourth pass,
+the v307 second pass, the v308 third pass and the v309 fourth pass,
 disjoint from the 96 earlier-pass leaves (the 4
 enumeration classes keep their
 v116 IV/SR/TE depth); the 3 rule slots cover 3 distinct leaves,
@@ -156,7 +156,7 @@ def _src_for(paths, facts, revs):
 # ------------------------------------------------- v116 paths (fifth/final RS pass)
 # The 3 RS-targeted range leaves (plan §1) — ALL the
 # eligible range classes of the v116 classes() table remaining
-# after the v117+v307+v308+v310 passes, in table order, transparent paths
+# after the v117+v307+v308+v309 passes, in table order, transparent paths
 # verbatim from that table (re-derived 2026-12-15: exactly 103
 # classes, 99 range / 4 enumeration, matching the v116
 # derivation; the 4 enumeration
@@ -466,7 +466,7 @@ def gen_finalize() -> dict:
             "Cisco-IOS-XE-ip and Cisco-IOS-XE-umbrella "
             "(probed 2026-12-04 in v61/v65/v76) and for "
             "Cisco-IOS-XE-mdns-gateway (v76) and "
-            "Cisco-IOS-XE-track (v78), and the three direct radius-server leaves fail as plain members of their own container (v80), and the five snmp pimstdmib period leaves fail on the Cisco-IOS-XE-multicast:pimstdmib member (v84), and all 19 buffers candidates fail (v86), and the four mac classes and two system mmode classes fail (v88), and the 83 smaller-subtree classes fail (v90), and the whole /native/ip + /native/ipv6 trees fail (v92), and the 63 NO-GO FortyGigabitEthernet classes of the v114 probe fail, and the four ospfv3 multi-area-id-cost classes reject leaf-omitted SR/TE states (v95/v106/v116), and the 3 remaining selected range classes of the v116 ospfv3-under-FortyGigabitEthernet supply are in scope for RS in v310 (fifth/final RS pass; v117+v307+v308+v310 covered the first 96, the 103 GO classes were built for IV/SR/TE in v116; the 4 enumeration classes keep that depth and are not RS targets here). Extending the library requires "
+            "Cisco-IOS-XE-track (v78), and the three direct radius-server leaves fail as plain members of their own container (v80), and the five snmp pimstdmib period leaves fail on the Cisco-IOS-XE-multicast:pimstdmib member (v84), and all 19 buffers candidates fail (v86), and the four mac classes and two system mmode classes fail (v88), and the 83 smaller-subtree classes fail (v90), and the whole /native/ip + /native/ipv6 trees fail (v92), and the 63 NO-GO FortyGigabitEthernet classes of the v114 probe fail, and the four ospfv3 multi-area-id-cost classes reject leaf-omitted SR/TE states (v95/v106/v116), and the 3 remaining selected range classes of the v116 ospfv3-under-FortyGigabitEthernet supply are in scope for RS in v310 (fifth/final RS pass; v117+v307+v308+v309 covered the first 96, the 103 GO classes were built for IV/SR/TE in v116; the 4 enumeration classes keep that depth and are not RS targets here). Extending the library requires "
             "re-validating all prior verdicts and was NOT done.",
             "VRF_DEF_MUST: static routes under ip/route/vrf "
             "require a full /native/vrf definition subtree to "
