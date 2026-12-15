@@ -59,3 +59,38 @@ Generator: `gen_corpus_v294.py rs_gi`. Profiles P1129–P1134.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v95 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v294 120
+- corpus total after v294: **train 206,134** / dev 13,100 /
+  holdouts 41,627
+- coverage (strict, v3_coverage.py accounting): before v294
+  75,194 raw / 39,780 normalized → after v294 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v95; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 further classes, reported as such.
+- manifest: `corpus/manifest_v294_addendum.json`
+- git freeze check: no v1–v293 corpus file modified by this
+  build (all v294 work in new files)
+- MILESTONE: with v294 the ospfv3-under-GigabitEthernet
+  tree has RS depth over 72 of its 99 v95 range classes
+  cumulatively (24 in v96, 24 in v293, 24 here). What remains on this
+  supply: 27 further eligible range classes for later RS
+  passes and the 4 enumeration classes (v95 IV/SR/TE depth
+  only); other first-pass supplies likewise carry eligible
+  RS remainders, then cross-family compositions;
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; training held, $0 spend.
