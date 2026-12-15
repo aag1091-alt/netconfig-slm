@@ -1,0 +1,58 @@
+# Corpus v306 build log — DEPTH tranche 303 (RS, FortyGigabitEthernet interface-native profiles, third/final pass)
+
+Plan: `yang-learn/CORPUS_V306_PLAN.md` (commit a6c0bad76,
+committed BEFORE any v306 generation). RS-only tranche over the v114
+FortyGigabitEthernet interface-native ground — the THIRD and FINAL RS
+pass over that supply (the v282–v305 multi-pass precedent):
+hand-authored deployment profiles P1207–P1211 train, P1212/P1213
+holdout, each rule a declarative predicate over one of the v114 range
+classes disjoint from the v115 + v305 leaves, 15 questions per rule,
+verdicts computed by the in-generator predicate and re-evaluated
+independently by fresh checker code. Method: pyang facts only,
+fresh reserved holdout first with zero overlap, independent
+verification per batch, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training. Supply disclosure
+(plan §1): the v114 GO supply carries 112 classes (85 range /
+27 enumeration); 68 of the 85 range classes have RS depth after
+this tranche (24 v115 + 24 v305 + 20 here) — this tranche takes
+ALL of the classes that remained eligible under the
+established selection rule (single range, width ≥6) after v115+v305,
+in `classes()` table order; no eligible range classes remain
+after this pass and the 17 excluded range classes (1 width<6,
+16 multi-range/typedef) keep their v114 IV/SR/TE depth
+(derive_v306.py in hidden_files/v306probe/: exactly 112
+classes, 85 range / 27 enumeration, 76 SR/TE-eligible, 1
+PRE_EXCLUDED, ALL_CLASSES_OK True; USED_RS v115 24 + v305 24 = 48,
+REMAINING_ELIGIBLE 20, highest profile id in use before this
+tranche = P1206). The one structural difference from the v104
+TenGigabitEthernet supply: the `cts/role-based/sgt-map/sgt` class
+is not a FortyGigabitEthernet candidate at all, and the
+`mpls/traffic-eng/administrative-weight` leaf — the first leaf of
+the TenGigabitEthernet third pass (v299) — was already covered
+for FortyGigabitEthernet in the v305 second pass, so this pass
+is the v299 design shifted by that one leaf.
+
+Baseline: train 208,794 / dev 13,305 / holdouts 42,797; coverage
+75,194 raw / 39,780 normalized (97.6% of the 77,026 goal).
+
+## Batch 1 — holdout-v306 (generated FIRST)
+
+Generator: `gen_corpus_v306.py holdout`. Reservations: profiles
+P1212/P1213 only.
+
+- generated **120**: RS 120 (P1212 60 / P1213 60)
+- prompt-overlap drops **0**
+- final **120**: split held_out_v306
+- independent verification `verify_v306_holdout.py`: **120
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v306.py`, `verify_v306_common.py`,
+`verify_v306_holdout.py` and `verify_v306_rs.py` were written
+after the plan commit a6c0bad76 and are committed with this
+batch (same as v20–v305 practice); no v306 generation preceded
+the plan commit. The generator was adapted from
+gen_corpus_v305.py (disclosed adaptations in CORPUS_V306_PLAN.md
+§3) and diffed against it (normalizing the renamed tokens)
+before any generation; the only differences are the intended
+version/profile/supply/shape changes. No adaptation fixes were
+needed during bring-up.
