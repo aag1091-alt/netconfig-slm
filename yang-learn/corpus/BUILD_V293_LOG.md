@@ -46,3 +46,16 @@ gen_corpus_v96.py (disclosed adaptations in CORPUS_V293_PLAN.md
 §3) and diffed against it (normalizing the renamed tokens)
 before any generation; the only differences are the intended
 version/profile/supply changes.
+
+## Batch 2 — RS (`rs_gi`)
+
+Generator: `gen_corpus_v293.py rs_gi`. Profiles P1121–P1126.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  split predicted in plan §3 for quota 24); verdicts allowed 232 /
+  not_allowed 128
+- independent verification `verify_v293_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
