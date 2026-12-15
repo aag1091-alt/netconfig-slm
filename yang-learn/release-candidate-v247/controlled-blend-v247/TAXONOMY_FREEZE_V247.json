@@ -1,0 +1,32 @@
+{
+ "name": "v247-controlled-blend-taxonomy-freeze",
+ "frozen_from": "train metadata of train_v247_clean_candidate.jsonl only; computed before any token counting or selection in build_controlled_blend_v247.py",
+ "stratum_definition": "task family x output dialect",
+ "dialect_definition": {
+  "instance_validity": "fact.intended_verdict (valid | invalid); present on all records; equals the completion's Valid./Invalid form",
+  "path_meaning": "completion form: 'glossed' if completion contains ' Meaning: '; else 'type_only' if fact carries 'type'; else 'prose_other' (when/must/structure prose records)",
+  "revised_schema": "fact.answer.verdict (allowed | not_allowed); the 4 v1-era records without fact.answer use the completion's leading Yes/No (Yes->allowed, No->not_allowed)",
+  "state_reconstruction": "FAMILY-ONLY: dialect fixed to 'full_state' (the uniform task_form); no categorical output-form field exists in the record metadata -- disclosed per spec",
+  "typed_edit": "subform per tinker-snapshot-v143/build_snapshot_data.py classify_typed_edit: keys_form | plain_legacy | negative_string_error | other",
+  "paired_view": "fact.direction (cli_to_yang | yang_to_cli)"
+ },
+ "excluded_dimensions": "origin is NOT used as a dialect: its value is dominated by a corpus-version suffix (template_instance_vNN), which would make baseline and post-v71 strata disjoint by construction. scenario_group is the contrast-group key, not a stratum dimension (thousands of values).",
+ "seed": 1234,
+ "strata_record_counts_clean_candidate": {
+  "instance_validity|invalid": 20859,
+  "instance_validity|valid": 26852,
+  "paired_view|cli_to_yang": 359,
+  "paired_view|yang_to_cli": 168,
+  "path_meaning|glossed": 60501,
+  "path_meaning|prose_other": 47,
+  "path_meaning|type_only": 11930,
+  "revised_schema|allowed": 23713,
+  "revised_schema|not_allowed": 13918,
+  "state_reconstruction|full_state": 15369,
+  "typed_edit|keys_form": 15014,
+  "typed_edit|negative_string_error": 104,
+  "typed_edit|plain_legacy": 552
+ },
+ "n_strata": 13,
+ "n_scenario_groups": 129533
+}

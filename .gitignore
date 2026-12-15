@@ -26,3 +26,6 @@ outputs/hf-fullft/lfs-*.json
 # v247 release-candidate files: ~270MB each, over GitHub file limit; reproducible via committed builders
 /yang-learn/release-candidate-v247/train_v247_combined.jsonl
 /yang-learn/release-candidate-v247/train_v247_clean_candidate.jsonl
+/yang-learn/release-candidate-v247/controlled-blend-v247/train_v247_controlled_blend.jsonl
+/yang-learn/release-candidate-v247/controlled-blend-v247/train_v71_baseline_eligible.jsonl
+/yang-learn/release-candidate-v247/controlled-blend-v247/token_cache.jsonl
