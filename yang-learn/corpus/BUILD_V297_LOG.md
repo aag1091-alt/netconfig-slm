@@ -58,3 +58,16 @@ block replacement), and the profiles block regex initially
 missed because `_rs_profiles296` carries no `v296` token for
 the generic rename (pattern corrected to the 296 name) — no
 code or data affected.
+
+## Batch 2 — RS (`rs_ip`)
+
+Generator: `gen_corpus_v297.py rs_ip`. Profiles P1147–P1149.
+
+- generated **150**; prompt dedupes **0**
+- final **150**: splits train 140 / dev 10 (exactly the
+  split predicted in plan §3 for quota 10); verdicts allowed 99 /
+  not_allowed 51
+- independent verification `verify_v297_rs.py`: **150 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
