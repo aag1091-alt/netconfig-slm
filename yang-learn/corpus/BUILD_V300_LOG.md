@@ -47,3 +47,16 @@ gen_corpus_v107.py (disclosed adaptations in CORPUS_V300_PLAN.md
 before any generation; the only differences are the intended
 version/profile/supply changes. No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_tospf`)
+
+Generator: `gen_corpus_v300.py rs_tospf`. Profiles P1168–P1173.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  split predicted in plan §3 for quota 24); verdicts allowed 232 /
+  not_allowed 128
+- independent verification `verify_v300_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
