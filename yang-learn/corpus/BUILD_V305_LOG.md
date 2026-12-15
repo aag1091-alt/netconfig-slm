@@ -56,3 +56,16 @@ gen_corpus_v304.py (disclosed adaptations in CORPUS_V305_PLAN.md
 before any generation; the only differences are the intended
 version/profile/supply/shape changes. No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_fgi`)
+
+Generator: `gen_corpus_v305.py rs_fgi`. Profiles P1199–P1204.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  split predicted in plan §3 for quota 24); verdicts allowed 238 /
+  not_allowed 122
+- independent verification `verify_v305_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
