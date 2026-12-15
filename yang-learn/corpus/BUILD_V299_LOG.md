@@ -51,3 +51,16 @@ gen_corpus_v298.py (disclosed adaptations in CORPUS_V299_PLAN.md
 before any generation; the only differences are the intended
 version/profile/supply/shape changes. No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_tengig`)
+
+Generator: `gen_corpus_v299.py rs_tengig`. Profiles P1160–P1165.
+
+- generated **315**; prompt dedupes **0**
+- final **315**: splits train 290 / dev 25 (exactly the
+  split predicted in plan §3 for quota 21); verdicts allowed 201 /
+  not_allowed 114
+- independent verification `verify_v299_rs.py`: **315 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
