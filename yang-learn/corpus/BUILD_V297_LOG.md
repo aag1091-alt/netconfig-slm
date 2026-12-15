@@ -71,3 +71,40 @@ Generator: `gen_corpus_v297.py rs_ip`. Profiles P1147–P1149.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v100 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +140 / dev +10; holdout-v297 120
+- corpus total after v297: **train 206,649** / dev 13,140 /
+  holdouts 41,912
+- coverage (strict, v3_coverage.py accounting): before v297
+  75,194 raw / 39,780 normalized → after v297 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v100; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  10 further classes, reported as such.
+- manifest: `corpus/manifest_v297_addendum.json`
+- git freeze check: no v1–v296 corpus file modified by this
+  build (all v297 work in new files)
+- MILESTONE: with v297 the ip-under-GigabitEthernet
+  tree has RS depth over ALL 34 of its 35 v100 range classes
+  cumulatively (24 in v101, 10 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the width<6 igmp/version range class (v100 IV/SR/TE
+  depth only); other first-pass supplies likewise carry eligible
+  RS remainders (next in first-pass order: the v104
+  TenGigabitEthernet interface-native supply), then cross-family compositions;
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; training held, $0 spend.
