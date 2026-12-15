@@ -69,3 +69,41 @@ Generator: `gen_corpus_v306.py rs_fgi`. Profiles P1207–P1211.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v114 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +280 / dev +20; holdout-v306 120
+- corpus total after v306: **train 209,074** / dev 13,325 /
+  holdouts 42,917
+- coverage (strict, v3_coverage.py accounting): before v306
+  75,194 raw / 39,780 normalized → after v306 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v114; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  20 further classes, reported as such.
+- manifest: `corpus/manifest_v306_addendum.json`
+- git freeze check: no v1–v305 corpus file modified by this
+  build (all v306 work in new files)
+- MILESTONE: with v306 the FortyGigabitEthernet
+  interface-native tree has RS depth over 68 of its 85 v114
+  range classes cumulatively (24 in v115, 24 in v305, 20 here)
+  and its eligible RS supply is EXHAUSTED under the selection
+  rule. What remains in first-pass order after this supply: the
+  ospfv3-under-FortyGigabitEthernet RS second passes (the
+  v116 supply), then the other FortyGigabitEthernet protocol
+  supplies and the other interface list types' supplies in
+  first-pass order, then cross-family
+  compositions; L2LISP-subinterface / MFR-subinterface remain
+  blocked (companion parents are reserved holdout lists).
+  Blockers unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
