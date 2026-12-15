@@ -1,0 +1,116 @@
+{
+ "name": "v71-eligible-baseline-from-clean-v247",
+ "board": "Codex #438/#440 controlled blend; prep only, $0, no training, no publishing",
+ "membership": {
+  "method": "source/version identity: FREEZE_MANIFEST_V247 source files with version <= 71, read in freeze order from corpus/; positional cross-check vs the combined freeze head; clean-candidate versions assigned by in-order byte walk of the combined file",
+  "v71_source_records": 105406,
+  "v71_per_family": {
+   "instance_validity": 13805,
+   "paired_view": 527,
+   "path_meaning": 72478,
+   "revised_schema": 8821,
+   "state_reconstruction": 4945,
+   "typed_edit": 4830
+  },
+  "matches_tinker_full_DATA_MANIFEST": true,
+  "ledger_exclusions_in_segment": [
+   "C-IV-253",
+   "C-IV-256",
+   "C-IV-271",
+   "C-IV-274",
+   "C-SR-043",
+   "C-TE-035",
+   "YL-IV-04"
+  ],
+  "eligible_baseline_records": 105399,
+  "post_v71_clean_records": 83987
+ },
+ "baseline_file": "train_v71_baseline_eligible.jsonl",
+ "baseline_records": 105399,
+ "baseline_bytes": 128478796,
+ "baseline_sha256": "ba96da1791d0c3d7d5381914d3482ca24c576d9cb84cd673e963c17bd4360fb7",
+ "supervised_tokens_total": 4424183,
+ "total_tokens_total": 18002746,
+ "token_method": "skill-tranche/build_arms.py make_token_counter() (tml_v0, ALL_ASSISTANT_MESSAGES, thinkingmachines/Inkling-2-Mini:peft:65536:free); spot check C-IV-001 6/318, C-IV-002 6/337, C-IV-003 6/480 PASS",
+ "per_stratum": {
+  "instance_validity|invalid": {
+   "records": 6099,
+   "supervised_tokens": 270482,
+   "total_tokens": 1785892,
+   "supervised_share": 0.061137
+  },
+  "instance_validity|valid": {
+   "records": 7701,
+   "supervised_tokens": 46206,
+   "total_tokens": 1903655,
+   "supervised_share": 0.010444
+  },
+  "paired_view|cli_to_yang": {
+   "records": 359,
+   "supervised_tokens": 106888,
+   "total_tokens": 145366,
+   "supervised_share": 0.02416
+  },
+  "paired_view|yang_to_cli": {
+   "records": 168,
+   "supervised_tokens": 8184,
+   "total_tokens": 70874,
+   "supervised_share": 0.00185
+  },
+  "path_meaning|glossed": {
+   "records": 60501,
+   "supervised_tokens": 1737739,
+   "total_tokens": 7088207,
+   "supervised_share": 0.392782
+  },
+  "path_meaning|prose_other": {
+   "records": 47,
+   "supervised_tokens": 2569,
+   "total_tokens": 7146,
+   "supervised_share": 0.000581
+  },
+  "path_meaning|type_only": {
+   "records": 11930,
+   "supervised_tokens": 314536,
+   "total_tokens": 1323929,
+   "supervised_share": 0.071095
+  },
+  "revised_schema|allowed": {
+   "records": 5402,
+   "supervised_tokens": 198805,
+   "total_tokens": 1019295,
+   "supervised_share": 0.044936
+  },
+  "revised_schema|not_allowed": {
+   "records": 3419,
+   "supervised_tokens": 125910,
+   "total_tokens": 642449,
+   "supervised_share": 0.028459
+  },
+  "state_reconstruction|full_state": {
+   "records": 4944,
+   "supervised_tokens": 833904,
+   "total_tokens": 2004166,
+   "supervised_share": 0.188488
+  },
+  "typed_edit|keys_form": {
+   "records": 4173,
+   "supervised_tokens": 700899,
+   "total_tokens": 1611151,
+   "supervised_share": 0.158425
+  },
+  "typed_edit|negative_string_error": {
+   "records": 104,
+   "supervised_tokens": 7123,
+   "total_tokens": 57599,
+   "supervised_share": 0.00161
+  },
+  "typed_edit|plain_legacy": {
+   "records": 552,
+   "supervised_tokens": 70938,
+   "total_tokens": 343017,
+   "supervised_share": 0.016034
+  }
+ },
+ "taxonomy_file": "TAXONOMY_FREEZE_V247.json"
+}
