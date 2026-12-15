@@ -57,3 +57,41 @@ Generator: `gen_corpus_v291.py rs_gi`. Profiles P1105–P1110.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v93 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v291 120
+- corpus total after v291: **train 205,174** / dev 13,025 /
+  holdouts 41,267
+- coverage (strict, v3_coverage.py accounting): before v291
+  75,194 raw / 39,780 normalized → after v291 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v93; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 further classes, reported as such.
+- manifest: `corpus/manifest_v291_addendum.json`
+- git freeze check: no v1–v290 corpus file modified by this
+  build (all v291 work in new files)
+- MILESTONE: with v291 the GigabitEthernet interface-native
+  tree has RS depth over 48 of the 86 v93 range classes
+  cumulatively (24 in v94, 24 here). What remains on this
+  supply: 21 further eligible range classes (later passes
+  under the same selection rule), the 17 width<6 /
+  multi-range / typedef-chained leaves (excluded until a
+  rule covers them), and the 27 enumeration classes (v93
+  IV/SR/TE depth only); other first-pass supplies likewise
+  carry eligible RS remainders, then cross-family
+  compositions; L2LISP-subinterface / MFR-subinterface
+  remain blocked (companion parents are reserved holdout
+  lists). Blockers unchanged (B1, VRF_DEF_MUST,
+  PCS_PARENT_MUST, NO_RENDERER); reserved pools stay
+  holdout-only; training held, $0 spend.
