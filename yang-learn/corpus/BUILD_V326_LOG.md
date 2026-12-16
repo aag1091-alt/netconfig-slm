@@ -52,3 +52,26 @@ needed during bring-up. Environment note: pyang/yangson were
 reinstalled from the local pip cache this run (the VM's system
 packages had been cleared); no corpus method changed.
 
+
+## Batch 2 — RS (`rs_400g`)
+
+Generator: `gen_corpus_v326.py rs_400g`. Profiles P1338–P1343.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  split predicted in plan §3 for quota 24); verdicts allowed 238 /
+  not_allowed 122 (identical counts to v319's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v326_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v144 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
