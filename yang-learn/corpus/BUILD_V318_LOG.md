@@ -74,3 +74,35 @@ Generator: `gen_corpus_v318.py rs_50ip`. Profiles P1287–P1289.
 - relabels: 0; padding: none
 - IV / SR/TE / PM / PV: not generated in this tranche — RS
   only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +140 / dev +10; holdout-v318 120
+- corpus total after v318: **train 212,069** / dev 13,555 /
+  holdouts 44,207
+- coverage (strict, v3_coverage.py accounting): before v318
+  75,194 raw / 39,780 normalized → after v318 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v130; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  10 further classes, reported as such.
+- manifest: `corpus/manifest_v318_addendum.json`
+- git freeze check: no v1–v317 corpus file modified by this
+  build (all v318 work in new files)
+- MILESTONE: with v318 the ip-under-FiftyGigabitEthernet
+  tree has RS depth over ALL 34 of its 35 v130 range classes
+  cumulatively (24 in v131, 10 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the width<6 igmp/version range class (v130 IV/SR/TE
+  depth only). With v318 every FiftyGigabitEthernet supply in
+  the established order (native v124, ospfv3 v126, isis v128,
+  ip v130, ipv6 v132) has now had its eligible RS supply
+  exhausted or was fully RS-covered in its first pass; the
+  next tranche follows the established supply order to the
+  next supply with eligible remainder, then cross-family
+  compositions; L2LISP-subinterface / MFR-subinterface remain
+  blocked (companion parents are reserved holdout lists).
+  Blockers unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; training
+  held, $0 spend.
