@@ -56,3 +56,16 @@ gen_corpus_v313.py (disclosed adaptations in CORPUS_V320_PLAN.md
 before any generation; the only differences are the intended
 version/profile/supply/shape changes. No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_200g`)
+
+Generator: `gen_corpus_v320.py rs_200g`. Profiles P1300–P1304.
+
+- generated **285**; prompt dedupes **0**
+- final **285**: splits train 265 / dev 20 (exactly the
+  split predicted in plan §3 for quota 19); verdicts allowed 181 /
+  not_allowed 104
+- independent verification `verify_v320_rs.py`: **285 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
