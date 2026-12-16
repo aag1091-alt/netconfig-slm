@@ -1,0 +1,50 @@
+# Corpus v323 build log — DEPTH tranche 320 (RS, ospfv3-under-TwoHundredGigE profiles, fourth pass)
+
+Plan: `yang-learn/CORPUS_V323_PLAN.md` (commit db5eb17eb,
+committed BEFORE any v323 generation). RS-only tranche over the v136
+ospfv3-under-TwoHundredGigE ground — the FOURTH RS pass over
+that supply (the v314–v317 / v321 multi-pass precedent): hand-authored
+deployment profiles P1323–P1328 train, P1329/P1330 holdout, each
+rule a declarative predicate over one of the v136 range classes
+disjoint from the v137+v321+v322 leaves, 15 questions per rule,
+verdicts computed by the in-generator predicate and re-evaluated
+independently by fresh checker code. Method: pyang facts only,
+fresh reserved holdout first with zero overlap, independent
+verification per batch, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training. Supply disclosure
+(plan §1): the v136 GO supply carries 103 classes (99 range / 4
+enumeration); 99 of the range classes are eligible under the
+established selection rule (single range, width ≥6) — 24 covered
+in v137, 24 in v321 and 24 in v322, and this tranche takes the FIRST 24 of the 27 that
+remain, in `classes()` table order, leaving 3 eligible classes
+for the final pass; all 4 enumeration classes keep their
+v136 IV/SR/TE depth (derive_v323.py in hidden_files/v323probe/:
+exactly 103 classes, 99 range / 4 enumeration, 67 SR/TE-eligible,
+0 PRE_EXCLUDED, ALL_CLASSES_OK True). Shape: standard — 6 train
+profiles × 4 rules × 15 = 360 RS records, holdout 2 profiles ×
+4 rules × 15 = 120 records.
+
+Baseline: train 213,339 / dev 13,650 / holdouts 44,687; coverage
+75,194 raw / 39,780 normalized (97.6% of the 77,026 goal).
+
+## Batch 1 — holdout-v323 (generated FIRST)
+
+Generator: `gen_corpus_v323.py holdout`. Reservations: profiles
+P1329/P1330 only.
+
+- generated **120**: RS 120 (P1329 60 / P1330 60)
+- prompt-overlap drops **0**
+- final **120**: split held_out_v323
+- independent verification `verify_v323_holdout.py`: **120
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v323.py`, `verify_v323_common.py`,
+`verify_v323_holdout.py` and `verify_v323_rs.py` were written
+after the plan commit db5eb17eb and are committed with this
+batch (same as v20–v322 practice); no v323 generation preceded
+the plan commit. The generator was adapted from
+gen_corpus_v322.py (disclosed adaptations in CORPUS_V323_PLAN.md
+§3) and diffed against it (normalizing the renamed tokens)
+before any generation; the only differences are the intended
+version/profile/supply/shape changes. No bring-up fixes were
+needed before generation.
