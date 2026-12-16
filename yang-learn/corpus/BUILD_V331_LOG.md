@@ -54,3 +54,16 @@ version/profile/supply/shape changes (the v324 paths-comment
 pass list, which read v324 in place of v323, is corrected to
 v330 in the v331 comment). No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_400ospf`)
+
+Generator: `gen_corpus_v331.py rs_400ospf`. Profile P1377.
+
+- generated **45**; prompt dedupes **0**
+- final **45**: splits train 40 / dev 5 (exactly the
+  split predicted in plan §3 for quota 3); verdicts allowed 30 /
+  not_allowed 15
+- independent verification `verify_v331_rs.py`: **45 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **45 checked, 0 errors**
