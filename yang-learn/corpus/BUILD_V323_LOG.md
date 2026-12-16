@@ -48,3 +48,16 @@ gen_corpus_v322.py (disclosed adaptations in CORPUS_V323_PLAN.md
 before any generation; the only differences are the intended
 version/profile/supply/shape changes. No bring-up fixes were
 needed before generation.
+
+## Batch 2 — RS (`rs_200ospf`)
+
+Generator: `gen_corpus_v323.py rs_200ospf`. Profiles P1323–P1328.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  split predicted in plan §3 for quota 24); verdicts allowed 231 /
+  not_allowed 129
+- independent verification `verify_v323_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
