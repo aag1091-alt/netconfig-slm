@@ -51,3 +51,67 @@ before any generation; the only differences are the intended
 version/profile/supply/shape changes (the finalize blocker tail
 is the single normalized-diff hunk). No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_400ospf`)
+
+Generator: `gen_corpus_v329.py rs_400ospf`. Profiles P1361–P1366.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  split predicted in plan §3 for quota 24); verdicts allowed 231 /
+  not_allowed 129
+- independent verification `verify_v329_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
+
+Disclosure: batch 2 and the finalize step below were produced
+by one full-generator invocation (a `--help` probe: the CLI
+strips `--` flags and, with no batch argument, runs every batch
+plus finalize). The holdout part already existed from batch 1
+and was skipped as existing, so the holdout-first order held;
+no record was regenerated or changed by that invocation beyond
+the RS batch and the finalize assembly itself.
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v146 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v329 120
+- corpus total after v329: **train 215,124** / dev 13,785 /
+  holdouts 45,452
+- coverage (strict, v3_coverage.py accounting): before v329
+  75,194 raw / 39,780 normalized → after v329 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v146; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 further classes, reported as such.
+- manifest: `corpus/manifest_v329_addendum.json`
+- git freeze check: no v1–v328 corpus file modified by this
+  build (all v329 work in new files)
+- MILESTONE: with v329 the ospfv3-under-FourHundredGigE
+  tree has RS depth over 72 of its 99 range classes
+  cumulatively (24 in v147, 24 in v328, 24 here), and 27 eligible range
+  classes remain for later RS passes over this supply
+  (next frontier, in first-pass order); the 4 enumeration
+  classes keep their v146 IV/SR/TE depth; the
+  isis-under-FourHundredGigE (v148/v149) and
+  ipv6-under-FourHundredGigE (v152/v153) supplies were fully
+  RS-covered in their first passes, so after this supply's
+  remaining passes the FourHundredGigE protocol supplies
+  follow in first-pass order (ip-under-FourHundredGigE
+  second/final pass); L2LISP-subinterface /
+  MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; no training
+  launched in this generation tranche, $0 spend. Corpus growth
+  since the last trained snapshot (v270, 195,635 train):
+  +19,489 train records.
