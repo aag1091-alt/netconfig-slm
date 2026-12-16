@@ -56,3 +56,17 @@ version/profile/supply/shape changes (the `_rs_profiles318`
 function names are carried unchanged from the v332 source, as
 in v332 itself). No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_feip`)
+
+Generator: `gen_corpus_v338.py rs_feip`. Profiles P1425–P1427.
+
+- generated **150**; prompt dedupes **0**
+- final **150**: splits train 140 / dev 10 (exactly the
+  split predicted in plan §3 for quota 10); verdicts allowed 99 /
+  not_allowed 51 (identical counts to v332's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v338_rs.py`: **150 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
