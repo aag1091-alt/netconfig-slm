@@ -1,0 +1,245 @@
+# Corpus v338 plan — DEPTH tranche 335 (RS, ip-under-FastEthernet profiles, SECOND pass, FINAL pass over the eligible supply)
+
+Status: written 2026-12-16 BEFORE any v338 generation, by the hourly
+self-check (netconfig-dataset-hourly-progress) under Avinash's
+standing direction as clarified 2026-12-02: dataset generation runs
+freely (the ONLY thing held is model TRAINING — $0 spend, no paid
+jobs, no Hugging Face publishing); when path-meaning breadth is
+exhausted, proceed into IV/SR/TE/RS DEPTH tranches by the established
+method. Codex acts as coordinator/reviewer on the Muse Board;
+generation never waits on the board. Supplies are revisited in
+first-pass order. The ospfv3-under-FastEthernet supply was
+exhausted at v337 (fourth/final pass, 99 of 99 range classes); the
+isis-under-FastEthernet supply was already fully RS-covered in
+its first pass at v159 and the ipv6-under-FastEthernet supply
+was fully covered in v163. The v160
+ip-under-FastEthernet supply (first pass RS = v161, 24 of
+35 range leaves) is therefore the next supply with eligible
+remainder, following the v332 precedent (the identical
+second/final pass over the ip-under-FourHundredGigE supply
+followed its ospfv3 supply's exhaustion). This tranche is the SECOND and FINAL RS pass over that
+supply: it RS-targets ALL 10 range classes that remain eligible
+under the established selection rule, disjoint from the v161 leaves
+by construction (machine-checked in the derivation, §1). After this
+tranche the eligible RS supply of the v160
+ip-under-FastEthernet tree is EXHAUSTED under the selection
+rule (the one remaining range class, igmp/version uint8 1..3, is
+width<6 and keeps its v160 IV/SR/TE depth).
+RS-only: hand-authored deployment profiles embedded in the
+prompt, each rule a declarative predicate over one v160-ground
+range leaf, 15 questions per rule, verdicts computed by the
+predicate in the generator and re-evaluated independently by
+fresh checker code that parses the rule text and the tested
+value back out of the prompt. RS records carry
+`validation: {tool: none}` — no yangson arbitration applies to
+profile rules (v23–v337 RS precedent); the base schema facts
+(ranges) come from pyang only, via `gen_corpus_v4.wide_facts` /
+the v160 generator's `classes()` table, and every rule's source
+path is a real constrained fact in that supply (re-verified
+2026-12-16, §1 — the v160 derivation re-run this run in the RS
+form: exactly 35 classes, 35 range / 0 enumeration, 27
+SR/TE-eligible, 0 PRE_EXCLUDED, matching the v160 derivation; all
+10 selected range paths present in the wide facts with types
+identical to the §1 values, must/when-free on every leaf, AND
+present in the v160 train/dev/holdout records, none among the 24
+v161 RS leaves, and the 10 are exactly ALL the eligible classes
+remaining in table order after the v161 selection under the
+selection rule — machine-checked in derive_v338.py +
+derive_out.txt in hidden_files/v338probe/, ALL_CLASSES_OK True).
+Selection rule for this pass (unchanged from v281–v337): in
+`classes()` table order, single (non-union) ranges with width
+at least 6, admitting prompt nouns whose digits are
+protocol-inherent or schema-inherent (the L2-factor leaves are
+spelled as in the schema; the v297/v289/v292 precedents).
+SHAPE (disclosed, following the v318/v325/v332 final-pass
+precedent — the shape follows the supply, no leaf is reused to pad the
+tranche to the standard 360 and no ineligible leaf is admitted
+to fill it): 10 distinct leaves fill two standard 4-rule train
+profiles (8 leaves) plus one final 2-rule train profile, so
+this tranche is 10 rules × 15 questions = 150 RS records (not
+the standard 360), and the holdout keeps the standard shape,
+2 profiles × 4 rules × 15 = 120 records. Every profile targets
+DISTINCT leaves within itself (the v23 guard); the 2-rule
+profile trivially does. No pair rules are authored in this
+tranche: all rules are standalone cap/floor/multiple/exactly
+predicates (the v271 precedent). The holdout profiles
+re-predicate 8 of the train leaves with different predicates,
+thresholds and question values (the v23 precedent), so holdout
+prompts are disjoint from train prompts by construction as
+well as by the zero-overlap gate. No Codex gate.
+Corpus v1–v337 files are FROZEN. All v338 work lands as new
+files: `gen_corpus_v338.py`, `corpus/parts_v338/`,
+`corpus/train_v338_additions.jsonl`,
+`corpus/dev_v338_additions.jsonl`, `corpus/holdout_v338.jsonl`,
+`corpus/BUILD_V338_LOG.md`, `corpus/manifest_v338_addendum.json`,
+`verify_v338_rs.py`, `verify_v338_holdout.py`,
+`verify_v338_common.py`. This tranche launches NO training,
+spends $0, and publishes nothing to Hugging Face — its records
+land in later snapshots. The public coverage data / dashboard
+refresh is NOT done in this tranche (it is batched every 5
+tranches by the coordinator); coverage is reported from the
+last refresh.
+
+Baseline (verified 2026-12-16 by line count / manifest
+accounting): corpus total **217,309 train**, dev 13,955,
+holdouts total 46,337. Coverage after v337 (strict,
+v3_coverage.py, last refresh): **75,194 raw / 39,780 normalized** of
+154,052 / 68,248 eligible (goal 77,026 raw = 50%; 75,194 =
+97.6% of the goal).
+This is a DEPTH tranche over leaves already evidenced in v160,
+so coverage is expected to stay flat — the gain is RS depth,
+reported as such.
+
+## 1. Source paths (pyang facts, re-verified 2026-12-16)
+
+10 range classes selected from the v160 `classes()` table (the
+v160 derivation re-run 2026-12-16: exactly 35 classes, 35
+range / 0 enumeration, 27 SR/TE-eligible, 0 PRE_EXCLUDED;
+every selected path present in transparent form, type/range
+identical to the values below, `must=[]` / `when=[]` on every
+leaf by the v160 class filter, all 10 present in the v160
+records, none among the 24 v161 RS leaves, and the 10 are
+exactly all the eligible classes remaining in table order
+after the v161 selection under the selection rule above —
+machine-checked in derive_v338.py). Prompt nouns spell
+schema-inherent digits as in the schema (see the selection
+rule above). All paths are under
+`/native/interface/FastEthernet/ip`.
+
+- `igmp/helper-address/udl/MFR` — uint32 range 0..2147483647
+- `igmp/mroute-proxy/MFR` — uint32 range 0..2147483647
+- `igmp/tcn/query/count` — uint16 range 1..10
+- `igmp/tcn/query/interval` — uint16 range 1..255
+- `igmp/v3-query-max-response-time` — uint16 range 1..3175
+- `router-ospf/ospf/message-digest-key/id` — uint8 range 1..255
+- `router-ospf/ospf/message-digest-key/md5/auth-type` — uint8 range 0..7
+- `router-ospf/ospf/multi-area/multi-area-id-cost/cost` — uint32 range 1..65535
+- `router-ospf/ospf/multi-area/multi-area-id-delay/delay/normalize/interval` — uint32 range 1..16777215
+- `router-ospf/ospf/multi-area/multi-area-id-delay/delay/normalize/offset` — uint32 range 0..16777215
+
+NOT RS targets in this tranche: the one remaining range class
+of the v160 supply — the width<6 `igmp/version` leaf (uint8
+1..3), excluded at plan time under this rule, unchanged from
+v281–v337 — it keeps its v160 IV/SR/TE depth. There are no
+enumeration classes in the v160 GO set.
+
+Predicate vocabulary (v271 style): cap, floor, multiple,
+exactly. Every tested value lies inside the leaf's base schema
+range — the profile is always the stricter constraint.
+
+## 2. Profiles (fixed BEFORE any generation)
+
+Profile ids continue the global sequence (…P1423/P1424 v337
+holdout — verified by a corpus-wide profile-id scan in
+derive_v338.py, highest in use = P1424).
+v338 train = **P1425–P1427**; v338 holdout = **P1428/P1429**
+(reserved — never in any train/dev record; the generator
+asserts this).
+Train profiles (3 profiles, 10 rules × 15 = 150 total). Leaf
+letters in §1 order: A = igmp helper-address MFR, B = igmp
+mroute-proxy MFR, C = igmp tcn query count, D = igmp tcn query
+interval, E = igmp v3-query-max-response-time, F = ospf
+message-digest-key id, G = ospf message-digest-key md5
+auth-type, H = ospf multi-area cost, I = ospf multi-area
+delay-normalize interval, J = ospf multi-area delay-normalize
+offset. Rule design carried from v332 (the identical
+FourHundredGigE supply second/final pass) unchanged —
+predicates, thresholds and question values are the v332
+second-pass design applied to the FastEthernet leaves (the
+ranges are identical; only the interface list type in the
+paths and the profile ids change, so no prompt can collide
+with a v332 record — gated by the dedupe check against every
+earlier file).
+
+- **P1425 ip igmp helper proxy second pass standard**: (1) A cap
+  1000000000; (2) B floor 1000000; (3) C cap 8; (4) D multiple
+  of 5.
+- **P1426 ip ospf key second pass standard**: (1) E floor 500;
+  (2) F cap 200; (3) G exactly 3; (4) H multiple of 1000.
+- **P1427 ip ospf multi-area second pass standard**: (1) I cap
+  10000000; (2) J floor 1000000.
+
+Holdout profiles (2 × 4 rules × 15 = 120 total; generated
+FIRST; every rule re-predicates a train leaf with a different
+predicate/threshold from its train rule — the v23 precedent):
+
+- **P1428 ip holdout second pass standard**: (1) A floor
+  500000000; (2) B cap 2000000000; (3) D floor 100; (4) E cap
+  2000.
+- **P1429 ip holdout second pass relation standard**: (1) F
+  multiple of 10; (2) G cap 5; (3) H floor 10000; (4) I
+  multiple of 100000.
+
+Leaf accounting: train rules touch 10 leaf-slots over 10
+distinct range leaves (every leaf exactly 1 slot). Holdout
+rules touch 8 further leaf-slots over 8 of the train leaves,
+each with a different predicate and threshold from its train
+rule. The width<6 igmp/version class is disclosed above as
+not an RS target.
+
+## 3. Batch order
+
+0. This plan (commit before generating).
+1. **Holdout-v338** — RS from P1428/P1429 only, split
+   `held_out_v338`, zero prompt overlap against every v1–v337
+   file, gated in-generator.
+2. **RS ip-under-FastEthernet** — profiles P1425–P1427
+   (part `rs_feip`).
+3. **Finalize** — additions assembly, manifest_v338_addendum
+   with strict coverage before/after, BUILD_V338_LOG
+   completion, git freeze check on v1–v337 files.
+
+Split quota: the v318 precedent sets the RS split quota to the
+rule count (10 rules → quota 10), so the realized split is
+expected to be train 140 / dev 10 regardless of hash order
+(scenario groups are 5-question blocks; the first groups in
+hash order fill the dev quota).
+
+Every batch: generate → prompt dedupe → independent verification
+(fresh checker per batch) → BUILD_V338_LOG.md entry → commit,
+direct to main. No "Co-Authored-By: Muse" trailer. Publishing:
+push to origin is authorized (Avinash, 2026-12-02); the coverage
+Pages / dashboard refresh is NOT done in this tranche (batched
+by the coordinator), and the slm.aag1091.com public-log clone is NOT touched
+in this tranche. Hugging Face publishing still waits.
+
+Generator: `gen_corpus_v338.py` (adapted from
+gen_corpus_v332.py; disclosed adaptations: version v332 → v338
+throughout, profile ids P1379-P1381/P1382/P1383 → P1425-P1427 train /
+P1428/P1429 holdout, interface list type
+FourHundredGigE → FastEthernet in all 10 source paths,
+supply v160 (first pass v161) replacing the FourHundredGigE
+counterpart supply v150/v151, part name rs_400ip → rs_feip,
+finalize base-file set extended through v337, coverage dir
+v332cov → v338cov, tranche 329 → 335, RS precedent lists
+extended through v337, the finalize blocker text updated for
+the ip-under-FastEthernet second/final RS pass: the B1 tail now
+cites the 63 NO-GO FastEthernet classes of the v154 probe and
+the ospfv3 multi-area-id-cost rejection list extended with v156).
+The adapted generator is diffed against gen_corpus_v332.py
+(normalizing the renamed tokens) before any generation; the
+only differences are the intended version/profile/supply/shape
+changes above.
+Verifiers: `verify_v338_common.py`, `verify_v338_holdout.py`,
+`verify_v338_rs.py` (adapted from the v332 verifiers, same
+token changes, with the RS verifier's profile set
+{P1425, P1426, P1427} and the holdout verifier's
+{P1428, P1429}).
+
+## 4. Blockers (carried, unchanged)
+
+- **B1 (library)**: BGP/RIP absent from the scoped yangson
+  library → PM-only. The same absence holds for the
+  modules/classes documented in v61/v65/v72/v76/v78/v80/v84/
+  v86/v88/v90/v92/v93, the 21 NO-GO classes of the v270 probe,
+  the 34 NO-GO classes of the v272 probe, and the 55 NO-GO
+  classes of the v280 companion probe. Library unmodified.
+- **VRF_DEF_MUST**: out of scope, unchanged.
+- **PCS_PARENT_MUST** (v235): RESOLVED for
+  Port-channel-subinterface by the v280 companion-state
+  extension; remains in force for L2LISP-subinterface and
+  MFR-subinterface, whose companion parents are reserved
+  holdout lists, unchanged.
+- **NO_RENDERER**: PV skipped for the new families, unchanged.
+- Reserved holdout pools stay holdout-only — never reused for
+  train (hard rule).
