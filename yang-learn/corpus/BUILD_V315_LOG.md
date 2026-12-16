@@ -50,3 +50,16 @@ before any generation; the only differences are the intended
 version/profile/supply changes. One bring-up fix: the docstring
 tranche number (311 → 312) was corrected before any generation;
 no labels changed.
+
+## Batch 2 — RS (`rs_50ospf`)
+
+Generator: `gen_corpus_v315.py rs_50ospf`. Profiles P1269–P1274.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  standard RS split for quota 24); verdicts allowed 231 /
+  not_allowed 129
+- independent verification `verify_v315_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
