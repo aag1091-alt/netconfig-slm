@@ -57,3 +57,17 @@ function names are carried unchanged from the v325 source, as
 in v325 itself). No adaptation fixes were
 needed during bring-up beyond the rs332/hrs332 group-prefix
 bump, applied before any generation.
+
+## Batch 2 — RS (`rs_400ip`)
+
+Generator: `gen_corpus_v332.py rs_400ip`. Profiles P1379–P1381.
+
+- generated **150**; prompt dedupes **0**
+- final **150**: splits train 140 / dev 10 (exactly the
+  split predicted in plan §3 for quota 10); verdicts allowed 99 /
+  not_allowed 51 (identical counts to v325's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v332_rs.py`: **150 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
