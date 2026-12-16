@@ -69,3 +69,43 @@ Generator: `gen_corpus_v320.py rs_200g`. Profiles P1300–P1304.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v134 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +265 / dev +20; holdout-v320 120
+- corpus total after v320: **train 212,669** / dev 13,600 /
+  holdouts 44,447
+- coverage (strict, v3_coverage.py accounting): before v320
+  75,194 raw / 39,780 normalized → after v320 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v134; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  19 further classes, reported as such.
+- manifest: `corpus/manifest_v320_addendum.json`
+- git freeze check: no v1–v319 corpus file modified by this
+  build (all v320 work in new files)
+- MILESTONE: with v320 the TwoHundredGigE interface-native
+  tree has RS depth over ALL 67 of its eligible v134 range
+  classes cumulatively (24 in v135, 24 in v319, 19 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the 17 excluded range classes (1 width<6, 16
+  multi-range/typedef) and the 27 enumeration classes (v134
+  IV/SR/TE depth only); then
+  the ospfv3-under-TwoHundredGigE supply (the
+  isis-under-TwoHundredGigE v138 and ipv6-under-TwoHundredGigE
+  v142 supplies were fully RS-covered in their first passes,
+  v139/v143 — machine-checked in the v319 derivation);
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; training held, $0 spend.
