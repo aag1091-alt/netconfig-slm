@@ -66,3 +66,16 @@ version/profile/supply/shape changes. No adaptation fixes were
 needed during bring-up beyond renaming the carried
 `_rs_profiles335` function names to `_rs_profiles340` /
 `_rs_profiles_holdout340` before first generation.
+
+## Batch 2 — RS (`rs_ageospf`)
+
+Generator: `gen_corpus_v340.py rs_ageospf`. Profiles P1444–P1462.
+
+- generated **1,125**; prompt dedupes **0**
+- final **1,125**: splits train 1,050 / dev 75 (exactly the
+  split predicted in plan §3 for quota 75); verdicts allowed 724 /
+  not_allowed 401
+- independent verification `verify_v340_rs.py`: **1,125 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
