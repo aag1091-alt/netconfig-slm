@@ -71,3 +71,48 @@ Generator: `gen_corpus_v332.py rs_400ip`. Profiles P1379–P1381.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v150 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +140 / dev +10; holdout-v332 120
+- corpus total after v332: **train 215,639** / dev 13,825 /
+  holdouts 45,737
+- coverage (strict, v3_coverage.py accounting): before v332
+  75,194 raw / 39,780 normalized → after v332 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v150; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  10 further classes, reported as such.
+- manifest: `corpus/manifest_v332_addendum.json`
+- git freeze check: no v1–v331 corpus file modified by this
+  build (all v332 work in new files)
+- MILESTONE: with v332 the ip-under-FourHundredGigE
+  tree has RS depth over ALL 34 of its 35 v150 range classes
+  cumulatively (24 in v151, 10 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the width<6 igmp/version range class (v150 IV/SR/TE
+  depth only). With v332 every FourHundredGigE supply in
+  the established order (native v144, ospfv3 v146, isis v148,
+  ip v150, ipv6 v152) has now had its eligible RS supply
+  exhausted or was fully RS-covered in its first pass; the
+  next tranche follows the established supply order to the
+  next supply with eligible remainder — the FastEthernet
+  supplies (first passes from v154/v155), in first-pass order;
+  L2LISP-subinterface /
+  MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists).
+  Blockers unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; no training
+  launched in this generation tranche, $0 spend. Corpus growth
+  since the last trained snapshot (v270, 195,635 train):
+  +20,004 train records.
