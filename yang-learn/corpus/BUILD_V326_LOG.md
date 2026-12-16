@@ -75,3 +75,34 @@ Generator: `gen_corpus_v326.py rs_400g`. Profiles P1338–P1343.
 - relabels: 0; padding: none
 - IV / SR/TE / PM / PV: not generated in this tranche — RS
   only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v326 120
+- corpus total after v326: **train 214,189** / dev 13,715 /
+  holdouts 45,092
+- coverage (strict, v3_coverage.py accounting): before v326
+  75,194 raw / 39,780 normalized → after v326 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v144; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 further classes, reported as such.
+- manifest: `corpus/manifest_v326_addendum.json`
+- git freeze check: no v1–v325 corpus file modified by this
+  build (all v326 work in new files)
+- MILESTONE: with v326 the FourHundredGigE interface-native
+  tree has RS depth over 48 of its 67 eligible v144 range
+  classes cumulatively (24 in v145, 24 here). What remains on
+  this supply: 19 eligible range classes for a third RS pass
+  (next frontier, in first-pass order), then the
+  ospfv3-under-FourHundredGigE supply (the
+  isis-under-FourHundredGigE and ipv6-under-FourHundredGigE
+  supplies' first-pass RS coverage to be machine-checked when
+  their turn comes); L2LISP-subinterface /
+  MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists).
+  Blockers unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST,
+  NO_RENDERER); reserved pools stay holdout-only; no training
+  launched in this generation tranche, $0 spend. Corpus growth
+  since the last trained snapshot (v270, 195,635 train):
+  +18,554 train records.
