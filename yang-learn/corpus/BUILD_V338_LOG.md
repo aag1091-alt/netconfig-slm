@@ -70,3 +70,49 @@ Generator: `gen_corpus_v338.py rs_feip`. Profiles P1425–P1427.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v160 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +140 / dev +10; holdout-v338 120
+- corpus total after v338: **train 217,449** / dev 13,965 /
+  holdouts 46,457
+- coverage (strict, v3_coverage.py accounting): before v338
+  75,194 raw / 39,780 normalized → after v338 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v160; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  10 further classes, reported as such. The public coverage
+  data / dashboard refresh was NOT done in this tranche
+  (batched every 5 tranches by the coordinator, per the
+  tranche instruction); the figures above are the last-refresh
+  figures, confirmed flat by the manifest accounting.
+- manifest: `corpus/manifest_v338_addendum.json`
+- git freeze check: no v1–v337 corpus file modified by this
+  build (all v338 work in new files)
+- MILESTONE: with v338 the ip-under-FastEthernet
+  tree has RS depth over ALL 34 of its 35 v160 range classes
+  cumulatively (24 in v161, 10 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the width<6 igmp/version range class (v160 IV/SR/TE
+  depth only). With v338 every FastEthernet supply in
+  the established order (native v154, ospfv3 v156, isis v158,
+  ip v160, ipv6 v162) has now had its eligible RS supply
+  exhausted or was fully RS-covered in its first pass;
+  L2LISP-subinterface /
+  MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; no training
+  launched in this generation tranche, $0 spend. Corpus growth
+  since the last trained snapshot (v270, 195,635 train):
+  +21,814 train records.
