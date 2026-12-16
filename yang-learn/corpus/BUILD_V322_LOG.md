@@ -52,3 +52,16 @@ phrases that must keep referencing v321 (frozen-set ranges,
 precedent lists, the second-pass supply note, the finalize
 blocker text); all 11 were corrected before any generation,
 no labels changed.
+
+## Batch 2 — RS (`rs_200ospf`)
+
+Generator: `gen_corpus_v322.py rs_200ospf`. Profiles P1315–P1320.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  split predicted in plan §3 for quota 24); verdicts allowed 231 /
+  not_allowed 129
+- independent verification `verify_v322_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
