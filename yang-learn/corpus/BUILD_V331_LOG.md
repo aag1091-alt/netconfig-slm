@@ -67,3 +67,47 @@ Generator: `gen_corpus_v331.py rs_400ospf`. Profile P1377.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **45 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v146 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +40 / dev +5; holdout-v331 45
+- corpus total after v331: **train 215,499** / dev 13,815 /
+  holdouts 45,617
+- coverage (strict, v3_coverage.py accounting): before v331
+  75,194 raw / 39,780 normalized → after v331 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v146; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  3 further classes, reported as such.
+- manifest: `corpus/manifest_v331_addendum.json`
+- git freeze check: no v1–v330 corpus file modified by this
+  build (all v331 work in new files)
+- MILESTONE: with v331 the ospfv3-under-FourHundredGigE
+  tree has RS depth over ALL 99 of its 99 v146 range classes
+  cumulatively (24 in v147, 24 in v328, 24 in v329, 24 in v330, 3 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the 4 enumeration classes (v146 IV/SR/TE depth
+  only); the
+  isis-under-FourHundredGigE (v148/v149) and
+  ipv6-under-FourHundredGigE (v152/v153) supplies were fully
+  RS-covered in their first passes, so the next frontier is
+  the ip-under-FourHundredGigE second/final pass (v150 supply,
+  first RS pass v151), in first-pass order;
+  L2LISP-subinterface /
+  MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; no training
+  launched in this generation tranche, $0 spend. Corpus growth
+  since the last trained snapshot (v270, 195,635 train):
+  +19,864 train records.
