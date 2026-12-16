@@ -50,3 +50,25 @@ gen_corpus_v323.py (disclosed adaptations in CORPUS_V324_PLAN.md
 before any generation; the only differences are the intended
 version/profile/supply/shape changes. No bring-up fixes were
 needed before generation.
+
+## Batch 2 — RS (`rs_200ospf`)
+
+Generator: `gen_corpus_v324.py rs_200ospf`. Profile P1331.
+
+- generated **45**; prompt dedupes **0**
+- final **45**: splits train 40 / dev 5 (exactly the
+  split predicted in plan §3 for quota 3); verdicts allowed 30 /
+  not_allowed 15
+- independent verification `verify_v324_rs.py`: **45 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **45 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v136 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
