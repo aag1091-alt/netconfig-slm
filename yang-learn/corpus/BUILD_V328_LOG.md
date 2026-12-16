@@ -51,3 +51,17 @@ before any generation; the only differences are the intended
 version/profile/supply/shape changes (the finalize blocker tail
 is the single normalized-diff hunk). No adaptation fixes were
 needed during bring-up.
+
+## Batch 2 — RS (`rs_400ospf`)
+
+Generator: `gen_corpus_v328.py rs_400ospf`. Profiles P1353–P1358.
+
+- generated **360**; prompt dedupes **0**
+- final **360**: splits train 335 / dev 25 (exactly the
+  split predicted in plan §3 for quota 24); verdicts allowed 232 /
+  not_allowed 128 (identical counts to v321's RS batch, as
+  expected — same predicates and question values, new list type)
+- independent verification `verify_v328_rs.py`: **360 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
