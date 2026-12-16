@@ -72,3 +72,34 @@ Generator: `gen_corpus_v324.py rs_200ospf`. Profile P1331.
 - relabels: 0; padding: none
 - IV / SR/TE / PM / PV: not generated in this tranche — RS
   only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +40 / dev +5; holdout-v324 45
+- corpus total after v324: **train 213,714** / dev 13,680 /
+  holdouts 44,852
+- coverage (strict, v3_coverage.py accounting): before v324
+  75,194 raw / 39,780 normalized → after v324 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v136; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  3 further classes, reported as such.
+- manifest: `corpus/manifest_v324_addendum.json`
+- git freeze check: no v1–v323 corpus file modified by this
+  build (all v324 work in new files)
+- MILESTONE: with v324 the ospfv3-under-TwoHundredGigE
+  tree has RS depth over ALL 99 of its 99 v136 range classes
+  cumulatively (24 in v137, 24 in v321, 24 in v322, 24 in v323, 3 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the 4 enumeration classes (v136 IV/SR/TE depth
+  only); then
+  the ip-under-TwoHundredGigE supply (v140, first RS pass v141 over 24 of its 35 range leaves) awaits its second pass, per the established supply
+  order (the v318 precedent: ip-under-FiftyGigabitEthernet's second/final pass followed its ospfv3 supply's exhaustion); the isis-under-TwoHundredGigE (v138) and ipv6-under-TwoHundredGigE (v142) supplies were fully RS-covered in their first passes (v139/v143 — machine-checked in the v319 derivation);
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; no training launched in
+  this generation tranche, $0 spend. Corpus growth since the
+  last trained snapshot (v270, 195,635 train): +18,079 train
+  records.
