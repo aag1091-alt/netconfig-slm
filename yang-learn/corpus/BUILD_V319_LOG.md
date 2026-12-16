@@ -67,3 +67,40 @@ Generator: `gen_corpus_v319.py rs_200g`. Profiles P1292–P1297.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v134 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +335 / dev +25; holdout-v319 120
+- corpus total after v319: **train 212,404** / dev 13,580 /
+  holdouts 44,327
+- coverage (strict, v3_coverage.py accounting): before v319
+  75,194 raw / 39,780 normalized → after v319 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v134; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  24 further classes, reported as such.
+- manifest: `corpus/manifest_v319_addendum.json`
+- git freeze check: no v1–v318 corpus file modified by this
+  build (all v319 work in new files)
+- MILESTONE: with v319 the TwoHundredGigE interface-native
+  tree has RS depth over 48 of its 67 eligible v134 range
+  classes cumulatively (24 in v135, 24 here). What remains on
+  this supply: 19 eligible range classes for a third RS pass
+  (next frontier, in first-pass order), then the
+  ospfv3-under-TwoHundredGigE supply (the
+  isis-under-TwoHundredGigE v138 and ipv6-under-TwoHundredGigE
+  v142 supplies were fully RS-covered in their first passes,
+  v139/v143 — machine-checked in this run's derivation);
+  L2LISP-subinterface / MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; training held, $0 spend.
