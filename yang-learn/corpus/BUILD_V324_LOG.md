@@ -1,0 +1,52 @@
+# Corpus v324 build log — DEPTH tranche 321 (RS, ospfv3-under-TwoHundredGigE profile, fifth pass, final partial)
+
+Plan: `yang-learn/CORPUS_V324_PLAN.md` (commit 8d1204d8f,
+committed BEFORE any v324 generation). RS-only tranche over the v136
+ospfv3-under-TwoHundredGigE ground — the FIFTH and FINAL RS pass over
+that supply (the v282–v323 multi-pass precedent): hand-authored
+deployment profile P1331 train, P1332 holdout, each
+rule a declarative predicate over one of the v136 range classes
+disjoint from the v137+v321+v322+v323 leaves, 15 questions per rule,
+verdicts computed by the in-generator predicate and re-evaluated
+independently by fresh checker code. Method: pyang facts only,
+fresh reserved holdout first with zero overlap, independent
+verification per batch, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training. Supply disclosure
+(plan §1): the v136 GO supply carries 103 classes (99 range / 4
+enumeration); 99 of the 99 range classes have RS depth after
+this tranche (24 v137 + 24 v321 + 24 v322 + 24 v323 + 3 here) — this tranche takes ALL
+3 of the classes that remained eligible under the
+established selection rule (single range, width ≥6) after v137+v321+v322+v323,
+in `classes()` table order; the 4 enumeration classes keep their v136 IV/SR/TE
+depth (derive_v324.py in hidden_files/v324probe/: exactly 103
+classes, 99 range / 4 enumeration, 67 SR/TE-eligible, 0
+PRE_EXCLUDED, ALL_CLASSES_OK True). Shape disclosure (plan §1,
+the v290/v296/v303/v317 final-partial precedent): only 3 eligible leaves remain,
+so this tranche is 1 train profile × 3 rules × 15 = 45 RS records
+and 1 holdout profile × 3 rules × 15 = 45 records — no leaf reused
+and no ineligible leaf admitted to pad it to the standard shape.
+
+Baseline: train 213,674 / dev 13,675 / holdouts 44,807; coverage
+75,194 raw / 39,780 normalized (97.6% of the 77,026 goal).
+
+## Batch 1 — holdout-v324 (generated FIRST)
+
+Generator: `gen_corpus_v324.py holdout`. Reservations: profile
+P1332 only.
+
+- generated **45**: RS 45 (P1332 45)
+- prompt-overlap drops **0**
+- final **45**: split held_out_v324
+- independent verification `verify_v324_holdout.py`: **45
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v324.py`, `verify_v324_common.py`,
+`verify_v324_holdout.py` and `verify_v324_rs.py` were written
+after the plan commit 8d1204d8f and are committed with this
+batch (same as v20–v323 practice); no v324 generation preceded
+the plan commit. The generator was adapted from
+gen_corpus_v323.py (disclosed adaptations in CORPUS_V324_PLAN.md
+§3) and diffed against it (normalizing the renamed tokens)
+before any generation; the only differences are the intended
+version/profile/supply/shape changes. No bring-up fixes were
+needed before generation.
