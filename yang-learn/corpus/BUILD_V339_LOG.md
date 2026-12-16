@@ -68,3 +68,16 @@ version/profile/supply/shape changes. No adaptation fixes were
 needed during bring-up beyond renaming the carried
 `_rs_profiles333` function names to `_rs_profiles339` /
 `_rs_profiles_holdout339` before first generation.
+
+## Batch 2 — RS (`rs_app`)
+
+Generator: `gen_corpus_v339.py rs_app`. Profiles P1430–P1441.
+
+- generated **675**; prompt dedupes **0**
+- final **675**: splits train 630 / dev 45 (exactly the
+  split predicted in plan §3 for quota 45); verdicts allowed 439 /
+  not_allowed 236
+- independent verification `verify_v339_rs.py`: **675 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
