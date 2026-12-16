@@ -1,0 +1,54 @@
+# Corpus v322 build log — DEPTH tranche 319 (RS, ospfv3-under-TwoHundredGigE profiles, third pass)
+
+Plan: `yang-learn/CORPUS_V322_PLAN.md` (commit a0ac5df3b,
+committed BEFORE any v322 generation). RS-only tranche over the v136
+ospfv3-under-TwoHundredGigE ground — the THIRD RS pass over
+that supply (the v314–v317 / v321 multi-pass precedent): hand-authored
+deployment profiles P1315–P1320 train, P1321/P1322 holdout, each
+rule a declarative predicate over one of the v136 range classes
+disjoint from the v137+v321 leaves, 15 questions per rule,
+verdicts computed by the in-generator predicate and re-evaluated
+independently by fresh checker code. Method: pyang facts only,
+fresh reserved holdout first with zero overlap, independent
+verification per batch, direct-to-main commits, no
+Co-Authored-By trailer, $0 spend, no training. Supply disclosure
+(plan §1): the v136 GO supply carries 103 classes (99 range / 4
+enumeration); 99 of the range classes are eligible under the
+established selection rule (single range, width ≥6) — 24 covered
+in v137 and 24 in v321, and this tranche takes the FIRST 24 of the 51 that
+remain, in `classes()` table order, leaving 27 eligible classes
+for later passes; all 4 enumeration classes keep their
+v136 IV/SR/TE depth (derive_v322.py in hidden_files/v322probe/:
+exactly 103 classes, 99 range / 4 enumeration, 67 SR/TE-eligible,
+0 PRE_EXCLUDED, ALL_CLASSES_OK True). Shape: standard — 6 train
+profiles × 4 rules × 15 = 360 RS records, holdout 2 profiles ×
+4 rules × 15 = 120 records.
+
+Baseline: train 213,004 / dev 13,625 / holdouts 44,567; coverage
+75,194 raw / 39,780 normalized (97.6% of the 77,026 goal).
+
+## Batch 1 — holdout-v322 (generated FIRST)
+
+Generator: `gen_corpus_v322.py holdout`. Reservations: profiles
+P1321/P1322 only.
+
+- generated **120**: RS 120 (P1321 60 / P1322 60)
+- prompt-overlap drops **0**
+- final **120**: split held_out_v322
+- independent verification `verify_v322_holdout.py`: **120
+  checked, 0 errors** (first run clean)
+
+Note: `gen_corpus_v322.py`, `verify_v322_common.py`,
+`verify_v322_holdout.py` and `verify_v322_rs.py` were written
+after the plan commit a0ac5df3b and are committed with this
+batch (same as v20–v321 practice); no v322 generation preceded
+the plan commit. The generator was adapted from
+gen_corpus_v321.py (disclosed adaptations in CORPUS_V322_PLAN.md
+§3) and diffed against it (normalizing the renamed tokens)
+before any generation; the only differences are the intended
+version/profile/supply/shape changes. One bring-up fix disclosed
+here: the mechanical v321→v322 token shift also rewrote
+phrases that must keep referencing v321 (frozen-set ranges,
+precedent lists, the second-pass supply note, the finalize
+blocker text); all 11 were corrected before any generation,
+no labels changed.
