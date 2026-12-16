@@ -81,3 +81,52 @@ Generator: `gen_corpus_v339.py rs_app`. Profiles P1430–P1441.
   0 errors** (first run clean)
 - holdout re-verified after the train part landed:
   **120 checked, 0 errors**
+
+## Drops summary (whole build)
+
+- yangson drops: **0** (RS records carry no yangson arbitration;
+  base ranges are pyang facts from the v164 classes() table)
+- prompt dedupes: **0** (holdout 0, RS 0)
+- relabels: 0; padding: none
+- IV / SR/TE / PM / PV: not generated in this tranche — RS
+  only; PM breadth exhausted at v21; PV NO_RENDERER
+
+## Finalize
+
+- additions: train +630 / dev +45; holdout-v339 120
+- corpus total after v339: **train 218,079** / dev 14,010 /
+  holdouts 46,577
+- coverage (strict, v3_coverage.py accounting): before v339
+  75,194 raw / 39,780 normalized → after v339 additions
+  **75,194 raw / 39,780 normalized** (flat — every RS
+  rule-target leaf was already evidenced by v164; 97.6% of
+  the 77,026 goal). This tranche's gain is RS depth over
+  45 further classes, reported as such. The public coverage
+  data / dashboard refresh was NOT done in this tranche
+  (batched every 5 tranches by the coordinator, per the
+  tranche instruction); the figures above are the last-refresh
+  figures, confirmed flat by the manifest accounting.
+- manifest: `corpus/manifest_v339_addendum.json`
+- git freeze check: no v1–v338 corpus file modified by this
+  build (all v339 work in new files)
+- MILESTONE: with v339 the AppGigabitEthernet
+  interface-native tree has RS depth over ALL 69 of its 86 v164 range classes
+  cumulatively (24 in v165, 45 here), and the eligible RS
+  supply of that tree under the established selection rule is
+  EXHAUSTED. What remains on this
+  supply: the 17 rule-excluded range classes (1 width<6, 16
+  multi-range/typedef) and the 27 enumeration classes (v164 IV/SR/TE
+  depth only). With v339 every FastEthernet supply in
+  the established order (native v154, ospfv3 v156, isis v158,
+  ip v160, ipv6 v162) has now had its eligible RS
+  supply exhausted or was fully RS-covered in its first pass,
+  and the first supply after FastEthernet in that order
+  (AppGigabitEthernet interface-native, v164) is likewise
+  exhausted; L2LISP-subinterface /
+  MFR-subinterface remain blocked
+  (companion parents are reserved holdout lists). Blockers
+  unchanged (B1, VRF_DEF_MUST, PCS_PARENT_MUST, NO_RENDERER);
+  reserved pools stay holdout-only; no training
+  launched in this generation tranche, $0 spend. Corpus growth
+  since the last trained snapshot (v270, 195,635 train):
+  +22,444 train records.
