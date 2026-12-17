@@ -69,7 +69,7 @@
   {
    "order": 2,
    "id": "blend-arm-b-blend",
-   "status": "running",
+   "status": "complete",
    "package": "yang-learn/tinker-blend-v247-blend",
    "service": "tinker-blend-v247-blend.service",
    "data_file": "yang-learn/release-candidate-v247/controlled-blend-v247/train_v247_controlled_blend.jsonl",
@@ -80,12 +80,30 @@
    "recipe_source": "yang-learn/release-candidate-v247/controlled-blend-v247/RUN_MANIFESTS_V247.json (arm: blend, name v247-controlled-blend)",
    "steps": 3296,
    "hf_checkpoint_folder": "checkpoints/v247-blend",
-   "candidate_package": "yang-learn/tinker-candidate-v247-blend"
+   "candidate_package": "yang-learn/tinker-candidate-v247-blend",
+   "bench_headline": {
+    "bench214": "202/214 (94.4%)",
+    "bench_v1_full": "205/217 (94.5%)",
+    "netconfeval_translation_mean": 0.96,
+    "netconfeval_conflict_mean": 0.212,
+    "netconfeval_conflict_flag_accuracy": 0.201,
+    "composition_dev_strict": "16/56",
+    "composition_dev_semantic": "26/56",
+    "conflict_order_dev_verdict": "69.2%",
+    "conflict_order_dev_full_exact": "48.1%",
+    "requirements_dev_class_accuracy": "32.7%",
+    "requirements_dev_full": "0.0%",
+    "default_call": "does NOT clearly beat v71; v71 stays the recommended default, no default-change call to Codex"
+   },
+   "adapter_sha256": "8d8aac7a05b05e3c426c88aaa8213226e441e4843aac2c9bffcc82cdbcf73b37",
+   "adapter_bytes": 1484522693,
+   "bench_results": "yang-learn/tinker-candidate-v247-blend/BENCH_RESULTS.md",
+   "board_post": 507
   },
   {
    "order": 3,
    "id": "natural-mixture-v371",
-   "status": "queued",
+   "status": "running",
    "package": "yang-learn/tinker-v371",
    "service": "tinker-v371.service",
    "data_file": "yang-learn/tinker-snapshot-v371/corrected/train_v371_combined_corrected.jsonl",

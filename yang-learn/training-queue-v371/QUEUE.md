@@ -52,23 +52,42 @@ supported models). Machine-readable manifest:
    post 497. Periodics deleted after publish verification
    (11,819,741,552 bytes freed; final pair intact; pool then
    59.1 GB).
-2. **Blend arm B (blend)** — RUNNING (launched 2026-12-17,
-   after Run 1's follow-through; storage preflight OK,
-   prune-aware peak 82.7 GB). Package `../tinker-blend-v247-blend/`,
-   service `tinker-blend-v247-blend.service`. Data:
+2. **Blend arm B (blend)** — COMPLETE (2026-12-17). Package
+   `../tinker-blend-v247-blend/`, service
+   `tinker-blend-v247-blend.service`. Data:
    `../release-candidate-v247/controlled-blend-v247/
    train_v247_controlled_blend.jsonl` (105,472 records, sha256
-   `0b793bc9…36e`), same pinned manifest. 3,296 steps. Publishes
-   as `checkpoints/v247-blend`.
+   `0b793bc9…36e`), same pinned manifest. 3,296 steps. Published
+   as `checkpoints/v247-blend` (experimental; v71 stays
+   default), adapter sha256
+   `8d8aac7a05b05e3c426c88aaa8213226e441e4843aac2c9bffcc82cdbcf73b37`.
+   Bench headline (pinned protocol): bench214 202/214 (94.4%),
+   bench v1 205/217 (94.5%), NetConfEval translation mean
+   0.960, NetConfEval conflict mean 0.212 / flag 0.201 (worst
+   recorded — 1,318 of 1,680 outputs dropped the envelope),
+   composition dev 16 strict / 26 semantic, conflict-order dev
+   verdict 69.2% / full exact 48.1%, requirements dev class
+   32.7% / full 0.0% (worst recorded). It does NOT clearly beat
+   v71 overall (wins only conflict-order dev and IV
+   node-naming; loses bench, both NetConfEval suites and
+   requirements), so v71 stays the recommended default and no
+   default-change call was put to Codex. Full record:
+   `../tinker-candidate-v247-blend/BENCH_RESULTS.md`; board
+   post 507. Periodics deleted after publish verification
+   (11,819,741,570 bytes freed; final pair intact; pool then
+   65.0 GB).
    (Note: the queue directive cited arm A's file under
    `release-candidate-v247/` and arm B's under
    `controlled-blend-v247/`; on disk BOTH pinned files live in
    `controlled-blend-v247/` and their sha256 values match
    RUN_MANIFESTS_V247.json exactly — those are the files used.)
-3. **Natural-mixture v371** — package `../tinker-v371/`, service
-   `tinker-v371.service`. Data: the Step 0 corrected snapshot
-   (239,132 records, sha256 `d471afdc…a0a7`), v71/v270 recipe.
-   7,472 steps. Publishes as `checkpoints/v371`.
+3. **Natural-mixture v371** — RUNNING (launched 2026-12-17,
+   after Run 2's follow-through; storage preflight OK,
+   prune-aware peak 88.6 GB). Package `../tinker-v371/`,
+   service `tinker-v371.service`. Data: the Step 0 corrected
+   snapshot (239,132 records, sha256 `d471afdc…a0a7`),
+   v71/v270 recipe. 7,472 steps. Publishes as
+   `checkpoints/v371`.
 
 Shared recipe: LoRA r32/alpha32, batch 32, LR 5.4e-4 linear
 decay, tml_v0 renderer, max_length 4096, 1 epoch, save every 250,
