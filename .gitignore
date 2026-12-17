@@ -29,3 +29,14 @@ outputs/hf-fullft/lfs-*.json
 /yang-learn/release-candidate-v247/controlled-blend-v247/train_v247_controlled_blend.jsonl
 /yang-learn/release-candidate-v247/controlled-blend-v247/train_v71_baseline_eligible.jsonl
 /yang-learn/release-candidate-v247/controlled-blend-v247/token_cache.jsonl
+
+# v371 combined snapshots: ~341MB, over GitHub file limit; reproducible via committed builders
+/yang-learn/tinker-snapshot-v371/train_v371_combined.jsonl
+/yang-learn/tinker-snapshot-v371/corrected/train_v371_combined_corrected.jsonl
+
+# queue chat training files: over GitHub file limit; reproducible via committed builders
+/yang-learn/tinker-blend-v247-control/train_blend_control_chat.jsonl
+/yang-learn/tinker-blend-v247-blend/train_blend_blend_chat.jsonl
+/yang-learn/tinker-v371/train_v371_chat.jsonl
+/yang-learn/tinker-blend-v247-control/tinker-blend-v247-control-logs/
+/yang-learn/tinker-blend-v247-control/blend_control_run_supervised.log

@@ -1,0 +1,20 @@
+{
+ "run": "v371-full-corpus",
+ "source": "tinker-snapshot-v371/corrected/train_v371_combined_corrected.jsonl",
+ "source_sha256": "d471afdca78afa7133d2c3c44d33f9edd699fa585239dbdbb32f75609aa0a1e7",
+ "source_records": 239132,
+ "seed": 20261216,
+ "records_written": 239132,
+ "per_family": {
+  "instance_validity": 52263,
+  "paired_view": 527,
+  "path_meaning": 72478,
+  "revised_schema": 80361,
+  "state_reconstruction": 16601,
+  "typed_edit": 16902
+ },
+ "prompt_plus_completion_chars": 139806621,
+ "output": "train_v371_chat.jsonl",
+ "output_sha256": "e75ab6e3202fbf200d2259f9b24549bca40e70b41449a74089e42c71f8a4ce00",
+ "notes": "Natural mixture as-is; no rebalancing, no added skill-tranche/replay data, no exclusions beyond the 7 ledger records removed upstream; within-train duplicate pairs kept with multiplicities (Codex #414)."
+}

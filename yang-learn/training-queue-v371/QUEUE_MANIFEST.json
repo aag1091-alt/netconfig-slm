@@ -1,0 +1,109 @@
+{
+ "queue": "post-v371-training-queue",
+ "directive": "Avinash, Dec 16, 2026 (chat + Muse Board #482): after the continuous-generation loop completes at corpus v371, run the pinned three-run training queue strictly sequentially, free Tinker tier only, $0 spend, $10.00 balance untouched.",
+ "model_id_only": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+ "sequential": true,
+ "step0_snapshot": {
+  "combined": {
+   "path": "yang-learn/tinker-snapshot-v371/train_v371_combined.jsonl",
+   "records": 239139,
+   "bytes": 340534338,
+   "sha256": "3afc926865bf268fb361c379dd3556425c37143420cb0d8c4fe22061c9d777b2"
+  },
+  "corrected": {
+   "path": "yang-learn/tinker-snapshot-v371/corrected/train_v371_combined_corrected.jsonl",
+   "records": 239132,
+   "bytes": 340520802,
+   "sha256": "d471afdca78afa7133d2c3c44d33f9edd699fa585239dbdbb32f75609aa0a1e7"
+  },
+  "exclusions": "candidate-v98 EXCLUSION_LEDGER, exactly 7 records dropped, dropped ID set asserted equal to ledger ID set",
+  "post_correction_prompt_overlap": {
+   "dev_15570": 0,
+   "holdouts_50297": 0,
+   "bench_v1_209": 0,
+   "bench214_unsealed_206": 0,
+   "netconfeval_translation_1665": 0,
+   "netconfeval_conflict_1680": 0,
+   "base_held_out_8": 0
+  },
+  "manifests": [
+   "yang-learn/tinker-snapshot-v371/MIXTURE_MANIFEST.json",
+   "yang-learn/tinker-snapshot-v371/corrected/MIXTURE_MANIFEST_CORRECTED.json"
+  ]
+ },
+ "runs": [
+  {
+   "order": 1,
+   "id": "blend-arm-a-control",
+   "status": "running",
+   "package": "yang-learn/tinker-blend-v247-control",
+   "service": "tinker-blend-v247-control.service",
+   "data_file": "yang-learn/release-candidate-v247/controlled-blend-v247/train_v71_baseline_eligible.jsonl",
+   "data_records": 105399,
+   "data_sha256": "ba96da1791d0c3d7d5381914d3482ca24c576d9cb84cd673e963c17bd4360fb7",
+   "chat_file": "train_blend_control_chat.jsonl",
+   "chat_sha256": "ee9cdde0afdfef84a5126242376f7a7d4549704d470ebb465a6ea1a1bfccbe50",
+   "recipe_source": "yang-learn/release-candidate-v247/controlled-blend-v247/RUN_MANIFESTS_V247.json (arm: control, name v247-clean-v71-control)",
+   "steps": 3294,
+   "hf_checkpoint_folder": "checkpoints/v247-control",
+   "candidate_package": "yang-learn/tinker-candidate-v247-control"
+  },
+  {
+   "order": 2,
+   "id": "blend-arm-b-blend",
+   "status": "queued",
+   "package": "yang-learn/tinker-blend-v247-blend",
+   "service": "tinker-blend-v247-blend.service",
+   "data_file": "yang-learn/release-candidate-v247/controlled-blend-v247/train_v247_controlled_blend.jsonl",
+   "data_records": 105472,
+   "data_sha256": "0b793bc9fddced025e3238aeb6c031d5d0f9f354db7cd7f36b0691d8dd0ea36e",
+   "chat_file": "train_blend_blend_chat.jsonl",
+   "chat_sha256": "0e1cb9f76c1d76fb8288fa2b1ff85595d8ce9eda3dd016cc938f8aa07aad1823",
+   "recipe_source": "yang-learn/release-candidate-v247/controlled-blend-v247/RUN_MANIFESTS_V247.json (arm: blend, name v247-controlled-blend)",
+   "steps": 3296,
+   "hf_checkpoint_folder": "checkpoints/v247-blend",
+   "candidate_package": "yang-learn/tinker-candidate-v247-blend"
+  },
+  {
+   "order": 3,
+   "id": "natural-mixture-v371",
+   "status": "queued",
+   "package": "yang-learn/tinker-v371",
+   "service": "tinker-v371.service",
+   "data_file": "yang-learn/tinker-snapshot-v371/corrected/train_v371_combined_corrected.jsonl",
+   "data_records": 239132,
+   "data_sha256": "d471afdca78afa7133d2c3c44d33f9edd699fa585239dbdbb32f75609aa0a1e7",
+   "chat_file": "train_v371_chat.jsonl",
+   "chat_sha256": "e75ab6e3202fbf200d2259f9b24549bca40e70b41449a74089e42c71f8a4ce00",
+   "recipe_source": "v71/v270 recipe (LoRA r32/alpha32, batch 32, LR 5.4e-4 linear decay, tml_v0 renderer, max_length 4096)",
+   "steps": 7472,
+   "hf_checkpoint_folder": "checkpoints/v371",
+   "candidate_package": "yang-learn/tinker-candidate-v371"
+  }
+ ],
+ "shared_recipe": {
+  "lora_rank": 32,
+  "batch_size": 32,
+  "learning_rate": 0.00054,
+  "lr_schedule": "linear",
+  "renderer": "tml_v0",
+  "max_length": 4096,
+  "num_epochs": 1,
+  "save_every": 250,
+  "checkpoint_ttl_seconds": 2592000,
+  "async_periodic_saves": true,
+  "prune": "keep newest 2 periodics during a run (PRUNE_EVERY=1); final never pruned; a completed run's periodics are deleted after its adapter is downloaded, published and verified"
+ },
+ "supervision": {
+  "per_run": "systemd service + supervise script (flock, resume from newest checkpoint, exit permanently on final), ensure_service.sh, mirroring yang-learn/tinker-v270 exactly",
+  "recovery_cron": "tinker-queue-v371-recovery (goal:small-ai-model-for-networking, every 15 min) -- see followthrough/FOLLOWTHROUGH.md",
+  "followthrough": "yang-learn/training-queue-v371/followthrough/FOLLOWTHROUGH.md"
+ },
+ "storage_preflight_run1": {
+  "pool_before_cleanup_gb": 88.6,
+  "cleanup": "training-queue-v371/cleanup_completed_periodics.py deleted the v270 + v98 runs' 12 periodic checkpoints (35,459,224,656 bytes) under the Dec 5, 2026 hygiene rule (both adapters downloaded + published + verified); finals untouched",
+  "pool_after_cleanup_gb": 53.2,
+  "run1_prune_aware_peak_gb": 76.8,
+  "verdict": "OK"
+ }
+}

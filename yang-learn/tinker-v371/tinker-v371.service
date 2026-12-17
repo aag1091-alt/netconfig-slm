@@ -1,0 +1,18 @@
+[Unit]
+Description=Tinker v371 natural-mixture interval run (final corpus snapshot) (supervised, free tier only)
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-v371
+EnvironmentFile=/etc/environment
+ExecStart=/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-v371/supervise_v371.sh
+StandardOutput=append:/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-v371/v371_run_supervised.log
+StandardError=append:/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-v371/v371_run_supervised.log
+Restart=on-failure
+RestartSec=20
+KillMode=control-group
+
+[Install]
+WantedBy=default.target
