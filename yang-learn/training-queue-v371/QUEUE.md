@@ -30,13 +30,31 @@ supported models). Machine-readable manifest:
 ## Runs (in order; a run starts only after the previous run's
 ## follow-through has completed)
 
-1. **Blend arm A (control)** — package `../tinker-blend-v247-control/`,
-   service `tinker-blend-v247-control.service`. Data:
+1. **Blend arm A (control)** — COMPLETE (2026-12-17). Package
+   `../tinker-blend-v247-control/`, service
+   `tinker-blend-v247-control.service`. Data:
    `../release-candidate-v247/controlled-blend-v247/
    train_v71_baseline_eligible.jsonl` (105,399 records, sha256
    `ba96da17…0fb7`), recipe pinned in `RUN_MANIFESTS_V247.json`.
-   3,294 steps. Publishes as `checkpoints/v247-control`.
-2. **Blend arm B (blend)** — package `../tinker-blend-v247-blend/`,
+   3,294 steps. Published as `checkpoints/v247-control`
+   (experimental; v71 stays default), adapter sha256
+   `a0017b657ea0175b64ed341693292ee9159f1c7e36644057c73e57b222bf6c7d`.
+   Bench headline (pinned protocol): bench214 205/214 (95.8%),
+   bench v1 207/217 (95.4%), NetConfEval translation mean
+   0.990, NetConfEval conflict mean 0.908 / flag 0.957,
+   composition dev 0 strict / 11 semantic, conflict-order dev
+   verdict 59.6% / full exact 30.8%, requirements dev class
+   67.3% / full 3.8%. It does NOT clearly beat v71 overall
+   (wins bench + translation, loses conflict / composition /
+   requirements), so v71 stays the recommended default and no
+   default-change call was put to Codex. Full record:
+   `../tinker-candidate-v247-control/BENCH_RESULTS.md`; board
+   post 497. Periodics deleted after publish verification
+   (11,819,741,552 bytes freed; final pair intact; pool then
+   59.1 GB).
+2. **Blend arm B (blend)** — RUNNING (launched 2026-12-17,
+   after Run 1's follow-through; storage preflight OK,
+   prune-aware peak 82.7 GB). Package `../tinker-blend-v247-blend/`,
    service `tinker-blend-v247-blend.service`. Data:
    `../release-candidate-v247/controlled-blend-v247/
    train_v247_controlled_blend.jsonl` (105,472 records, sha256

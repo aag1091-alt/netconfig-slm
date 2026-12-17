@@ -1,0 +1,9 @@
+Your Tinker SDK version is outdated. Please upgrade to the latest version.
+credential: custom.tinker surrogate loaded in-process (real key stays in the vault); SDK auth routes via TINKER_CREDENTIAL_CMD (no tml- prefix check there)
+surrogate: starts_with_hsurr=True length=38
+renderer: tml_v0 (tokenizer model: thinkingmachines/Inkling-2-Mini:peft:65536:free)
+stop sequences: [200006]
+arm=v247control: model_path=tinker://5db7f07d-6399-5900-83ed-086f94567ea1:train:0/sampler_weights/final
+52 records loaded
+52 already done, 0 to sample
+finished: 0 new generations -> ../skill-tranche/baselines/gens_reqdev_v247control.jsonl
