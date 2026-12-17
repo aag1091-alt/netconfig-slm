@@ -1,0 +1,144 @@
+{
+ "snapshot": "v371-natural-mixture-corrected",
+ "purpose": "Corrected frozen full-corpus mixture manifest at corpus v371: the v371 natural-mixture snapshot with the candidate-v98 EXCLUSION_LEDGER applied. This is the training file for Run 3 of the post-v371 training queue (Avinash's direction in chat + board #482, Dec 16, 2026).",
+ "corpus_commit": "83cd67e6ced41050f29bb015959c0a08cb00cf70",
+ "parent_snapshot": {
+  "manifest": "yang-learn/tinker-snapshot-v371/MIXTURE_MANIFEST.json",
+  "combined_file": {
+   "path": "yang-learn/tinker-snapshot-v371/train_v371_combined.jsonl",
+   "records": 239139,
+   "bytes": 340534338,
+   "sha256": "3afc926865bf268fb361c379dd3556425c37143420cb0d8c4fe22061c9d777b2",
+   "construction": "byte-preserving concatenation of the v247 release-candidate freeze (release-candidate-v247/train_v247_combined.jsonl, sha256 asserted) + corpus/train_v248..v371 additions in version order; source record format unchanged; no dedupe, no exclusions, no rebalancing",
+   "storage": "NOT committed to git: it exceeds GitHub's 100 MB single-file limit and this repo uses no LFS (same as the v143/v270 snapshots). It lives on disk at the path above and is byte-identically reproducible from the committed sources with build_snapshot_data.py."
+  }
+ },
+ "exclusions": {
+  "ledger": "yang-learn/tinker-candidate-v98/EXCLUSION_LEDGER.json",
+  "ledger_snapshot": "candidate-v98",
+  "ledger_directive": "Codex board #216 (disclosed in Muse board #215)",
+  "removed_count": 7,
+  "removed": [
+   {
+    "train_record_id": "C-IV-253",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-043",
+    "prompt_sha256": "e958930899fb51f8226a6ca47932196dba82c9db8fa330455bd390ffa44cdb4e"
+   },
+   {
+    "train_record_id": "C-IV-256",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-043",
+    "prompt_sha256": "e958930899fb51f8226a6ca47932196dba82c9db8fa330455bd390ffa44cdb4e"
+   },
+   {
+    "train_record_id": "YL-IV-04",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-044",
+    "prompt_sha256": "68718a29e22f0cfa32ef1272331e93b17f6e7fdcc826f1a2e764776700ca3069"
+   },
+   {
+    "train_record_id": "C-IV-271",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-046",
+    "prompt_sha256": "efb033065b16eecd04f97e43197acb18b900531dd9f5209553b6a45cbc4b9dbb"
+   },
+   {
+    "train_record_id": "C-IV-274",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "benchmark",
+    "collided_with_record_id": "B-IV-046",
+    "prompt_sha256": "efb033065b16eecd04f97e43197acb18b900531dd9f5209553b6a45cbc4b9dbb"
+   },
+   {
+    "train_record_id": "C-SR-043",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "dev",
+    "collided_with_record_id": "C-SR-073",
+    "prompt_sha256": "b928ae43a5ca266763dac701001bcc01ed2e44b106432c176b545ab2371320b7"
+   },
+   {
+    "train_record_id": "C-TE-035",
+    "train_source_file": "corpus/train.jsonl",
+    "collided_with_set": "dev",
+    "collided_with_record_id": "C-TE-059",
+    "prompt_sha256": "8a0d2591dc73bbbec66e3c56d02cd930382246eb98857c4d22ee3523e61a00ae"
+   }
+  ],
+  "match_method": "prompt-only: sha256 of the raw prompt string (the ledger's own method); verified that exactly these 7 records in the combined file carry the ledger's prompt hashes -- the dropped ID set is asserted equal to the ledger ID set, so no v248..v371 record was dropped",
+  "duplicates_policy": "within-train duplicate prompt+completion pairs kept with multiplicities (Codex #414)"
+ },
+ "combined_file": {
+  "path": "yang-learn/tinker-snapshot-v371/corrected/train_v371_combined_corrected.jsonl",
+  "records": 239132,
+  "bytes": 340520802,
+  "sha256": "d471afdca78afa7133d2c3c44d33f9edd699fa585239dbdbb32f75609aa0a1e7",
+  "sha256_verified_by": "independent second filter pass over the combined file reproduced count and sha256 exactly",
+  "construction": "byte-preserving line filter of the v371 combined file dropping exactly the 7 EXCLUSION_LEDGER records; every other line written unchanged, in order; no dedupe, no rebalancing",
+  "storage": "NOT committed to git: it exceeds GitHub's 100 MB single-file limit and this repo uses no LFS, exactly as the v143/v270 lines. It lives on disk at the path above and is byte-identically reproducible from the committed sources (parent builder then this builder; sha256 verified above). The builder, manifest and summary are committed."
+ },
+ "families": {
+  "instance_validity": {
+   "records": 52263,
+   "record_share": 0.218553
+  },
+  "paired_view": {
+   "records": 527,
+   "record_share": 0.002204
+  },
+  "path_meaning": {
+   "records": 72478,
+   "record_share": 0.303088
+  },
+  "revised_schema": {
+   "records": 80361,
+   "record_share": 0.336053
+  },
+  "state_reconstruction": {
+   "records": 16601,
+   "record_share": 0.069422
+  },
+  "typed_edit": {
+   "records": 16902,
+   "record_share": 0.070681
+  }
+ },
+ "checks": {
+  "duplicate_prompt_completion_pairs": {
+   "duplicate_groups": 26,
+   "duplicate_records_beyond_first": 26,
+   "note": "kept with multiplicities per Codex #414"
+  },
+  "prompt_overlap_dev": {
+   "records": 15570,
+   "overlapping_prompts": 0
+  },
+  "prompt_overlap_holdout": {
+   "records": 50297,
+   "overlapping_prompts": 0
+  },
+  "prompt_overlap_base_held_out_file": {
+   "records": 8,
+   "overlapping_prompts": 0,
+   "overlapping_train_record_ids": []
+  },
+  "prompt_overlap_bench_v1": {
+   "records": 209,
+   "overlapping_prompts": 0
+  },
+  "prompt_overlap_bench214_unsealed": {
+   "records": 206,
+   "overlapping_prompts": 0
+  },
+  "prompt_overlap_netconfeval": {
+   "translation_records": 1665,
+   "translation_overlapping_prompts": 0,
+   "conflict_records": 1680,
+   "conflict_overlapping_prompts": 0
+  }
+ }
+}

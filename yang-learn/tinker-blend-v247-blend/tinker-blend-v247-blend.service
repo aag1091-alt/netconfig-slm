@@ -1,0 +1,18 @@
+[Unit]
+Description=Tinker v247 blend arm B (controlled blend) (supervised, free tier only)
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-blend-v247-blend
+EnvironmentFile=/etc/environment
+ExecStart=/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-blend-v247-blend/supervise_blend_blend.sh
+StandardOutput=append:/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-blend-v247-blend/blend_blend_run_supervised.log
+StandardError=append:/home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-blend-v247-blend/blend_blend_run_supervised.log
+Restart=on-failure
+RestartSec=20
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

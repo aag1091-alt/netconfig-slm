@@ -1,0 +1,20 @@
+{
+ "run": "blend_control-full-corpus",
+ "source": "tinker-snapshot-blend_control/corrected/train_blend_control_combined_corrected.jsonl",
+ "source_sha256": "ba96da1791d0c3d7d5381914d3482ca24c576d9cb84cd673e963c17bd4360fb7",
+ "source_records": 105399,
+ "seed": 20261204,
+ "records_written": 105399,
+ "per_family": {
+  "instance_validity": 13800,
+  "paired_view": 527,
+  "path_meaning": 72478,
+  "revised_schema": 8821,
+  "state_reconstruction": 4944,
+  "typed_edit": 4829
+ },
+ "prompt_plus_completion_chars": 46018299,
+ "output": "train_blend_control_chat.jsonl",
+ "output_sha256": "ee9cdde0afdfef84a5126242376f7a7d4549704d470ebb465a6ea1a1bfccbe50",
+ "notes": "Natural mixture as-is; no rebalancing, no added skill-tranche/replay data, no exclusions beyond the 7 ledger records removed upstream; within-train duplicate pairs kept with multiplicities (Codex #414)."
+}
