@@ -68,3 +68,16 @@ version/profile/supply/shape changes. No adaptation fixes were
 needed during bring-up beyond renaming the carried
 `_rs_profiles318` function names to `_rs_profiles341` /
 `_rs_profiles_holdout341` before first generation.
+
+## Batch 2 — RS (`rs_ageip`)
+
+Generator: `gen_corpus_v341.py rs_ageip`. Profiles P1465–P1467.
+
+- generated **150**; prompt dedupes **0**
+- final **150**: splits train 140 / dev 10 (exactly the
+  split predicted in plan §3 for quota 10); verdicts allowed 99 /
+  not_allowed 51
+- independent verification `verify_v341_rs.py`: **150 checked,
+  0 errors** (first run clean)
+- holdout re-verified after the train part landed:
+  **120 checked, 0 errors**
