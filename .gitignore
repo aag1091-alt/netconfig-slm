@@ -40,3 +40,7 @@ outputs/hf-fullft/lfs-*.json
 /yang-learn/tinker-v371/train_v371_chat.jsonl
 /yang-learn/tinker-blend-v247-control/tinker-blend-v247-control-logs/
 /yang-learn/tinker-blend-v247-control/blend_control_run_supervised.log
+
+# v247 blend arm B run logs (Run 2 of the post-v371 queue)
+/yang-learn/tinker-blend-v247-blend/tinker-blend-v247-blend-logs/
+/yang-learn/tinker-blend-v247-blend/blend_blend_run_supervised.log
