@@ -72,6 +72,11 @@ ARMS = {
     # post-v371 queue, same pinned protocol as prior evaluations.
     "v247blend": ("tinker://722ff824-e503-5d1b-af86-8ca73dadb273"
                   ":train:0/sampler_weights/final"),
+    # v371 natural-mixture run (239,132 corrected records, completed
+    # 2026-12-18, final session b84b32c1) — queue run 3 of the
+    # post-v371 queue, same pinned protocol as prior evaluations.
+    "v371": ("tinker://b84b32c1-3caf-5473-b2bd-62a9674de0d7"
+             ":train:0/sampler_weights/final"),
 }
 
 PAYMENT_WORDS = ("payment", "billing", "insufficient", "paid plan",
