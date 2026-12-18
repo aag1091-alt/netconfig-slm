@@ -1,0 +1,14 @@
+credential: custom.tinker surrogate loaded in-process; SDK auth routes via TINKER_CREDENTIAL_CMD
+Your Tinker SDK version is outdated. Please upgrade to the latest version.
+export: tinker://e0f55011-44d9-558d-b5ec-36b681ded6af:train:0/external_weights/download
+files: ['adapter_config.json.age', 'adapter_model.safetensors.age']
+adapter_config.json.age: 1266 bytes
+  adapter_config.json.age: 0/1266 bytes (attempt 1)
+  complete: adapter_config.json.age 1266 bytes
+decrypted -> adapter_config.json 934 bytes
+adapter_model.safetensors.age: 1484885355 bytes
+  adapter_model.safetensors.age: 0/1484885355 bytes (attempt 1)
+  complete: adapter_model.safetensors.age 1484885355 bytes
+decrypted -> adapter_model.safetensors 1484522693 bytes
+done -> /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/tinker-candidate-v371/adapter_final
+export deleted: tinker://e0f55011-44d9-558d-b5ec-36b681ded6af:train:0/external_weights/download

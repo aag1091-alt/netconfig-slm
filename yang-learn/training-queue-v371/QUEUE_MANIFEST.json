@@ -103,7 +103,7 @@
   {
    "order": 3,
    "id": "natural-mixture-v371",
-   "status": "running",
+   "status": "complete",
    "package": "yang-learn/tinker-v371",
    "service": "tinker-v371.service",
    "data_file": "yang-learn/tinker-snapshot-v371/corrected/train_v371_combined_corrected.jsonl",
@@ -114,7 +114,25 @@
    "recipe_source": "v71/v270 recipe (LoRA r32/alpha32, batch 32, LR 5.4e-4 linear decay, tml_v0 renderer, max_length 4096)",
    "steps": 7472,
    "hf_checkpoint_folder": "checkpoints/v371",
-   "candidate_package": "yang-learn/tinker-candidate-v371"
+   "candidate_package": "yang-learn/tinker-candidate-v371",
+   "bench_headline": {
+    "bench214": "202/214 (94.4%)",
+    "bench_v1_full": "205/217 (94.5%)",
+    "netconfeval_translation_mean": 0.893,
+    "netconfeval_conflict_mean": 0.588,
+    "netconfeval_conflict_flag_accuracy": 0.509,
+    "composition_dev_strict": "56/56",
+    "composition_dev_semantic": "56/56",
+    "conflict_order_dev_verdict": "46.2%",
+    "conflict_order_dev_full_exact": "23.1%",
+    "requirements_dev_class_accuracy": "44.2%",
+    "requirements_dev_full": "15.4%",
+    "default_call": "does NOT clearly beat v71; v71 stays the recommended default, no default-change call to Codex"
+   },
+   "adapter_sha256": "123cb2f07e77fbeb19588a708abeb6776b7ecba664b67823c040bec2e09b4806",
+   "adapter_bytes": 1484522693,
+   "bench_results": "yang-learn/tinker-candidate-v371/BENCH_RESULTS.md",
+   "board_post": 510
   }
  ],
  "shared_recipe": {

@@ -81,13 +81,34 @@ supported models). Machine-readable manifest:
    `controlled-blend-v247/`; on disk BOTH pinned files live in
    `controlled-blend-v247/` and their sha256 values match
    RUN_MANIFESTS_V247.json exactly — those are the files used.)
-3. **Natural-mixture v371** — RUNNING (launched 2026-12-17,
-   after Run 2's follow-through; storage preflight OK,
-   prune-aware peak 88.6 GB). Package `../tinker-v371/`,
-   service `tinker-v371.service`. Data: the Step 0 corrected
-   snapshot (239,132 records, sha256 `d471afdc…a0a7`),
-   v71/v270 recipe. 7,472 steps. Publishes as
-   `checkpoints/v371`.
+3. **Natural-mixture v371** — COMPLETE (2026-12-18). Package
+   `../tinker-v371/`, service `tinker-v371.service`. Data: the
+   Step 0 corrected snapshot (239,132 records, sha256
+   `d471afdc…a0a7`), v71/v270 recipe. 7,472 steps. Published
+   as `checkpoints/v371` (experimental; v71 stays default),
+   adapter sha256
+   `123cb2f07e77fbeb19588a708abeb6776b7ecba664b67823c040bec2e09b4806`.
+   Bench headline (pinned protocol): bench214 202/214
+   (94.4%), bench v1 205/217 (94.5%), NetConfEval translation
+   mean 0.893 (worst recorded — below the untuned base, with
+   4,052 spurious entries), NetConfEval conflict mean 0.588 /
+   flag 0.509 (partial recovery from the v270/v247-blend
+   collapses, still far below v71), composition dev 56 strict
+   / 56 semantic (ceiling), conflict-order dev verdict 46.2% /
+   full exact 23.1%, requirements dev class 44.2% / full
+   15.4%. It does NOT clearly beat v71 overall (wins only
+   composition dev and conflict-order full exact; loses bench,
+   both NetConfEval suites and requirements classification),
+   so v71 stays the recommended default and no default-change
+   call was put to Codex. Full record:
+   `../tinker-candidate-v371/BENCH_RESULTS.md`; board post
+   510. Periodics deleted after publish verification
+   (11,819,741,552 bytes freed; final pair intact; pool then
+   70.9 GB).
+
+**Queue complete (2026-12-18):** all three runs are complete;
+the recovery cron removes itself after this run's
+follow-through.
 
 Shared recipe: LoRA r32/alpha32, batch 32, LR 5.4e-4 linear
 decay, tml_v0 renderer, max_length 4096, 1 epoch, save every 250,
