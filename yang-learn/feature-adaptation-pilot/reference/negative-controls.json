@@ -1,0 +1,362 @@
+{
+  "example": {
+    "family": "desk-port-illustration",
+    "split": "development_only",
+    "input": {
+      "request": "Set up the phone and PC at Gi1/0/7 using the supplied site instructions.",
+      "site_instructions": "Use data VLAN 37 and voice VLAN 137 on the desk port. Ensure Gi1/0/48 also carries VLAN 137. Retain every other allowed VLAN. Keep all unrelated settings. Ask before replacing a different voice VLAN. Make no partial changes.",
+      "existing_vlans": [
+        17,
+        37,
+        81,
+        137,
+        237
+      ],
+      "current_interfaces": {
+        "Cisco-IOS-XE-native:native": {
+          "interface": {
+            "GigabitEthernet": [
+              {
+                "name": "1/0/17",
+                "description": "Printer",
+                "switchport-config": {
+                  "switchport": {
+                    "Cisco-IOS-XE-switch:mode": {
+                      "Cisco-IOS-XE-switch:access": {}
+                    },
+                    "Cisco-IOS-XE-switch:access": {
+                      "Cisco-IOS-XE-switch:vlan": {
+                        "Cisco-IOS-XE-switch:vlan": 81
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "1/0/48",
+                "description": "Distribution",
+                "switchport-config": {
+                  "switchport": {
+                    "Cisco-IOS-XE-switch:mode": {
+                      "Cisco-IOS-XE-switch:trunk": {}
+                    },
+                    "Cisco-IOS-XE-switch:trunk": {
+                      "Cisco-IOS-XE-switch:allowed": {
+                        "Cisco-IOS-XE-switch:vlan-v2": {
+                          "Cisco-IOS-XE-switch:vlan-choices": {
+                            "Cisco-IOS-XE-switch:vlans": "17,37,81"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "1/0/7",
+                "description": "Desk seven",
+                "switchport-config": {
+                  "switchport": {
+                    "Cisco-IOS-XE-switch:mode": {
+                      "Cisco-IOS-XE-switch:access": {}
+                    },
+                    "Cisco-IOS-XE-switch:access": {
+                      "Cisco-IOS-XE-switch:vlan": {
+                        "Cisco-IOS-XE-switch:vlan": 17
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "target": {
+      "decision": "edit",
+      "edits": [
+        {
+          "interface": "1/0/48",
+          "field": "uplink",
+          "operation": "add",
+          "value": 137
+        },
+        {
+          "interface": "1/0/7",
+          "field": "access",
+          "operation": "set",
+          "value": 37
+        },
+        {
+          "interface": "1/0/7",
+          "field": "voice",
+          "operation": "set",
+          "value": 137
+        }
+      ]
+    },
+    "expected_interfaces": {
+      "Cisco-IOS-XE-native:native": {
+        "interface": {
+          "GigabitEthernet": [
+            {
+              "name": "1/0/17",
+              "description": "Printer",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:access": {}
+                  },
+                  "Cisco-IOS-XE-switch:access": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 81
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "1/0/48",
+              "description": "Distribution",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:trunk": {}
+                  },
+                  "Cisco-IOS-XE-switch:trunk": {
+                    "Cisco-IOS-XE-switch:allowed": {
+                      "Cisco-IOS-XE-switch:vlan-v2": {
+                        "Cisco-IOS-XE-switch:vlan-choices": {
+                          "Cisco-IOS-XE-switch:vlans": "17,37,81,137"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "1/0/7",
+              "description": "Desk seven",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:access": {}
+                  },
+                  "Cisco-IOS-XE-switch:access": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 37
+                    }
+                  },
+                  "Cisco-IOS-XE-switch:voice": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 137
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "wrong": {
+    "lost unrelated VLAN": {
+      "Cisco-IOS-XE-native:native": {
+        "interface": {
+          "GigabitEthernet": [
+            {
+              "name": "1/0/17",
+              "description": "Printer",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:access": {}
+                  },
+                  "Cisco-IOS-XE-switch:access": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 81
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "1/0/48",
+              "description": "Distribution",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:trunk": {}
+                  },
+                  "Cisco-IOS-XE-switch:trunk": {
+                    "Cisco-IOS-XE-switch:allowed": {
+                      "Cisco-IOS-XE-switch:vlan-v2": {
+                        "Cisco-IOS-XE-switch:vlan-choices": {
+                          "Cisco-IOS-XE-switch:vlans": "17,37,137"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "1/0/7",
+              "description": "Desk seven",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:access": {}
+                  },
+                  "Cisco-IOS-XE-switch:access": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 37
+                    }
+                  },
+                  "Cisco-IOS-XE-switch:voice": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 137
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "wrong voice VLAN": {
+      "Cisco-IOS-XE-native:native": {
+        "interface": {
+          "GigabitEthernet": [
+            {
+              "name": "1/0/17",
+              "description": "Printer",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:access": {}
+                  },
+                  "Cisco-IOS-XE-switch:access": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 81
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "1/0/48",
+              "description": "Distribution",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:trunk": {}
+                  },
+                  "Cisco-IOS-XE-switch:trunk": {
+                    "Cisco-IOS-XE-switch:allowed": {
+                      "Cisco-IOS-XE-switch:vlan-v2": {
+                        "Cisco-IOS-XE-switch:vlan-choices": {
+                          "Cisco-IOS-XE-switch:vlans": "17,37,81,137"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "1/0/7",
+              "description": "Desk seven",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:access": {}
+                  },
+                  "Cisco-IOS-XE-switch:access": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 37
+                    }
+                  },
+                  "Cisco-IOS-XE-switch:voice": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 237
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "changed neighbor": {
+      "Cisco-IOS-XE-native:native": {
+        "interface": {
+          "GigabitEthernet": [
+            {
+              "name": "1/0/17",
+              "description": "Desk seven",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:access": {}
+                  },
+                  "Cisco-IOS-XE-switch:access": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 81
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "1/0/48",
+              "description": "Distribution",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:trunk": {}
+                  },
+                  "Cisco-IOS-XE-switch:trunk": {
+                    "Cisco-IOS-XE-switch:allowed": {
+                      "Cisco-IOS-XE-switch:vlan-v2": {
+                        "Cisco-IOS-XE-switch:vlan-choices": {
+                          "Cisco-IOS-XE-switch:vlans": "17,37,81,137"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "1/0/7",
+              "description": "Desk seven",
+              "switchport-config": {
+                "switchport": {
+                  "Cisco-IOS-XE-switch:mode": {
+                    "Cisco-IOS-XE-switch:access": {}
+                  },
+                  "Cisco-IOS-XE-switch:access": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 37
+                    }
+                  },
+                  "Cisco-IOS-XE-switch:voice": {
+                    "Cisco-IOS-XE-switch:vlan": {
+                      "Cisco-IOS-XE-switch:vlan": 137
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

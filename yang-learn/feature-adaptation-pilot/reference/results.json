@@ -1,0 +1,19 @@
+{
+  "scope": "IOS XE 26.2.1 scoped Cat9k library, interface fragments only. Pre-existing VLAN inventory is supplied separately.",
+  "examples": 96,
+  "decisions": {
+    "edit": 72,
+    "clarify": 16,
+    "no_op": 8
+  },
+  "unique_inputs_before_policy_and_recipe": 24,
+  "exact_expected_state_checks": 96,
+  "second_pass_no_op_checks": 80,
+  "schema_valid_but_incorrect_controls": [
+    "lost unrelated VLAN",
+    "wrong voice VLAN",
+    "changed neighbor"
+  ],
+  "model_inference": false,
+  "device_readback": false
+}
