@@ -1,0 +1,119 @@
+<div id="nc-desk-skill">
+  <style>
+    #nc-desk-skill {display:grid; gap:13px; container-type:inline-size}
+    #nc-desk-skill .nc-setup {display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr))}
+    #nc-desk-skill .nc-group {display:grid; gap:7px}
+    #nc-desk-skill .nc-recipe {display:grid;gap:9px;padding:12px 14px;background:var(--muted);border-radius:12px}
+    #nc-desk-skill .nc-label {font-weight:500}
+    #nc-desk-skill .nc-output {display:grid;gap:8px}
+    #nc-desk-skill .nc-data {font-variant-numeric:tabular-nums}
+    #nc-desk-skill .nc-change {color:color-mix(in srgb,var(--green) 64%,var(--foreground));font-weight:500}
+    #nc-desk-skill .nc-wait {color:color-mix(in srgb,var(--orange) 65%,var(--foreground));font-weight:500}
+    #nc-desk-skill .nc-title {padding-right:72px}
+    #nc-desk-skill .nc-spec {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    #nc-desk-skill .nc-pair {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #nc-desk-skill .nc-code {white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,monospace;margin:0}
+    @container(max-width:480px){#nc-desk-skill .nc-setup,#nc-desk-skill .nc-pair{grid-template-columns:1fr}}
+  </style>
+  <div class="nc-title">
+    <h3>Set up a phone and PC on Gi1/0/7</h3>
+    <div class="text-small text-muted">Expected behavior · All VLANs already exist</div>
+  </div>
+  <div class="nc-recipe">
+    <div class="nc-spec">
+      <span class="nc-label">Site requirements</span>
+      <span>· Data VLAN 37</span>
+      <label class="nc-spec">· Voice VLAN
+        <select class="form-select" data-key="goal" aria-label="Required voice VLAN"><option>137</option><option>237</option></select>
+      </label>
+    </div>
+    <div>Carry the voice VLAN on Gi1/0/48. Keep all other allowed VLANs.</div>
+    <label class="form-check"><input type="checkbox" class="form-check-input" data-key="replace"><span class="form-check-label">Allow replacement of a different voice VLAN</span></label>
+  </div>
+  <div class="nc-group">
+    <div class="nc-label">Current configuration</div>
+    <div class="nc-setup">
+      <label class="form-label">Data VLAN · Gi1/0/7
+        <select class="form-select" data-key="data"><option>17</option><option selected>37</option></select>
+      </label>
+      <label class="form-label">Voice VLAN · Gi1/0/7
+        <select class="form-select" data-key="voice"><option value="none">Unset</option><option>137</option><option>237</option></select>
+      </label>
+    </div>
+    <label class="form-label">Allowed VLANs · Gi1/0/48
+      <select class="form-select" data-key="allowed">
+        <option>17,37,81</option><option>17,37,81,137</option><option>17,37,81,237</option><option>17,37,81,137,237</option>
+      </select>
+    </label>
+  </div>
+  <div class="nc-output" aria-live="polite">
+    <div id="nc-plan-title" class="nc-label"></div>
+    <div class="nc-pair">
+      <div class="nc-group" style="align-content:start"><div class="text-muted text-small">Expected response</div><div id="nc-plan-lines" class="nc-data"></div></div>
+      <div class="nc-group" style="align-content:start"><div class="text-muted text-small" id="nc-preview-title">Updated configuration · excerpt</div><pre class="nc-code" id="nc-preview"></pre></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("nc-desk-skill")
+  const controls = Array.from(root.querySelectorAll("[data-key]"))
+  const find = id => root.querySelector("#nc-" + id)
+  const read = () => Object.fromEntries(controls.map(c => [c.dataset.key, c.type === "checkbox" ? c.checked : c.value]))
+  const initial = read()
+  function update() {
+    const {data,voice,goal,allowed,replace} = read()
+    const blocked = !replace && voice !== "none" && voice !== goal
+    const vlans = allowed.split(",")
+    const add = !vlans.includes(goal)
+    const changes = []
+    if (add) changes.push("Gi1/0/48 · Add VLAN " + goal + " to the trunk.")
+    if (data !== "37") changes.push("Gi1/0/7 · Set data VLAN to 37.")
+    if (voice !== goal) changes.push("Gi1/0/7 · Set voice VLAN to " + goal + ".")
+    const plan = blocked ? ["May I replace voice VLAN " + voice + " with " + goal + " on Gi1/0/7?"] : changes.length ? changes : ["All requirements are already met."]
+    const title = find("plan-title")
+    title.textContent = blocked ? "Ask first · No changes" : changes.length ? changes.length + (changes.length === 1 ? " change" : " changes") : "No changes needed"
+    title.className = blocked ? "nc-wait" : "nc-label"
+    find("plan-lines").replaceChildren(...plan.map(t => {
+      const d = document.createElement("div")
+      d.textContent = t
+      d.style.marginBottom = "6px"
+      return d
+    }))
+    const actualVoice = blocked ? voice : goal
+    if (!blocked && add) vlans.push(goal)
+    const list = vlans.map(Number).sort((a,b) => a-b).join(",")
+    find("preview-title").textContent = (blocked || !changes.length ? "Unchanged" : "Updated") + " configuration · excerpt"
+    const lines = [
+      ["interface Gi1/0/7"],[" description Desk seven"],[" switchport mode access"],
+      [" switchport access vlan " + (blocked ? data : "37"),!blocked && data !== "37"],
+      [" switchport voice vlan " + actualVoice,!blocked && voice !== goal],
+      ["interface Gi1/0/48"],[" description Distribution"],[" switchport mode trunk"],
+      [" switchport trunk allowed vlan " + list, !blocked && add]
+    ]
+    find("preview").replaceChildren(...lines.map(([t,change]) => {
+      const row = document.createElement("div")
+      row.textContent = (change ? "+ " : "  ") + t
+      if (change) row.className = "nc-change"
+      return row
+    }))
+  }
+  function restore(state) {
+    const s = state?.modelContent || initial
+    for (const c of controls) {
+      const key = c.dataset.key
+      if (c.type === "checkbox") c.checked = s[key] === true
+      else c.value = Array.from(c.options).some(o => o.value === s[key]) ? s[key] : initial[key]
+    }
+    update()
+  }
+  root.addEventListener("change", () => {
+    update()
+    window.openai?.setWidgetState?.({modelContent:read(),privateContent:null}).catch(() => {})
+  })
+  window.addEventListener("openai:set_globals",e => {
+    if (e.detail?.globals?.widgetState) restore(e.detail.globals.widgetState)
+  })
+  restore(window.openai?.widgetState)
+})()
+</script>
