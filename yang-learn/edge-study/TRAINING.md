@@ -76,16 +76,21 @@ save/load verified standalone against the trainer's own
 reload, and generation all succeed). Smoke log:
 `results/smoke_train_log.jsonl`.
 
-Full run: launched detached 2026-12-18 (python PID 21196, wrapper
-PID 21194) with the command above; log at
-`runs/run1/train_log.jsonl` (launch-time snapshot in
-`results/run1_train_log.jsonl`). First optimizer step verified in
-the log: step 1, loss **2.369274377822876** — bit-identical to the
-smoke's step 1, as the shared seed/order predicts — LR after step 1
-0.000979 (= 1e-3 x (1 - 1/48)), peak RSS 2,273 MB. Step time is
+Full run: launched detached 2026-12-18 (python PID 21196); first
+optimizer step verified in the log — step 1, loss
+**2.369274377822876**, LR after step 1 0.000979
+(= 1e-3 x (1 - 1/48)), peak RSS 2,273 MB. That process was then
+killed by a runtime service restart after step 1 (before the first
+checkpoint at step 8). Relaunched detached via setsid/nohup
+(python PID 1989); its step 1 reproduced the identical loss
+2.369274377822876 (elapsed 1,142.5 s under heavier contention,
+peak RSS 2,165 MB) — three independent processes (smoke, launch,
+relaunch) agree bit-for-bit on step 1, as the shared seed/order
+predicts. Log: `runs/run1/train_log.jsonl` (append-only; snapshot
+in `results/run1_train_log.jsonl`). Step time is
 contention-dependent (shared cell): ~6 min/step uncontended in the
-smoke, ~18 min for step 1 of the full run while another tenant's
-eval held half the cell; 48 steps total, checkpoints every 8.
+smoke, ~18-19 min for step 1 of the full runs; 48 steps total,
+checkpoints every 8, resumable with `--resume auto`.
 
 ## Evaluation
 

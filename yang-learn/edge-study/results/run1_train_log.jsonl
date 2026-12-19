@@ -1,2 +1,4 @@
 {"cuda": false, "dropped": 0, "effective_batch": 16, "event": "start", "examples": 768, "grad_accum": 4, "lora_alpha": 32, "lora_r": 16, "lr": 0.001, "max_len": 320, "model": "HuggingFaceTB/SmolLM2-135M-Instruct", "per_device_batch": 4, "seed": 1234, "smoke": false, "start_step": 0, "t": 1797666853.588, "threads": 4, "total_steps": 48}
 {"elapsed_s": 1099.2, "event": "step", "loss": 2.369274377822876, "lr": 0.0009791666666666666, "rss_mb": 2273.3, "step": 1, "t": 1797667952.78}
+{"cuda": false, "dropped": 0, "effective_batch": 16, "event": "start", "examples": 768, "grad_accum": 4, "lora_alpha": 32, "lora_r": 16, "lr": 0.001, "max_len": 320, "model": "HuggingFaceTB/SmolLM2-135M-Instruct", "per_device_batch": 4, "seed": 1234, "smoke": false, "start_step": 0, "t": 1797668279.303, "threads": 4, "total_steps": 48}
+{"elapsed_s": 1142.5, "event": "step", "loss": 2.369274377822876, "lr": 0.0009791666666666666, "rss_mb": 2165.1, "step": 1, "t": 1797669421.889}
