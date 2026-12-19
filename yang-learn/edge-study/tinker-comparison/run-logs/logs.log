@@ -1,0 +1,755 @@
+root:853 [INFO] Command line invocation: /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/train_tinker.py
+tinker_cookbook.utils.ml_log:791 [INFO] Logging to: /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs
+tinker.lib.internal_client_holder:774 [WARNING] Your Tinker SDK version is outdated. Please upgrade to the latest version.
+tinker.lib.public_interfaces.service_client:162 [INFO] ServiceClient initialized for session b6219eee-a9b4-5182-9e2a-a0c9652f7aa1
+tinker.lib.public_interfaces.service_client:294 [INFO] TrainingClient initialized for model b6219eee-a9b4-5182-9e2a-a0c9652f7aa1:train:0
+tinker_cookbook.utils.cost_estimation:190 [WARNING] Could not fetch model pricing from https://tinker-docs.thinkingmachines.ai/tinker/models.json (IncompleteRead: IncompleteRead(11450 bytes read, 5018 more expected)); logging token counts only
+tinker_cookbook.supervised.train:431 [INFO] Training for 24 batches x 1 epochs = 24 steps
+tinker_cookbook.supervised.train:589 [INFO] Starting epoch 0
+tinker_cookbook.supervised.common:339 [INFO] Weight reduction: 'mean' (token-mean loss)
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+On Gi1/0/10, assign 429 to data and 255 to voice. Include 255 on Gi1/0/7.
+Current ports: [{"data":281,"description":"Office","mode":"access","port":"Gi1/0/20","voice":255},{"allowed":[206,281,435],"description":"Campus","mode":"trunk","port":"Gi1/0/29"},{"data":178,"description":"Office","mode":"access","port":"Gi1/0/10"},{"allowed":[281,435],"description":"Campus","mode":"trunk","port":"Gi1/0/7"}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 7}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Configure Gi1/0/19 to pass 237. Use Gi1/0/9 for voice 237 and data 459.
+Current ports: [{"allowed":[162,248,451],"description":"Campus","mode":"trunk","port":"Gi1/0/17"},{"data":375,"description":"Office","mode":"access","port":"Gi1/0/9"},{"data":162,"description":"Office","mode":"access","port":"Gi1/0/20","voice":237},{"allowed":[162,237,451],"description":"Campus","mode":"trunk","port":"Gi1/0/19"}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 3}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 0                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000540  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10582     │
+│ progress                           │ 0.041667  │
+│ time/finish_batch                  │ 25.150424 │
+│ time/get_batch                     │ 3.475636  │
+│ time/step                          │ 25.083012 │
+│ time/submit_batch                  │ 3.484408  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 10582     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10582     │
+│ train_mean_bpb                     │ 0.449220  │
+│ train_mean_nll                     │ 2.309371  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Provision Gi1/0/27 for a PC on 324 and a phone on 176. Carry 176 on Gi1/0/25.
+Current ports: [{"allowed":[181,377],"description":"Campus","mode":"trunk","port":"Gi1/0/25"},{"data":324,"description":"Office","mode":"access","port":"Gi1/0/27"},{"allowed":[181,233,377],"description":"Campus","mode":"trunk","port":"Gi1/0/13"},{"data":377,"description":"Office","mode":"access","port":"Gi1/0/7","voice":176}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 6}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 1                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000518  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10609     │
+│ progress                           │ 0.083333  │
+│ time/finish_batch                  │ 4.086445  │
+│ time/get_batch                     │ 0.026945  │
+│ time/step                          │ 4.079281  │
+│ time/submit_batch                  │ 0.028208  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 21191     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10609     │
+│ train_mean_bpb                     │ 0.219508  │
+│ train_mean_nll                     │ 1.128454  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+On Gi1/0/26, assign 311 to data and 296 to voice. Include 296 on Gi1/0/1.
+Current ports: [{"data":421,"description":"Office","mode":"access","port":"Gi1/0/4","voice":296},{"allowed":[309,421,463],"description":"Campus","mode":"trunk","port":"Gi1/0/22"},{"data":318,"description":"Office","mode":"access","port":"Gi1/0/26","voice":296},{"allowed":[421,463],"description":"Campus","mode":"trunk","port":"Gi1/0/1"}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 5}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 2                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000495  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10587     │
+│ progress                           │ 0.125000  │
+│ time/finish_batch                  │ 6.461858  │
+│ time/get_batch                     │ 0.012394  │
+│ time/step                          │ 6.452534  │
+│ time/submit_batch                  │ 0.013116  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 31778     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10587     │
+│ train_mean_bpb                     │ 0.041480  │
+│ train_mean_nll                     │ 0.213242  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+On Gi1/0/23, assign 195 to data and 162 to voice. Include 162 on Gi1/0/8.
+Current ports: [{"data":302,"description":"Office","mode":"access","port":"Gi1/0/22","voice":162},{"allowed":[300,302,433],"description":"Campus","mode":"trunk","port":"Gi1/0/13"},{"allowed":[300,302],"description":"Campus","mode":"trunk","port":"Gi1/0/8"},{"data":334,"description":"Office","mode":"access","port":"Gi1/0/23","voice":433}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 7}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 3                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000472  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10670     │
+│ progress                           │ 0.166667  │
+│ time/finish_batch                  │ 5.169123  │
+│ time/get_batch                     │ 0.019237  │
+│ time/step                          │ 5.163299  │
+│ time/submit_batch                  │ 0.022102  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 42448     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10670     │
+│ train_mean_bpb                     │ 0.042035  │
+│ train_mean_nll                     │ 0.216097  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Configure Gi1/0/6 to pass 363. Use Gi1/0/20 for voice 363 and data 278.
+Current ports: [{"data":278,"description":"Office","mode":"access","port":"Gi1/0/20","voice":363},{"data":416,"description":"Office","mode":"access","port":"Gi1/0/2","voice":363},{"allowed":[139,416,469],"description":"Campus","mode":"trunk","port":"Gi1/0/22"},{"allowed":[363,416,469],"description":"Campus","mode":"trunk","port":"Gi1/0/6"}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 0}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 4                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000450  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10599     │
+│ progress                           │ 0.208333  │
+│ time/finish_batch                  │ 6.324203  │
+│ time/get_batch                     │ 0.018599  │
+│ time/step                          │ 6.318095  │
+│ time/submit_batch                  │ 0.019650  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 53047     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10599     │
+│ train_mean_bpb                     │ 0.026073  │
+│ train_mean_nll                     │ 0.134038  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Set data VLAN 430 and voice VLAN 359 on Gi1/0/10. Add 359 to trunk Gi1/0/27.
+Current ports: [{"data":318,"description":"Office","mode":"access","port":"Gi1/0/10","voice":359},{"allowed":[124,266,359],"description":"Campus","mode":"trunk","port":"Gi1/0/27"},{"data":124,"description":"Office","mode":"access","port":"Gi1/0/4","voice":359},{"allowed":[110,124,266],"description":"Campus","mode":"trunk","port":"Gi1/0/14"}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 1}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 5                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000427  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10625     │
+│ progress                           │ 0.250000  │
+│ time/finish_batch                  │ 6.573731  │
+│ time/get_batch                     │ 0.012989  │
+│ time/step                          │ 6.568175  │
+│ time/submit_batch                  │ 0.013622  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 63672     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10625     │
+│ train_mean_bpb                     │ 0.016736  │
+│ train_mean_nll                     │ 0.086039  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+On Gi1/0/10, assign 429 to data and 255 to voice. Include 255 on Gi1/0/7.
+Current ports: [{"data":281,"description":"Office","mode":"access","port":"Gi1/0/20","voice":255},{"allowed":[206,281,435],"description":"Campus","mode":"trunk","port":"Gi1/0/29"},{"data":429,"description":"Office","mode":"access","port":"Gi1/0/10","voice":255},{"allowed":[281,435],"description":"Campus","mode":"trunk","port":"Gi1/0/7"}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 4}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 6                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000405  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10635     │
+│ progress                           │ 0.291667  │
+│ time/finish_batch                  │ 6.370804  │
+│ time/get_batch                     │ 0.019957  │
+│ time/step                          │ 6.360610  │
+│ time/submit_batch                  │ 0.020956  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 74307     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10635     │
+│ train_mean_bpb                     │ 0.013919  │
+│ train_mean_nll                     │ 0.071557  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Configure Gi1/0/13 to pass 183. Use Gi1/0/18 for voice 183 and data 156.
+Current ports: [{"allowed":[129,183,318],"description":"Campus","mode":"trunk","port":"Gi1/0/13"},{"data":349,"description":"Office","mode":"access","port":"Gi1/0/18","voice":405},{"data":129,"description":"Office","mode":"access","port":"Gi1/0/19","voice":183},{"allowed":[129,318,405],"description":"Campus","mode":"trunk","port":"Gi1/0/26"}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 3}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 7                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000382  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10610     │
+│ progress                           │ 0.333333  │
+│ time/finish_batch                  │ 5.235927  │
+│ time/get_batch                     │ 0.012992  │
+│ time/step                          │ 5.229305  │
+│ time/submit_batch                  │ 0.013674  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 84917     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10610     │
+│ train_mean_bpb                     │ 0.015919  │
+│ train_mean_nll                     │ 0.081836  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Configure Gi1/0/25 to pass 342. Use Gi1/0/2 for voice 342 and data 406.
+Current ports: [{"data":251,"description":"Office","mode":"access","port":"Gi1/0/1","voice":342},{"allowed":[251,415],"description":"Campus","mode":"trunk","port":"Gi1/0/25"},{"data":353,"description":"Office","mode":"access","port":"Gi1/0/2","voice":342},{"allowed":[251,324,415],"description":"Campus","mode":"trunk","port":"Gi1/0/30"}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 5}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 8                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000360  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10617     │
+│ progress                           │ 0.375000  │
+│ time/finish_batch                  │ 5.687464  │
+│ time/get_batch                     │ 0.020309  │
+│ time/step                          │ 5.676561  │
+│ time/submit_batch                  │ 0.022852  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 95534     │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10617     │
+│ train_mean_bpb                     │ 0.011586  │
+│ train_mean_nll                     │ 0.059563  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Configure Gi1/0/26 to pass 295. Use Gi1/0/8 for voice 295 and data 192.
+Current ports: [{"allowed":[271,295,415],"description":"Campus","mode":"trunk","port":"Gi1/0/26"},{"allowed":[269,271,415],"description":"Campus","mode":"trunk","port":"Gi1/0/18"},{"data":192,"description":"Office","mode":"access","port":"Gi1/0/8","voice":295},{"data":271,"description":"Office","mode":"access","port":"Gi1/0/24","voice":295}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 0}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                      Step 9                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000338  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10581     │
+│ progress                           │ 0.416667  │
+│ time/finish_batch                  │ 7.092832  │
+│ time/get_batch                     │ 0.012790  │
+│ time/step                          │ 7.070614  │
+│ time/submit_batch                  │ 0.013509  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 106115    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10581     │
+│ train_mean_bpb                     │ 0.007124  │
+│ train_mean_nll                     │ 0.036624  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+On Gi1/0/10, assign 429 to data and 255 to voice. Include 255 on Gi1/0/7.
+Current ports: [{"data":281,"description":"Office","mode":"access","port":"Gi1/0/20","voice":255},{"allowed":[206,281,435],"description":"Campus","mode":"trunk","port":"Gi1/0/29"},{"data":178,"description":"Office","mode":"access","port":"Gi1/0/10","voice":206},{"allowed":[281,435],"description":"Campus","mode":"trunk","port":"Gi1/0/7"}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 8}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 10                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000315  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10603     │
+│ progress                           │ 0.458333  │
+│ time/finish_batch                  │ 5.801037  │
+│ time/get_batch                     │ 0.102019  │
+│ time/step                          │ 5.634898  │
+│ time/submit_batch                  │ 0.111465  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 116718    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10603     │
+│ train_mean_bpb                     │ 0.003141  │
+│ train_mean_nll                     │ 0.016149  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Provision Gi1/0/3 for a PC on 193 and a phone on 479. Carry 479 on Gi1/0/18.
+Current ports: [{"data":117,"description":"Office","mode":"access","port":"Gi1/0/20","voice":479},{"allowed":[117,190],"description":"Campus","mode":"trunk","port":"Gi1/0/18"},{"allowed":[117,190,212],"description":"Campus","mode":"trunk","port":"Gi1/0/9"},{"data":193,"description":"Office","mode":"access","port":"Gi1/0/3","voice":479}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 4}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 11                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000293  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10625     │
+│ progress                           │ 0.500000  │
+│ time/finish_batch                  │ 6.281085  │
+│ time/get_batch                     │ 0.094280  │
+│ time/step                          │ 6.262871  │
+│ time/submit_batch                  │ 0.102243  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 127343    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10625     │
+│ train_mean_bpb                     │ 0.003085  │
+│ train_mean_nll                     │ 0.015858  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Provision Gi1/0/3 for a PC on 330 and a phone on 167. Carry 167 on Gi1/0/7.
+Current ports: [{"allowed":[251,461],"description":"Campus","mode":"trunk","port":"Gi1/0/7"},{"data":251,"description":"Office","mode":"access","port":"Gi1/0/2","voice":167},{"data":330,"description":"Office","mode":"access","port":"Gi1/0/3","voice":396},{"allowed":[251,396,461],"description":"Campus","mode":"trunk","port":"Gi1/0/30"}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 8}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 12                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000270  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10613     │
+│ progress                           │ 0.541667  │
+│ time/finish_batch                  │ 6.026828  │
+│ time/get_batch                     │ 0.039412  │
+│ time/step                          │ 6.006528  │
+│ time/submit_batch                  │ 0.042833  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 137956    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10613     │
+│ train_mean_bpb                     │ 0.001758  │
+│ train_mean_nll                     │ 0.009038  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Provision Gi1/0/13 for a PC on 166 and a phone on 247. Carry 247 on Gi1/0/32.
+Current ports: [{"allowed":[138,370],"description":"Campus","mode":"trunk","port":"Gi1/0/32"},{"data":166,"description":"Office","mode":"access","port":"Gi1/0/13","voice":247},{"allowed":[138,370,422],"description":"Campus","mode":"trunk","port":"Gi1/0/25"},{"data":370,"description":"Office","mode":"access","port":"Gi1/0/19","voice":247}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 4}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 13                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000247  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10613     │
+│ progress                           │ 0.583333  │
+│ time/finish_batch                  │ 5.385131  │
+│ time/get_batch                     │ 0.167723  │
+│ time/step                          │ 5.374458  │
+│ time/submit_batch                  │ 0.172138  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 148569    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10613     │
+│ train_mean_bpb                     │ 0.004849  │
+│ train_mean_nll                     │ 0.024929  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Provision Gi1/0/3 for a PC on 193 and a phone on 479. Carry 479 on Gi1/0/18.
+Current ports: [{"data":117,"description":"Office","mode":"access","port":"Gi1/0/20","voice":479},{"allowed":[117,190],"description":"Campus","mode":"trunk","port":"Gi1/0/18"},{"allowed":[117,190,212],"description":"Campus","mode":"trunk","port":"Gi1/0/9"},{"data":275,"description":"Office","mode":"access","port":"Gi1/0/3","voice":479}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 5}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 14                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000225  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10639     │
+│ progress                           │ 0.625000  │
+│ time/finish_batch                  │ 6.301263  │
+│ time/get_batch                     │ 0.018455  │
+│ time/step                          │ 6.287500  │
+│ time/submit_batch                  │ 0.021572  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 159208    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10639     │
+│ train_mean_bpb                     │ 0.006216  │
+│ train_mean_nll                     │ 0.031955  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Configure Gi1/0/14 to pass 408. Use Gi1/0/13 for voice 408 and data 270.
+Current ports: [{"data":270,"description":"Office","mode":"access","port":"Gi1/0/13","voice":408},{"allowed":[230,411],"description":"Campus","mode":"trunk","port":"Gi1/0/14"},{"allowed":[230,411,485],"description":"Campus","mode":"trunk","port":"Gi1/0/10"},{"data":411,"description":"Office","mode":"access","port":"Gi1/0/27","voice":408}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 4}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 15                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000202  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10603     │
+│ progress                           │ 0.666667  │
+│ time/finish_batch                  │ 7.409081  │
+│ time/get_batch                     │ 0.088361  │
+│ time/step                          │ 7.393018  │
+│ time/submit_batch                  │ 0.093688  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 169811    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10603     │
+│ train_mean_bpb                     │ 0.004158  │
+│ train_mean_nll                     │ 0.021376  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Set data VLAN 462 and voice VLAN 442 on Gi1/0/9. Add 442 to trunk Gi1/0/10.
+Current ports: [{"data":362,"description":"Office","mode":"access","port":"Gi1/0/9"},{"data":459,"description":"Office","mode":"access","port":"Gi1/0/16","voice":442},{"allowed":[122,335,459],"description":"Campus","mode":"trunk","port":"Gi1/0/29"},{"allowed":[122,459],"description":"Campus","mode":"trunk","port":"Gi1/0/10"}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 7}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 16                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000180  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10616     │
+│ progress                           │ 0.708333  │
+│ time/finish_batch                  │ 5.717470  │
+│ time/get_batch                     │ 0.095780  │
+│ time/step                          │ 5.701408  │
+│ time/submit_batch                  │ 0.151883  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 180427    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10616     │
+│ train_mean_bpb                     │ 0.000716  │
+│ train_mean_nll                     │ 0.003682  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Set data VLAN 430 and voice VLAN 359 on Gi1/0/10. Add 359 to trunk Gi1/0/27.
+Current ports: [{"data":430,"description":"Office","mode":"access","port":"Gi1/0/10","voice":110},{"allowed":[124,266],"description":"Campus","mode":"trunk","port":"Gi1/0/27"},{"data":124,"description":"Office","mode":"access","port":"Gi1/0/4","voice":359},{"allowed":[110,124,266],"description":"Campus","mode":"trunk","port":"Gi1/0/14"}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 8}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 17                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000157  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10611     │
+│ progress                           │ 0.750000  │
+│ time/finish_batch                  │ 6.485332  │
+│ time/get_batch                     │ 0.106166  │
+│ time/step                          │ 6.468184  │
+│ time/submit_batch                  │ 0.157097  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 191038    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10611     │
+│ train_mean_bpb                     │ 0.000711  │
+│ train_mean_nll                     │ 0.003654  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Provision Gi1/0/3 for a PC on 330 and a phone on 167. Carry 167 on Gi1/0/7.
+Current ports: [{"allowed":[251,461],"description":"Campus","mode":"trunk","port":"Gi1/0/7"},{"data":251,"description":"Office","mode":"access","port":"Gi1/0/2","voice":167},{"data":460,"description":"Office","mode":"access","port":"Gi1/0/3","voice":167},{"allowed":[251,396,461],"description":"Campus","mode":"trunk","port":"Gi1/0/30"}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 5}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 18                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000135  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10638     │
+│ progress                           │ 0.791667  │
+│ time/finish_batch                  │ 5.087543  │
+│ time/get_batch                     │ 0.037976  │
+│ time/step                          │ 5.004415  │
+│ time/submit_batch                  │ 0.042478  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 201676    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10638     │
+│ train_mean_bpb                     │ 0.000516  │
+│ train_mean_nll                     │ 0.002653  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Provision Gi1/0/25 for a PC on 249 and a phone on 279. Carry 279 on Gi1/0/22.
+Current ports: [{"allowed":[113,185,413],"description":"Campus","mode":"trunk","port":"Gi1/0/17"},{"data":249,"description":"Office","mode":"access","port":"Gi1/0/25","voice":113},{"data":413,"description":"Office","mode":"access","port":"Gi1/0/3","voice":279},{"allowed":[185,279,413],"description":"Campus","mode":"trunk","port":"Gi1/0/22"}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 2}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 19                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000113  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10599     │
+│ progress                           │ 0.833333  │
+│ time/finish_batch                  │ 5.699894  │
+│ time/get_batch                     │ 0.265406  │
+│ time/step                          │ 5.678319  │
+│ time/submit_batch                  │ 0.275087  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 212275    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10599     │
+│ train_mean_bpb                     │ 0.002381  │
+│ train_mean_nll                     │ 0.012242  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Set data VLAN 169 and voice VLAN 173 on Gi1/0/26. Add 173 to trunk Gi1/0/19.
+Current ports: [{"allowed":[455,481],"description":"Campus","mode":"trunk","port":"Gi1/0/19"},{"data":169,"description":"Office","mode":"access","port":"Gi1/0/26","voice":284},{"allowed":[284,455,481],"description":"Campus","mode":"trunk","port":"Gi1/0/27"},{"data":455,"description":"Office","mode":"access","port":"Gi1/0/11","voice":173}]
+Voice replacement: allowed.<|end_message|><|message_model|><|content_text|>{"plan": 6}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 20                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000090  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10619     │
+│ progress                           │ 0.875000  │
+│ time/finish_batch                  │ 6.193613  │
+│ time/get_batch                     │ 0.093676  │
+│ time/step                          │ 6.175062  │
+│ time/submit_batch                  │ 0.097411  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 222894    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10619     │
+│ train_mean_bpb                     │ 0.003294  │
+│ train_mean_nll                     │ 0.016932  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Configure Gi1/0/19 to pass 217. Use Gi1/0/1 for voice 217 and data 296.
+Current ports: [{"data":484,"description":"Office","mode":"access","port":"Gi1/0/27","voice":217},{"allowed":[217,346,484],"description":"Campus","mode":"trunk","port":"Gi1/0/19"},{"allowed":[159,346,484],"description":"Campus","mode":"trunk","port":"Gi1/0/22"},{"data":407,"description":"Office","mode":"access","port":"Gi1/0/1"}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 3}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 21                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000068  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10605     │
+│ progress                           │ 0.916667  │
+│ time/finish_batch                  │ 4.885284  │
+│ time/get_batch                     │ 0.084084  │
+│ time/step                          │ 4.879458  │
+│ time/submit_batch                  │ 0.089140  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 233499    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10605     │
+│ train_mean_bpb                     │ 0.000235  │
+│ train_mean_nll                     │ 0.001211  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.supervised.train:460 [INFO] <|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>All VLANs exist. Preserve unrelated settings. Data changes and trunk additions are permitted. If an existing voice VLAN differs and replacement is denied, ask first and make no changes. Return one plan number. Use 8 for ask, 0 for no change. Otherwise add the codes of only the required changes: 1 set data, 2 set voice, 4 add to trunk. Return JSON {"plan":number}.
+Provision Gi1/0/25 for a PC on 249 and a phone on 279. Carry 279 on Gi1/0/22.
+Current ports: [{"allowed":[113,185,413],"description":"Campus","mode":"trunk","port":"Gi1/0/17"},{"data":162,"description":"Office","mode":"access","port":"Gi1/0/25"},{"data":413,"description":"Office","mode":"access","port":"Gi1/0/3","voice":279},{"allowed":[185,279,413],"description":"Campus","mode":"trunk","port":"Gi1/0/22"}]
+Voice replacement: denied.<|end_message|><|message_model|><|content_text|>{"plan": 3}<|end_message|><|content_model_end_sampling|>
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 22                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000045  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10663     │
+│ progress                           │ 0.958333  │
+│ time/finish_batch                  │ 6.795098  │
+│ time/get_batch                     │ 0.110955  │
+│ time/step                          │ 6.780643  │
+│ time/submit_batch                  │ 0.118567  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 244162    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10663     │
+│ train_mean_bpb                     │ 0.000242  │
+│ train_mean_nll                     │ 0.001242  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.utils.ml_log:237 [INFO] Wrote metrics to /home/hatch/workspace/projects/small-ai-model-for-networking/netconfig-slm/yang-learn/edge-study/tinker-comparison/run-logs/metrics.jsonl
+tinker_cookbook.utils.ml_log:318 [INFO] 
+                     Step 23                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Metric                             ┃ Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ epoch                              │ 0         │
+│ learning_rate                      │ 0.000022  │
+│ num_loss_tokens                    │ 32.000001 │
+│ num_sequences                      │ 32        │
+│ num_tokens                         │ 10622     │
+│ progress                           │ 1.000000  │
+│ time/finish_batch                  │ 6.304109  │
+│ time/get_batch                     │ 0.013403  │
+│ time/step                          │ 6.288302  │
+│ time/submit_batch                  │ 0.015513  │
+│ tokens/cumulative/prefill_cached   │ 0         │
+│ tokens/cumulative/prefill_uncached │ 0         │
+│ tokens/cumulative/sampled          │ 0         │
+│ tokens/cumulative/trained          │ 254784    │
+│ tokens/prefill_cached              │ 0         │
+│ tokens/prefill_uncached            │ 0         │
+│ tokens/sampled                     │ 0         │
+│ tokens/trained                     │ 10622     │
+│ train_mean_bpb                     │ 0.000088  │
+│ train_mean_nll                     │ 0.000451  │
+└────────────────────────────────────┴───────────┘
+tinker_cookbook.checkpoint_utils:465 [INFO] Saved checkpoints: {'state_path': 'tinker://b6219eee-a9b4-5182-9e2a-a0c9652f7aa1:train:0/weights/final', 'sampler_path': 'tinker://b6219eee-a9b4-5182-9e2a-a0c9652f7aa1:train:0/sampler_weights/final'}
+tinker_cookbook.supervised.train:630 [INFO] Training completed successfully

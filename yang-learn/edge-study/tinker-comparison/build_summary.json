@@ -1,0 +1,20 @@
+{
+  "train_records": 768,
+  "dev_records": 192,
+  "seed": 1234,
+  "train_plan_distribution": {
+    "0": 64,
+    "1": 64,
+    "2": 96,
+    "3": 96,
+    "4": 64,
+    "5": 64,
+    "6": 96,
+    "7": 96,
+    "8": 128
+  },
+  "train_jsonl_sha256": "d0f051c86243ad9fa36108cf40dc5c4fe65cb43376420d9122701ea523250751",
+  "dev_jsonl_sha256": "abbe12605b4ff22886db9f124a963ec03d88092959c66b66c280fe199b697286",
+  "train_chat_sha256": "8d8841a8a8fed6156ec5895e6e459d12e4e4de77864010daa8d00f2197af3bb0",
+  "dev_inputs_sha256": "5866ae70ab7241e1ce97dd49dbd302c65c9b1d68d06d86dc8879d51d8a98c211"
+}
