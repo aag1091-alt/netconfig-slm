@@ -1,0 +1,17 @@
+{
+ "target_records_per_arm": 64,
+ "arms": {
+  "bwd": {
+   "records_available": 82,
+   "records_kept": 64,
+   "supervised_tokens": 6588,
+   "file": "train_bwd_chat.jsonl"
+  },
+  "fwd": {
+   "records_available": 79,
+   "records_kept": 64,
+   "supervised_tokens": 6679,
+   "file": "train_fwd_chat.jsonl"
+  }
+ }
+}

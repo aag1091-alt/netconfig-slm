@@ -207,8 +207,12 @@ def f1_group():
     base_trunk = [17, 37, 81]
 
     def scene(data, voice, trunk, neighbor_voice=None):
+        # the fourth port (copier) keeps every pilot starting state
+        # structurally distinct from the reference packet's 24 trees,
+        # which are dev-only and must never be trained on
         return f1_state([
             _access_iface(other, "Printer", 81, neighbor_voice),
+            _access_iface("1/0/18", "Copier", 17),
             _trunk_iface(up, "Distribution", trunk),
             _access_iface(desk, "Desk seven", data, voice)])
 
@@ -287,16 +291,22 @@ def f2_group():
     full = _routed_iface(port, "Branch WAN", vrf="BLUE",
                          ip="10.1.1.1", mask="255.255.255.0",
                          area=0, process=1)
+    red_only = dict(
+        vrf_defs=[("RED", True)],
+        router_ospfv3=[{"id": 1, "address-family": {"ipv4": {
+            "vrf": [{"vrf": "RED"}]}}}])
     specs = [
         ("f2g-01", "f2-prereq",
-         f2_state([bystander, printer, _plain_iface(port, "Branch WAN")]),
+         f2_state([bystander, printer, _plain_iface(port, "Branch WAN")],
+                  **red_only),
          recipe(True, True)),
         ("f2g-02", "f2-prereq",
          f2_state([bystander, printer, _plain_iface(port, "Branch WAN")],
                   **red_globals),
          recipe(True, True)),
         ("f2g-03", "f2-prereq",
-         f2_state([bystander, printer, _plain_iface(port, "Branch WAN")]),
+         f2_state([bystander, printer, _plain_iface(port, "Branch WAN")],
+                  **red_only),
          recipe(False, True)),
         ("f2g-04", "f2-partial",
          f2_state([bystander, printer,
@@ -403,6 +413,8 @@ def f1_backward(lineage, scenes, per_scene_states=9):
                     continue  # thin out no-conflict ask-first duplicates
                 state = f1_state([
                     _access_iface(other, "Printer", trunk_base[-1]),
+                    _access_iface("1/0/18" if lineage == "A" else "1/0/22",
+                                  "Copier", trunk_base[0]),
                     _trunk_iface(up, "Distribution", trunk),
                     _access_iface(desk, descs[(si + vi) % len(descs)],
                                   data, voice)])
@@ -436,6 +448,8 @@ def f1_forward(lineage, scenes, n, seed):
         state = f1_state([
             _access_iface(other, rng.choice(["Printer", "Copier", "AP"]),
                           trunk_base[-1], neighbor_voice),
+            _access_iface("1/0/18" if lineage == "A" else "1/0/22",
+                          "Copier", trunk_base[0]),
             _trunk_iface(up, "Distribution", sorted(set(trunk))),
             _access_iface(desk, rng.choice(descs), data, voice)])
         r = {"family": "F1", "desk_port": desk, "uplink": up,
@@ -492,8 +506,13 @@ def _f2_state_for(scene, keep, port_desc="Branch WAN"):
         defs.append((scene["vrf"], True))
     if "A" in keep:
         af_vrfs.append({"vrf": scene["vrf"]})
+    ipv4_af = {"vrf": af_vrfs}
+    if "O" in keep and "V" not in keep:
+        # area binding on a non-VRF port lives in the global table:
+        # the schema then requires the unicast address-family entry
+        ipv4_af["unicast"] = {}
     router = [{"id": scene["ospf_process"],
-               "address-family": {"ipv4": {"vrf": af_vrfs}}}]
+               "address-family": {"ipv4": ipv4_af}}]
     return f2_state([bystander, printer, target], vrf_defs=defs,
                     router_ospfv3=router)
 
@@ -605,19 +624,33 @@ def main() -> int:
                 fh.write(json.dumps(c) + "\n")
         print(f"{name}: {len(cases)} cases")
 
-    dump("f1_group.jsonl", f1_group())
-    dump("f2_group.jsonl", f2_group())
-
-    train = (f1_backward("A", F1_TRAIN_SCENES)
-             + f1_forward("A", F1_TRAIN_SCENES, 36, seed=11)
-             + f2_backward("A", F2_TRAIN)
-             + f2_forward("A", F2_TRAIN, 28, seed=12))
+    g1, g2 = f1_group(), f2_group()
+    dump("f1_group.jsonl", g1)
+    dump("f2_group.jsonl", g2)
     dev = (f1_backward("B", F1_DEV_SCENES)
            + f1_forward("B", F1_DEV_SCENES, 8, seed=21)
            + f2_backward("B", F2_DEV)
            + f2_forward("B", F2_DEV, 6, seed=22))
-    dump("cases_train.jsonl", train)
     dump("cases_dev.jsonl", dev)
+
+    train_pool = (f1_backward("A", F1_TRAIN_SCENES)
+                  + f1_forward("A", F1_TRAIN_SCENES, 44, seed=11)
+                  + f2_backward("A", F2_TRAIN)
+                  + f2_forward("A", F2_TRAIN, 36, seed=12))
+    # split hygiene: a train case whose prompt collides with a group
+    # case, a dev case, or an earlier train case is dropped, never
+    # relabeled -- the hand groups and dev are the fixed references
+    seen = {c["prompt"] for c in g1 + g2 + dev}
+    train, dropped = [], 0
+    for c in train_pool:
+        if c["prompt"] in seen:
+            dropped += 1
+            continue
+        seen.add(c["prompt"])
+        train.append(c)
+    print(f"train pool {len(train_pool)} -> {len(train)} after "
+          f"dropping {dropped} prompt collisions with groups/dev/self")
+    dump("cases_train.jsonl", train)
     return 0
 
 

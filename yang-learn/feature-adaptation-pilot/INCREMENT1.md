@@ -70,3 +70,12 @@ Results:
 - `run_e2e.py`
 - `data/f1_group.jsonl`, `data/f1_group_outcomes.jsonl`,
   `data/f1_group_scores.jsonl`
+
+## Addendum (same day, Increment 2 hygiene)
+
+The F1 scene gained a fourth port (a copier on Gi1/0/18) so no pilot
+starting state can coincide with any of the reference packet's 24
+starting trees (the packet is dev-only and must never be trained on;
+the first leakage pass found 10 state collisions in lineage A).
+All 14 cases, outcomes, and results above are unchanged after the
+re-run; see LEAKAGE.md for the final zero-overlap verification.
