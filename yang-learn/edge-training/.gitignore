@@ -1,0 +1,10 @@
+# local environment / caches / outputs — never committed
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.cache/
+runs/
+exports/
+results*.json
+*.gguf
