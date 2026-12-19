@@ -1,0 +1,51 @@
+{
+  "all_checks_passed": true,
+  "cross_split": {
+    "id_overlap": 0,
+    "prompt_overlap": 0
+  },
+  "files": {
+    "dev": {
+      "matches_corpus": true,
+      "sha256": "abbe12605b4ff22886db9f124a963ec03d88092959c66b66c280fe199b697286"
+    },
+    "train": {
+      "matches_corpus": true,
+      "sha256": "d0f051c86243ad9fa36108cf40dc5c4fe65cb43376420d9122701ea523250751"
+    }
+  },
+  "splits": {
+    "dev": {
+      "cases": 192,
+      "change_pairs": 32,
+      "codes_match_corpus": true,
+      "count_matches_corpus": true,
+      "flips_match_corpus": true,
+      "id_in_prompt": [],
+      "invariant_pairs": 64,
+      "pair_prompts_differ_only_in_allow_token": true,
+      "pair_sizes_ok": true,
+      "pairs": 96,
+      "pairs_match_corpus": true,
+      "ports_out_of_range": [],
+      "raw_keys_exact": true,
+      "target_in_prompt": []
+    },
+    "train": {
+      "cases": 768,
+      "change_pairs": 128,
+      "codes_match_corpus": true,
+      "count_matches_corpus": true,
+      "flips_match_corpus": true,
+      "id_in_prompt": [],
+      "invariant_pairs": 256,
+      "pair_prompts_differ_only_in_allow_token": true,
+      "pair_sizes_ok": true,
+      "pairs": 384,
+      "pairs_match_corpus": true,
+      "ports_out_of_range": [],
+      "raw_keys_exact": true,
+      "target_in_prompt": []
+    }
+  }
+}
