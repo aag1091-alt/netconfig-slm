@@ -1,0 +1,30 @@
+{
+  "label": "Tinker balanced variant (edge study, free backbone)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "data_file": "train_chat.jsonl (from balanced ../../balanced/data/variant_train.jsonl, 768 records, hash-verified)",
+  "seed": 1234,
+  "epochs": 1,
+  "batch_size": 32,
+  "expected_steps": 24,
+  "learning_rate": 0.00054,
+  "lr_schedule": "linear",
+  "lora_rank": 32,
+  "lora_alpha": "server default (= rank) as in prior runs",
+  "max_length": 4096,
+  "renderer": "tml_v0",
+  "train_on_what": "ALL_ASSISTANT_MESSAGES",
+  "started_at": "2026-12-19T18:54:25Z",
+  "finished_at": "2026-12-19T18:58:17Z",
+  "steps_completed": 24,
+  "first_step_loss": 2.1568918228149414,
+  "final_step_loss": 0.0015855641104280949,
+  "final_checkpoint": {
+    "name": "final",
+    "batch": 0,
+    "epoch": 1,
+    "state_path": "tinker://0cf1ee21-af0f-53fe-9dda-c892156bb7c5:train:0/weights/final",
+    "sampler_path": "tinker://0cf1ee21-af0f-53fe-9dda-c892156bb7c5:train:0/sampler_weights/final",
+    "elapsed_tokens": 265690
+  },
+  "loss_metric": "train_mean_nll (per-token NLL over supervised completion tokens)"
+}

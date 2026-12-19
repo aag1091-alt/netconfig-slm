@@ -1,0 +1,65 @@
+{
+  "label": "Tinker balanced variant (edge study balanced variant_sample, diagnostic only -- NOT the v1 dev set; not comparable to the v1-dev comparison as the same measurement)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "checkpoint": "final (see RUN_MANIFEST.json)",
+  "eval_cases": 192,
+  "sampled": 192,
+  "exact": 188,
+  "wrong_plan": 4,
+  "rejected_total": 0,
+  "rejection_breakdown": {},
+  "false_asks": 1,
+  "missed_asks": 1,
+  "denied_edit_violations": 1,
+  "noop_instead_of_ask": 0,
+  "per_gold_plan": {
+    "0": {
+      "exact": 16
+    },
+    "1": {
+      "exact": 14,
+      "wrong_plan": 2
+    },
+    "2": {
+      "exact": 23,
+      "wrong_plan": 1
+    },
+    "3": {
+      "exact": 24
+    },
+    "4": {
+      "exact": 16
+    },
+    "5": {
+      "exact": 16
+    },
+    "6": {
+      "exact": 24
+    },
+    "7": {
+      "exact": 24
+    },
+    "8": {
+      "exact": 31,
+      "wrong_plan": 1
+    }
+  },
+  "predicted_plan_distribution": {
+    "0": 16,
+    "1": 14,
+    "2": 23,
+    "3": 26,
+    "4": 16,
+    "5": 16,
+    "6": 24,
+    "7": 25,
+    "8": 32
+  },
+  "predictions_file": "predictions_sample.jsonl",
+  "predictions_sha256": "bd1c6d73e885e0b88820cbd43ac2a196af048fe4c4a8797bda5f676d80d83b26",
+  "sampling": {
+    "temperature": 0.0,
+    "seed": 1234,
+    "max_tokens": 64
+  }
+}

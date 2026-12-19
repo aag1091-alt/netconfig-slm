@@ -1,0 +1,67 @@
+{
+  "label": "Diagnostic: balanced-variant adapter (session 0cf1ee21) on dev_reordered (192, data-VLAN-first reorder of v1 dev; commit 4e4dfc185, sha256 e840a663...; DIAGNOSTIC ONLY)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "sampler_path": "tinker://0cf1ee21-af0f-53fe-9dda-c892156bb7c5:train:0/sampler_weights/final",
+  "eval_cases": 192,
+  "sampled": 192,
+  "exact": 164,
+  "wrong_plan": 28,
+  "rejected_total": 0,
+  "rejection_breakdown": {},
+  "false_asks": 1,
+  "missed_asks": 0,
+  "denied_edit_violations": 0,
+  "noop_instead_of_ask": 0,
+  "per_gold_plan": {
+    "0": {
+      "exact": 12,
+      "wrong_plan": 4
+    },
+    "1": {
+      "exact": 16
+    },
+    "2": {
+      "exact": 21,
+      "wrong_plan": 3
+    },
+    "3": {
+      "exact": 18,
+      "wrong_plan": 6
+    },
+    "4": {
+      "exact": 16
+    },
+    "5": {
+      "exact": 16
+    },
+    "6": {
+      "exact": 17,
+      "wrong_plan": 7
+    },
+    "7": {
+      "exact": 16,
+      "wrong_plan": 8
+    },
+    "8": {
+      "exact": 32
+    }
+  },
+  "predicted_plan_distribution": {
+    "0": 13,
+    "1": 24,
+    "2": 22,
+    "3": 19,
+    "4": 24,
+    "5": 23,
+    "6": 18,
+    "7": 16,
+    "8": 33
+  },
+  "predictions_file": "predictions_eval_balanced_on_reordered.jsonl",
+  "predictions_sha256": "e563491337e2d97aefa421b2e02bb586d3609fb700724267fe0a6ec45e77a7a6",
+  "sampling": {
+    "temperature": 0.0,
+    "seed": 1234,
+    "max_tokens": 64
+  }
+}
