@@ -140,6 +140,25 @@ def test_train_refuses_without_cuda():
     assert "Traceback" not in proc.stderr
 
 
+@pytest.mark.parametrize("capability,bf16_supported,expected", [
+    ((8, 0), False, {"precision": "bf16", "load_dtype": "bfloat16", "sft_bf16": True, "sft_fp16": False}),
+    ((8, 6), False, {"precision": "bf16", "load_dtype": "bfloat16", "sft_bf16": True, "sft_fp16": False}),
+    ((7, 5), False, {"precision": "fp16", "load_dtype": "float16", "sft_bf16": False, "sft_fp16": True}),
+    ((7, 5), True, {"precision": "bf16", "load_dtype": "bfloat16", "sft_bf16": True, "sft_fp16": False}),
+])
+def test_select_precision(capability, bf16_supported, expected):
+    import train_unsloth
+
+    assert train_unsloth.select_precision(capability, bf16_supported) == expected
+
+
+def test_select_precision_no_device():
+    import train_unsloth
+
+    assert train_unsloth.select_precision(None, True) is None
+    assert train_unsloth.select_precision(None, False) is None
+
+
 # ----------------------------------------------------------------- eval
 
 @pytest.mark.parametrize("text,reason", [
@@ -160,6 +179,39 @@ def test_output_classification(text, reason):
 def test_output_classification_valid():
     parsed, reason = classify_output('{"plan": 7}')
     assert parsed == {"plan": 7} and reason is None
+
+
+# ------------------------------------------------- checkpoint resolution
+
+def test_resolve_checkpoint_existing_local_dir(tmp_path):
+    import eval_unsloth
+
+    ckpt = tmp_path / "ckpt"
+    ckpt.mkdir()
+    kind, resolved = eval_unsloth.resolve_checkpoint(str(ckpt))
+    assert kind == "local"
+    assert resolved == str(ckpt)
+
+
+def test_resolve_checkpoint_missing_local_path_is_blocked(tmp_path, monkeypatch):
+    import eval_unsloth
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "runs").mkdir()
+    with pytest.raises(SystemExit) as excinfo:
+        eval_unsloth.resolve_checkpoint("runs/does-not-exist")
+    # precise error naming the path; resolve_checkpoint performs no HF
+    # lookup itself, so reaching SystemExit proves no silent repo call
+    assert "BLOCKED" in str(excinfo.value)
+    assert "runs/does-not-exist" in str(excinfo.value)
+
+
+def test_resolve_checkpoint_repo_id():
+    import eval_unsloth
+
+    kind, resolved = eval_unsloth.resolve_checkpoint("HuggingFaceTB/SmolLM2-135M-Instruct")
+    assert kind == "repo"
+    assert resolved == "HuggingFaceTB/SmolLM2-135M-Instruct"
 
 
 def test_eval_smoke_base_model(tmp_path):
