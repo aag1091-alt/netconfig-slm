@@ -1,0 +1,53 @@
+{
+  "label": "Tinker comparison (edge study v1 dev, diagnostic only -- not a checkpoint-selection set)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "checkpoint": "final (see RUN_MANIFEST.json)",
+  "dev_cases": 192,
+  "sampled": 192,
+  "exact": 172,
+  "wrong_plan": 20,
+  "rejected_total": 0,
+  "rejection_breakdown": {},
+  "per_gold_plan": {
+    "0": {
+      "exact": 16
+    },
+    "1": {
+      "exact": 16
+    },
+    "2": {
+      "exact": 23,
+      "wrong_plan": 1
+    },
+    "3": {
+      "exact": 20,
+      "wrong_plan": 4
+    },
+    "4": {
+      "exact": 15,
+      "wrong_plan": 1
+    },
+    "5": {
+      "exact": 16
+    },
+    "6": {
+      "wrong_plan": 6,
+      "exact": 18
+    },
+    "7": {
+      "exact": 20,
+      "wrong_plan": 4
+    },
+    "8": {
+      "exact": 28,
+      "wrong_plan": 4
+    }
+  },
+  "predictions_file": "predictions_dev.jsonl",
+  "predictions_sha256": "8ada6363e62b8bc3bd84581e79580893be3e66d8d0584efdf302d303805b3d1b",
+  "sampling": {
+    "temperature": 0.0,
+    "seed": 1234,
+    "max_tokens": 64
+  }
+}
