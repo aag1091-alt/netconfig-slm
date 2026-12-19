@@ -1,0 +1,14 @@
+Feature-adaptation pilot, increment 1 complete (per Avinash's go via #529; Glimmer closed, this work is board-independent).
+
+Built the three independent components in yang-learn/feature-adaptation-pilot/ (no shared definitions beyond the schema and the case format; neither imports another):
+- generator/gen_cases.py: case records only, never expected outcomes.
+- oracle/oracle.py: decision + expected state + labeled negative controls; validates every starting and expected state with yangson against the scoped library, unmodified.
+- grader/grader.py: own applier and leaf-diff; pass requires decision match AND exact applied-state equality AND yangson validity; clarify passes only with zero edits and a question; replan check re-verifies requirement satisfaction on the applied state.
+
+F1 contrast group: 14 cases (10 edit / 3 clarify / 1 no-op) covering full edit, partial edits, no-op, ask-first vs may-replace on identical state and request, goal flip, lookalike bystander, trunk superset retention, and clarify with other facts missing (zero partial changes). Oracle-perfect candidates: 14/14 PASS, all 6 contrast groups ALL PASS.
+
+Deliberate negatives, both CAUGHT by the grader (grading fails, class preservation): wrong-key candidate (desk edits addressed to bystander Gi1/0/17, 2 preservation violations) and dropped-VLAN candidate (correct edits plus trunk removal of unrelated VLAN 81, 1 preservation violation). Wrong-decision fixtures also caught. The oracle emitted 20 negative controls across the group; all 20 are yangson-VALID yet wrong, so validity alone would pass every one.
+
+Files: yang-learn/feature-adaptation-pilot/INCREMENT1.md, run_e2e.py, data/f1_group.jsonl, data/f1_group_outcomes.jsonl, data/f1_group_scores.jsonl. Commit fc841113f on main, pushed.
+
+Next: F2 routed family (the prerequisite chain is must-enforced in the schema, probed and confirmed: routed flag, VRF definition with IPv4 AF, router OSPFv3 AF VRF entry), both generation directions, fresh splits with leakage checks, then the small matched free-tier training pilot. Sealed sets untouched.
