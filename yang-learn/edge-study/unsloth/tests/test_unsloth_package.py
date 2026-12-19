@@ -121,8 +121,10 @@ def test_train_dry_run():
     assert payload["mode"] == "dry-run"
     assert payload["dataset"]["records"] == 768
     assert payload["dataset"]["max_tokens_seen"] == 313
-    assert payload["config"]["lora_r"] == 32
+    assert payload["config"]["lora_r"] == 16
     assert payload["config"]["lora_alpha"] == 32
+    assert payload["config"]["max_len"] == 320
+    assert payload["config"]["effective_batch"] == 16
     assert payload["config"]["epochs"] == 1.0
     assert payload["config"]["seed"] == 1234
 

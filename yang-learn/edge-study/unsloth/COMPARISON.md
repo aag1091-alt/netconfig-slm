@@ -18,15 +18,15 @@ over from other studies.
 | Arm | Backbone | Exact match /192 | Rejections (unparseable / wrong_shape / extra_keys / out_of_range) | False asks | Denied-edit violations | Settings | Seed | Compute | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | Base model (untuned) | SmolLM2-135M-Instruct | not yet reported — full 192-case base eval is running detached on this VM; its result file will land at `unsloth/results/eval-base-smollm2-135m.json` (a first attempt was killed by a service restart at ~35 min under heavy CPU contention; the eval harness itself is verified by the 4-case base-model smoke in the test suite) | — | — | — | no training; greedy, max_new_tokens 24 | n/a (greedy) | local CPU | (pending — fill from the results file when it lands) |
-| Local CPU LoRA run | SmolLM2-135M-Instruct | not yet reported | — | — | — | PyTorch CPU LoRA, one epoch (config lands with that run) | (with run) | local CPU | no result file on this branch yet |
+| Local CPU LoRA run | SmolLM2-135M-Instruct | not yet reported (run in progress on this VM; no dev results file yet) | — | — | — | PyTorch CPU LoRA (PEFT) fp32, LoRA r16/alpha32, 1 epoch, eff. batch 16 (4×4), LR 1e-3 linear to 0, no warmup, clip 1.0, max_len 320 | 1234 | local CPU | settings from `../run_config.json`; progress in `../results/run1_train_log.jsonl` |
 | Tinker comparison | Inkling-2-Mini (`thinkingmachines/Inkling-2-Mini:peft:65536:free`) | **172** | 0 / 0 / 0 / 0 (20 wrong-plan, 0 rejected) | 0 | 4 | LoRA r32 (alpha = rank, server default), 1 epoch, batch 32, LR 5.4e-4 linear, max_length 4096, tml_v0 renderer, 24 steps, loss 2.309 → 0.00045 | 1234 | Tinker free tier ($0) | `tinker-comparison/results_summary.json` + `RUN_MANIFEST.json`; row recomputed independently from `tinker-comparison/predictions_dev.jsonl` (sha256 `8ada6363…` matches the summary's recorded digest) |
-| **Unsloth run** | SmolLM2-135M-Instruct | **PENDING GPU** | — | — | — | Unsloth FastLanguageModel + LoRA r32/alpha32, 1 epoch, eff. batch 32, LR 2e-4 linear, max_len 384, completion-only loss | 1234 | free CUDA GPU (Colab T4 or equiv.) — not yet run | `unsloth/train_unsloth.py`; data verified in `unsloth/data_prepared/PREP_REPORT.json` |
+| **Unsloth run** | SmolLM2-135M-Instruct | **PENDING GPU** | — | — | — | Unsloth FastLanguageModel + LoRA r16/alpha32 (aligned to the CPU run's `run_config.json`), 1 epoch, eff. batch 16, LR 1e-3 linear to 0, clip 1.0, max_len 320, completion-only loss | 1234 | free CUDA GPU (Colab T4 or equiv.) — not yet run | `unsloth/train_unsloth.py`; data verified in `unsloth/data_prepared/PREP_REPORT.json` |
 
 ## Protocol notes
 
 - All SmolLM2 arms use the identical prepared tokenization
   (`data_prepared/`, chat template, completion-only masks, zero
-  truncation at max_len 384; max observed full length 313).
+  truncation at max_len 320; max observed full length 313).
 - The Tinker arm trains a different backbone (Inkling-2-Mini — Tinker's
   catalog has no SmolLM2; the Inkling free ID is the only free one), so
   it is a *comparison* arm, not a controlled ablation. Data, contract,

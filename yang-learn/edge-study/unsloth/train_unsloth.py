@@ -10,9 +10,10 @@ LoRA + TRL SFTTrainer, ONE epoch, fixed seed.
 Comparability with the study's other arms (local CPU LoRA run, Tinker
 Inkling comparison): same frozen 768 train records, same prepared
 tokenization/masks as verified by prep_data.py, same plan contract, same
-dev protocol (eval_unsloth.py). LoRA r=32 / alpha=32 — the study's CPU
-run config was not yet on this branch when this package was written, so
-the r32/alpha32 default from the study brief is used and recorded here.
+dev protocol (eval_unsloth.py). Config ALIGNED to the study CPU run's
+run_config.json (which landed on this branch after this package was
+first drafted): LoRA r=16 / alpha=32, LR 1e-3 linear to 0, no warmup,
+grad clip 1.0, effective batch 16 (4 x 4), max_len 320, seed 1234.
 
 Modes:
   --dry-run   Validate the prepared data + resolved config on CPU and
@@ -58,14 +59,14 @@ def parse_args(argv=None):
                    help="prepared train JSONL from prep_data.py")
     p.add_argument("--model-id", default=MODEL_ID)
     p.add_argument("--output-dir", default=str(HERE / "runs" / "unsloth-smollm2-135m"))
-    p.add_argument("--max-len", type=int, default=384,
-                   help="must match prep_data.py (verified max full length: 313)")
+    p.add_argument("--max-len", type=int, default=320,
+                   help="matches the study CPU run; verified max full length: 313")
     p.add_argument("--epochs", type=float, default=1.0)
-    p.add_argument("--learning-rate", type=float, default=2e-4)
-    p.add_argument("--batch-size", type=int, default=16)
-    p.add_argument("--grad-accum", type=int, default=2,
-                   help="effective batch = batch-size x grad-accum = 32")
-    p.add_argument("--lora-r", type=int, default=32)
+    p.add_argument("--learning-rate", type=float, default=1e-3)
+    p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument("--grad-accum", type=int, default=4,
+                   help="effective batch = batch-size x grad-accum = 16")
+    p.add_argument("--lora-r", type=int, default=16)
     p.add_argument("--lora-alpha", type=int, default=32)
     p.add_argument("--seed", type=int, default=1234)
     p.add_argument("--dry-run", action="store_true",
@@ -84,7 +85,8 @@ def resolved_config(args) -> dict:
         "epochs": args.epochs,
         "learning_rate": args.learning_rate,
         "lr_scheduler_type": "linear",
-        "warmup_steps": 3,
+        "warmup_steps": 0,
+        "max_grad_norm": 1.0,
         "batch_size": args.batch_size,
         "grad_accum": args.grad_accum,
         "effective_batch": args.batch_size * args.grad_accum,
@@ -222,6 +224,7 @@ def main(argv=None) -> int:
             learning_rate=args.learning_rate,
             lr_scheduler_type=config["lr_scheduler_type"],
             warmup_steps=config["warmup_steps"],
+            max_grad_norm=config["max_grad_norm"],
             logging_steps=1,
             save_strategy="no",
             seed=args.seed,
