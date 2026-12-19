@@ -19,7 +19,7 @@ over from other studies.
 |---|---|---|---|---|---|---|---|---|---|
 | Base model (untuned) | SmolLM2-135M-Instruct | — pending: result file `unsloth/results/eval-base-smollm2-135m.json` being produced by `eval_unsloth.py` on this VM | — | — | — | no training; greedy, max_new_tokens 24 | n/a (greedy) | local CPU | (pending) |
 | Local CPU LoRA run | SmolLM2-135M-Instruct | not yet reported | — | — | — | PyTorch CPU LoRA, one epoch (config lands with that run) | (with run) | local CPU | no result file on this branch yet |
-| Tinker comparison | Inkling-2-Mini (`thinkingmachines/Inkling-2-Mini:peft:65536:free`) | not yet reported | — | — | — | LoRA on Tinker free tier, one epoch, identical frozen 768 | (with run) | Tinker free tier ($0) | no result file on this branch yet |
+| Tinker comparison | Inkling-2-Mini (`thinkingmachines/Inkling-2-Mini:peft:65536:free`) | **172** | 0 / 0 / 0 / 0 (20 wrong-plan, 0 rejected) | 0 | 4 | LoRA r32 (alpha = rank, server default), 1 epoch, batch 32, LR 5.4e-4 linear, max_length 4096, tml_v0 renderer, 24 steps, loss 2.309 → 0.00045 | 1234 | Tinker free tier ($0) | `tinker-comparison/results_summary.json` + `RUN_MANIFEST.json`; row recomputed independently from `tinker-comparison/predictions_dev.jsonl` (sha256 `8ada6363…` matches the summary's recorded digest) |
 | **Unsloth run** | SmolLM2-135M-Instruct | **PENDING GPU** | — | — | — | Unsloth FastLanguageModel + LoRA r32/alpha32, 1 epoch, eff. batch 32, LR 2e-4 linear, max_len 384, completion-only loss | 1234 | free CUDA GPU (Colab T4 or equiv.) — not yet run | `unsloth/train_unsloth.py`; data verified in `unsloth/data_prepared/PREP_REPORT.json` |
 
 ## Protocol notes
