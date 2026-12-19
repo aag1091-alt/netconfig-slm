@@ -57,26 +57,65 @@ def load_dev(path: Path) -> list[dict]:
     return rows
 
 
+def _looks_like_repo_id(value: str) -> bool:
+    """True for a genuine org/name Hugging Face id (exactly one slash,
+    two non-empty segments, no local-path prefix)."""
+    if value.startswith((".", "/", "~")):
+        return False
+    parts = value.split("/")
+    return len(parts) == 2 and all(parts)
+
+
+def resolve_checkpoint(checkpoint: str) -> tuple[str, str]:
+    """Classify --checkpoint as ("local", path) or ("repo", id).
+
+    Local-first: an existing local directory loads from disk. A value
+    that LOOKS like a local path (starts with '.', '/' or '~', or
+    contains a slash while its parent exists / it does not parse as an
+    org/name repo id) but does not exist is a hard BLOCKED error naming
+    the path — it must never silently fall through to a Hugging Face
+    repo lookup, which would mask a typo'd path as a wrong-model eval.
+    Only a genuine org/name id resolves to ("repo", id).
+    """
+    raw = str(checkpoint)
+    path = Path(raw).expanduser()
+    if path.is_dir():
+        return ("local", str(path))
+    looks_local = (
+        raw.startswith((".", "/", "~"))
+        or ("/" in raw and (path.parent.exists() or not _looks_like_repo_id(raw)))
+    )
+    if looks_local:
+        raise SystemExit(
+            f"BLOCKED: --checkpoint looks like a local path but does not exist: {raw}. "
+            "Refusing to treat it as a Hugging Face repo id. Pass an existing local "
+            "checkpoint directory, or a genuine org/name model id."
+        )
+    return ("repo", raw)
+
+
 def load_model(checkpoint: str, model_id: str, device: str):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    ckpt = Path(checkpoint)
+    resolved_kind, resolved = resolve_checkpoint(checkpoint)
     dtype = torch.float32 if device == "cpu" else torch.float16
-    if ckpt.is_dir() and (ckpt / "adapter_config.json").exists():
-        from peft import PeftModel
+    if resolved_kind == "local":
+        ckpt = Path(resolved)
+        if (ckpt / "adapter_config.json").exists():
+            from peft import PeftModel
 
-        base = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype)
-        model = PeftModel.from_pretrained(base, str(ckpt))
-        tokenizer = AutoTokenizer.from_pretrained(str(ckpt))
-        kind = "lora-adapter"
-    elif ckpt.is_dir():
-        model = AutoModelForCausalLM.from_pretrained(str(ckpt), dtype=dtype)
-        tokenizer = AutoTokenizer.from_pretrained(str(ckpt))
-        kind = "full-model-dir"
+            base = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype)
+            model = PeftModel.from_pretrained(base, str(ckpt))
+            tokenizer = AutoTokenizer.from_pretrained(str(ckpt))
+            kind = "lora-adapter"
+        else:
+            model = AutoModelForCausalLM.from_pretrained(str(ckpt), dtype=dtype)
+            tokenizer = AutoTokenizer.from_pretrained(str(ckpt))
+            kind = "full-model-dir"
     else:
-        model = AutoModelForCausalLM.from_pretrained(checkpoint, dtype=dtype)
-        tokenizer = AutoTokenizer.from_pretrained(checkpoint)
+        model = AutoModelForCausalLM.from_pretrained(resolved, dtype=dtype)
+        tokenizer = AutoTokenizer.from_pretrained(resolved)
         kind = "hf-model-id"
     model.to(device)
     model.eval()

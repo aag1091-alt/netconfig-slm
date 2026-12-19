@@ -100,6 +100,23 @@ def resolved_config(args) -> dict:
     }
 
 
+def select_precision(capability, bf16_supported):
+    """Pick the training precision for the visible CUDA device.
+
+    Pure function (unit-testable without a GPU). `capability` is the
+    (major, minor) tuple from torch.cuda.get_device_capability, or None
+    when no device is visible (returns None). bf16 requires Ampere+
+    (CC >= 8.0) or an explicit torch bf16-support report; pre-Ampere
+    parts (e.g. the Turing T4, CC 7.5) must train in fp16 — Unsloth's
+    default bf16 load is rejected there at startup.
+    """
+    if capability is None:
+        return None
+    if tuple(capability) >= (8, 0) or bf16_supported:
+        return {"precision": "bf16", "load_dtype": "bfloat16", "sft_bf16": True, "sft_fp16": False}
+    return {"precision": "fp16", "load_dtype": "float16", "sft_bf16": False, "sft_fp16": True}
+
+
 def load_prepared(path: str) -> list[dict]:
     rows = []
     with open(path, encoding="utf-8") as fh:
@@ -175,9 +192,21 @@ def main(argv=None) -> int:
     from trl import SFTConfig, SFTTrainer
     from unsloth import FastLanguageModel
 
+    gpu_name = torch.cuda.get_device_name(0)
+    capability = torch.cuda.get_device_capability(0)
+    sel = select_precision(capability, torch.cuda.is_bf16_supported())
+    precision_line = (
+        f"[train_unsloth] GPU: {gpu_name} | compute capability: "
+        f"{capability[0]}.{capability[1]} | precision: {sel['precision']}"
+    )
+    if sel["precision"] == "fp16":
+        precision_line += " (bf16 unsupported on pre-Ampere GPU)"
+    print(precision_line)
+
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=args.model_id,
         max_seq_length=args.max_len,
+        dtype=sel["load_dtype"],
         load_in_4bit=False,
     )
     model = FastLanguageModel.get_peft_model(
@@ -228,6 +257,8 @@ def main(argv=None) -> int:
             logging_steps=1,
             save_strategy="no",
             seed=args.seed,
+            bf16=sel["sft_bf16"],
+            fp16=sel["sft_fp16"],
             report_to=[],
             packing=False,
         ),
@@ -238,7 +269,13 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(str(out))
     tokenizer.save_pretrained(str(out))
-    manifest = {"config": config, "dataset": stats, "framework": "unsloth FastLanguageModel + trl SFTTrainer"}
+    manifest = {
+        "config": config,
+        "dataset": stats,
+        "framework": "unsloth FastLanguageModel + trl SFTTrainer",
+        "gpu": {"name": gpu_name, "compute_capability": list(capability)},
+        "precision": sel,
+    }
     (out / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"saved LoRA adapter + tokenizer + run_manifest.json to {out}")
     return 0
