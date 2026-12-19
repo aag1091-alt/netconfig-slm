@@ -1,0 +1,46 @@
+{
+  "dev": {
+    "cases": 192,
+    "positional_solver_correct": 192,
+    "positional_solver_accuracy": 1.0,
+    "first_mentioned_vlan_is_voice": 192,
+    "first_mentioned_vlan_is_voice_rate": 1.0,
+    "decoy_voice_equals_goal_voice": 192,
+    "decoy_voice_equals_goal_voice_rate": 1.0,
+    "pearson_decoy_voice_value_vs_goal_voice": 1.0,
+    "pearson_decoy_port_index_vs_goal_voice": 0.44498065215134996,
+    "plan_distribution": {
+      "0": 16,
+      "1": 16,
+      "2": 24,
+      "3": 24,
+      "4": 16,
+      "5": 16,
+      "6": 24,
+      "7": 24,
+      "8": 32
+    }
+  },
+  "train": {
+    "cases": 768,
+    "positional_solver_correct": 360,
+    "positional_solver_accuracy": 0.46875,
+    "first_mentioned_vlan_is_voice": 192,
+    "first_mentioned_vlan_is_voice_rate": 0.25,
+    "decoy_voice_equals_goal_voice": 768,
+    "decoy_voice_equals_goal_voice_rate": 1.0,
+    "pearson_decoy_voice_value_vs_goal_voice": 1.0,
+    "pearson_decoy_port_index_vs_goal_voice": 0.04156236269381174,
+    "plan_distribution": {
+      "0": 64,
+      "1": 64,
+      "2": 96,
+      "3": 96,
+      "4": 64,
+      "5": 64,
+      "6": 96,
+      "7": 96,
+      "8": 128
+    }
+  }
+}
