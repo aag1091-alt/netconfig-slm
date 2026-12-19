@@ -56,20 +56,21 @@ Verified results (full detail in `data_prepared/PREP_REPORT.json`):
 - Token lengths (SmolLM2 tokenizer): prompts 291–307 (p50 300), full
   sequences 297–313 (p50 306, max 313). Supervised tokens: exactly 6 per
   example (5 for the JSON + EOS), 4,608 total.
-- **Truncation: zero** at `max_len = 384` (chosen above the observed
-  max of 313). The prep fails loudly rather than ever dropping a record.
+- **Truncation: zero** at `max_len = 320` (the study-wide cap; observed
+  max is 313). The prep fails loudly rather than ever dropping a record.
 
 ## Training config (recorded for comparability)
 
 - Model: `HuggingFaceTB/SmolLM2-135M-Instruct` (ungated).
-- LoRA **r=32, alpha=32**, dropout 0, bias none, all-linear target
-  modules — the study CPU run's config was not yet on this branch when
-  this package was written, so the r32/alpha32 default from the study
-  brief is used; if the CPU run lands with different values, align this
-  before the GPU run and note it in `COMPARISON.md`.
-- One epoch, seed **1234**, LR 2e-4 linear (warmup 3), batch 16 ×
-  grad-accum 2 = effective 32, max_len 384, full precision (no 4-bit —
-  the model is tiny and 4-bit would confound the size/accuracy study).
+- LoRA **r=16, alpha=32**, dropout 0, bias none, all-linear target
+  modules — **aligned to the study CPU run's `../run_config.json`**,
+  which landed on this branch after this package's first draft (the
+  draft had used the brief's r32/alpha32 placeholder; it was aligned
+  before any GPU run so the comparison stays controlled).
+- One epoch, seed **1234**, LR 1e-3 linear to 0 (no warmup), grad clip
+  1.0, batch 4 × grad-accum 4 = effective 16, max_len 320, full
+  precision (no 4-bit — the model is tiny and 4-bit would confound the
+  size/accuracy study).
 - The run writes `run_manifest.json` (config + seed + prepared-data
   SHA-256) next to the adapter.
 

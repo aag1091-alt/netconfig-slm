@@ -28,7 +28,7 @@ Verification performed here, on the REAL data, with the REAL tokenizer
     completion + EOS exactly; the record id and its serialized target do
     not appear inside the rendered prompt
   * token-length distribution for prompt and full sequence, and ZERO
-    truncation at the chosen max_len (default 384; observed max is
+    truncation at the chosen max_len (default 320; observed max is
     printed in the report — if any record exceeded max_len this script
     would fail loudly, never drop silently)
 
@@ -59,7 +59,7 @@ sys.path.insert(0, str(EDGE_TRAINING))
 from common import load_jsonl, serialize_target  # noqa: E402
 
 MODEL_ID = "HuggingFaceTB/SmolLM2-135M-Instruct"
-DEFAULT_MAX_LEN = 384
+DEFAULT_MAX_LEN = 320
 EXPECTED_TRAIN = 768
 EXPECTED_DEV = 192
 

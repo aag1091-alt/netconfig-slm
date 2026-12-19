@@ -1,6 +1,6 @@
 {
   "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
-  "max_len": 384,
+  "max_len": 320,
   "checks": {
     "train_sha256_matches_corpus_json": true,
     "dev_sha256_matches_corpus_json": true,
