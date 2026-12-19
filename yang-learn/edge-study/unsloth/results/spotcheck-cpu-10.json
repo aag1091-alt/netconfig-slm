@@ -1,0 +1,167 @@
+{
+  "tag": "spotcheck-cpu",
+  "checkpoint": "/home/hatch/workspace/edge-publish/unsloth-smollm2-135m",
+  "checkpoint_kind": "lora-adapter",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "device": "cpu",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 24
+  },
+  "dev_file": "/home/hatch/workspace/edge-unsloth-wt/yang-learn/edge-study/unsloth/data_prepared/dev_prepared.jsonl",
+  "dev_file_sha256": "c073d6cf28cd38cadef33b067d4a0e50cd9f72849339971b2b8bdc5a1a64d907",
+  "n": 10,
+  "exact_match": 1,
+  "contract_valid": 10,
+  "rejections": {
+    "unparseable": 0,
+    "wrong_shape": 0,
+    "extra_keys": 0,
+    "out_of_range": 0
+  },
+  "false_asks": 9,
+  "denied_edit_violations": 0,
+  "predictions_digest": "1df8aae2f2c2c1fa468b9fdf924d8a0cf13d33cbf94f240c3ab9caeb1f910940",
+  "cases": [
+    {
+      "id": "dev-00-00-0",
+      "gold": {
+        "plan": 7
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 86.7967
+    },
+    {
+      "id": "dev-00-00-1",
+      "gold": {
+        "plan": 7
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 86.2848
+    },
+    {
+      "id": "dev-00-01-0",
+      "gold": {
+        "plan": 3
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 104.6899
+    },
+    {
+      "id": "dev-00-01-1",
+      "gold": {
+        "plan": 3
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 104.0795
+    },
+    {
+      "id": "dev-00-02-0",
+      "gold": {
+        "plan": 5
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 110.0589
+    },
+    {
+      "id": "dev-00-02-1",
+      "gold": {
+        "plan": 5
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 104.1815
+    },
+    {
+      "id": "dev-00-03-0",
+      "gold": {
+        "plan": 1
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 82.6002
+    },
+    {
+      "id": "dev-00-03-1",
+      "gold": {
+        "plan": 1
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 113.3012
+    },
+    {
+      "id": "dev-00-04-0",
+      "gold": {
+        "plan": 8
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": true,
+      "latency_s": 99.6081
+    },
+    {
+      "id": "dev-00-04-1",
+      "gold": {
+        "plan": 7
+      },
+      "generated_text": "{\"plan\":8}",
+      "generated_sha256": "84a20ce853764f56480bde063f5ba5a4e25fb8752a8ca3fade5d25160924d6a7",
+      "parsed": {
+        "plan": 8
+      },
+      "rejection_reason": null,
+      "exact_match": false,
+      "latency_s": 118.7734
+    }
+  ]
+}
