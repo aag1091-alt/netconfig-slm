@@ -4,7 +4,18 @@ A purpose-built small language model that turns plain-English intent into correc
 
 **Start:** Cisco IOS XE. **Intent format:** OpenConfig-style structured intent + natural language. **Approach:** Fine-tune, don't pretrain. **License:** Apache 2.0.
 
+## Current research · NetConfig Mini
+
+[**Explore the VLAN edit study**](yang-learn/edge-study/) · [Download the 135M adapter](https://huggingface.co/aag1091/netconfig-mini-smollm2-135m) · [Training tools](yang-learn/edge-training/) · [Balanced training data](yang-learn/edge-study/balanced/)
+
+We are testing how small a model can be while deciding which changes to propose on a single C9350-48P profile running IOS XE 26.2.1. Start with the [worked example and reproducible scores](yang-learn/edge-study/README.md). The experimental 135M adapter always asked for clarification (32/192 exact). The larger Tinker comparison reached 172/192. Both used supplied port and VLAN bindings on a synthetic development set with known wording shortcuts. These are **offline experiments**. The existing published model remains available below.
+
+<details>
+<summary>Earlier project status and roadmap</summary>
+
 > Status — 2026-11-26: dataset v1.1 (5,861 pairs, 9 families) and the first model are published. Batch 9 (ACLs, NAT/PAT, HSRP) is mid-validation toward v1.2. The project is now governed by `docs/ROADMAP.md`: a capability-driven first release (read config, check eligibility, recommend, plan edits, review changes, interpret readback) over the Phase 2 plan contract. The capability matrix and hand-authored representative examples are in `docs/CAPABILITY_MATRIX.md` and `data/capability_examples/`; the Phase 2 engine fixes are under supervisor review and bulk label generation is held until that review clears.
+
+</details>
 
 ## Published artifacts
 

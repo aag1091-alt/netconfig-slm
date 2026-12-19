@@ -1,0 +1,42 @@
+{
+  "frequency_data_reminder": {
+    "bound": 0,
+    "decision_and_effect": 32,
+    "total": 192,
+    "wrong_nonempty": 128
+  },
+  "frequency_original": {
+    "bound": 96,
+    "decision_and_effect": 96,
+    "total": 192,
+    "unresolved": 96,
+    "wrong_nonempty": 0
+  },
+  "frequency_voice_reminder": {
+    "bound": 192,
+    "decision_and_effect": 192,
+    "total": 192,
+    "wrong_nonempty": 0
+  },
+  "local_words_data_reminder": {
+    "bound": 96,
+    "decision_and_effect": 96,
+    "total": 192,
+    "unresolved": 96,
+    "wrong_nonempty": 0
+  },
+  "local_words_original": {
+    "bound": 96,
+    "decision_and_effect": 96,
+    "total": 192,
+    "unresolved": 96,
+    "wrong_nonempty": 0
+  },
+  "local_words_voice_reminder": {
+    "bound": 96,
+    "decision_and_effect": 96,
+    "total": 192,
+    "unresolved": 96,
+    "wrong_nonempty": 0
+  }
+}
