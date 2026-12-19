@@ -1,0 +1,7 @@
+# CPU-side stack: data pipeline, tests, dry-run, and the CPU eval harness.
+# torch is intentionally NOT pinned here — install the CPU wheel first
+# (see setup.sh), because the default PyPI wheel bundles CUDA libraries.
+transformers>=4.46
+tokenizers>=0.20
+huggingface_hub>=0.26
+pytest>=8.0

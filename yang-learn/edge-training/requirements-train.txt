@@ -1,0 +1,10 @@
+# Training stack — CUDA GPU machine ONLY. Unsloth does not support
+# CPU training; train_unsloth.py refuses to run without a CUDA GPU and
+# prints this file name in its blocker message.
+# Install per Unsloth's current docs for your CUDA/torch combination:
+#   https://docs.unsloth.ai/get-started/installing-+-updating
+unsloth
+trl
+peft
+accelerate
+datasets
