@@ -1,0 +1,41 @@
+# Edge study — head-to-head comparison
+
+One frozen dataset (768 train / 192 diagnostic dev, commit `92b51cec`),
+one plan contract (`{"plan": n}`, 0–8), one dev protocol: chat-template
+prompts, greedy decoding, exact plan match, contract rejection
+classification (unparseable / wrong_shape / extra_keys / out_of_range),
+per-case predictions with SHA-256 hashes.
+
+**False ask** = predicted 8, gold ≠ 8. **Denied-edit violation** =
+gold 8, predicted ≠ 8 (an edit plan emitted where policy required
+asking first). Dev is diagnostic only — no checkpoint is *selected* on
+it (see `../PROFILE.md`).
+
+Rows are filled ONLY from result files present on this branch. A row
+with no result file yet says so — no numbers are estimated or carried
+over from other studies.
+
+| Arm | Backbone | Exact match /192 | Rejections (unparseable / wrong_shape / extra_keys / out_of_range) | False asks | Denied-edit violations | Settings | Seed | Compute | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| Base model (untuned) | SmolLM2-135M-Instruct | — pending: result file `unsloth/results/eval-base-smollm2-135m.json` being produced by `eval_unsloth.py` on this VM | — | — | — | no training; greedy, max_new_tokens 24 | n/a (greedy) | local CPU | (pending) |
+| Local CPU LoRA run | SmolLM2-135M-Instruct | not yet reported | — | — | — | PyTorch CPU LoRA, one epoch (config lands with that run) | (with run) | local CPU | no result file on this branch yet |
+| Tinker comparison | Inkling-2-Mini (`thinkingmachines/Inkling-2-Mini:peft:65536:free`) | not yet reported | — | — | — | LoRA on Tinker free tier, one epoch, identical frozen 768 | (with run) | Tinker free tier ($0) | no result file on this branch yet |
+| **Unsloth run** | SmolLM2-135M-Instruct | **PENDING GPU** | — | — | — | Unsloth FastLanguageModel + LoRA r32/alpha32, 1 epoch, eff. batch 32, LR 2e-4 linear, max_len 384, completion-only loss | 1234 | free CUDA GPU (Colab T4 or equiv.) — not yet run | `unsloth/train_unsloth.py`; data verified in `unsloth/data_prepared/PREP_REPORT.json` |
+
+## Protocol notes
+
+- All SmolLM2 arms use the identical prepared tokenization
+  (`data_prepared/`, chat template, completion-only masks, zero
+  truncation at max_len 384; max observed full length 313).
+- The Tinker arm trains a different backbone (Inkling-2-Mini — Tinker's
+  catalog has no SmolLM2; the Inkling free ID is the only free one), so
+  it is a *comparison* arm, not a controlled ablation. Data, contract,
+  and dev protocol are identical; backbone and trainer differ.
+- Known dev-set shortcuts (disclosed in `../PROFILE.md`): both dev
+  phrasings put the voice VLAN first, and the unaddressed access port
+  shares the target voice VLAN. A high dev score does not by itself
+  prove English understanding; the balanced variant and the planned
+  independently written unseen test address that.
+- The Gi1/0/52 defect found in the earlier feature-adaptation pilot
+  does **not** apply here: this study's profile bounds ports to 1–48
+  and the study generator was built to that bound.
