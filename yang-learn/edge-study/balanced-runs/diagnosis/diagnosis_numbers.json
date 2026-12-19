@@ -1,0 +1,244 @@
+{
+  "histograms": {
+    "train_targets": {
+      "0": 64,
+      "1": 64,
+      "2": 96,
+      "3": 96,
+      "4": 64,
+      "5": 64,
+      "6": 96,
+      "7": 96,
+      "8": 128
+    },
+    "train_n": 768,
+    "dev_gold": {
+      "0": 16,
+      "1": 16,
+      "2": 24,
+      "3": 24,
+      "4": 16,
+      "5": 16,
+      "6": 24,
+      "7": 24,
+      "8": 32
+    },
+    "dev_n": 192,
+    "unsloth_eval_summary": {
+      "exact_match": 32,
+      "contract_valid": 192,
+      "false_asks": 160,
+      "denied_edit_violations": 0,
+      "rejections": {
+        "extra_keys": 0,
+        "out_of_range": 0,
+        "unparseable": 0,
+        "wrong_shape": 0
+      },
+      "predictions_digest": "d6ca60a7b903d59d8fd4c8539278634e6f5b1719428f2c8045783a9d34f48bb4"
+    },
+    "unsloth_predictions": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 192
+    },
+    "unsloth_distinct_generated_texts": 1,
+    "unsloth_per_gold_exact": {
+      "0": {
+        "n": 16,
+        "exact": 0
+      },
+      "1": {
+        "n": 16,
+        "exact": 0
+      },
+      "2": {
+        "n": 24,
+        "exact": 0
+      },
+      "3": {
+        "n": 24,
+        "exact": 0
+      },
+      "4": {
+        "n": 16,
+        "exact": 0
+      },
+      "5": {
+        "n": 16,
+        "exact": 0
+      },
+      "6": {
+        "n": 24,
+        "exact": 0
+      },
+      "7": {
+        "n": 24,
+        "exact": 0
+      },
+      "8": {
+        "n": 32,
+        "exact": 32
+      }
+    },
+    "tinker_predictions": {
+      "0": 16,
+      "1": 23,
+      "2": 24,
+      "3": 21,
+      "4": 17,
+      "5": 24,
+      "6": 18,
+      "7": 21,
+      "8": 28
+    },
+    "tinker_unparsed_or_rejected": 0,
+    "tinker_exact": 172,
+    "tinker_per_gold_exact": {
+      "0": {
+        "n": 16,
+        "exact": 16
+      },
+      "1": {
+        "n": 16,
+        "exact": 16
+      },
+      "2": {
+        "n": 24,
+        "exact": 23
+      },
+      "3": {
+        "n": 24,
+        "exact": 20
+      },
+      "4": {
+        "n": 16,
+        "exact": 15
+      },
+      "5": {
+        "n": 16,
+        "exact": 16
+      },
+      "6": {
+        "n": 24,
+        "exact": 18
+      },
+      "7": {
+        "n": 24,
+        "exact": 20
+      },
+      "8": {
+        "n": 32,
+        "exact": 28
+      }
+    }
+  },
+  "baselines": {
+    "always_ask_on_dev_correct": 32,
+    "always_ask_on_dev_total": 192,
+    "adapter_predictions_equal_to_always_ask_per_case": 192,
+    "adapter_exact_match": 32,
+    "train_majority_plan": 8,
+    "train_majority_count": 128,
+    "train_majority_share": 0.1667,
+    "always_majority_plan_on_dev_correct": 32
+  },
+  "parity": {
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 2,
+    "sample_n": 27,
+    "sample_plans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "checks": {
+      "records": 27,
+      "input_ids_identical": 27,
+      "labels_identical": 27,
+      "masked_span_decodes_to_prompt_text": 27,
+      "supervised_span_is_completion_plus_eos": 27,
+      "labels_supervise_exactly_completion_plus_eos": 27,
+      "prompt_has_default_system_block": 27,
+      "prompt_ends_with_generation_prompt": 27
+    },
+    "failures": [],
+    "dev_eval_render": {
+      "sample_n": 9,
+      "checks": {
+        "dev_prompt_text_equals_fresh_render": 9,
+        "eval_input_ids_equal_train_prefix_ids": 9
+      },
+      "failures": []
+    }
+  },
+  "loss_floor": {
+    "supervised_span_lengths_seen": [
+      6
+    ],
+    "supervised_span_positions_differing_across_plans": [
+      3
+    ],
+    "train_plan_entropy_nats": 2.1666,
+    "best_constant_predictor_digit_loss_nats": 2.1666,
+    "best_constant_predictor_loss_per_supervised_token": 0.3611,
+    "note": "HF Trainer train_loss for the Unsloth run (epoch average) was 0.4218 (unsloth/results/run_manifest.json / COMPARISON.md)."
+  },
+  "adapter": {
+    "spotcheck": {
+      "n": 10,
+      "device": "cpu",
+      "checkpoint": "/home/hatch/workspace/edge-publish/unsloth-smollm2-135m",
+      "byte_identical_to_colab_eval": 10,
+      "exact_match": 1,
+      "contract_valid": 10,
+      "false_asks": 9,
+      "dev_file_sha256_matches_colab_eval": true
+    },
+    "adapter_files": {
+      "dir": "/home/hatch/workspace/edge-publish/unsloth-smollm2-135m",
+      "safetensors_bytes": 19593064,
+      "safetensors_sha256": "b5baa367cd493e09a85a20c40ca3362ee49e9a0f758fba37d0e2e54e57031cd5",
+      "base_model_name_or_path": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "down_proj",
+        "gate_proj",
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "up_proj",
+        "v_proj"
+      ],
+      "peft_type": "LORA"
+    }
+  },
+  "positional_on_balanced_variant": {
+    "variant_sample": {
+      "n": 192,
+      "correct": 117,
+      "accuracy": 0.6094,
+      "errors": 0
+    },
+    "variant_train": {
+      "n": 768,
+      "correct": 512,
+      "accuracy": 0.6667,
+      "errors": 0
+    }
+  }
+}
