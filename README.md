@@ -1,5 +1,7 @@
 # NetConfig SLM
 
+**On-device synthetic data paper** — [Experiments and Tables III–IV](yang-learn/mini-lab/README.md) · [LaTeX sources](paper/README.md) · [Research changes](CHANGELOG.md)
+
 A purpose-built small language model that turns plain-English intent into correct network device configurations.
 
 **Start:** Cisco IOS XE. **Intent format:** OpenConfig-style structured intent + natural language. **Approach:** Fine-tune, don't pretrain. **License:** Apache 2.0.
