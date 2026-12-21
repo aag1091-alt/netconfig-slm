@@ -1,0 +1,114 @@
+[
+  {
+    "path": "/native/interface/GigabitEthernet/name",
+    "leaf": "name",
+    "kind": "leaf",
+    "type": "string pattern",
+    "default": null,
+    "config": null,
+    "when": [],
+    "must": [],
+    "description": null,
+    "source": {
+      "module": "Cisco-IOS-XE-interfaces",
+      "file": "Cisco-IOS-XE-interfaces.yang",
+      "line": 5202
+    }
+  },
+  {
+    "path": "/native/interface/GigabitEthernet/description",
+    "leaf": "description",
+    "kind": "leaf",
+    "type": "string length 0..230",
+    "default": null,
+    "config": null,
+    "when": [],
+    "must": [],
+    "description": "Interface specific description",
+    "source": {
+      "module": "Cisco-IOS-XE-interfaces",
+      "file": "Cisco-IOS-XE-interfaces.yang",
+      "line": 1774
+    }
+  },
+  {
+    "path": "/native/interface/GigabitEthernet/switchport-config/switchport/access/vlan/vlan",
+    "leaf": "vlan",
+    "kind": "leaf",
+    "type": "union {uint16 range 1..4094, enumeration {dynamic}}",
+    "default": null,
+    "config": null,
+    "when": [],
+    "must": [],
+    "description": null,
+    "source": {
+      "module": "Cisco-IOS-XE-switch",
+      "file": "Cisco-IOS-XE-switch.yang",
+      "line": 699
+    }
+  },
+  {
+    "path": "/native/interface/GigabitEthernet/switchport-config/switchport/voice/vlan/vlan",
+    "leaf": "vlan",
+    "kind": "leaf",
+    "type": "union {enumeration {dot1p, none, untagged}, uint16 range 1..4094, string}",
+    "default": null,
+    "config": null,
+    "when": [],
+    "must": [],
+    "description": null,
+    "source": {
+      "module": "Cisco-IOS-XE-switch",
+      "file": "Cisco-IOS-XE-switch.yang",
+      "line": 1280
+    }
+  },
+  {
+    "path": "/native/interface/GigabitEthernet/switchport/access/vlan/vlan",
+    "leaf": "vlan",
+    "kind": "leaf",
+    "type": "union {uint16 range 1..4094, enumeration {dynamic}}",
+    "default": null,
+    "config": null,
+    "when": [],
+    "must": [],
+    "description": null,
+    "source": {
+      "module": "Cisco-IOS-XE-switch",
+      "file": "Cisco-IOS-XE-switch.yang",
+      "line": 1509
+    }
+  },
+  {
+    "path": "/native/interface/GigabitEthernet/switchport/voice/vlan/vlan",
+    "leaf": "vlan",
+    "kind": "leaf",
+    "type": "union {enumeration {dot1p, none, untagged}, uint16 range 1..4094, string}",
+    "default": null,
+    "config": null,
+    "when": [],
+    "must": [],
+    "description": null,
+    "source": {
+      "module": "Cisco-IOS-XE-switch",
+      "file": "Cisco-IOS-XE-switch.yang",
+      "line": 2006
+    }
+  },
+  {
+    "path": "/native/interface/GigabitEthernet/shutdown",
+    "leaf": "shutdown",
+    "kind": "leaf",
+    "type": "empty",
+    "default": null,
+    "config": null,
+    "when": [],
+    "must": [],
+    "description": "Shutdown the selected interface",
+    "source": {
+      "module": "Cisco-IOS-XE-interfaces",
+      "file": "Cisco-IOS-XE-interfaces.yang",
+      "line": 1913
+    }
+  }
+]

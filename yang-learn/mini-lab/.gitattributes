@@ -1,0 +1,2 @@
+# Preserve the signed-off byte manifest on all platforms, including Windows.
+* -text

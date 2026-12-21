@@ -1,0 +1,1154 @@
+[
+  {
+    "ids": [
+      "train-photo-00-00",
+      "train-photo-00-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9373,
+    "child_maxrss": 436957184
+  },
+  {
+    "ids": [
+      "train-photo-00-02",
+      "train-photo-00-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8761,
+    "child_maxrss": 436957184
+  },
+  {
+    "ids": [
+      "train-photo-00-04",
+      "train-photo-00-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8871,
+    "child_maxrss": 436957184
+  },
+  {
+    "ids": [
+      "train-photo-00-06",
+      "train-photo-00-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9095,
+    "child_maxrss": 443531264
+  },
+  {
+    "ids": [
+      "train-photo-00-08",
+      "train-photo-00-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9287,
+    "child_maxrss": 443535360
+  },
+  {
+    "ids": [
+      "train-photo-00-10",
+      "train-photo-00-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9718,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-01-00",
+      "train-photo-01-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9208,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-01-02",
+      "train-photo-01-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8846,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-01-04",
+      "train-photo-01-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9497,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-01-06",
+      "train-photo-01-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 1.0567,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-01-08",
+      "train-photo-01-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9501,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-01-10",
+      "train-photo-01-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 1.0203,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-02-00",
+      "train-photo-02-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8788,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-02-02",
+      "train-photo-02-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9118,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-02-04",
+      "train-photo-02-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 1.034,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-02-06",
+      "train-photo-02-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9581,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-02-08",
+      "train-photo-02-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.8992,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-02-10",
+      "train-photo-02-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9099,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-03-00",
+      "train-photo-03-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8703,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-03-02",
+      "train-photo-03-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9774,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-03-04",
+      "train-photo-03-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9181,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-03-06",
+      "train-photo-03-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9136,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-03-08",
+      "train-photo-03-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9322,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-03-10",
+      "train-photo-03-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9328,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-04-00",
+      "train-photo-04-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8682,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-04-02",
+      "train-photo-04-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9021,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-04-04",
+      "train-photo-04-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8936,
+    "child_maxrss": 443711488
+  },
+  {
+    "ids": [
+      "train-photo-04-06",
+      "train-photo-04-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9849,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-04-08",
+      "train-photo-04-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.914,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-04-10",
+      "train-photo-04-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9042,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-05-00",
+      "train-photo-05-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8758,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-05-02",
+      "train-photo-05-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8618,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-05-04",
+      "train-photo-05-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9631,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-05-06",
+      "train-photo-05-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9167,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-05-08",
+      "train-photo-05-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9254,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-05-10",
+      "train-photo-05-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9942,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-06-00",
+      "train-photo-06-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8723,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-06-02",
+      "train-photo-06-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8609,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-06-04",
+      "train-photo-06-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8748,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-06-06",
+      "train-photo-06-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 1.0325,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-06-08",
+      "train-photo-06-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 1.0191,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-06-10",
+      "train-photo-06-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.973,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-07-00",
+      "train-photo-07-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8632,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-07-02",
+      "train-photo-07-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9031,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-07-04",
+      "train-photo-07-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.9031,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-07-06",
+      "train-photo-07-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9216,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-07-08",
+      "train-photo-07-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9748,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "train-photo-07-10",
+      "train-photo-07-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9339,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-00-00",
+      "familiar-photo-00-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8876,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-00-02",
+      "familiar-photo-00-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8773,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-00-04",
+      "familiar-photo-00-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8694,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-00-06",
+      "familiar-photo-00-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9481,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-00-08",
+      "familiar-photo-00-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9306,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-00-10",
+      "familiar-photo-00-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 1.0239,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-01-00",
+      "familiar-photo-01-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8745,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-01-02",
+      "familiar-photo-01-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8761,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-01-04",
+      "familiar-photo-01-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8716,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-01-06",
+      "familiar-photo-01-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9174,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-01-08",
+      "familiar-photo-01-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9162,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-01-10",
+      "familiar-photo-01-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9095,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-02-00",
+      "familiar-photo-02-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8724,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-02-02",
+      "familiar-photo-02-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8808,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-02-04",
+      "familiar-photo-02-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8834,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-02-06",
+      "familiar-photo-02-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9008,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-02-08",
+      "familiar-photo-02-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9016,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-02-10",
+      "familiar-photo-02-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9199,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-03-00",
+      "familiar-photo-03-01"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.868,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-03-02",
+      "familiar-photo-03-03"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8698,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-03-04",
+      "familiar-photo-03-05"
+    ],
+    "tokens": [
+      97,
+      97
+    ],
+    "elapsed": 0.8531,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-03-06",
+      "familiar-photo-03-07"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9259,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-03-08",
+      "familiar-photo-03-09"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9528,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "familiar-photo-03-10",
+      "familiar-photo-03-11"
+    ],
+    "tokens": [
+      105,
+      105
+    ],
+    "elapsed": 0.9153,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "reworded-photo-00-00",
+      "reworded-photo-00-01"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.9008,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "reworded-photo-00-02",
+      "reworded-photo-00-03"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.921,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "reworded-photo-00-04",
+      "reworded-photo-00-05"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.9041,
+    "child_maxrss": 443838464
+  },
+  {
+    "ids": [
+      "reworded-photo-00-06",
+      "reworded-photo-00-07"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 0.9455,
+    "child_maxrss": 448425984
+  },
+  {
+    "ids": [
+      "reworded-photo-00-08",
+      "reworded-photo-00-09"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 0.9403,
+    "child_maxrss": 448516096
+  },
+  {
+    "ids": [
+      "reworded-photo-00-10",
+      "reworded-photo-00-11"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 0.9713,
+    "child_maxrss": 448516096
+  },
+  {
+    "ids": [
+      "reworded-photo-01-00",
+      "reworded-photo-01-01"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.9478,
+    "child_maxrss": 448516096
+  },
+  {
+    "ids": [
+      "reworded-photo-01-02",
+      "reworded-photo-01-03"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.988,
+    "child_maxrss": 448516096
+  },
+  {
+    "ids": [
+      "reworded-photo-01-04",
+      "reworded-photo-01-05"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 1.1247,
+    "child_maxrss": 448516096
+  },
+  {
+    "ids": [
+      "reworded-photo-01-06",
+      "reworded-photo-01-07"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 1.0785,
+    "child_maxrss": 448557056
+  },
+  {
+    "ids": [
+      "reworded-photo-01-08",
+      "reworded-photo-01-09"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 0.974,
+    "child_maxrss": 448577536
+  },
+  {
+    "ids": [
+      "reworded-photo-01-10",
+      "reworded-photo-01-11"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 0.9768,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-02-00",
+      "reworded-photo-02-01"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.9916,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-02-02",
+      "reworded-photo-02-03"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.9893,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-02-04",
+      "reworded-photo-02-05"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.9946,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-02-06",
+      "reworded-photo-02-07"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 0.9546,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-02-08",
+      "reworded-photo-02-09"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 1.0109,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-02-10",
+      "reworded-photo-02-11"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 1.19,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-03-00",
+      "reworded-photo-03-01"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.9083,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-03-02",
+      "reworded-photo-03-03"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 1.13,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-03-04",
+      "reworded-photo-03-05"
+    ],
+    "tokens": [
+      103,
+      103
+    ],
+    "elapsed": 0.9754,
+    "child_maxrss": 448610304
+  },
+  {
+    "ids": [
+      "reworded-photo-03-06",
+      "reworded-photo-03-07"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 1.0634,
+    "child_maxrss": 448626688
+  },
+  {
+    "ids": [
+      "reworded-photo-03-08",
+      "reworded-photo-03-09"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 0.9621,
+    "child_maxrss": 448626688
+  },
+  {
+    "ids": [
+      "reworded-photo-03-10",
+      "reworded-photo-03-11"
+    ],
+    "tokens": [
+      111,
+      111
+    ],
+    "elapsed": 0.9919,
+    "child_maxrss": 448626688
+  }
+]

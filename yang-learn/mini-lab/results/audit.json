@@ -1,0 +1,71 @@
+{
+  "make": {
+    "composed": {
+      "keep": 8,
+      "edit": 32,
+      "ask": 8,
+      "families": 4,
+      "correct_target": 48,
+      "correct_parameters": 48,
+      "all_correct_blocks": 4
+    },
+    "familiar": {
+      "keep": 16,
+      "edit": 64,
+      "ask": 16,
+      "families": 8,
+      "correct_target": 96,
+      "correct_parameters": 96,
+      "all_correct_blocks": 8
+    },
+    "reworded": {
+      "keep": 8,
+      "edit": 32,
+      "ask": 8,
+      "families": 4,
+      "correct_target": 24,
+      "correct_parameters": 24,
+      "all_correct_blocks": 1
+    },
+    "train": {
+      "keep": 32,
+      "edit": 128,
+      "ask": 32,
+      "families": 16
+    }
+  },
+  "photos": {
+    "familiar": {
+      "edit": 32,
+      "ask": 8,
+      "keep": 8,
+      "families": 4,
+      "correct_target": 48,
+      "correct_parameters": 48,
+      "all_correct_blocks": 4
+    },
+    "reworded": {
+      "edit": 32,
+      "ask": 8,
+      "keep": 8,
+      "families": 4,
+      "correct_target": 0,
+      "correct_parameters": 48,
+      "all_correct_blocks": 0
+    },
+    "train": {
+      "edit": 64,
+      "ask": 16,
+      "keep": 16,
+      "families": 8
+    }
+  },
+  "transfer": {
+    "familiar_correct": 48,
+    "familiar_first": 24,
+    "familiar_n": 48,
+    "reworded_correct": 0,
+    "reworded_first": 24,
+    "reworded_n": 48
+  }
+}
