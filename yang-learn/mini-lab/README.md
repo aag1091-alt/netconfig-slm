@@ -34,4 +34,3 @@ The command verifies the package hashes, regenerates examples, refits both metho
 | Where are the outputs? | [data](data) holds examples and vectors. [results](results) holds fitted heads, scores and per-case predictions. [audit.py](conference/audit.py) checks the later analysis. |
 
 Table III groups switch and camera cases by familiarity. Its columns compare one and four training wordings within each method. Table IV groups the same two training conditions by domain. The first four rows report strict typed SmolLM2 successes. The last row reports the typed lexical totals.
-
