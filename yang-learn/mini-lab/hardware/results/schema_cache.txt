@@ -1,0 +1,5 @@
+load 50.52s
+pickle 5.12s size 62.8 MB
+unpickle 3.05s
+orig validate ok 8.683s
+cached validate ok 1.795s

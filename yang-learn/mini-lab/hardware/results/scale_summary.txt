@@ -1,0 +1,41 @@
+sanity {'net': {'max_abs_vec_diff': 0.023487482219934464, 'strict_single': {'familiar': 96, 'composed': 48, 'reworded': 12}}, 'photo': {'max_abs_vec_diff': 0.025590911507606506, 'strict_single': {'familiar': 48, 'reworded': 0}}}
+== net: 10 seeds
+one  schema                stress   mean   61.5  min  40.0  max  91.0  sd  14.6
+one  schema                reworded mean   13.1  min   0.0  max  24.0  sd  11.2
+one  local                 stress   mean   66.0  min  36.0  max  96.0  sd  18.0
+one  local_expected        stress   mean   54.0  min  54.0  max  54.0  sd   0.0
+one  schema_wrong_preview  stress   mean   71.8  min  53.0  max  85.0  sd   9.4
+four schema                stress   mean  110.7  min  75.0  max 133.0  sd  17.8
+four schema                reworded mean   34.7  min  18.0  max  45.0  sd   7.5
+four local                 stress   mean  114.0  min  84.0  max 144.0  sd  18.0
+four local_expected        stress   mean  108.0  min  84.0  max 120.0  sd  12.0
+four schema_wrong_preview  stress   mean   47.4  min  33.0  max  66.0  sd  11.1
+four>one on 10 of 10 seeds; ties 0
+  style0 one: mean 29.2 range 5.0-42.0
+  style0 four: mean 32.9 range 22.0-47.0
+  style1 one: mean 10.2 range 0.0-24.0
+  style1 four: mean 25.7 range 14.0-46.0
+  style2 one: mean 7.9 range 0.0-18.0
+  style2 four: mean 16.1 range 0.0-24.0
+  style3 one: mean 14.2 range 3.0-24.0
+  style3 four: mean 36.0 range 24.0-48.0
+== photo: 10 seeds
+one  schema                stress   mean  164.5  min 156.0  max 168.0  sd   4.2
+one  schema                reworded mean    0.0  min   0.0  max   0.0  sd   0.0
+one  local                 stress   mean  120.0  min 120.0  max 120.0  sd   0.0
+one  local_expected        stress   mean  120.0  min 120.0  max 120.0  sd   0.0
+one  schema_wrong_preview  stress   mean   12.7  min  12.0  max  17.0  sd   1.5
+four schema                stress   mean  168.0  min 168.0  max 168.0  sd   0.0
+four schema                reworded mean   48.0  min  48.0  max  48.0  sd   0.0
+four local                 stress   mean   96.0  min  96.0  max  96.0  sd   0.0
+four local_expected        stress   mean   96.0  min  96.0  max  96.0  sd   0.0
+four schema_wrong_preview  stress   mean   12.0  min  12.0  max  12.0  sd   0.0
+four>one on 7 of 10 seeds; ties 3
+  style0 one: mean 48.0 range 48.0-48.0
+  style0 four: mean 48.0 range 48.0-48.0
+  style1 one: mean 45.3 range 38.0-48.0
+  style1 four: mean 48.0 range 48.0-48.0
+  style2 one: mean 23.2 range 19.0-24.0
+  style2 four: mean 24.0 range 24.0-24.0
+  style3 one: mean 48.0 range 48.0-48.0
+  style3 four: mean 48.0 range 48.0-48.0
