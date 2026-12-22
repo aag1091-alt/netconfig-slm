@@ -1,5 +1,7 @@
 # NetConfig SLM
 
+[NetConfig research](https://www.avinashgosavi.com/netconfig/) by [Avinash Gosavi](https://www.avinashgosavi.com/about/) ([aag1091](https://huggingface.co/aag1091)) · [Read the recovery analysis](https://www.avinashgosavi.com/post/netconfig-recovery-verification/) · [Share your agent results](https://github.com/aag1091-alt/netconfig-openenv/issues/1)
+
 A purpose-built small language model that turns plain-English intent into correct network device configurations.
 
 **Start:** Cisco IOS XE. **Intent format:** OpenConfig-style structured intent + natural language. **Approach:** Fine-tune, don't pretrain. **License:** Apache 2.0.
