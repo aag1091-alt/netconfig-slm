@@ -1,0 +1,12 @@
+{
+  "model": {
+    "v": 510,
+    "d": 128,
+    "h": 496,
+    "layers": 5,
+    "ctx": 256
+  },
+  "parameters": 1036336,
+  "windows_output_sha256": "9265dca22a3763f70193324d737d82b337ae0c19b6a59e0a39a5c54fcecfb5fb",
+  "smoke_output_sha256": "63ac019964419b33d6d821e036344745318c50df620c2990b49fdf50c5bc735a"
+}
