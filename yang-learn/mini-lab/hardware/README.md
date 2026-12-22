@@ -6,14 +6,27 @@ This folder holds the scripts and results behind Section VII, the ten-seed table
 
 | File in `results/` | What it holds |
 |---|---|
-| `power_sweep.json` | Complete requests on a Jetson Orin Nano Super at 15 W, 25 W and MAXN SUPER: every request time, mean board power and energy (2,304 requests) |
+| `power_sweep.json` | Complete requests on a Jetson Orin Nano Super at 15 W, 25 W and MAXN SUPER: every request time, mean board power and energy (2,304 requests, none of which changes the state) |
+| `edit_check.json` | Edit and unchanged requests alternated in MAXN SUPER mode (160 requests), with agreement and correctness recorded separately, and server and client memory |
 | `pipeline_*.json` | Separate 32-request runs with startup time and peak memory, for a new process per request or a resident server, on CPU or GPU |
 | `schema_cache.txt` | Yangson load time against restoring the cached parsed model |
 | `orin-maxn-cpu/`, `orin-maxn-cuda/`, `pi3b-cpu/` | Model step only, on synthetic prompts, at different core counts |
 | `jetson_replication.json` | Scores after extracting all 1,248 prompts again on the Jetson CPU |
 | `scale_eval.json`, `scale_summary.txt` | Ten new scene seeds per domain with frozen heads |
+| `scale_eval_cases.csv.gz` | One row per seed, case, training condition and method: predicted binding, decision, strict and wrong-preview flags, and the tie expectation for the lexical control |
 
-The Raspberry Pi 3B ran a 32-bit system, so its times do not show the best that processor can do. Energy covers the whole Jetson board, including idle draw. No switch or camera was involved.
+The Raspberry Pi 3B ran a 32-bit system, so its times do not show the best that processor can do. Energy covers the whole Jetson board, including idle draw. No switch or camera was involved. These results describe the frozen SmolLM2-135M model with the fitted heads, and no other model.
+
+`power_sweep.json` came from an earlier version of `power_sweep.py`, which timed the same unchanged cases but did not check who owned the server port. `edit_check.json` came from the current version.
+
+Server memory in `edit_check.json` is `VmHWM` and `VmRSS` in KiB, read from `/proc/PID/status` of the `llama-server` process after its last request, with one run per server:
+
+| Server | Peak resident size |
+|---|---|
+| CPU, 4 threads | 234,940 KiB (229 MiB) |
+| GPU, all layers | 687,248 KiB (671 MiB) |
+
+This is process memory. It is not GPU allocation or total board memory. `board_memory_used_kib` is the drop in `MemAvailable` over the same run, which misses file pages that were already cached.
 
 ## Rerun
 
@@ -22,6 +35,8 @@ Run from the `mini-lab` folder. `YANG_DIR` and `TOK` are the external assets des
 ```sh
 # No device needed
 python hardware/scale_summary.py hardware/results/scale_eval.json
+python hardware/audit_seeds.py . hardware/results/scale_eval.json hardware/results/scale_eval_cases.csv.gz
+python hardware/test_server_guard.py
 python hardware/tie_expectation.py .
 python hardware/check_disjoint.py .
 
@@ -35,13 +50,20 @@ python hardware/bench.py --label my-board --threads 1,2,4
 
 # Complete requests with a resident model and cached schema
 $BIN/llama-server -m $GGUF --embeddings --pooling none -c 512 -t 4 -tb 4 -ngl 0 -np 1 --port 8091 &
+SERVER=$!
 PYTHONPATH=code python hardware/preview_fast.py http://127.0.0.1:8091 $GGUF $TOK $YANG_DIR
 
 # Ten-seed evaluation against the same server
 python hardware/scale_eval.py . http://127.0.0.1:8091 $TOK scale_eval.new.json
 
+# Stop the example server first. The sweep refuses to start if port 8091 or 8092 is in use.
+kill $SERVER; wait $SERVER
+
 # Power modes (Jetson only; changes nvpmodel and ends in MAXN SUPER)
 python hardware/power_sweep.py $TOK
+
+# Successful edits against unchanged requests (about two minutes)
+python hardware/power_sweep.py $TOK --modes 2 --samples unchanged edit --cases 16 --passes 1 --out edit_check.json
 ```
 
 `preview_fast.py` writes the parsed schema to `data/datamodel.pickle`. Delete that file when the schema changes, and never load one from an untrusted source, because unpickling can run code.
