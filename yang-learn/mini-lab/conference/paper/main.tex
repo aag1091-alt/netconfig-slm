@@ -125,7 +125,7 @@ We run the Q4\_K\_M quantization of SmolLM2-135M-Instruct~\cite{smol,gguf}. For 
 \begin{equation}
  W=(X^\mathsf{T}X+0.01I)^{-1}X^\mathsf{T}Y.
 \end{equation}
-We restore the mean with an unpenalized intercept. Seven role scores and two conflict scores give 5,193 learned coefficients for the switch. The camera uses four roles and two conflict scores, or 3,462 coefficients. We fit separate heads for the two applications. We reuse the same regularization in every condition. The pretrained language model stays fixed. Only synthetic examples supervise the heads.
+We restore the mean with an unpenalized intercept. Seven role scores and two conflict scores give 5,193 learned coefficients for the switch. The camera uses four roles and two conflict scores, or 3,462 coefficients. We fit separate heads for the two applications. We reuse the same regularization in every condition. The pretrained language model stays fixed. Only synthetic examples supervise the heads. The generators, synthetic data, fitted heads, saved predictions and hardware logs are publicly available~\cite{artifact}.
 
 For each candidate type we select the one-to-one assignment with maximum summed score. This is exhaustive over at most two alternatives per type. A single quoted description or a literal enable command has only one legal role. On the camera, only the target and protected image compete. The typed decoder therefore resolves some roles without a learned decision. We also evaluate unconstrained highest-score roles and a simpler model using the same typed decoder with a linear classifier over candidate kind and the three preceding lexical tokens.
 
@@ -376,7 +376,7 @@ A device team can use matched synthetic cases to decide which language decisions
 \section*{Acknowledgment}
 OpenAI Codex generated draft text for all sections, the figure in Section I, and software for data generation, training, evaluation and analysis in Sections III--VII. It assisted with experimental design and literature review. Muse assisted with the preliminary switch experiment in Section IV and reviewed the manuscript. The experiments use public schemas and synthetic records.
 
-\begin{thebibliography}{21}
+\begin{thebibliography}{22}
 \bibitem{yangrepo} YangModels, \href{https://github.com/YangModels/yang/tree/9c23db975096b67843858128f37947a0c30a2d45/vendor/cisco/xe/2621}{“Cisco IOS XE 26.2.1 YANG modules,”} revision 9c23db97.
 \bibitem{yang} M. Bjorklund, Ed., “The YANG 1.1 data modeling language,” IETF, \href{https://www.rfc-editor.org/rfc/rfc7950}{RFC 7950}, 2016.
 \bibitem{jsonyang} L. Lhotka, “JSON encoding of data modeled with YANG,” IETF, \href{https://www.rfc-editor.org/rfc/rfc7951}{RFC 7951}, 2016.
@@ -388,6 +388,11 @@ OpenAI Codex generated draft text for all sections, the figure in Section I, and
 \fi
 \bibitem{smol} L. Ben Allal et al., “SmolLM2: When Smol goes big -- data-centric training of a small language model,” \href{https://arxiv.org/abs/2502.02737}{arXiv:2502.02737}, 2025.
 \bibitem{gguf} Unsloth, \href{https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/tree/9e6855bc4be717fca1ef21360a1db4b29d5c559a}{“SmolLM2-135M-Instruct-GGUF,”} Q4\_K\_M, revision 9e6855bc.
+\ifdefined\blindreview
+\bibitem{artifact} Anonymous, “Code, data and results for this paper,” 2026.
+\else
+\bibitem{artifact} NetConfig SLM, \href{https://github.com/aag1091-alt/netconfig-slm/tree/e79caf050011f234c44d904d7c04ec62b66a9ce8/yang-learn/mini-lab}{“Code, data and results for this paper,”} github.com/aag1091-alt/netconfig-slm, folder yang-learn/mini-lab, revision e79caf05, 2026.
+\fi
 \bibitem{cisco} Cisco Systems, \href{https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9350-series-smart-switches/c9350-series-smart-switches-ds.html}{“Cisco C9350 Series Smart Switches data sheet,”} system resources and application hosting.
 \bibitem{gemma} Google, \href{https://ai.google.dev/gemma/docs/functiongemma}{“FunctionGemma model overview,”} Google AI for Developers.
 \bibitem{genie} G. Campagna et al., \href{https://doi.org/10.1145/3314221.3314594}{“Genie: A generator of natural language semantic parsers for virtual assistant commands,”} in \emph{Proc. PLDI}, 2019.

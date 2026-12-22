@@ -8,7 +8,7 @@ This package contains the switch and simulated camera experiments, fitted ridge 
 - The [eight-page review revision](conference/paper/main.pdf) has [separate source](conference/paper/main.tex). Both manuscripts use the same rows in Tables III and IV. The revision adds a tie-averaged row, a ten-seed table and embedded hardware measurements.
 - [hardware/](hardware/README.md) holds the scripts and results for those additions.
 - Each source directory has its own framework.pdf. Run `tectonic main.tex` inside the appropriate directory with IEEEtran available. Use a copy to preserve the supplied PDF.
-- Reference [5] points to the [earlier VLAN adapter study at 33ce7df](https://github.com/aag1091-alt/netconfig-slm/tree/33ce7df55e02bde692b24f01032d8fd1b7e26dc6/yang-learn/edge-study). The two-domain study was added later. Cite its own release or commit separately.
+- Reference [5] points to the [earlier VLAN adapter study at 33ce7df](https://github.com/aag1091-alt/netconfig-slm/tree/33ce7df55e02bde692b24f01032d8fd1b7e26dc6/yang-learn/edge-study). The two-domain study was added later. In the review revision, reference [8] points to it at commit e79caf05.
 
 ## Rebuild Tables III and IV
 
