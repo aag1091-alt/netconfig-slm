@@ -1,0 +1,22 @@
+{
+  "source_version": "33ce7df55e02bde692b24f01032d8fd1b7e26dc6",
+  "baseline": "4cde4db42d1bca0cc138c2ab738ca0e1099965bcaa977ccc962efca3fb708499",
+  "current": "88dcb7e324b196e245302a121a5046efd5dcf76aa0f42570709c94caa08a4913",
+  "added": 81254,
+  "eligible": 154052,
+  "covered_train": 154052,
+  "covered_corpus": 154052,
+  "excluded": 33627,
+  "branches_checked": 106214,
+  "split_counts": {
+    "train": 320393,
+    "dev": 15570,
+    "test": 160,
+    "benchmark": 209,
+    "held_out": 50305
+  },
+  "unresolved": 0,
+  "bundle": "42fa9a064a4c95f597fcc8ac7938ac5b27d97a1f949b8599cb54308dd0138a20",
+  "supplement": "bb2331523c876f05d287ee1f9dee06fe5b5796211a5d515f69ef7ef71dd11185",
+  "fresh_parse_matched": true
+}

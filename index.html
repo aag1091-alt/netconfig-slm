@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IOS XE 26.2.1 YANG coverage — yang-learn corpus (through v371)</title>
-<meta name="description" content="How much of the IOS XE 26.2.1 native YANG surface (Catalyst 9K family set) the yang-learn corpus (through v371) exercises, per canonical schema path. Schema coverage only — no device validation is implied.">
-<link rel="stylesheet" href="style.css">
+<title>IOS XE 26.2.1 YANG coverage — yang-learn corpus with v372 schema exercises</title>
+<meta name="description" content="How much of the IOS XE 26.2.1 native YANG surface (Catalyst 9K family set) the yang-learn corpus with v372 schema exercises covers, per canonical schema path. Schema coverage only — no device validation is implied.">
+<link rel="stylesheet" href="style.css?v=372">
 </head>
-<body>
+<body data-version="372">
 <header>
   <h1>IOS XE 26.2.1 YANG coverage</h1>
-  <p class="subtitle">What the yang-learn corpus (through v371) exercises of the
-  native YANG surface (Catalyst&nbsp;9K family set), per canonical
-  schema path. <strong>Schema coverage only</strong> — nothing here
-  implies device or IOS&nbsp;XE validation.</p>
-  <p class="subtitle"><a href="https://slm.aag1091.com/marker-05/">View the 1M and 5M planning results</a> for 792 synthetic requests across 24 inventories. These behavioral tests are separate from the schema counts below.</p>
+  <nav class="switch" aria-label="Coverage snapshot"><a href="./" aria-current="page">v372 · Expanded</a><a href="v371.html" >v371 · Frozen</a><a href="https://github.com/aag1091-alt/netconfig-slm/tree/gh-pages/rebuild">Reproduce the counts</a></nav>
+  <p class="subtitle">Coverage measures whether a training example exercises each writable, non-obsolete leaf under <code>/native</code> for the Catalyst 9K family. It does not measure model accuracy or device acceptance.</p>
+  <section class="story" aria-label="What changed">
+    <b>81,254 new schema exercises</b> trace the remaining paths to their YANG definitions and enclosing list keys. Training coverage rose from 72,798 to 154,052 leaves. Each canonical path counts once, including the 122 new paths with two declarations.
+    <details><summary>What these results mean for evaluation</summary>
+    <p>The original v371 corpus remains frozen. The expanded split adds structural questions derived from public schema files. The new exercises share some schema paths with older evaluations. Keep this supplement out of experiments that require those paths to be unseen. No checkpoint was trained or graded here.</p>
+    <p>The tree links new evidence IDs to source declarations. Benchmark, dev, test and held-out overlays and the historical model pass rate are unchanged.</p></details>
+  </section>
   <section id="headline" aria-label="Headline coverage">
     <p class="loading">Loading coverage data…</p>
   </section>
+  <p class="related"><a href="https://slm.aag1091.com/marker-05/">Separate VLAN behavior benchmark</a> · <a href="data/coverage.json">Coverage data</a></p>
 </header>
 
 <main>
@@ -29,7 +33,7 @@
         <option value="dev">Dev split</option>
         <option value="test">Test split</option>
         <option value="benchmark">Benchmark (bench v1)</option>
-        <option value="held_out">Held-out (hand-authored)</option>
+        <option value="held_out">Held-out split</option>
       </select>
     </label>
     <label>Show
@@ -65,6 +69,6 @@
 </main>
 
 <footer id="provenance"></footer>
-<script src="app.js"></script>
+<script src="app.js?v=372"></script>
 </body>
 </html>

@@ -16,14 +16,20 @@ const state = { overlay: "train", view: "all", priority: "",
                 showExcluded: false, data: null, leafIndex: [] };
 const $ = (id) => document.getElementById(id);
 
+const frozen = document.body.dataset.version === "371";
+let declarations;
 async function load() {
-  for (const url of ["data/coverage.json", "../data/coverage.json"]) {
-    try {
-      const r = await fetch(url);
-      if (r.ok) return await r.json();
-    } catch (e) { /* try next */ }
+  const filename = frozen ? "coverage-v371.json" : "coverage.json";
+  const r = await fetch("data/" + filename + "?v=372", {cache:"no-cache"});
+  if (!r.ok) throw new Error("Coverage file unavailable");
+  const data = await r.json();
+  if (!frozen) {
+    const idx = await fetch("data/declarations.json?v=372");
+    if (!idx.ok) throw new Error("Declaration index unavailable");
+    declarations = await idx.json();
+    if (declarations.rows.length !== 81254) throw new Error("Incomplete declaration index");
   }
-  throw new Error("coverage.json not found");
+  return data;
 }
 
 function overlayBit(overlay) {
@@ -98,6 +104,18 @@ function evidenceDetail(path, leaf) {
       const li = el("li");
       li.append(`${s}: ${ev[s].n} record(s) — `);
       ev[s].ids.forEach((id, i) => {
+        if (id.startsWith("V372-PM-")) {
+          const defs = declarations.rows[Number(id.slice(8))-1];
+          defs.forEach(([file, line], j) => {
+            if (j) li.append(" · ");
+            const name = declarations.files[file];
+            const a = el("a", null, (j ? "" : id + " · ") + name + " L" + line);
+            a.href = "https://github.com/YangModels/yang/blob/9c23db975096b67843858128f37947a0c30a2d45/vendor/cisco/xe/2621/" + encodeURIComponent(name) + "#L" + line;
+            a.target = "_blank"; a.rel = "noopener";
+            li.append(a);
+          });
+          return;
+        }
         const a = el("a", null, id);
         a.href = REPO + SPLIT_FILE[s];
         a.target = "_blank"; a.rel = "noopener";
@@ -246,6 +264,7 @@ function renderTree() {
   for (const ch of root.ch || []) {
     if (nodeVisible(ch)) tree.append(renderNode(ch, "/" + ch.n));
   }
+  if (!tree.children.length) tree.append(el("li", "subtitle", "No paths match the current filters."));
   $("tree-status").textContent =
     `Denominator: ${state.data.meta.denominator.eligible_leaves.toLocaleString()} eligible leaves under /native. ` +
     `Percentages are descendant leaf counts for the “${state.overlay}” overlay.`;
@@ -401,7 +420,7 @@ function renderPanels() {
   $("provenance").innerHTML = "";
   $("provenance").append(
     el("p", null, `Provenance: ${p.bundle}. Inventory tool: ${p.tool}. Load: ${p.inventory_load} (${p.loaded_module_files} module files). Corpus: ${p.corpus}. Scores: ${p.model_scores}.`),
-    el("p", null, "Refresh: re-run coverage/generate_coverage.py, commit the regenerated coverage/data/coverage.json, and GitHub Pages republishes. See coverage/README.md."),
+    el("p", null, "The reproduction guide lists the schema pin, generation steps, split checks and source hashes."),
   );
   if (m.generated_at) $("provenance").append(el("p", null, `Generated ${m.generated_at}.`));
   if (m.fingerprint) {
@@ -409,8 +428,8 @@ function renderPanels() {
       .map(([k, v]) => `${k} ${v}`).join(" · ");
     $("provenance").append(el("p", null,
       `Data inputs fingerprint ${m.fingerprint.inputs_digest.slice(0, 12)}… (corpus records: ${counts}). ` +
-      "If the corpus changed after this fingerprint was recorded, the numbers above are stale — " +
-      "the publish pipeline checks this and refuses to serve stale data. See coverage/DEPLOYMENT.md."));
+      "The fingerprint identifies the files in this snapshot. " +
+      "Rebuild and verify before publishing a changed corpus."));
   }
 }
 

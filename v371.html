@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOS XE 26.2.1 YANG coverage — yang-learn corpus (through v371)</title>
+<meta name="description" content="How much of the IOS XE 26.2.1 native YANG surface (Catalyst 9K family set) the yang-learn corpus (through v371) exercises, per canonical schema path. Schema coverage only — no device validation is implied.">
+<link rel="stylesheet" href="style.css?v=372">
+</head>
+<body data-version="371">
+<header>
+  <h1>IOS XE 26.2.1 YANG coverage</h1>
+  <nav class="switch" aria-label="Coverage snapshot"><a href="./" >v372 · Expanded</a><a href="v371.html" aria-current="page">v371 · Frozen</a><a href="https://github.com/aag1091-alt/netconfig-slm/tree/gh-pages/rebuild">Reproduce the counts</a></nav>
+  <p class="subtitle">Frozen training and evaluation splits through v371. This view uses the original coverage file and preserves the original benchmark boundary.</p>
+  <section id="headline" aria-label="Headline coverage">
+    <p class="loading">Loading coverage data…</p>
+  </section>
+  <p class="related"><a href="https://slm.aag1091.com/marker-05/">Separate VLAN behavior benchmark</a> · <a href="data/coverage-v371.json">Coverage data</a></p>
+</header>
+
+<main>
+  <section class="controls" aria-label="View controls">
+    <label>Overlay
+      <select id="overlay">
+        <option value="train" selected>Training (train split)</option>
+        <option value="corpus">Corpus (train+dev+test)</option>
+        <option value="dev">Dev split</option>
+        <option value="test">Test split</option>
+        <option value="benchmark">Benchmark (bench v1)</option>
+        <option value="held_out">Held-out split</option>
+      </select>
+    </label>
+    <label>Show
+      <select id="view">
+        <option value="all" selected>All nodes</option>
+        <option value="covered">Covered only</option>
+        <option value="uncovered">Uncovered only</option>
+      </select>
+    </label>
+    <label>Priority
+      <select id="priority"><option value="">All priorities</option></select>
+    </label>
+    <label class="check"><input type="checkbox" id="show-excluded">
+      Show excluded leaves (obsolete)</label>
+    <label class="search">Search paths
+      <input type="search" id="search" placeholder="e.g. trunk/allowed or port-security"
+             aria-label="Search schema paths">
+    </label>
+  </section>
+
+  <section id="search-results" hidden aria-label="Search results"></section>
+
+  <nav aria-label="Schema tree">
+    <ul id="tree" role="tree"></ul>
+  </nav>
+  <p id="tree-status" role="status"></p>
+
+  <section id="priorities" aria-label="Priority groups"></section>
+
+  <section id="families" aria-label="Model pass rates by family"></section>
+
+  <section id="categories" aria-label="What is not counted"></section>
+</main>
+
+<footer id="provenance"></footer>
+<script src="app.js?v=372"></script>
+</body>
+</html>
