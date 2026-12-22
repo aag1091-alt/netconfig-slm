@@ -1,0 +1,75 @@
+{
+  "system": {
+    "label": "orin-maxn-cpu",
+    "time_utc": "2026-12-21T04:04:36Z",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "cpu_count": 6,
+    "cpu_model": "Vendor ID:                               ARM\nModel name:                              Cortex-A78AE",
+    "mem": "total        used        free      shared  buff/cache   available\nMem:            7485        2137         276          13        5309        5348",
+    "llama_cpp_commit": "0398752dd450dfabdd1b9e289f6364c2600f6ab5",
+    "backend": "cpu",
+    "tegra_release": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026\n# KERNEL_VARIANT: oot\nTARGET_USERSPACE_LIB_DIR=nvidia\nTARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia",
+    "nvpmodel": "NV Power Mode: MAXN_SUPER\n2",
+    "jetson_clocks": "",
+    "n_prompts": 32,
+    "prompt_source": "synthetic (bench.py synth_prompts, seed 7)",
+    "idle_watts": 3.4782234042553193,
+    "llama_bench": [
+      {
+        "threads": 1,
+        "pp128_tok_s": 55.3
+      },
+      {
+        "threads": 2,
+        "pp128_tok_s": 108.3
+      },
+      {
+        "threads": 4,
+        "pp128_tok_s": 213.2
+      },
+      {
+        "threads": 6,
+        "pp128_tok_s": 307.7
+      }
+    ]
+  },
+  "results": [
+    {
+      "threads": 1,
+      "first_call_s": 3.418,
+      "median_s": 3.445,
+      "p95_s": 3.559,
+      "peak_rss_mib": 241.6,
+      "median_energy_j": 17.769,
+      "median_energy_above_idle_j": 5.774
+    },
+    {
+      "threads": 2,
+      "first_call_s": 1.929,
+      "median_s": 1.971,
+      "p95_s": 2.053,
+      "peak_rss_mib": 284.6,
+      "median_energy_j": 11.531,
+      "median_energy_above_idle_j": 4.584
+    },
+    {
+      "threads": 4,
+      "first_call_s": 1.197,
+      "median_s": 1.24,
+      "p95_s": 1.273,
+      "peak_rss_mib": 284.5,
+      "median_energy_j": 8.12,
+      "median_energy_above_idle_j": 3.814
+    },
+    {
+      "threads": 6,
+      "first_call_s": 1.018,
+      "median_s": 1.029,
+      "p95_s": 1.101,
+      "peak_rss_mib": 284.8,
+      "median_energy_j": 7.312,
+      "median_energy_above_idle_j": 3.687
+    }
+  ]
+}
