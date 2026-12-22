@@ -40,7 +40,7 @@ Two questions guide this study. Which language decisions justify a learned model
 \label{fig:framework}
 \end{figure}
 
-We test Fig.~\ref{fig:framework} on simulated switch and camera tasks, including new combinations of familiar operations and changes of wording. A desktop CPU runs the 135M model. No physical switch or camera is involved.
+We test Fig.~\ref{fig:framework} on simulated switch and camera tasks, including new combinations of familiar operations and changes of wording. We make three observations. First, varying the wording of the training examples helps on every one of ten newly sampled sets of switch scenes. Second, the 135M language model shows no clear advantage over a simple lexical classifier on the switch but clearly outperforms it on the camera, so the need for a language model depends on the task. Third, the complete local path runs in 0.15~s on an embedded GPU board once the model stays loaded (Section~\ref{sec:hardware}). No physical switch or camera is involved.
 
 \section{A reusable task interface}
 \subsection{What the device developer supplies}
@@ -164,6 +164,11 @@ We preserve all object IDs, current states, requested values, mention orders, po
 
 We next freeze the fitted heads and apply four additional scripted wording sets per domain to the same underlying blocks. The sets include terse field labels, values before their role names, and identifiers before the words indicating which object to change. Each model sees the same 192 follow-up rows per application. These are new language probes on familiar scenes. They provide no independent sample of users, device topologies or feature families.
 
+One set of scenes can flatter or penalize a model by chance. After seeing the first follow-up results, we therefore regenerated the diagnostic scenes with ten new random seeds per domain. Each seed keeps the original design and phrase sets and samples new ports, VLANs, labels, images and albums. It yields 192 follow-up rows and 96 base diagnostic rows per domain, or 5,760 prompts over both domains. None occurs in training, and the heads stay frozen. The seeds measure sensitivity to scene content. They add no new wording.
+
+\subsection{Handling ties in the lexical control}
+The lexical classifier sees few distinct contexts, so two assignments often receive the same score. Rounding then decides between them. Refitting the one-clause switch control on another machine moved its follow-up score from 72 to 96. We therefore also report the expected number of passes when every tie is broken uniformly at random. Ties affect all 192 original switch follow-up cases with one training clause and 48 with four. On the camera they affect 96 and 48.
+
 \subsection{Checking a local answer}
 We score the combined model and compiler. A strict pass requires the intended object, the protected object, every parameter, the decision and the full resulting state to match the generated reference. A proposed edit must reach the desired state without altering anything else. Asking is correct only when a conflict requires permission. We score the auxiliary conflict prediction separately because enforcement uses the actual state and the proposed values.
 
@@ -176,7 +181,7 @@ With a single phrasing per role, the constrained model passes all 96 familiar sw
 Rewording the same scenarios changes the result. Switch accuracy falls to 12/48. Only 24 of 48 targets and 24 of 48 parameter sets are correct. On the camera, the model reverses the intended and protected images in every case. All 48 sets of album and rating values are correct. Checking only the final state and decision would still credit eight camera cases where the system asks and leaves the catalog unchanged.
 
 \begin{table}[t]
-\caption{Strict passes on the initial diagnostic sets. The varied training condition was designed after inspecting the original errors.}
+\caption{Strict passes on the initial diagnostic sets. The varied training condition was designed after inspecting the original errors. If ties are broken at random, the last lexical count rises to 24 in expectation and all others stay the same.}
 \label{tab:initial}
 \centering
 \footnotesize
@@ -203,10 +208,10 @@ The separately trained conflict head misses all 16 conflicts in the combined swi
 
 
 \subsection{Frozen follow-up on four new phrase sets}
-Table~\ref{tab:fresh} reports the follow-up after freezing the heads. With the same number of training examples, varied language improves switch passes from 84/192 to 120/192. Of the 36 additional passes, 34 come from one phrase set. On the camera, the score stays at 168/192. The initial rewording gain therefore overstates the consistency of the effect.
+Table~\ref{tab:fresh} reports the follow-up after freezing the heads. With the same number of training examples, varied language improves switch passes from 84/192 to 120/192. Of the 36 additional passes, 34 come from one phrase set. On the camera, the score stays at 168/192.
 
 \begin{table}[t]
-\caption{Strict passes after freezing the models. Each phrase set uses the same 48 underlying cases in each domain. One and four denote training clauses per role.}
+\caption{Strict passes on the original scenes after freezing the models. Each phrase set uses the same 48 underlying cases in each domain. One and four denote training clauses per role.}
 \label{tab:fresh}
 \centering
 \footnotesize
@@ -224,16 +229,49 @@ Polite requests &12&46&48&48\\
 \midrule
 Total / 192 &84&120&168&168\\
 Lexical control / 192 &72&168&120&96\\
+\quad with ties averaged &$54$&$144$&$120$&$96$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-With varied training, the lexical model outperforms the 135M system on the switch (168 versus 120) and trails it on the camera (96 versus 168). In a post hoc check, selecting the first object mentioned identifies the correct switch target in 48/96 familiar, 24/48 combined and 24/48 reworded cases, and 24/48 for each follow-up set. This measures target selection alone.
+With varied training on these scenes, the lexical model outperforms the 135M system on the switch (168 versus 120, or 144 with ties averaged) and trails it on the camera (96 versus 168). In a post hoc check, selecting the first object mentioned identifies the correct switch target in 48/96 familiar, 24/48 combined and 24/48 reworded cases, and 24/48 for each follow-up set. This measures target selection alone.
 
 When the identifier precedes the words that assign its role, a causal model cannot use those later words at the identifier position. For instance, “IMG-512 must stay untouched” names the file before stating the constraint. A later readout position is a testable alternative.
 
+\subsection{Does the result hold on new scenes?}
+Table~\ref{tab:seeds} repeats the follow-up over ten seeds. The benefit of varied training language holds. Mean switch passes rise from 61.5 to 110.7 of 192, with a gain on all ten seeds and in the mean of every phrase set. The original scenes were favorable to the one-clause model, whose score of 84 lies near the top of its range of 40 to 91. On the separate reworded set, the switch mean rises from 13.1 to 34.7 of 48, and the camera moves from 0 to 48 on every seed.
+
+The lexical advantage on the switch does not hold. With varied training and ties averaged, the lexical control reaches a mean of 108.0 against 110.7 for the 135M model, which is ahead on six of ten seeds. We count role assignments as tied when their scores agree after rounding to nine decimals. The mean paired difference is $+2.7$ passes of 192, with an exploratory 95\% $t$ interval from $-15.2$ to $+20.6$. Against the control as run, with a mean of 114.0, the difference is $-3.3$. The model has no clear advantage across these scene seeds. An interval this wide does not show that the two methods are equivalent, and it says nothing about unseen wording. On the camera the 135M model scores 168 on every seed and the lexical control 96. The language model earns its cost only where the lexical context fails to separate the roles.
+
+Scores for the switch vary widely between seeds, from 75 to 133 for the varied model. A single generated test set is not enough to rank methods of this kind.
+
+\begin{table}[t]
+\caption{Mean strict passes over ten new scene seeds with frozen heads. Each phrase set has 48 cases per seed.}
+\label{tab:seeds}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Switch}&\multicolumn{2}{c}{Camera}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+135M + typed & One & Four & One & Four\\
+\midrule
+Short field labels &29.2&32.9&48.0&48.0\\
+Explanatory wording &10.2&25.7&45.3&48.0\\
+Identifiers first &7.9&16.1&23.2&24.0\\
+Polite requests &14.2&36.0&48.0&48.0\\
+\midrule
+Total / 192 &61.5&110.7&164.5&168.0\\
+\quad Range &40--91&75--133&156--168&168--168\\
+Lexical, ties averaged &54.0&108.0&120.0&96.0\\
+\quad Range &54--54&84--120&120--120&96--96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Which errors would a trusted selection prevent?}
-Across all methods and conditions, every resulting state passed schema validation (2,304 switch and 1,728 camera records, including repeats and unchanged states). On the follow-up, varying the training language reduced proposed edits to the protected port from 36 to 12. The varied model still proposed 44 incorrect edits among 123 nonempty switch previews.
+Across all methods and conditions on the original scenes, every resulting state passed schema validation (2,304 switch and 1,728 camera records, including repeats and unchanged states). On that follow-up, varying the training language reduced proposed edits to the protected port from 36 to 12. The varied model still proposed 44 incorrect edits among 123 nonempty switch previews. The ten new seeds tell the same story, with a mean of 47.4 incorrect previews per 192 cases, down from 71.8 with one clause.
 
 In a post hoc replay we withhold a response whenever its predicted target differs from the reference target. This simulates a user selecting the intended object through a trusted control. It uses privileged information. The check withholds 24 of 192 switch responses, including all 12 edits to the protected port. It still admits 32 incorrect edits among the remaining 111 proposed changes. Every one exchanges the two VLAN roles. In one case, the request assigns 564 to voice and 772 to a workstation on Gi1/0/37. The preview assigns 564 to data and 772 to voice on that very port. Both numbers are valid. An operator must be able to inspect the binding of each value to its purpose.
 
@@ -242,28 +280,98 @@ In the camera replay, the same check blocks all 12 incorrect edits among 124 pro
 \subsection{Which components transfer between devices?}
 We reused the generator pattern, representation extractor, fitting routine, constrained assignment algorithm and scorer. Device-specific code supplies the state representation, operations, role inventory, rendering rules and examples. In a separate exploratory check, we reused only the original switch head's target and protected-object weights to choose between camera image IDs. It selected the correct image in 48/48 familiar camera requests and 0/48 reworded requests. A first-mentioned-image rule scores 24/48 in both conditions. This narrow check supports reuse of the engineering process. Reliable transfer of the weights remains unproven.
 
-\section{From a desktop experiment to a smart switch}
+\section{Cost on embedded hardware}
+\label{sec:hardware}
 \subsection{Why keep inference local?}
-A local preview could keep the current configuration on the switch. Cisco lists 4 vCPUs and 8 GB of shared application-hosting memory for the C9350 series~\cite{cisco}. Availability under load remains unmeasured. We test only the 135M model on a laptop. FunctionGemma 270M is a possible follow-up~\cite{gemma}.
+A local preview could keep the current configuration on the switch. Cisco lists 4 vCPUs and 8 GB of memory for application hosting on the C9350 series, whose multigigabit models use an x86-based control plane~\cite{cisco}. We had no access to that environment. We instead measure the complete local path on an NVIDIA Jetson Orin Nano Super with 8 GB of memory and limit it to four of the six CPU cores. This matches the number of vCPUs. The Jetson has ARM cores and an integrated GPU, so it reproduces neither the switch's processor nor its load. A Raspberry Pi 3 Model B gives a lower-cost reference point for the model step alone. All measurements in this section concern the frozen SmolLM2-135M model with our fitted heads. They do not carry over to other models or to generative decoding.
 
-\subsection{Measured host cost}
-We run a four-thread CPU process on an x86-64 macOS host with llama.cpp b6800, 512 tokens of context and no GPU offload. The quantized model file is 105,454,144 bytes. We select the first and eleventh case of each of 16 diagnostic blocks, spanning a no-op and a denied conflict. Each measurement includes input validation, projection, a new embedding process, role assignment, compilation, output validation and answer rendering. Models and schema files are local.
+\subsection{Setup}
+Both boards run llama.cpp b6800 with the same quantized model file (105,454,144 bytes) and 512 tokens of context. On the Jetson we use two cases from each of 16 switch diagnostic blocks, whose references are 16 unchanged states and 16 permission requests. The model answers 13 and 19, so this \emph{unchanged} sample never applies a change. A second sample takes two other cases from the same blocks, all 32 of which require an edit. Each timed request includes input validation, projection, inference, role assignment, compilation, output validation and answer rendering.
 
-Across 32 requests, median wall time is 0.770 s and the nearest-rank 95th percentile is 0.822 s. The median includes the first request. Schema initialization (28.548 s) plus that request (2.185 s) totals 30.733 s, excluding interpreter startup. Peak resident sizes reported for the Python parent and inference child are 394 and 395 MiB respectively. These are individual high-water marks, so summing them would not measure simultaneous memory consumption. All 32 single-request plans, decisions and states agree with the batched replay. We compare with batched predictions here, including their errors. This check measures consistency.
+We compare two ways of running the model. A \emph{new process} loads the model for every request, as in our original prototype. A \emph{resident} model stays loaded in a local server on the same board. Each runs either on four CPU threads or with all layers on the integrated GPU. We test the 15~W, 25~W and MAXN SUPER power modes, each twice and in opposite order. Energy is the mean total board input power, sampled every 100~ms, multiplied by elapsed time and divided by the number of requests. It includes the 3.0~W that the idle board draws.
 
-The next hardware experiment requires a verified application-hosting environment, an actual device schema and read-only state access. It should measure steady-state memory, cold start, latency under switching load and the cost of validation. A separate authorized lab test must compare device readback and unaffected traffic against the expected result. We make no claim about throughput, energy use or safe configuration writes on a switch.
+\begin{table}[t]
+\caption{Complete request cost on the Jetson Orin Nano Super with four CPU cores, for requests that leave the state unchanged. Power and energy cover the whole board, including idle draw.}
+\label{tab:jetson}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Power mode & Median & 95th pct. & Power & Energy\\
+& & (s) & (s) & (W) & (J)\\
+\midrule
+New process, CPU & 15 W &1.384&1.400&5.70&8.00\\
+ & 25 W &1.548&1.631&4.89&7.48\\
+ & MAXN SUPER &1.174&1.224&6.47&7.47\\
+\midrule
+New process, GPU & 15 W &0.970&1.060&4.96&4.86\\
+ & 25 W &1.134&1.234&4.47&5.09\\
+ & MAXN SUPER &0.850&0.913&5.53&4.76\\
+\midrule
+Resident, CPU & 15 W &0.918&0.988&6.13&5.60\\
+ & 25 W &1.043&1.120&5.18&5.37\\
+ & MAXN SUPER &0.801&0.856&6.97&5.53\\
+\midrule
+Resident, GPU & 15 W &0.174&0.191&5.01&0.87\\
+ & 25 W &0.170&0.185&5.37&0.90\\
+ & MAXN SUPER &0.153&0.180&5.73&0.89\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where the time goes}
+Table~\ref{tab:jetson} shows that starting a process for each request hides most of the benefit of the GPU. In MAXN SUPER mode, moving a new process from CPU to GPU lowers the median from 1.174 to 0.850~s. Keeping the model resident lowers the GPU median to 0.153~s. On the CPU the same change saves 0.37~s and leaves 0.801~s, most of it inference. For reference, the prototype's new-process design has a median of 0.770~s on an x86-64 laptop.
+
+Schema loading dominates startup. Yangson takes 50.5~s to build its data model from 78 YANG modules on the Jetson. We serialize the parsed model once and restore it in 3.1~s. In separate 32-request runs, total schema initialization falls from 51.2 to 3.4~s. The cost is memory. The peak resident size of the Python host rises from 371 to 697~MiB. The resident model server adds a process with a peak resident size of 229~MiB on the CPU or 671~MiB on the GPU, one run each. These figures are the kernel's per-process high-water marks (\texttt{VmHWM}). They are neither GPU allocations nor total board memory. The cached file must be rebuilt when the schema changes, and it must come from a trusted source because restoring it can execute code. In the new-process GPU run, the first request took 4.0~s while the GPU runtime started.
+
+\subsection{Do successful edits cost more?}
+We alternated edit and unchanged requests in MAXN SUPER mode, using all 32 cases per sample on the resident GPU and one case per block for the other three configurations. Edits were no slower. Their medians were 0.146~s against 0.158~s on the resident GPU, 0.773 against 0.798~s on the resident CPU, and within 7\% for new processes. On the resident GPU, 26 of the 32 edits match the reference exactly in roles, decision and resulting state. The other six, all with reworded requests, produce a valid but wrong preview. The successful edits have a median of 0.143~s. The other two power modes were timed only on unchanged states.
+
+\subsection{Energy and power modes}
+A resident GPU request costs about 0.9~J in every mode, roughly one sixth of the resident CPU cost. Its median varies only from 0.153 to 0.174~s. A device could therefore keep a low power budget with little loss of responsiveness.
+
+The CPU results do not follow the names of the modes. The 25~W mode is slower than the 15~W mode because it caps the CPU at 1.34~GHz rather than 1.50~GHz and shifts its budget to the GPU and memory. No configuration averaged more than 7~W. Repeated passes agreed within about 3\% on energy, except for the 15~W new-process CPU runs (8.4 and 7.6~J).
+
+\subsection{A lower-cost board}
+Table~\ref{tab:pi} isolates the model step on 32 synthetic switch-style prompts of 138 to 144 tokens, starting a new process for each. On four cores the Raspberry Pi takes 10.1~s, about eight times the Jetson CPU time. It neither throttled nor used swap. The Pi ran a 32-bit operating system and binary with light background services, so these times do not show the best this processor can do. We did not run schema validation or measure energy on the Pi. At this speed the model suits a request that can wait and not an interactive preview.
+
+\begin{table}[t]
+\caption{Model step only, with a new process per request. The Jetson uses MAXN SUPER mode. Medians exclude the first request.}
+\label{tab:pi}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Jetson CPU} & \multicolumn{2}{c}{Raspberry Pi 3B}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Cores & Median (s) & Peak (MiB) & Median (s) & Peak (MiB)\\
+\midrule
+1 &3.45&242&31.6&225\\
+2 &1.97&285&17.3&264\\
+4 &1.24&285&10.1&264\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Do the answers change across processors?}
+All 2,304 timed requests in Table~\ref{tab:jetson} and all 160 in the edit comparison reproduce the plan, decision and state of the saved batch results. This is agreement between processors, not correctness. Each sample of 32 contains six cases that the saved batch also gets wrong. The set is small and repeats 64 cases. We therefore also extracted all 1,248 prompts again on the Jetson CPU. The new vectors are close to the originals (minimum cosine similarity 0.9976) but not identical. With the original heads, the switch total on the original follow-up falls from 120 to 113 of 192 for the varied model and rises from 84 to 87 for the one-clause model. The varied camera total stays at 168. These shifts are smaller than the variation between scene seeds. A few role scores are nearly tied, and small numerical differences in quantized inference can reverse them. Accuracy should be measured on the processor that will run the model.
+
+\subsection{What remains unmeasured}
+These results do not establish performance on a switch. That requires a verified application-hosting environment, the device's own schema and read-only state access. The experiment should measure latency and memory while the switch forwards traffic. A separate authorized lab test must compare device readback and unaffected traffic against the expected result. FunctionGemma 270M is a possible follow-up model~\cite{gemma}. We make no claim about safe configuration writes.
 
 \section{Related work}
 Genie synthesizes commands from developer templates and uses paraphrases to train a semantic parser~\cite{genie}. Schema-Guided Dialogue represents unfamiliar services with schemas~\cite{sgd}. Data Turnstile builds validated function-calling examples from API definitions~\cite{turnstile}, and TinyAgent trains small models for edge function calling~\cite{tiny}. Incremental tree transformations and synthetic program edits also learn from changes to existing structures~\cite{tree,lint}.
 
-In networking, Holl\'osi et al.~\cite{hollosi} ground NETCONF generation in YANG, Lira et al.~\cite{lira} train on vendor-derived examples, and CEGS~\cite{cegs} generalizes configurations into programs. Taghiyev and Aslanbayli~\cite{firewall} separate language parsing from deterministic firewall compilation. Clarify addresses ambiguous intent in incremental routing and access-control updates~\cite{clarify}. Our requests explicitly supply the intended values. The remaining uncertainty concerns role assignment or permission.
+In networking, Holl\'osi et al.~\cite{hollosi} ground NETCONF generation in YANG, Lira et al.~\cite{lira} train on vendor-derived examples, and CEGS~\cite{cegs} generalizes documented configuration examples to new topologies. Taghiyev and Aslanbayli~\cite{firewall} separate language parsing from deterministic firewall compilation. Clarify addresses ambiguous intent in incremental routing and access-control updates~\cite{clarify}. Our requests explicitly supply the intended values. The remaining uncertainty concerns role assignment or permission.
 
 Like $\tau$-bench~\cite{tau}, we compare final state to a goal. We also require the correct roles and decision, since asking for permission on the wrong object can leave the right state untouched. Our contribution is a matched construction that holds the request fixed across state and authority changes, then holds those facts fixed across language changes. It exposes the distinct limits of schema checks and target selection.
 
 \section{Limits and conclusion}
-The generator supplies both object identifiers and exact parameter values. Some roles have only one legal assignment. We omit ambiguous references, missing instructions, concurrent changes and human ratings of clarifications. The four follow-up sets reuse scenes, so we report counts without treating the rows as independent samples.
+The generator supplies both object identifiers and exact parameter values. Some roles have only one legal assignment. We omit ambiguous references, missing instructions, concurrent changes and human ratings of clarifications. The four follow-up phrase sets reuse scenes, so we do not treat their rows as independent samples. The ten seeds vary the scenes but not the wording, and we wrote every phrase set ourselves.
 
-A device team can use matched synthetic cases to decide which language decisions justify a model and which mistakes survive policy checks. Future tests should reserve independently written requests, measure the effort to add a capability and verify outcomes on hardware.
+A device team can use matched synthetic cases to decide which language decisions justify a model and which mistakes survive policy checks. In our study, varied training language helped consistently, the language model clearly outperformed the lexical control on one task of two, and schema validation caught none of the wrong switch edits. The full local path of this pipeline takes 0.15~s and 0.9~J per request on an embedded GPU board with a resident model. Future tests should reserve requests written by other people, measure the effort to add a capability and verify outcomes on a real switch.
 
 \section*{Acknowledgment}
 OpenAI Codex generated draft text for all sections, the figure in Section I, and software for data generation, training, evaluation and analysis in Sections III--VII. It assisted with experimental design and literature review. Muse assisted with the preliminary switch experiment in Section IV and reviewed the manuscript. The experiments use public schemas and synthetic records.
@@ -286,14 +394,14 @@ OpenAI Codex generated draft text for all sections, the figure in Section I, and
 \bibitem{sgd} A. Rastogi, X. Zang, S. Sunkara, R. Gupta, and P. Khaitan, \href{https://arxiv.org/abs/1909.05855}{“Towards scalable multi-domain conversational agents: The schema-guided dialogue dataset,”} in \emph{Proc. AAAI}, 2020.
 \bibitem{turnstile} G. Ramakrishnan and M. Sharma, “Data Turnstile: A scalable open framework for function-calling data generation,” \href{https://arxiv.org/abs/2607.29250}{arXiv:2607.29250}, 2026.
 \bibitem{tiny} L. E. Erdogan et al., \href{https://aclanthology.org/2024.emnlp-demo.9/}{“TinyAgent: Function calling at the edge,”} in \emph{Proc. EMNLP System Demonstrations}, 2024.
-\bibitem{tree} Z. Yao, F. F. Xu, P. Yin, H. Sun, and G. Neubig, “Learning structural edits via incremental tree transformations,” \href{https://arxiv.org/abs/2101.12087}{arXiv:2101.12087}, 2021.
-\bibitem{lint} U. Piterbarg, L. Pinto, and R. Fergus, “Training language models on synthetic edit sequences improves code synthesis,” \href{https://arxiv.org/abs/2410.02749}{arXiv:2410.02749}, 2024.
+\bibitem{tree} Z. Yao, F. F. Xu, P. Yin, H. Sun, and G. Neubig, \href{https://arxiv.org/abs/2101.12087}{“Learning structural edits via incremental tree transformations,”} in \emph{Proc. ICLR}, 2021.
+\bibitem{lint} U. Piterbarg, L. Pinto, and R. Fergus, \href{https://arxiv.org/abs/2410.02749}{“Training language models on synthetic edit sequences improves code synthesis,”} in \emph{Proc. ICLR}, 2025.
 \bibitem{hollosi} G. Holl\'osi, D. Ficzere, and P. Varga, \href{https://doi.org/10.23919/CNSM62983.2024.10814410}{“Generative AI for low-level NETCONF configuration in network management based on YANG models,”} in \emph{Proc. CNSM}, 2024.
 \bibitem{lira} O. G. Lira, O. M. Caicedo, and N. L. S. Da Fonseca, “Network self-configuration based on fine-tuned small language models,” \href{https://arxiv.org/abs/2512.02861}{arXiv:2512.02861}, 2025.
 \bibitem{cegs} J. Liu, L. Chen, D. Li, and Y. Miao, \href{https://www.usenix.org/conference/nsdi25/presentation/liu-jianmin}{“CEGS: Configuration example generalizing synthesizer,”} in \emph{Proc. USENIX NSDI}, 2025.
 \bibitem{firewall} F. Taghiyev and A. Aslanbayli, “Natural language interface for firewall configuration,” \href{https://arxiv.org/abs/2512.10789}{arXiv:2512.10789}, 2025.
 \bibitem{clarify} R. Mondal et al., \href{https://doi.org/10.1145/3772356.3772402}{“Tackling ambiguity in user intent for LLM-based network configuration synthesis,”} in \emph{Proc. HotNets}, 2025.
-\bibitem{tau} S. Yao, N. Shinn, P. Razavi, and K. Narasimhan, “$\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains,” \href{https://arxiv.org/abs/2406.12045}{arXiv:2406.12045}, 2024.
+\bibitem{tau} S. Yao, N. Shinn, P. Razavi, and K. Narasimhan, \href{https://arxiv.org/abs/2406.12045}{“$\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains,”} in \emph{Proc. ICLR}, 2025.
 \end{thebibliography}
 \end{document}
 
