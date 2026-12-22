@@ -5,7 +5,7 @@ This package contains the switch and simulated camera experiments, fitted ridge 
 ## Which paper?
 
 - [Zenodo v1](https://doi.org/10.5281/zenodo.25432034) corresponds to [paper/main.tex](paper/main.tex) and its [archived PDF](paper/main.pdf) in the original handoff.
-- The [seven-page review revision](conference/paper/main.pdf) has [separate source](conference/paper/main.tex). Both manuscripts use the same rows in Tables III and IV. The revision adds a tie-averaged row, a ten-seed table and embedded hardware measurements.
+- The [eight-page review revision](conference/paper/main.pdf) has [separate source](conference/paper/main.tex). Both manuscripts use the same rows in Tables III and IV. The revision adds a tie-averaged row, a ten-seed table and embedded hardware measurements.
 - [hardware/](hardware/README.md) holds the scripts and results for those additions.
 - Each source directory has its own framework.pdf. Run `tectonic main.tex` inside the appropriate directory with IEEEtran available. Use a copy to preserve the supplied PDF.
 - Reference [5] points to the [earlier VLAN adapter study at 33ce7df](https://github.com/aag1091-alt/netconfig-slm/tree/33ce7df55e02bde692b24f01032d8fd1b7e26dc6/yang-learn/edge-study). The two-domain study was added later. Cite its own release or commit separately.
