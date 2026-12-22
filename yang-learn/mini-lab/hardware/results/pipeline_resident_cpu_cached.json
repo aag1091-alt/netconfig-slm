@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "platform": "linux",
+    "machine": "aarch64",
+    "schema_init_seconds": 3.434,
+    "n": 32,
+    "median": 0.8432,
+    "p95": 0.8508,
+    "peak_host": 714116,
+    "peak_child": 0,
+    "agree": 32
+  },
+  "timings": null
+}
