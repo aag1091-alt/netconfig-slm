@@ -8,6 +8,7 @@ NetConfig studies how small models turn network requests into proposed configura
 
 | I want to | Start here |
 |---|---|
+| See where learned decisions help and where rules win | [Mini Tasks v2](mini-tasks/v2/) · [512 requests, eight builds and matched controls](mini-tasks/v2/systems.csv) |
 | Check six small offline network tasks or compare 500K through 10M | [Mini Tasks v1](mini-tasks/v1/) · [Model downloads](https://huggingface.co/aag1091/NetConfig-Mini-Experiments) · [Scores and controls](mini-tasks/v1/mini-scores.csv) |
 | Draft Cisco CLI from English | [Qwen3-4B](https://huggingface.co/aag1091/netconfig-slm-qwen3-4b) and [training examples](https://huggingface.co/datasets/aag1091/netconfig-slm-dataset) |
 | Check YANG settings or propose edits | [Inkling 2 Mini adapters](https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini) |
