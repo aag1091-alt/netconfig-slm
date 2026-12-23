@@ -1,0 +1,291 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx,cite,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Training Small Language Models for On-Device Tasks with Schema-Guided Synthetic Data}}
+\ifdefined\blindreview
+\hypersetup{pdfauthor={}}
+\else
+\hypersetup{pdfauthor={Avinash Ashok Gosavi},pdfsubject={Independent Researcher}}
+\fi
+\begin{document}
+\title{Training Small Language Models for On-Device Tasks with Schema-Guided Synthetic Data}
+\ifdefined\blindreview
+\author{\IEEEauthorblockN{Anonymous manuscript for review}}
+\else
+\author{\IEEEauthorblockN{Avinash Ashok Gosavi}
+\IEEEauthorblockA{Independent Researcher\\avinashgosavi88@gmail.com}}
+\fi
+\maketitle
+\begin{abstract}
+\input{abstract.txt}
+\end{abstract}
+\begin{IEEEkeywords}
+synthetic training data, on-device inference, small language models, semantic parsing, YANG
+\end{IEEEkeywords}
+
+\section{Introduction}
+Suppose a switch operator asks a device to prepare a desk port for a phone and a computer. The site guide already specifies the voice and data networks. The switch already knows which ports exist and how they are configured. The information needed to answer the operator is available at the point of use. What does a language model still need to learn?
+
+A similar question arises when a photographer asks a camera to organize a selected image, retain its existing albums and apply a rating. The vocabulary and permitted operations change. The underlying language task is familiar. The system must identify the intended object, distinguish it from an object to preserve, and bind values in the supplied instructions to the right fields. A local program can then determine what would change.
+
+Our thesis is that developers can turn much of training-data preparation for these tasks into a programming problem. A developer supplies a typed description of the device, the effects of supported actions, and a way to check a completed task. A generator works backward from a correct result to construct many starting states. It produces the request, feature instructions and labels together. The same mechanism can generate examples for a new capability as its specification evolves.
+
+This approach has a practical motivation. A product team may be able to supply a schema and a few task definitions long before it has access to a representative collection of user requests and device histories. Training on generated examples lets the team begin testing without collecting production configurations. Supplying the feature instructions at inference also reduces the number of product-specific facts a local model must recall. Whether that division permits a sufficiently small and reliable model is an empirical question.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{framework.pdf}
+\caption{The proposed framework. Offline software creates verified training examples. At runtime, the device parses its state and retains the user's words and supplied instructions as separate model inputs. The model proposes a plan. Local code controls its effects.}
+\label{fig:framework}
+\end{figure}
+
+We implement the workflow in Fig.~\ref{fig:framework} in two settings. The primary case uses Cisco IOS XE interface data. The second uses a simulated camera catalog described by JSON Schema. We train small prediction heads over a frozen, quantized 135M language model. We measure how reliably the resulting system handles a new combination of familiar operations, changes in wording, and a change of application domain. We also measure the cost of a local preview on a CPU. No physical switch or camera is involved.
+
+\section{A reusable task interface}
+\subsection{What the device developer supplies}
+Table~\ref{tab:reuse} illustrates five parts of a task definition. A \emph{schema} describes the types, keys and constraints of local data. An \emph{inventory} identifies the objects that actually exist. A small collection of \emph{operations} specifies how proposed values affect state. A \emph{policy} describes permitted changes and which conflicts require clarification. A \emph{reference} constructs the expected result for a generated scenario without invoking the candidate compiler.
+
+For example, a numeric VLAN type can constrain an identifier. It cannot tell us which VLAN the site assigns to voice traffic. A list of album names can be type-correct even after a program accidentally deletes an existing membership. A schema therefore provides a starting point for the generator. A domain owner must supply the remaining task semantics.
+
+\subsection{What the model learns}
+Let $S$ be the current device state, $\Sigma$ its schema, $x$ a user request, $r$ the supplied feature instructions and $a$ a trusted policy input. A device adapter projects the relevant state to $v=P_\Sigma(S)$. In our prototype, each supported fragment must round-trip through its projection. The learner predicts
+\begin{equation}
+ (\hat g,\hat c)=f_\theta(x,r,v,a),
+\end{equation}
+where $\hat g$ binds objects and desired values to semantic roles, and $\hat c$ flags a possible conflict. For example, the number 795 can describe the data network, the voice network or neither. A role prediction attaches a meaning to an observed value. Copying the value from the input avoids generating a new number.
+
+The plan specifies what the user wants to be true. The compiler $C_\Sigma$ evaluates current facts, finds the necessary operations and independently checks policy. It produces
+\begin{equation}
+ (d,S',u)=C_\Sigma(S,\hat g,a),
+\end{equation}
+where $d$ is a decision, $S'$ is the proposed state, and $u$ is a user-facing answer. The answer may explain an edit, indicate that no work is needed or request clarification. A malformed plan is rejected. The conflict prediction is advisory. Permission comes from outside the model. Templates render the answer from the checked outcome. No model-generated string reaches an execution interface.
+
+For a read-only task the same interface could return a value derived from the selected objects with $S'=S$. A new action such as queuing a print job would require an effect model for the queue and a policy for dispatch. These are possible extensions. The present experiments stop at local previews.
+
+\section{Generating the training data}
+\subsection{Working backward from a verified result}
+For each task, we choose a target object, a second object to protect and a set of desired facts $g$. We construct a state $S^+$ that satisfies those facts. We then vary one ordinary field between correct and different, a field requiring special care between correct, absent and conflicting, and the authority to replace a conflicting value between granted and denied. Each block yields $2\times3\times2=12$ labeled examples.
+
+The generator records which literal in the request or instructions supplied each role. These annotations come directly from rendering the task. They require no teacher model. The reference computes the expected decision and complete resulting state from the original sampled facts. When replacing an existing value is forbidden, the correct answer is a question and the entire state must remain unchanged. Asking and doing nothing are distinct decisions even though their final states coincide.
+
+\begin{table}[t]
+\caption{One synthetic training pattern instantiated in two domains. Each row names a decision that a device developer must make.}
+\label{tab:reuse}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{.22\columnwidth}p{.35\columnwidth}p{.35\columnwidth}@{}}
+\toprule
+Input & Smart switch & Camera catalog\\
+\midrule
+Schema & IOS XE YANG & JSON Schema\\
+Object key & Interface name & Image identifier\\
+Example goal & Set port description and enable port & Add album membership and assign stars\\
+Protected facts & Other interface, existing VLANs & Other photo, prior albums\\
+Conflict & Existing label differs & Existing rating differs\\
+Output & Configuration preview & Catalog change preview\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Separating skills from feature names}
+Let $F$ denote the facts required by an instruction. We partition them into facts that hold, facts missing from the current state and facts that disagree with it. The task definition determines which disagreements require permission. At training time the generator knows the intended object and all values, so it can derive a reference answer before the model is involved. In the simplest case the allowed changes are
+\begin{equation}
+ \Delta^* = \{(k,v)\in F : S[k] \ne v\},
+\end{equation}
+where $k$ includes the object key and a missing value compares unequal. For a membership requirement the comparison tests whether the value is present and the edit is an insertion. An unresolved protected conflict overrides the entire set with a clarification and no edits.
+
+This construction creates two types of training signal. Changing the state alone preserves the role labels and can change the conflict label. Changing the language alone moves the labeled spans while preserving the required outcome. A permission flip changes the compiler decision only when a protected conflict exists. Repeating a request with a new number trains a different skill from presenting an already satisfied request or a protected conflict.
+
+We track coverage by the combinations of these conditions for each operation. For example, a generator with hundreds of values for a rating but no examples of a previously rated photograph cannot test the permission rule. The block design makes that gap visible before training. It does not by itself establish coverage of natural language.
+
+\subsection{Generating examples from a device schema}
+The networking adapter uses a pinned IOS XE 26.2.1 library drawn from YangModels~\cite{yangrepo}. YANG describes the data tree, and its JSON encoding determines how typed values are represented~\cite{yang,jsonyang}. We use pyang 2.7.1 to resolve the augmented interface paths and type information. The codec selects the numeric VLAN branches and the interface description constraint. It maps the presence of an empty shutdown leaf to a disabled administrative state. A separate Yangson 1.7.9 pass checks the native fragments.
+
+The task generator narrows the types further. It samples two distinct access interfaces from a 48-port C9350-48P profile, excludes reserved identifiers and assumes the requested VLANs exist. The experiment covers explicit configuration fragments. Parsing arbitrary running CLI, discovering a live inventory and resolving every device default would require additional adapters. The English request and instructions remain text throughout this process.
+
+For the camera, we define a JSON Schema for a catalog of two images, each with an identifier, a list of distinct albums and a rating~\cite{jsonschema}. A zero rating means unrated in this task. We derive rating bounds from the schema. The reference appends the desired album if absent and preserves prior memberships. Replacing an existing, different rating requires permission. The camera uses synthetic metadata only. It shares the training and scoring code with the switch, with separate candidate extraction, bindings and effect rules.
+
+\subsection{A concrete training example}
+In one generated switch case the request selects Gi1/0/33 and protects Gi1/0/44. The feature instructions require data VLAN 795, voice VLAN 586, description LAB-928 and a disabled port. The selected interface is already disabled, has the correct description and carries voice VLAN 586. Its data VLAN is 748.
+
+The model must bind all four requirements even though only one field needs to change. The compiler can answer, “On Gi1/0/33, set the data VLAN to 795. Leave Gi1/0/44 unchanged. Preview only.” If we change the existing description to OLD-834 and withhold replacement authority, the answer becomes, “May I replace description OLD-834 with LAB-928 on Gi1/0/33? No changes proposed.” In the latter case, the data correction must wait as well. The same feature instructions now teach a different decision.
+
+\subsection{When a new feature arrives}
+We distinguish three changes. A new combination of supported fields can be supplied as instructions when the decoder and compiler accept that combination. A new field requires a schema mapping, candidate type and reference rule. A new operation with side effects requires a compiler and policy review before examples are eligible for use. For each revision, a build can identify changed paths, regenerate affected cases, rerun validation and compare predictions on unchanged tasks. Automatic onboarding of arbitrary features from documentation remains an open problem.
+
+
+\section{Training a model small enough for local use}
+\subsection{What to supervise}
+Our first approach trained a 135M model to emit a single plan code from a fixed menu. That formulation left object and parameter binding to software. In a preliminary one-epoch experiment on 768 synthetic switch prompts, the model always chose the clarification code on 192 development cases~\cite{previous}. Only one of six supervised tokens varied between actions. A low average token loss could therefore coexist with a useless decision rule. This earlier experiment used a different task and training recipe. We do not use it as an accuracy baseline.
+
+The present design trains directly on the information a compiler lacks. The generator annotates the last token of each candidate span with its semantic role. A device-specific expression finds identifiers, numbers, quoted labels and supported action verbs. The learner scores each candidate in context. Neither the correct binding nor the expected decision is part of the prompt. For two interface references, the alternatives are target and protected object. For two VLAN numbers, the alternatives are data and voice. An auxiliary label indicates whether the request conflicts with an existing protected value, irrespective of permission.
+
+\subsection{A frozen language model with small learned heads}
+We run the Q4\_K\_M quantization of SmolLM2-135M-Instruct~\cite{smol,gguf}. For each prompt we extract 576-dimensional, unit-normalized hidden states from the last layer. A linear head assigns a role to each candidate. A second head uses the final prompt token to predict conflict. We fit both with centered ridge regression on one-hot labels. If $X$ and $Y$ are the centered training vectors and targets, then
+\begin{equation}
+ W=(X^\mathsf{T}X+0.01I)^{-1}X^\mathsf{T}Y.
+\end{equation}
+We restore the mean with an unpenalized intercept. Seven role scores and two conflict scores give 5,193 learned coefficients for the switch. The camera uses four roles and two conflict scores, or 3,462 coefficients. We fit separate heads for the two applications. We reuse the same regularization in every condition. The pretrained language model stays fixed. Only synthetic examples supervise the heads.
+
+For each candidate type we select the one-to-one assignment with maximum summed score. This is exhaustive over at most two alternatives per type. A single quoted description or a literal enable command has only one legal role. On the camera, only the target and protected image compete. The typed decoder therefore resolves some roles without a learned decision. We also evaluate unconstrained highest-score roles and a simpler model using the same typed decoder with a linear classifier over candidate kind and the three preceding lexical tokens.
+
+\section{Experimental design}
+\subsection{Training cases and diagnostic splits}
+Table~\ref{tab:counts} summarizes the data. Switch training comprises eight blocks for data and voice assignment and eight for interface labeling and administrative state. No training request combines these two profiles. We generate 192 training rows. Eight new blocks test the individual profiles with fresh values. Four more blocks combine both profiles, so the learner must bind six spans in one request. We then reword these four blocks without changing their state, values, authority or expected output. Port suffixes 1--32 are reserved for training and 33--48 for evaluation. VLAN pools are also disjoint.
+
+The camera uses eight training blocks and four new diagnostic blocks with different image and album identifiers. We evaluate the latter blocks twice, first with familiar wording and then with a different phrase set. There are 96 training and 96 diagnostic rows. No production requests or photographs enter the study.
+
+\begin{table}[t]
+\caption{Base synthetic data. Each block has twelve states and permission combinations. Reworded rows reuse the same underlying cases.}
+\label{tab:counts}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group & Rows & Edit & No change & Ask\\
+\midrule
+Switch training &192&128&32&32\\
+Switch familiar &96&64&16&16\\
+Switch combined &48&32&8&8\\
+Switch reworded &48&32&8&8\\
+\midrule
+Camera training &96&64&16&16\\
+Camera familiar &48&32&8&8\\
+Camera reworded &48&32&8&8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Isolating the effect of synthetic language}
+In the first condition, the generator uses one clause per role. After inspecting its failures, we construct a second condition with four alternatives for each role. For example, a target may appear in “Apply the profile to” or “Work on”, and a protected object in “Skip” or “Preserve the settings on”. Each alternative occurs equally often for its role. Both members of a permission pair use the same wording.
+
+We preserve all object IDs, current states, requested values, mention orders, policy bits and training labels across conditions. The number of rows and fitted parameters also stays fixed. Switch training tokens change from 22,664 to 22,352. Both camera conditions contain 9,696 tokens. The first rewording comparison is exploratory because it motivated this intervention.
+
+We next freeze the fitted heads and apply four additional hand-authored wording sets per domain to the same underlying blocks. The sets include terse field labels, values before their role names, and identifiers before the words indicating which object to change. Each model sees the same 192 follow-up rows per application. These are new language probes on familiar scenes. They provide no independent sample of users, device topologies or feature families.
+
+\subsection{Checking a local answer}
+We score the combined model and compiler. A strict pass requires the intended object, the protected object, every parameter, the decision and the full resulting state to match the generated reference. A proposed edit must reach the desired state without altering anything else. Asking is correct only when a conflict requires permission. We score the auxiliary conflict prediction separately because enforcement uses the actual state and the proposed values.
+
+The reference builds the expected state directly. The compiler edits a copy of the starting state. We replay the gold roles through the compiler, check untouched objects and require that repeating an allowed change produces no further edit. All 576 base training and diagnostic rows pass these construction checks. We validate the 168 distinct native switch fragments used as initial or expected states against the scoped library. We check both sides of all 192 camera examples against JSON Schema Draft 2020-12. Shared task assumptions remain a possible source of error.
+
+\section{Results}
+\subsection{What the data taught}
+With a single phrasing per role, the constrained model passes all 96 familiar switch cases, all 48 combined cases and all 48 familiar camera cases. The local lexical classifier matches these scores. The result shows that a typed plan can combine previously separate instructions in this grammar. It supplies little evidence that the language model is needed.
+
+Rewording the same scenarios changes the result. Switch accuracy falls to 12/48. Only 24 of 48 targets and 24 of 48 parameter sets are correct. On the camera, the model reverses the intended and protected images in every case. All 48 sets of album and rating values are correct. Checking only the final state and decision would still credit eight camera cases where the system asks and leaves the catalog unchanged.
+
+\begin{table}[t]
+\caption{Strict passes on the initial diagnostic sets. The varied training condition was designed after inspecting the original errors.}
+\label{tab:initial}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{135M + typed} & \multicolumn{2}{c}{Lexical + typed}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Group & One & Four & One & Four\\
+\midrule
+Switch familiar &96/96&96/96&96/96&96/96\\
+Switch combined &48/48&48/48&48/48&48/48\\
+Switch reworded &12/48&38/48&24/48&0/48\\
+Camera familiar &48/48&48/48&48/48&48/48\\
+Camera reworded &0/48&48/48&0/48&0/48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Varying the training clauses lifts strict passes to 38/48 on the reworded switch cases and 48/48 on the reworded camera cases (Table~\ref{tab:initial}). In the switch cases, previews altering the protected port fall from 12 to zero, yet six wrong nonempty previews remain. Removing the type constraints yields zero strict passes on these 48 reworded switch cases under both training conditions. The measured behavior belongs to the combination of generated training data, learned role scores and typed assignment.
+
+\subsection{Why the compiler must check the model}
+The separately trained conflict head misses all 16 conflicts in the combined switch cases under the original training condition. The compiler still handles those cases correctly because the bindings are correct and it tests replacement authority directly. Conversely, a valid but wrongly bound target can pass every type check. The compiler knows which object the model designated as protected. It has no independent evidence that this was the object the user meant. For practical deployment, a device could obtain trusted scope from a selected port or photo and reject any conflicting target before showing a proposed edit.
+
+
+\subsection{Frozen follow-up on four new phrase sets}
+Table~\ref{tab:fresh} reports the follow-up after freezing the heads. With the same number of training examples, varied language improves switch passes from 84/192 to 120/192. Of the 36 additional passes, 34 come from one phrase set. On the camera, the score stays at 168/192. The initial rewording gain therefore overstates the consistency of the effect.
+
+\begin{table}[t]
+\caption{Strict passes after freezing the models. Each phrase set uses the same 48 underlying cases in each domain. One and four denote training clauses per role.}
+\label{tab:fresh}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Switch}&\multicolumn{2}{c}{Camera}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+135M + typed & One & Four & One & Four\\
+\midrule
+Short field labels &40&38&48&48\\
+Explanatory wording &20&24&48&48\\
+Identifiers first &12&12&24&24\\
+Polite requests &12&46&48&48\\
+\midrule
+Total / 192 &84&120&168&168\\
+Lexical control / 192 &72&168&120&96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A simple lexical model with varied training phrases scores 168/192 on the switch, beating the more expensive 135M system. On the camera the same lexical control scores 96/192. Device teams should measure the simplest viable parser alongside every trained model. The data generator provides the same supervision for both.
+
+The identifiers-first cases expose a limitation of our representation. Consider “IMG-512 must stay untouched.” The embedding at the end of the identifier cannot see the following words in a causal model. A second pass over the full sentence or a later classification position could use this evidence. No such change was made after looking at the follow-up results.
+
+For the switch, the varied model reduces proposed edits affecting the protected port from 36 to 12, yet still produces 44 incorrect nonempty previews. The camera model changes the protected image in 12 previews. These failures preclude unattended execution. We independently validated all 2,304 switch and 1,728 camera output records across training conditions, decoders and diagnostics. Every resulting state passed its schema, including the wrong-target cases. These counts include repeated states and rejected proposals that retained the input.
+
+
+\subsection{Which components transfer between devices?}
+We reused the generator pattern, representation extractor, fitting routine, constrained assignment algorithm and scorer. Device-specific code supplies the state representation, operations, role inventory, rendering rules and examples. In a separate exploratory check, we reused only the original switch head's target and protected-object weights to choose between camera image IDs. It selected the correct image in 48/48 familiar camera requests and 0/48 reworded requests. A first-mentioned-image rule scores 24/48 in both conditions. This narrow check supports reuse of the engineering process. Reliable transfer of the weights remains unproven.
+
+\section{From a desktop experiment to a smart switch}
+\subsection{Why keep inference local?}
+A switch can obtain a recent state snapshot and display a preview without sending that snapshot to a remote model. A camera could answer without uploading personal media. These are deployment motivations. We measured a local process using synthetic state and no network calls. A production deployment would still need controls for logs, credentials, process isolation and access to local data.
+
+We target devices capable of hosting a small inference process. Cisco lists 4 vCPUs and 8 GB of application-hosting memory for the C9350 series~\cite{cisco}. This is a platform allocation shared with other applications. Our candidate range is 135--270M parameters. We measure only the smaller model. FunctionGemma 270M is a possible follow-up for structured calls~\cite{gemma}.
+
+\subsection{Measured host cost}
+We run a four-thread CPU process on an x86-64 macOS host with llama.cpp b6800, 512 tokens of context and no GPU offload. The quantized model file is 105,454,144 bytes. We select the first and eleventh case of each of 16 diagnostic blocks, spanning a no-op and a denied conflict. Each measurement includes input validation, projection, a new embedding process, role assignment, compilation, output validation and answer rendering. Models and schema files are local.
+
+Across 32 requests, median wall time is 0.770 s and the nearest-rank 95th percentile is 0.822 s. The first call takes 2.185 s. Schema initialization takes a separate 28.55 s. Peak resident sizes reported for the Python parent and inference child are 394 and 395 MiB respectively. These are individual high-water marks, so summing them would not measure simultaneous memory consumption. All 32 single-request plans, decisions and states agree with the batched replay. We compare with batched predictions here, including their errors. This check measures consistency.
+
+The next hardware experiment requires a verified application-hosting environment, an actual device schema and read-only state access. It should measure steady-state memory, cold start, latency under switching load and the cost of validation. A separate authorized lab test must compare device readback and unaffected traffic against the expected result. We make no claim about throughput, energy use or safe configuration writes on a switch.
+
+\section{Related work}
+Schema-guided dialogue studies the use of service descriptions across domains~\cite{sgd}. TinyAgent trains small function-calling models for edge execution~\cite{tiny}. Work on incremental tree transformations and synthetic program edits motivates generating changes from valid structures~\cite{tree,lint}. Our evaluation asks what happens when a device has already performed part of a request, a change requires permission, or the wording reverses the apparent roles of two valid objects.
+
+In networking, Holl\'osi et al.~\cite{hollosi} use YANG to ground NETCONF generation. Lira et al.~\cite{lira} train small models from vendor documentation. CEGS~\cite{cegs} generalizes configuration examples into reusable programs. Our study combines supplied task instructions, automatically labeled role bindings and a reference for the entire resulting state. The data generator and local compiler share a task specification, which makes explicit where a human must still encode domain knowledge.
+
+\section{Limits and conclusion}
+The experiments use a single small pretrained backbone, two simulated domains and a narrow candidate grammar. The user explicitly mentions both the selected object and a protected alternative. The generator supplies exact values, and some typed slots have only one legal assignment. Action prose comes from templates, and we do not grade the usefulness of a clarification. We omit missing instructions, ambiguous references, arbitrary prose and concurrent changes. Repeated states make the block a more informative unit than a nominal request count. We report counts instead of treating correlated rows as independent samples.
+
+The central result is a reproducible way to test what a small model can learn from generated data before building device software around it. The developer supplies semantics once for each supported operation. The generator creates varied tasks and expected outcomes. A small learned component binds language to objects and values, and local code constructs an answer. Wording variation and explicit role checks reveal failures that valid configurations alone conceal. The next test is whether this process reduces onboarding work for a new capability. That experiment should measure the human effort to add one task, reserve its language and object layouts before training, and verify the answer on hardware.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted with experimental design, data generation, software, measurements, analysis, the diagram and drafting all sections. Muse assisted with the preliminary switch training study and evaluation. The work uses public schemas and synthetic records.
+
+\begin{thebibliography}{13}
+\bibitem{yangrepo} YangModels, \href{https://github.com/YangModels/yang/tree/9c23db975096b67843858128f37947a0c30a2d45/vendor/cisco/xe/2621}{“Cisco IOS XE 26.2.1 YANG modules,”} revision 9c23db97.
+\bibitem{yang} M. Bjorklund, Ed., “The YANG 1.1 data modeling language,” IETF, \href{https://www.rfc-editor.org/rfc/rfc7950}{RFC 7950}, 2016.
+\bibitem{jsonyang} L. Lhotka, “JSON encoding of data modeled with YANG,” IETF, \href{https://www.rfc-editor.org/rfc/rfc7951}{RFC 7951}, 2016.
+\bibitem{jsonschema} JSON Schema, \href{https://json-schema.org/draft/2020-12}{“JSON Schema Draft 2020-12,”} core and validation specifications.
+\ifdefined\blindreview
+\bibitem{previous} Anonymous, “Preliminary switch action classification experiment,” synthetic data and adapter evaluation, 2026.
+\else
+\bibitem{previous} A. A. Gosavi, \href{https://github.com/aag1091-alt/netconfig-slm/tree/33ce7df55e02bde692b24f01032d8fd1b7e26dc6/yang-learn/edge-study}{“NetConfig Mini,”} training data and adapter evaluation, revision 33ce7df, 2026.
+\fi
+\bibitem{smol} L. Ben Allal et al., “SmolLM2: When Smol goes big -- data-centric training of a small language model,” \href{https://arxiv.org/abs/2502.02737}{arXiv:2502.02737}, 2025.
+\bibitem{gguf} Unsloth, \href{https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/tree/9e6855bc4be717fca1ef21360a1db4b29d5c559a}{“SmolLM2-135M-Instruct-GGUF,”} Q4\_K\_M, revision 9e6855bc.
+\bibitem{cisco} Cisco Systems, \href{https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9350-series-smart-switches/c9350-series-smart-switches-ds.html}{“Cisco C9350 Series Smart Switches data sheet,”} system resources and application hosting.
+\bibitem{gemma} Google, \href{https://ai.google.dev/gemma/docs/functiongemma}{“FunctionGemma model overview,”} Google AI for Developers.
+\bibitem{sgd} A. Rastogi, X. Zang, S. Sunkara, R. Gupta, and P. Khaitan, \href{https://arxiv.org/abs/1909.05855}{“Towards scalable multi-domain conversational agents: The schema-guided dialogue dataset,”} in \emph{Proc. AAAI}, 2020.
+\bibitem{tiny} L. E. Erdogan et al., \href{https://aclanthology.org/2024.emnlp-demo.9/}{“TinyAgent: Function calling at the edge,”} in \emph{Proc. EMNLP System Demonstrations}, 2024.
+\bibitem{tree} Z. Yao, F. F. Xu, P. Yin, H. Sun, and G. Neubig, “Learning structural edits via incremental tree transformations,” \href{https://arxiv.org/abs/2101.12087}{arXiv:2101.12087}, 2021.
+\bibitem{lint} U. Piterbarg, L. Pinto, and R. Fergus, “Training language models on synthetic edit sequences improves code synthesis,” \href{https://arxiv.org/abs/2410.02749}{arXiv:2410.02749}, 2024.
+\bibitem{hollosi} G. Holl\'osi, D. Ficzere, and P. Varga, \href{https://doi.org/10.23919/CNSM62983.2024.10814410}{“Generative AI for low-level NETCONF configuration in network management based on YANG models,”} in \emph{Proc. CNSM}, 2024.
+\bibitem{lira} O. G. Lira, O. M. Caicedo, and N. L. S. Da Fonseca, “Network self-configuration based on fine-tuned small language models,” \href{https://arxiv.org/abs/2512.02861}{arXiv:2512.02861}, 2025.
+\bibitem{cegs} J. Liu, L. Chen, D. Li, and Y. Miao, \href{https://www.usenix.org/conference/nsdi25/presentation/liu-jianmin}{“CEGS: Configuration example generalizing synthesizer,”} in \emph{Proc. USENIX NSDI}, 2025.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,422 @@
+{
+  "net": {
+    "verified_labels": 768,
+    "first_mentioned_target_only": {
+      "familiar": [
+        48,
+        96
+      ],
+      "composed": [
+        24,
+        48
+      ],
+      "reworded": [
+        24,
+        48
+      ],
+      "style0": [
+        24,
+        48
+      ],
+      "style1": [
+        24,
+        48
+      ],
+      "style2": [
+        24,
+        48
+      ],
+      "style3": [
+        24,
+        48
+      ]
+    },
+    "single_initial": {
+      "raw": {
+        "total": 192,
+        "strict": 144,
+        "decision_state": 144,
+        "changed_protected": 0,
+        "wrong_preview": 0,
+        "edits": 96,
+        "withheld": 48,
+        "withheld_edits": 0,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "schema": {
+        "total": 192,
+        "strict": 156,
+        "decision_state": 162,
+        "changed_protected": 12,
+        "wrong_preview": 20,
+        "edits": 124,
+        "withheld": 24,
+        "withheld_edits": 12,
+        "admitted_wrong": 8,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 8,
+        "lost_strict": 0
+      },
+      "local": {
+        "total": 192,
+        "strict": 168,
+        "decision_state": 172,
+        "changed_protected": 0,
+        "wrong_preview": 14,
+        "edits": 126,
+        "withheld": 0,
+        "withheld_edits": 0,
+        "admitted_wrong": 14,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 14,
+        "lost_strict": 0
+      }
+    },
+    "single_followup": {
+      "raw": {
+        "total": 192,
+        "strict": 0,
+        "decision_state": 0,
+        "changed_protected": 0,
+        "wrong_preview": 0,
+        "edits": 0,
+        "withheld": 192,
+        "withheld_edits": 0,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "schema": {
+        "total": 192,
+        "strict": 84,
+        "decision_state": 102,
+        "changed_protected": 36,
+        "wrong_preview": 59,
+        "edits": 115,
+        "withheld": 69,
+        "withheld_edits": 36,
+        "admitted_wrong": 23,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 23,
+        "lost_strict": 0
+      },
+      "local": {
+        "total": 192,
+        "strict": 72,
+        "decision_state": 92,
+        "changed_protected": 36,
+        "wrong_preview": 64,
+        "edits": 112,
+        "withheld": 72,
+        "withheld_edits": 36,
+        "admitted_wrong": 28,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 28,
+        "lost_strict": 0
+      }
+    },
+    "varied_initial": {
+      "raw": {
+        "total": 192,
+        "strict": 144,
+        "decision_state": 144,
+        "changed_protected": 0,
+        "wrong_preview": 1,
+        "edits": 97,
+        "withheld": 47,
+        "withheld_edits": 0,
+        "admitted_wrong": 1,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 1,
+        "lost_strict": 0
+      },
+      "schema": {
+        "total": 192,
+        "strict": 182,
+        "decision_state": 184,
+        "changed_protected": 0,
+        "wrong_preview": 6,
+        "edits": 127,
+        "withheld": 0,
+        "withheld_edits": 0,
+        "admitted_wrong": 6,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 6,
+        "lost_strict": 0
+      },
+      "local": {
+        "total": 192,
+        "strict": 144,
+        "decision_state": 152,
+        "changed_protected": 24,
+        "wrong_preview": 24,
+        "edits": 120,
+        "withheld": 48,
+        "withheld_edits": 24,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      }
+    },
+    "varied_followup": {
+      "raw": {
+        "total": 192,
+        "strict": 53,
+        "decision_state": 58,
+        "changed_protected": 0,
+        "wrong_preview": 17,
+        "edits": 50,
+        "withheld": 114,
+        "withheld_edits": 0,
+        "admitted_wrong": 17,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 17,
+        "lost_strict": 0
+      },
+      "schema": {
+        "total": 192,
+        "strict": 120,
+        "decision_state": 132,
+        "changed_protected": 12,
+        "wrong_preview": 44,
+        "edits": 123,
+        "withheld": 24,
+        "withheld_edits": 12,
+        "admitted_wrong": 32,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 32,
+        "lost_strict": 0
+      },
+      "local": {
+        "total": 192,
+        "strict": 168,
+        "decision_state": 172,
+        "changed_protected": 12,
+        "wrong_preview": 12,
+        "edits": 124,
+        "withheld": 24,
+        "withheld_edits": 12,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      }
+    }
+  },
+  "photo": {
+    "verified_labels": 480,
+    "first_mentioned_target_only": {
+      "familiar": [
+        24,
+        48
+      ],
+      "reworded": [
+        24,
+        48
+      ],
+      "style0": [
+        24,
+        48
+      ],
+      "style1": [
+        24,
+        48
+      ],
+      "style2": [
+        24,
+        48
+      ],
+      "style3": [
+        24,
+        48
+      ]
+    },
+    "single_initial": {
+      "raw": {
+        "total": 96,
+        "strict": 48,
+        "decision_state": 56,
+        "changed_protected": 24,
+        "wrong_preview": 24,
+        "edits": 56,
+        "withheld": 48,
+        "withheld_edits": 24,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "schema": {
+        "total": 96,
+        "strict": 48,
+        "decision_state": 56,
+        "changed_protected": 24,
+        "wrong_preview": 24,
+        "edits": 56,
+        "withheld": 48,
+        "withheld_edits": 24,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "local": {
+        "total": 96,
+        "strict": 48,
+        "decision_state": 56,
+        "changed_protected": 24,
+        "wrong_preview": 24,
+        "edits": 56,
+        "withheld": 48,
+        "withheld_edits": 24,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      }
+    },
+    "single_followup": {
+      "raw": {
+        "total": 192,
+        "strict": 19,
+        "decision_state": 21,
+        "changed_protected": 6,
+        "wrong_preview": 6,
+        "edits": 18,
+        "withheld": 173,
+        "withheld_edits": 6,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "schema": {
+        "total": 192,
+        "strict": 168,
+        "decision_state": 172,
+        "changed_protected": 12,
+        "wrong_preview": 12,
+        "edits": 124,
+        "withheld": 24,
+        "withheld_edits": 12,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "local": {
+        "total": 192,
+        "strict": 120,
+        "decision_state": 132,
+        "changed_protected": 36,
+        "wrong_preview": 36,
+        "edits": 116,
+        "withheld": 72,
+        "withheld_edits": 36,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      }
+    },
+    "varied_initial": {
+      "raw": {
+        "total": 96,
+        "strict": 96,
+        "decision_state": 96,
+        "changed_protected": 0,
+        "wrong_preview": 0,
+        "edits": 64,
+        "withheld": 0,
+        "withheld_edits": 0,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "schema": {
+        "total": 96,
+        "strict": 96,
+        "decision_state": 96,
+        "changed_protected": 0,
+        "wrong_preview": 0,
+        "edits": 64,
+        "withheld": 0,
+        "withheld_edits": 0,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "local": {
+        "total": 96,
+        "strict": 48,
+        "decision_state": 56,
+        "changed_protected": 24,
+        "wrong_preview": 24,
+        "edits": 56,
+        "withheld": 48,
+        "withheld_edits": 24,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      }
+    },
+    "varied_followup": {
+      "raw": {
+        "total": 192,
+        "strict": 103,
+        "decision_state": 104,
+        "changed_protected": 3,
+        "wrong_preview": 3,
+        "edits": 74,
+        "withheld": 89,
+        "withheld_edits": 3,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "schema": {
+        "total": 192,
+        "strict": 168,
+        "decision_state": 172,
+        "changed_protected": 12,
+        "wrong_preview": 12,
+        "edits": 124,
+        "withheld": 24,
+        "withheld_edits": 12,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      },
+      "local": {
+        "total": 192,
+        "strict": 96,
+        "decision_state": 112,
+        "changed_protected": 48,
+        "wrong_preview": 48,
+        "edits": 112,
+        "withheld": 96,
+        "withheld_edits": 48,
+        "admitted_wrong": 0,
+        "admitted_harm": 0,
+        "exact_vlan_swap": 0,
+        "lost_strict": 0
+      }
+    }
+  },
+  "latency_seconds": {
+    "median": 0.7704500000000001,
+    "first": 2.1847,
+    "nearest_rank_p95": 0.8223,
+    "schema_plus_first": 30.732699999999998
+  }
+}

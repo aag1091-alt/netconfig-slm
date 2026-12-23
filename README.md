@@ -11,6 +11,7 @@ NetConfig studies how small models turn network requests into proposed configura
 | Draft Cisco CLI from English | [Qwen3-4B](https://huggingface.co/aag1091/netconfig-slm-qwen3-4b) and [training examples](https://huggingface.co/datasets/aag1091/netconfig-slm-dataset) |
 | Check YANG settings or propose edits | [Inkling 2 Mini adapters](https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini) |
 | Compare models on 648 cases | [Stateful Bench](https://github.com/aag1091-alt/netconfig-stateful-bench) and [NetConfEval instructions](https://github.com/aag1091-alt/netconfig-stateful-bench/blob/main/NETCONFEVAL.md) |
+| Reproduce Tables III and IV and the embedded hardware results | [Mini lab](yang-learn/mini-lab/README.md), [hardware](yang-learn/mini-lab/hardware/README.md) and [paper sources](paper/README.md) |
 | Explore small VLAN planners | [Mini study](yang-learn/edge-study/README.md) and [training tools](yang-learn/edge-training/README.md) |
 | Try an agent in a simulator | [OpenEnv](https://github.com/aag1091-alt/netconfig-openenv) |
 

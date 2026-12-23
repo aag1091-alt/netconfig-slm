@@ -1,0 +1,20 @@
+{
+  "unique_valid_native_fragments": 168,
+  "rows": 384,
+  "by_decision": {
+    "train_keep": 32,
+    "train_edit": 128,
+    "train_ask": 32,
+    "familiar_keep": 16,
+    "familiar_edit": 64,
+    "familiar_ask": 16,
+    "composed_keep": 8,
+    "composed_edit": 32,
+    "composed_ask": 8,
+    "reworded_keep": 8,
+    "reworded_edit": 32,
+    "reworded_ask": 8
+  },
+  "previews_checked": 576,
+  "unique_fragments_including_previews": 182
+}

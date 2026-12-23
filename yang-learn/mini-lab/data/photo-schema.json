@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "patternProperties": {
+    "^IMG-[0-9]+$": {
+      "type": "object",
+      "properties": {
+        "albums": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[0-9]+$"
+          }
+        },
+        "stars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "albums",
+        "stars"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "minProperties": 2,
+  "maxProperties": 2,
+  "additionalProperties": false
+}
