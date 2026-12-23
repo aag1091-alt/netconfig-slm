@@ -34,6 +34,8 @@ There are eight pairs per family. One point requires an exact, typed answer. A p
 
 ## Replay the Mini systems
 
+The [current download list](releases/latest.json) pins one file per size and a shared runner. Git tags [mini-5m-v10](https://github.com/aag1091-alt/netconfig-slm/blob/mini-5m-v10/mini-tasks/v1/releases/latest.json) and [mini-5m-v07](https://github.com/aag1091-alt/netconfig-slm/blob/mini-5m-v07/mini-tasks/v1/releases/mini-5m-v07.json) identify the latest 5M and the earlier reference. The manifests include immutable Hugging Face URLs and [checksums](mini-SHA256SUMS.txt).
+
 Get [one weight file and the shared runner](https://huggingface.co/aag1091/NetConfig-Mini-Experiments). Verify the checksums, unzip the runner to a trusted folder called `runner` and put the weight file next to `engine.py`. The model needs PyTorch, tokenizers and safetensors. The fixed controls need only the runner source and Python.
 
 ```sh
