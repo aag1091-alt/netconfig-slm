@@ -1,7 +1,7 @@
 # Verification — YANG coverage dashboard
 
-What was checked, how, and the numbers. All commands run from the
-repo root on the `coverage-dashboard` branch.
+The original checks ran from the repository root on the archived
+`coverage-dashboard` branch. The fixture tests now live on `main`.
 
 ## 1. Fixture tests (pure logic)
 

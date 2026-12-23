@@ -1,5 +1,22 @@
 # Research changes
 
+## 2026-12-22 | Consolidated research on `main`
+
+- [Paper sources](paper/README.md), [replay code and hardware results](yang-learn/mini-lab/README.md), the [1M benchmark kit](yang-learn/jetson-mini-1m/README.md) and the [VLAN experiments](yang-learn/edge-study/TRAINING.md) now share one working branch. Run the 1M benchmark from `yang-learn/jetson-mini-1m/`.
+- The [coverage dashboard](https://aag1091-alt.github.io/netconfig-slm/) still deploys from `gh-pages`.
+- The paper citations retain their original Git revisions [33ce7df](https://github.com/aag1091-alt/netconfig-slm/tree/33ce7df55e02bde692b24f01032d8fd1b7e26dc6) and [e79caf0](https://github.com/aag1091-alt/netconfig-slm/tree/e79caf050011f234c44d904d7c04ec62b66a9ce8).
+
+### Finding a retired branch
+
+Each retired branch has a [tag](https://github.com/aag1091-alt/netconfig-slm/tags) named `archive/2026-12-22/<former-branch-name>`. To inspect a snapshot in a separate directory, run these commands from a clone.
+
+```sh
+git fetch origin --tags
+git worktree add --detach ../edge-snapshot refs/tags/archive/2026-12-22/muse/edge-v2
+```
+
+The example snapshot contains the historical run logs referenced in the VLAN reports. The blinded review handoff stays in its own snapshot, outside the training tree. Keep its evaluation cases out of model development. If you have work based on the old attribution history, save your changes and apply only your unpublished commits to a fresh checkout of `main`.
+
 ## 2026-12-20 | Two-domain manuscript reproduction
 
 - Preserved revision 33ce7df and its earlier VLAN adapter study cited in reference [5].

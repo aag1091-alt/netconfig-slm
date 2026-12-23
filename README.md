@@ -17,7 +17,7 @@ NetConfig studies how small models turn network requests into proposed configura
 | Explore small VLAN planners | [Mini study](yang-learn/edge-study/README.md) and [training tools](yang-learn/edge-training/README.md) |
 | Try an agent in a simulator | [OpenEnv](https://github.com/aag1091-alt/netconfig-openenv) |
 
-The historical training notes refer to raw run logs kept outside this combined tree. See the [published comparison](yang-learn/edge-study/tinker-comparison/README.md) for the reported results.
+See the [archive guide](CHANGELOG.md) for earlier branches, cited revisions and raw run logs. See the [published comparison](yang-learn/edge-study/tinker-comparison/README.md) for the reported results.
 
 ## How a planner works
 
