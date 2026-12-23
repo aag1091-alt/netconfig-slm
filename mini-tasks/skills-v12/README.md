@@ -2,7 +2,7 @@
 
 The 5M build passed 508/512 complete drafts on [Mini Tasks v2](../v2/) and 252/256 pairs. Handwritten rules with the same new preprocessing passed 504/512 and 248 pairs. The model prevented eight unwanted edits and held back four permitted ones. All four misses used the same confirmation wording.
 
-[Download a build](https://huggingface.co/aag1091/NetConfig-Mini-1M) · [Scores](mini-skills-v12.csv) · [Family breakdown](families.csv) · [All controls](systems.csv) · [Verified downloads](release.json)
+[Qwen and SmolLM2 results](CLOUD.md) · [Download a build](https://huggingface.co/aag1091/NetConfig-Mini-1M) · [Scores](mini-skills-v12.csv) · [Family breakdown](families.csv) · [All controls](systems.csv) · [Verified downloads](release.json)
 
 ## Run offline
 
