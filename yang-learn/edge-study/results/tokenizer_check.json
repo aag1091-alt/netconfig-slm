@@ -1,0 +1,40 @@
+{
+  "all_checks_passed": true,
+  "chat_template_source": "tokenizer.apply_chat_template (model's own)",
+  "eos_token": "<|im_end|>",
+  "eos_token_id": 2,
+  "max_len_chosen": 320,
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "records_over_max_len": 0,
+  "splits": {
+    "dev": {
+      "id_in_input": 0,
+      "len_max": 317,
+      "len_mean": 310.5416666666667,
+      "len_min": 302,
+      "len_p50": 312,
+      "len_p95": 316,
+      "len_p99": 317,
+      "mask_boundary_failures": 0,
+      "records": 192,
+      "single_pass_prefix_mismatches": 0,
+      "supervised_span_failures": 0,
+      "target_in_prefix": 0
+    },
+    "train": {
+      "id_in_input": 0,
+      "len_max": 313,
+      "len_mean": 305.65625,
+      "len_min": 297,
+      "len_p50": 306,
+      "len_p95": 312,
+      "len_p99": 313,
+      "mask_boundary_failures": 0,
+      "records": 768,
+      "single_pass_prefix_mismatches": 0,
+      "supervised_span_failures": 0,
+      "target_in_prefix": 0
+    }
+  },
+  "train_len_max": 313
+}

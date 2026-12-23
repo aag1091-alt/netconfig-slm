@@ -1,0 +1,51 @@
+{
+  "config": {
+    "batch_size": 4,
+    "effective_batch": 16,
+    "epochs": 1.0,
+    "grad_accum": 4,
+    "learning_rate": 0.001,
+    "load_in_4bit": false,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "lora_r": 16,
+    "loss": "completion-only (prompt tokens -100; '{\"plan\": n}' + EOS supervised)",
+    "lr_scheduler_type": "linear",
+    "max_grad_norm": 1.0,
+    "max_len": 320,
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "output_dir": "runs/unsloth-smollm2-135m",
+    "seed": 1234,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "train_file": "/content/netconfig-slm/yang-learn/edge-study/unsloth/data_prepared/train_prepared.jsonl",
+    "train_file_sha256": "ced7227e10bd991b16ff674443329a9fe217f3a76710253a4c5cbe7e3c82ce8b",
+    "warmup_steps": 0
+  },
+  "dataset": {
+    "max_tokens_seen": 313,
+    "records": 768,
+    "supervised_tokens_total": 4608
+  },
+  "framework": "unsloth FastLanguageModel + trl SFTTrainer",
+  "gpu": {
+    "compute_capability": [
+      7,
+      5
+    ],
+    "name": "Tesla T4"
+  },
+  "precision": {
+    "load_dtype": "float16",
+    "precision": "fp16",
+    "sft_bf16": false,
+    "sft_fp16": true
+  }
+}

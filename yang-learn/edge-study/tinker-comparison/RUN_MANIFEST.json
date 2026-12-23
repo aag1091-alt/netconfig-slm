@@ -1,0 +1,31 @@
+{
+  "label": "Tinker comparison (edge study v1, free backbone)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "data_file": "train_chat.jsonl (from frozen ../data/train.jsonl, 768 records, hash-verified)",
+  "seed": 1234,
+  "epochs": 1,
+  "batch_size": 32,
+  "expected_steps": 24,
+  "learning_rate": 0.00054,
+  "lr_schedule": "linear",
+  "lora_rank": 32,
+  "lora_alpha": "server default (= rank) as in prior runs",
+  "max_length": 4096,
+  "renderer": "tml_v0",
+  "train_on_what": "ALL_ASSISTANT_MESSAGES",
+  "started_at": "2026-12-19T07:27:41Z",
+  "finished_at": "2026-12-19T07:30:57Z",
+  "steps_completed": 24,
+  "first_step_loss": 2.3093714714050293,
+  "final_step_loss": 0.00045089839841239154,
+  "final_checkpoint": {
+    "name": "final",
+    "batch": 0,
+    "epoch": 1,
+    "state_path": "tinker://b6219eee-a9b4-5182-9e2a-a0c9652f7aa1:train:0/weights/final",
+    "sampler_path": "tinker://b6219eee-a9b4-5182-9e2a-a0c9652f7aa1:train:0/sampler_weights/final",
+    "elapsed_tokens": 254784
+  },
+  "loss_metric": "train_mean_nll (per-token NLL over supervised completion tokens)",
+  "loss_note": "The training process's first manifest write misread the loss key (num_loss_tokens); values here are recomputed directly from run-logs/metrics.jsonl and train_tinker.py is fixed."
+}

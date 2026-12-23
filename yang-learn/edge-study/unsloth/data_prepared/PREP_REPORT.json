@@ -1,0 +1,73 @@
+{
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "max_len": 320,
+  "checks": {
+    "train_sha256_matches_corpus_json": true,
+    "dev_sha256_matches_corpus_json": true,
+    "train_count_768": true,
+    "dev_count_192": true,
+    "ids_disjoint": true,
+    "exact_prompt_overlap_zero": true,
+    "mask_and_render_failures_zero": true,
+    "truncation_zero_at_max_len": true
+  },
+  "source_sha256": {
+    "train": "d0f051c86243ad9fa36108cf40dc5c4fe65cb43376420d9122701ea523250751",
+    "dev": "abbe12605b4ff22886db9f124a963ec03d88092959c66b66c280fe199b697286"
+  },
+  "counts": {
+    "train": 768,
+    "dev": 192
+  },
+  "mask_failures": [],
+  "over_len_records": [],
+  "prompt_token_lengths": {
+    "min": 291,
+    "p50": 300,
+    "p95": 306,
+    "max": 307,
+    "mean": 299.66
+  },
+  "full_token_lengths": {
+    "min": 297,
+    "p50": 306,
+    "p95": 312,
+    "max": 313,
+    "mean": 305.66
+  },
+  "supervised_tokens_per_example": {
+    "min": 6,
+    "p50": 6,
+    "p95": 6,
+    "max": 6,
+    "mean": 6.0
+  },
+  "supervised_tokens_total": 4608,
+  "plan_histogram_train": {
+    "0": 64,
+    "1": 64,
+    "2": 96,
+    "3": 96,
+    "4": 64,
+    "5": 64,
+    "6": 96,
+    "7": 96,
+    "8": 128
+  },
+  "plan_histogram_dev": {
+    "0": 16,
+    "1": 16,
+    "2": 24,
+    "3": 24,
+    "4": 16,
+    "5": 16,
+    "6": 24,
+    "7": 24,
+    "8": 32
+  },
+  "prepared_sha256": {
+    "train_prepared.jsonl": "ced7227e10bd991b16ff674443329a9fe217f3a76710253a4c5cbe7e3c82ce8b",
+    "dev_prepared.jsonl": "c073d6cf28cd38cadef33b067d4a0e50cd9f72849339971b2b8bdc5a1a64d907"
+  },
+  "all_checks_passed": true
+}

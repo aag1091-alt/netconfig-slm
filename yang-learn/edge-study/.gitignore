@@ -1,0 +1,8 @@
+# edge-study local run state — never committed (weights, envs, caches).
+# Code, configs, logs (train_log.jsonl / run_summary.json are copied to
+# results/ for the record) and result JSONs ARE committed; see TRAINING.md.
+.venv/
+vendor/
+runs/
+__pycache__/
+*.pyc

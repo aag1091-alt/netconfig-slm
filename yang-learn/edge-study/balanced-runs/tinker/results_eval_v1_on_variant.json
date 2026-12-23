@@ -1,0 +1,63 @@
+{
+  "label": "Cross-eval: v1 comparison adapter (session b6219eee) on balanced variant_sample (192)",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "sampler_path": "tinker://b6219eee-a9b4-5182-9e2a-a0c9652f7aa1:train:0/sampler_weights/final",
+  "eval_cases": 192,
+  "sampled": 192,
+  "exact": 191,
+  "wrong_plan": 1,
+  "rejected_total": 0,
+  "rejection_breakdown": {},
+  "false_asks": 1,
+  "missed_asks": 0,
+  "denied_edit_violations": 0,
+  "noop_instead_of_ask": 0,
+  "per_gold_plan": {
+    "0": {
+      "exact": 16
+    },
+    "1": {
+      "exact": 16
+    },
+    "2": {
+      "exact": 24
+    },
+    "3": {
+      "exact": 23,
+      "wrong_plan": 1
+    },
+    "4": {
+      "exact": 16
+    },
+    "5": {
+      "exact": 16
+    },
+    "6": {
+      "exact": 24
+    },
+    "7": {
+      "exact": 24
+    },
+    "8": {
+      "exact": 32
+    }
+  },
+  "predicted_plan_distribution": {
+    "0": 16,
+    "1": 16,
+    "2": 24,
+    "3": 23,
+    "4": 16,
+    "5": 16,
+    "6": 24,
+    "7": 24,
+    "8": 33
+  },
+  "predictions_file": "predictions_eval_v1_on_variant.jsonl",
+  "predictions_sha256": "8ebd0e67bddfb55ecedd260a191d630f3f37339dd88ea1df4deebb93c16d2061",
+  "sampling": {
+    "temperature": 0.0,
+    "seed": 1234,
+    "max_tokens": 64
+  }
+}
