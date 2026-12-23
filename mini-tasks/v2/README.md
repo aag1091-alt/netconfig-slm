@@ -1,5 +1,7 @@
 # Mini Tasks v2
 
+[Later comparison with repaired inputs and separately loadable skills](../skills-v12/). The original eight-system results below remain unchanged.
+
 **Where do the weights help?** On these 512 synthetic requests, both leading Mini builds got 456 full drafts right. The strongest constant got 344. A short handwritten rule using the same symbols as the model got 476. The advantage of the learned decision was narrower. It let fewer unwanted edits through.
 
 [Run the test](#run-locally) · [Frozen comparison plan](PROTOCOL.md) · [All controls](systems.csv) · [Errors by task](families.csv) · [Earlier v1 test](../v1/)

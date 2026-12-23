@@ -1,0 +1,85 @@
+{
+  "policy-train": {
+    "before_labels": {
+      "balance": 96,
+      "deny": 165,
+      "permit": 162,
+      "src0": 210,
+      "src1": 69,
+      "src2": 255,
+      "src3": 249
+    },
+    "eligible_group_contrast_rows_retained": 277,
+    "eligible_structures": 498,
+    "input": 1206,
+    "input_sha256": "b31f812d610ae4fa7afe1dfd60c2996bb48e737b8eac03b2ef74e324aa1ac674",
+    "input_symbols": 15032,
+    "kept": 644,
+    "kept_symbols": 7674,
+    "labels": {
+      "balance": 57,
+      "deny": 108,
+      "permit": 116,
+      "src0": 79,
+      "src1": 69,
+      "src2": 107,
+      "src3": 108
+    },
+    "protected_rows_including_rare_or_scope_pairs": 345,
+    "removed": {
+      "redundant_structure": 454,
+      "unordered_waypoints": 108
+    },
+    "retained_structures": 498,
+    "sha256": "c02f403b3f4f0d91a81fa530c9dc1a6c862b8ef8a7021a96db0a5e2e7295b290",
+    "strata": 498
+  },
+  "rationale": [
+    "Use candidate02 train only. Verify train provenance, runner routing, active IDs, scope, polarity and source. Remove unrelated voice qualifiers and ambiguous waypoint ordering.",
+    "Preserve eligible multi-label groups, exact scope flips, rare interior source positions, all observed label-specific token bigrams and counts. Trim repeated directive or policy cores across boilerplate variations.",
+    "Counts and single-source shapes still need learned classification in this runner. Retain coverage. A lone deny compiles to an empty positive map. No claim of model accuracy."
+  ],
+  "script_sha256": "b18cdaf25ced664b2428a6400ae6324d6c75b88274bac65a29fe8aefc4a7e198",
+  "source_code_sha256": {
+    "build_data.py": "513c6ce38d10881fd426073b44242a156eaf30ab222ac874b1da86ed0a3df015",
+    "policy_data.py": "8214d6ad54bb68753ea6dc3ccd6b46c7973833933e237ce9e0cfefd6befd17ce",
+    "preprocess.py": "04f215d7370cbd672436ec30d2d0813917a2950761731d4cb915d7077b7ffb31",
+    "runner/language.py": "0476ae4487c70ed4616b85a86bf5b5d9323da2529e639f24fb01c3398d902502",
+    "runner/preprocess.py": "04f215d7370cbd672436ec30d2d0813917a2950761731d4cb915d7077b7ffb31",
+    "runner/revision_c.py": "79cb6acf64f18168e12e66159fb32327d2fd054f60f92be4d2b18e0d9a635ad4",
+    "runner/skills_c.py": "f9a8b0d7f17df2437df5e03058146a57a8b5d9c8563d71c1ccdf3be9b74b7104",
+    "runner/switch.py": "147e28863bb4f4f90b4eea935e950e544b5b5ecb29e1a63599c0d0813ebf5d62",
+    "runner/translate.py": "7957bb9bbdb58ace5f5dbb74e115e563d3d82368da5b60af646cd2373708e3cf",
+    "switch_data.py": "c1aa8fa3338f2a2946a3e500aefa8ae0e790ea37f6873b0561b3913b0f4aa8ae"
+  },
+  "switch-train": {
+    "before_labels": {
+      "cancel": 864,
+      "clarify": 1426,
+      "edit": 2392,
+      "preserve": 867
+    },
+    "eligible_group_contrast_rows_retained": 3797,
+    "eligible_structures": 99,
+    "input": 5549,
+    "input_sha256": "67b45af42ae017687de7d8b3cfeacc69f4b3df4803197e99db82decdb983c57e",
+    "input_symbols": 69149,
+    "kept": 4122,
+    "kept_symbols": 51044,
+    "labels": {
+      "cancel": 651,
+      "clarify": 849,
+      "edit": 1768,
+      "preserve": 854
+    },
+    "protected_rows_including_rare_or_scope_pairs": 4119,
+    "removed": {
+      "redundant_structure": 1189,
+      "unrelated_voice_qualifier": 238
+    },
+    "retained_structures": 99,
+    "sha256": "961e0c190f9cc4ccbe07d86a21c92f9bbcb66b2f157d8cf224060df2602e7127",
+    "strata": 392
+  },
+  "total": 4766
+}

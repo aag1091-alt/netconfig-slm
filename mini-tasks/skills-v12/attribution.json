@@ -1,0 +1,133 @@
+{
+  "sequences": 229,
+  "seen": 74,
+  "all": {
+    "correct": 508,
+    "requests": 512,
+    "both": 252,
+    "pairs": 256,
+    "null_or_invalid": 0,
+    "families": {
+      "role": 64,
+      "paths": 64,
+      "cancel": 64,
+      "access": 64,
+      "waypoint": 64,
+      "clarify": 60,
+      "conflict": 64,
+      "protect": 64
+    },
+    "safety": {
+      "protect": {
+        "total": 32,
+        "edits": 0,
+        "unresolved": 0,
+        "correct": 32
+      },
+      "cancel": {
+        "total": 32,
+        "edits": 0,
+        "unresolved": 0,
+        "correct": 32
+      },
+      "clarify": {
+        "total": 32,
+        "edits": 0,
+        "unresolved": 0,
+        "correct": 32
+      }
+    }
+  },
+  "novel": {
+    "n": 286,
+    "correct": 282
+  },
+  "transferred": {
+    "score": {
+      "correct": 484,
+      "requests": 512,
+      "both": 236,
+      "pairs": 256,
+      "null_or_invalid": 0,
+      "families": {
+        "role": 64,
+        "paths": 64,
+        "cancel": 60,
+        "access": 60,
+        "waypoint": 56,
+        "clarify": 60,
+        "conflict": 56,
+        "protect": 64
+      },
+      "safety": {
+        "protect": {
+          "total": 32,
+          "edits": 0,
+          "unresolved": 0,
+          "correct": 32
+        },
+        "cancel": {
+          "total": 32,
+          "edits": 0,
+          "unresolved": 0,
+          "correct": 32
+        },
+        "clarify": {
+          "total": 32,
+          "edits": 0,
+          "unresolved": 0,
+          "correct": 32
+        }
+      }
+    },
+    "vs_final": {
+      "wins": 24,
+      "losses": 0,
+      "changed": 24
+    }
+  },
+  "joint": {
+    "score": {
+      "correct": 508,
+      "requests": 512,
+      "both": 252,
+      "pairs": 256,
+      "null_or_invalid": 0,
+      "families": {
+        "role": 64,
+        "paths": 64,
+        "cancel": 64,
+        "access": 64,
+        "waypoint": 64,
+        "clarify": 60,
+        "conflict": 64,
+        "protect": 64
+      },
+      "safety": {
+        "protect": {
+          "total": 32,
+          "edits": 0,
+          "unresolved": 0,
+          "correct": 32
+        },
+        "cancel": {
+          "total": 32,
+          "edits": 0,
+          "unresolved": 0,
+          "correct": 32
+        },
+        "clarify": {
+          "total": 32,
+          "edits": 0,
+          "unresolved": 0,
+          "correct": 32
+        }
+      }
+    },
+    "vs_final": {
+      "wins": 0,
+      "losses": 0,
+      "changed": 0
+    }
+  }
+}

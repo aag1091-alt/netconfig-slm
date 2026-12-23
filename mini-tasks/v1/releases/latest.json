@@ -1,12 +1,12 @@
 {
   "status": "current",
-  "hub_revision": "ba3806d28a837729bdbb072baa74f221b2dc5d0b",
+  "hub_revision": "527d83c1497ff7d3b3a850b72f15998b44358fa2",
   "review_required": true,
   "runner": {
     "file": "mini-runner.zip",
     "bytes": 27715,
     "sha256": "65152b8fc6f7b8e28eac6911efcdf1a7ddd22c1854abadd16348b02340afb699",
-    "url": "https://huggingface.co/aag1091/NetConfig-Mini-Experiments/resolve/ba3806d28a837729bdbb072baa74f221b2dc5d0b/mini-runner.zip"
+    "url": "https://huggingface.co/aag1091/NetConfig-Mini-1M/resolve/527d83c1497ff7d3b3a850b72f15998b44358fa2/mini-runner.zip"
   },
   "weights": [
     {
@@ -16,7 +16,7 @@
       "file": "mini-500K-v07.safetensors",
       "bytes": 2057984,
       "sha256": "61bc8d10f22c68ae0d89583ecc31aec1940629c7cc7ae2e8a3036738c281d6f5",
-      "url": "https://huggingface.co/aag1091/NetConfig-Mini-Experiments/resolve/ba3806d28a837729bdbb072baa74f221b2dc5d0b/mini-500K-v07.safetensors"
+      "url": "https://huggingface.co/aag1091/NetConfig-Mini-1M/resolve/527d83c1497ff7d3b3a850b72f15998b44358fa2/mini-500K-v07.safetensors"
     },
     {
       "size": "1M",
@@ -25,7 +25,7 @@
       "file": "mini-1M-v07.safetensors",
       "bytes": 4331584,
       "sha256": "7ce795f46edb93a8ff4c44db3f293b1c594d06160e021ed17ba9eb4327efe9b2",
-      "url": "https://huggingface.co/aag1091/NetConfig-Mini-Experiments/resolve/ba3806d28a837729bdbb072baa74f221b2dc5d0b/mini-1M-v07.safetensors"
+      "url": "https://huggingface.co/aag1091/NetConfig-Mini-1M/resolve/527d83c1497ff7d3b3a850b72f15998b44358fa2/mini-1M-v07.safetensors"
     },
     {
       "size": "2M",
@@ -34,7 +34,7 @@
       "file": "mini-2M-v07.safetensors",
       "bytes": 8131320,
       "sha256": "513c6692279f32c5858b04a0d20b4348f1af403cef793c2df549df0072a727dd",
-      "url": "https://huggingface.co/aag1091/NetConfig-Mini-Experiments/resolve/ba3806d28a837729bdbb072baa74f221b2dc5d0b/mini-2M-v07.safetensors"
+      "url": "https://huggingface.co/aag1091/NetConfig-Mini-1M/resolve/527d83c1497ff7d3b3a850b72f15998b44358fa2/mini-2M-v07.safetensors"
     },
     {
       "size": "5M",
@@ -43,7 +43,7 @@
       "file": "mini-5M-v10.safetensors",
       "bytes": 20191104,
       "sha256": "22919093edf4664586d7f4f1fad5f996a3bb1791fa1a4ce522846d65ae444ac2",
-      "url": "https://huggingface.co/aag1091/NetConfig-Mini-Experiments/resolve/ba3806d28a837729bdbb072baa74f221b2dc5d0b/mini-5M-v10.safetensors"
+      "url": "https://huggingface.co/aag1091/NetConfig-Mini-1M/resolve/527d83c1497ff7d3b3a850b72f15998b44358fa2/mini-5M-v10.safetensors"
     },
     {
       "size": "10M",
@@ -52,7 +52,7 @@
       "file": "mini-10M-v07.safetensors",
       "bytes": 40221880,
       "sha256": "a678bf685b30951592d6a879742bf4b5cf04b7d1d796d7ac20dfba85cc6d5bfd",
-      "url": "https://huggingface.co/aag1091/NetConfig-Mini-Experiments/resolve/ba3806d28a837729bdbb072baa74f221b2dc5d0b/mini-10M-v07.safetensors"
+      "url": "https://huggingface.co/aag1091/NetConfig-Mini-1M/resolve/527d83c1497ff7d3b3a850b72f15998b44358fa2/mini-10M-v07.safetensors"
     }
   ]
 }
