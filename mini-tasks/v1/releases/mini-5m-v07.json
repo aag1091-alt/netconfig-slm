@@ -1,0 +1,22 @@
+{
+  "status": "reference",
+  "hub_revision": "b9a96402ea11fa6014fef8621cefad9374e0f0af",
+  "review_required": true,
+  "runner": {
+    "file": "mini-runner.zip",
+    "bytes": 27715,
+    "sha256": "65152b8fc6f7b8e28eac6911efcdf1a7ddd22c1854abadd16348b02340afb699",
+    "url": "https://huggingface.co/aag1091/NetConfig-Mini-Experiments/resolve/b9a96402ea11fa6014fef8621cefad9374e0f0af/mini-runner.zip"
+  },
+  "weights": [
+    {
+      "size": "5M",
+      "selector": "07-5M",
+      "parameters": 5045760,
+      "file": "mini-5M-v07.safetensors",
+      "bytes": 20191104,
+      "sha256": "166c08d767e65f6960f7efab54993c6ddf5f4d037195392a600e82b1e5e3d98a",
+      "url": "https://huggingface.co/aag1091/NetConfig-Mini-Experiments/resolve/b9a96402ea11fa6014fef8621cefad9374e0f0af/mini-5M-v07.safetensors"
+    }
+  ]
+}
