@@ -1,0 +1,9 @@
+# Mini Tasks v2 comparison plan
+
+Freeze seed 1 before inference. Compare the eight completed Mini systems used in v1 on every request without changing weights, parsers, instructions, scoring or routing. Keep v1 unchanged. Use ordinary offline draft mode. Give inference only the domain, request text and switch inventory. Never pass a family, case ID, pair ID, reference, prior output or example. Use the same state representation for every system.
+
+The primary comparison is exact full answers and both-correct pairs against a handwritten fallback on the **same symbol sequence**, with the same binder, guards and compiler. Record paired wins and losses, including in each of the eight families. Also run the existing rules-only mode, fixed deny/edit from v1 and the full grid of 7 policy × 4 switch constants. Selecting the highest exact score in that grid is a descriptive, in-sample comparison. Constants are fixed for a whole domain, never picked per example for this comparison.
+
+For each request, vary only the learned choices, tying equal inputs within a request. Distinguish a predictor call, a changeable output and a reachable correct draft. Count any proposed edits for protected targets, global cancellations and requests for confirmation separately. Count missing drafts as failures. Report any collisions with the training sequences at the model input as well as normalized full-text overlap. Differences across the four inventories using a wording are correlated. Do not turn the 512 rows into 512 independent language samples.
+
+This is a synthetic development test designed with knowledge of the runtime. The goal is to locate weaknesses and quantify the contribution of the existing learned decisions. Do not train on this test, reinterpret a denial as a device rule, infer device safety or rank these scores alongside unrelated benchmarks.
