@@ -1,5 +1,9 @@
 # Research changes
 
+## 2026-12-24 | Inkling v372
+
+[Paired results and scoring notes](yang-learn/inkling-v372/) cover 3,562 responses per version. The v71 adapter remains the default. Only aggregate results are available for v372.
+
 ## 2026-12-22 | Consolidated research on `main`
 
 - [Paper sources](paper/README.md), [replay code and hardware results](yang-learn/mini-lab/README.md), the [1M benchmark kit](yang-learn/jetson-mini-1m/README.md) and the [VLAN experiments](yang-learn/edge-study/TRAINING.md) now share one working branch. Run the 1M benchmark from `yang-learn/jetson-mini-1m/`.

@@ -4,6 +4,8 @@
 
 NetConfig studies how small models turn network requests into proposed configuration changes. The examples use Cisco IOS XE. Check each proposal offline before using it on real equipment.
 
+[Inkling v372 results](yang-learn/inkling-v372/) · v71 remains the reference. The newer run passed 200/214 NetConfig questions and missed every conflict flag.
+
 ## Choose a starting point
 
 | I want to | Start here |

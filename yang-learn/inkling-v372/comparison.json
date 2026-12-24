@@ -1,0 +1,221 @@
+{
+  "paired": {
+    "bench": {
+      "delta_points": -1.3825,
+      "losses": 6,
+      "tied": 208,
+      "wins": 3
+    },
+    "bench214": {
+      "delta_points": -1.4019,
+      "losses": 6,
+      "tied": 205,
+      "wins": 3
+    },
+    "conf": {
+      "delta_points": -94.5246,
+      "losses": 1607,
+      "tied": 73,
+      "wins": 0
+    },
+    "trans": {
+      "delta_points": -53.2925,
+      "losses": 1068,
+      "tied": 587,
+      "wins": 10
+    }
+  },
+  "strict": {
+    "v372": {
+      "conf": {
+        "conflict_flag": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "fn": 2,
+          "fp": 0,
+          "missing_flag": 1678,
+          "n": 1680,
+          "tn": 0,
+          "tp": 0
+        },
+        "error_counts": {
+          "duplicate_key": 3,
+          "invalid_json": 1675
+        },
+        "exact_match": 0,
+        "format_errors": 1678,
+        "joint_exact": 0,
+        "mean_accuracy": 0.0004,
+        "micro_accuracy": 0.0019,
+        "n": 1680,
+        "stopped_cleanly": 1676,
+        "success": 35,
+        "total_expected": 18853,
+        "wrong": 1
+      },
+      "trans": {
+        "error_counts": {
+          "duplicate_key": 12,
+          "invalid_json": 645,
+          "pair_key": 52,
+          "path_count": 33,
+          "reachability_list": 1,
+          "reachability_prefix": 2,
+          "spec_fields": 320
+        },
+        "exact_match": 345,
+        "format_errors": 1065,
+        "mean_accuracy": 0.3197,
+        "micro_accuracy": 0.1891,
+        "n": 1665,
+        "stopped_cleanly": 1657,
+        "success": 3006,
+        "total_expected": 15898,
+        "wrong": 572
+      }
+    },
+    "v71": {
+      "conf": {
+        "conflict_flag": {
+          "accuracy": 0.8946,
+          "correct": 1503,
+          "fn": 20,
+          "fp": 0,
+          "missing_flag": 157,
+          "n": 1680,
+          "tn": 801,
+          "tp": 702
+        },
+        "error_counts": {
+          "duplicate_key": 75,
+          "invalid_json": 27,
+          "pair_key": 9,
+          "reachability_list": 15,
+          "reachability_prefix": 22,
+          "spec_fields": 8,
+          "waypoint_list": 1
+        },
+        "exact_match": 1419,
+        "format_errors": 157,
+        "joint_exact": 1400,
+        "mean_accuracy": 0.9007,
+        "micro_accuracy": 0.6061,
+        "n": 1680,
+        "stopped_cleanly": 1670,
+        "success": 11427,
+        "total_expected": 18853,
+        "wrong": 45
+      },
+      "trans": {
+        "error_counts": {
+          "duplicate_key": 13,
+          "invalid_json": 10,
+          "reachability_prefix": 15
+        },
+        "exact_match": 1566,
+        "format_errors": 38,
+        "mean_accuracy": 0.975,
+        "micro_accuracy": 0.7888,
+        "n": 1665,
+        "stopped_cleanly": 1655,
+        "success": 12540,
+        "total_expected": 15898,
+        "wrong": 25
+      }
+    }
+  },
+  "v372": {
+    "bench": {
+      "n": 217,
+      "pass": 203,
+      "pct": 93.5
+    },
+    "bench214": {
+      "n": 214,
+      "pass": 200,
+      "pct": 93.5
+    },
+    "conf": {
+      "conflict_flag": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "fn": 855,
+        "fp": 0,
+        "missing_flag": 1677,
+        "n": 1680,
+        "tn": 0,
+        "tp": 0
+      },
+      "exact_match": 0,
+      "format_errors": 1677,
+      "mean_accuracy": 0.0005,
+      "micro_accuracy": 0.0022,
+      "n": 1680,
+      "stopped_cleanly": 1676,
+      "success": 41,
+      "total_expected": 18853,
+      "wrong": 2
+    },
+    "trans": {
+      "exact_match": 345,
+      "format_errors": 633,
+      "mean_accuracy": 0.4492,
+      "micro_accuracy": 0.2315,
+      "n": 1665,
+      "stopped_cleanly": 1657,
+      "success": 3680,
+      "total_expected": 15898,
+      "wrong": 1140
+    }
+  },
+  "v372_raw_fallback": {
+    "bench": 0,
+    "conf": 51,
+    "trans": 53
+  },
+  "v372_translation_exceptions_scored_zero": 3,
+  "v71_archived": {
+    "bench": {
+      "n": 217,
+      "pass": 206,
+      "pct": 94.9
+    },
+    "bench214": {
+      "n": 214,
+      "pass": 203,
+      "pct": 94.9
+    },
+    "conf": {
+      "conflict_flag": {
+        "accuracy": 0.9708,
+        "correct": 1631,
+        "fn": 35,
+        "fp": 0,
+        "missing_flag": 27,
+        "n": 1680,
+        "tn": 811,
+        "tp": 820
+      },
+      "exact_match": 1457,
+      "format_errors": 27,
+      "mean_accuracy": 0.9457,
+      "micro_accuracy": 0.671,
+      "n": 1680,
+      "stopped_cleanly": 1670,
+      "success": 12651,
+      "total_expected": 18853,
+      "wrong": 377
+    },
+    "trans": {
+      "exact_match": 1568,
+      "format_errors": 10,
+      "mean_accuracy": 0.9821,
+      "micro_accuracy": 0.8228,
+      "n": 1665,
+      "stopped_cleanly": 1655,
+      "success": 13081,
+      "total_expected": 15898,
+      "wrong": 182
+    }
+  }
+}
