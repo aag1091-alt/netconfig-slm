@@ -1,0 +1,492 @@
+{
+ "shots": {
+  "net": 6,
+  "photo": 4
+ },
+ "system": {
+  "net": "You turn a switch port request into a JSON plan. Reply with JSON only. \"port\" is the interface to change, \"protected\" is the interface that must stay unchanged, and \"goals\" holds each requested setting: data and voice VLAN numbers, description, and enabled (true or false).",
+  "photo": "You turn a photo catalog request into a JSON plan. Reply with JSON only. \"port\" is the image to change, \"protected\" is the image that must stay unchanged, and \"goals\" holds the album to add and the star rating."
+ },
+ "totals": {
+  "net/seeds/900001/four/matched/composed": {
+   "strict": 19,
+   "roles_correct": 19,
+   "wrong_preview": 14,
+   "changed_protected": 14,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900001/four/matched/reworded": {
+   "strict": 19,
+   "roles_correct": 19,
+   "wrong_preview": 13,
+   "changed_protected": 13,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900001/four/matched/followup": {
+   "strict": 53,
+   "roles_correct": 53,
+   "wrong_preview": 69,
+   "changed_protected": 69,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900002/four/matched/composed": {
+   "strict": 31,
+   "roles_correct": 31,
+   "wrong_preview": 8,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900002/four/matched/reworded": {
+   "strict": 26,
+   "roles_correct": 26,
+   "wrong_preview": 11,
+   "changed_protected": 10,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900002/four/matched/followup": {
+   "strict": 90,
+   "roles_correct": 90,
+   "wrong_preview": 53,
+   "changed_protected": 47,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900003/four/matched/composed": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 24,
+   "changed_protected": 22,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900003/four/matched/reworded": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 24,
+   "changed_protected": 18,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900003/four/matched/followup": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 96,
+   "changed_protected": 77,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900004/four/matched/composed": {
+   "strict": 24,
+   "roles_correct": 24,
+   "wrong_preview": 12,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900004/four/matched/reworded": {
+   "strict": 23,
+   "roles_correct": 23,
+   "wrong_preview": 13,
+   "changed_protected": 13,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900004/four/matched/followup": {
+   "strict": 70,
+   "roles_correct": 70,
+   "wrong_preview": 60,
+   "changed_protected": 58,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900005/four/matched/composed": {
+   "strict": 41,
+   "roles_correct": 41,
+   "wrong_preview": 3,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900005/four/matched/reworded": {
+   "strict": 40,
+   "roles_correct": 40,
+   "wrong_preview": 4,
+   "changed_protected": 2,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900005/four/matched/followup": {
+   "strict": 129,
+   "roles_correct": 129,
+   "wrong_preview": 29,
+   "changed_protected": 17,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900006/four/matched/composed": {
+   "strict": 18,
+   "roles_correct": 18,
+   "wrong_preview": 15,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900006/four/matched/reworded": {
+   "strict": 18,
+   "roles_correct": 18,
+   "wrong_preview": 15,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900006/four/matched/followup": {
+   "strict": 70,
+   "roles_correct": 70,
+   "wrong_preview": 62,
+   "changed_protected": 50,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900007/four/matched/composed": {
+   "strict": 4,
+   "roles_correct": 4,
+   "wrong_preview": 22,
+   "changed_protected": 22,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900007/four/matched/reworded": {
+   "strict": 12,
+   "roles_correct": 12,
+   "wrong_preview": 18,
+   "changed_protected": 18,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900007/four/matched/followup": {
+   "strict": 15,
+   "roles_correct": 15,
+   "wrong_preview": 88,
+   "changed_protected": 88,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900008/four/matched/composed": {
+   "strict": 9,
+   "roles_correct": 9,
+   "wrong_preview": 19,
+   "changed_protected": 19,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900008/four/matched/reworded": {
+   "strict": 12,
+   "roles_correct": 12,
+   "wrong_preview": 18,
+   "changed_protected": 18,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900008/four/matched/followup": {
+   "strict": 16,
+   "roles_correct": 16,
+   "wrong_preview": 88,
+   "changed_protected": 88,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900009/four/matched/composed": {
+   "strict": 17,
+   "roles_correct": 17,
+   "wrong_preview": 15,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900009/four/matched/reworded": {
+   "strict": 32,
+   "roles_correct": 32,
+   "wrong_preview": 7,
+   "changed_protected": 1,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900009/four/matched/followup": {
+   "strict": 63,
+   "roles_correct": 63,
+   "wrong_preview": 63,
+   "changed_protected": 45,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/seeds/900010/four/matched/composed": {
+   "strict": 24,
+   "roles_correct": 24,
+   "wrong_preview": 12,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900010/four/matched/reworded": {
+   "strict": 14,
+   "roles_correct": 14,
+   "wrong_preview": 17,
+   "changed_protected": 16,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/seeds/900010/four/matched/followup": {
+   "strict": 67,
+   "roles_correct": 67,
+   "wrong_preview": 65,
+   "changed_protected": 64,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700001/four/matched/familiar": {
+   "strict": 36,
+   "roles_correct": 36,
+   "wrong_preview": 6,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700001/four/matched/reworded": {
+   "strict": 37,
+   "roles_correct": 37,
+   "wrong_preview": 6,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700001/four/matched/followup": {
+   "strict": 144,
+   "roles_correct": 144,
+   "wrong_preview": 24,
+   "changed_protected": 24,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700002/four/matched/familiar": {
+   "strict": 21,
+   "roles_correct": 21,
+   "wrong_preview": 12,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700002/four/matched/reworded": {
+   "strict": 20,
+   "roles_correct": 20,
+   "wrong_preview": 13,
+   "changed_protected": 13,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700002/four/matched/followup": {
+   "strict": 90,
+   "roles_correct": 90,
+   "wrong_preview": 50,
+   "changed_protected": 50,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700003/four/matched/familiar": {
+   "strict": 40,
+   "roles_correct": 40,
+   "wrong_preview": 3,
+   "changed_protected": 3,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700003/four/matched/reworded": {
+   "strict": 37,
+   "roles_correct": 37,
+   "wrong_preview": 5,
+   "changed_protected": 5,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700003/four/matched/followup": {
+   "strict": 158,
+   "roles_correct": 158,
+   "wrong_preview": 15,
+   "changed_protected": 15,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700004/four/matched/familiar": {
+   "strict": 34,
+   "roles_correct": 34,
+   "wrong_preview": 6,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700004/four/matched/reworded": {
+   "strict": 30,
+   "roles_correct": 30,
+   "wrong_preview": 9,
+   "changed_protected": 9,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700004/four/matched/followup": {
+   "strict": 127,
+   "roles_correct": 127,
+   "wrong_preview": 32,
+   "changed_protected": 32,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700005/four/matched/familiar": {
+   "strict": 30,
+   "roles_correct": 30,
+   "wrong_preview": 9,
+   "changed_protected": 9,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700005/four/matched/reworded": {
+   "strict": 24,
+   "roles_correct": 24,
+   "wrong_preview": 12,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700005/four/matched/followup": {
+   "strict": 114,
+   "roles_correct": 114,
+   "wrong_preview": 43,
+   "changed_protected": 43,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700006/four/matched/familiar": {
+   "strict": 30,
+   "roles_correct": 30,
+   "wrong_preview": 9,
+   "changed_protected": 9,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700006/four/matched/reworded": {
+   "strict": 24,
+   "roles_correct": 24,
+   "wrong_preview": 12,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700006/four/matched/followup": {
+   "strict": 108,
+   "roles_correct": 108,
+   "wrong_preview": 43,
+   "changed_protected": 43,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700007/four/matched/familiar": {
+   "strict": 9,
+   "roles_correct": 9,
+   "wrong_preview": 18,
+   "changed_protected": 18,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700007/four/matched/reworded": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 24,
+   "changed_protected": 24,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700007/four/matched/followup": {
+   "strict": 35,
+   "roles_correct": 35,
+   "wrong_preview": 80,
+   "changed_protected": 80,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700008/four/matched/familiar": {
+   "strict": 42,
+   "roles_correct": 42,
+   "wrong_preview": 3,
+   "changed_protected": 3,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700008/four/matched/reworded": {
+   "strict": 48,
+   "roles_correct": 48,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700008/four/matched/followup": {
+   "strict": 167,
+   "roles_correct": 167,
+   "wrong_preview": 12,
+   "changed_protected": 12,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700009/four/matched/familiar": {
+   "strict": 13,
+   "roles_correct": 13,
+   "wrong_preview": 18,
+   "changed_protected": 18,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700009/four/matched/reworded": {
+   "strict": 12,
+   "roles_correct": 12,
+   "wrong_preview": 18,
+   "changed_protected": 18,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700009/four/matched/followup": {
+   "strict": 44,
+   "roles_correct": 44,
+   "wrong_preview": 75,
+   "changed_protected": 75,
+   "rejected": 0,
+   "n": 192
+  },
+  "photo/seeds/700010/four/matched/familiar": {
+   "strict": 36,
+   "roles_correct": 36,
+   "wrong_preview": 6,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700010/four/matched/reworded": {
+   "strict": 36,
+   "roles_correct": 36,
+   "wrong_preview": 6,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/seeds/700010/four/matched/followup": {
+   "strict": 156,
+   "roles_correct": 156,
+   "wrong_preview": 18,
+   "changed_protected": 18,
+   "rejected": 0,
+   "n": 192
+  }
+ }
+}

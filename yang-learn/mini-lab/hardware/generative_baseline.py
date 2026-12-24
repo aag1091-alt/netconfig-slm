@@ -6,12 +6,16 @@ the same compiler and strict scorer. Three decoders:
   free    no constraint; the first JSON object in the reply is parsed
   schema  JSON constrained to the plan's types (llama.cpp grammar from a JSON Schema)
   copy    as schema, and every value must be a literal found in the request by the same
-          candidate expression the role heads use (the closest analogue of the typed decoder)
+          candidate expression the role heads use
+  matched the reply must be one of the plans the typed decoder of the role heads could output:
+          each literal is used once within its type (two ports, two VLAN numbers), a quoted label
+          and an explicit enable or disable have their only legal role. Built from the request
+          spans alone, never from the reference.
 Shots come from the one-clause training rows ("one") or the four-clause rows ("four").
 No weights are trained. Greedy decoding.
 
 Usage: generative_baseline.py MINI_LAB SERVER_URL[,SERVER_URL...] OUT.json [--sets base,followup,seeds]
-           [--decoders free,schema,copy] [--shots one,four] [--limit N]
+           [--decoders free,schema,copy,matched] [--shots one,four] [--limit N]
 Each server is a llama-server started without --embeddings, for example
     llama-server -m SmolLM2-135M-Instruct-Q4_K_M.gguf -c 4096 -t 4 -np 1 --port 8201
 Writes OUT.json (totals) and OUT_cases.csv.gz (one row per generated plan).
@@ -91,6 +95,37 @@ def schema(dom, decoder, mod, r):
     return obj(dict(port=dict(enum=ports), protected=dict(enum=ports), goals=obj(goals)))
 
 
+def legal_plans(dom, mod, r):
+    """Every plan the typed decoder admits for this request, as compact JSON strings."""
+    from itertools import permutations
+    found = [m.group() for m in mod.spans(r['prompt'])]
+    numbers = [int(x) for x in found if x.isdigit()]
+    quoted = [x[1:-1] for x in found if x.startswith('"')]
+    ports = [x for x in found if x.startswith(('Gi', 'IMG'))]
+    verbs = [x.lower() for x in found if x.lower() in ('enable', 'disable')]
+    assert len(ports) == 2 and len(quoted) <= 1 and len(verbs) <= 1
+    plans = []
+    for port, protected in permutations(ports):
+        if dom == 'net':
+            assert len(numbers) in (0, 2)
+            for pair in (permutations(numbers) if numbers else [()]):
+                goals = dict(zip(('data', 'voice'), pair))
+                if quoted:
+                    goals['description'] = quoted[0]
+                if verbs:
+                    goals['enabled'] = verbs[0] == 'enable'
+                plans.append(dict(port=port, protected=protected, goals=goals))
+        else:
+            assert len(numbers) == 1 and len(quoted) == 1
+            plans.append(dict(port=port, protected=protected, goals=dict(album=quoted[0], rating=numbers[0])))
+    return [dumps(p) for p in plans]
+
+
+def grammar(plans):
+    quote = lambda t: '"' + t.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    return 'root ::= ' + ' | '.join(quote(p) for p in plans)
+
+
 def parse(text):
     a, b = text.find('{'), text.rfind('}')
     plan = json.loads(text[a:b + 1])
@@ -165,7 +200,9 @@ def main():
         for n, (dom, name, seed, kind, decoder, r, examples) in enumerate(jobs[k::len(urls)]):
             mod, task = domains[dom][:2]
             body = dict(messages=messages(dom, examples, r), temperature=0, max_tokens=96, cache_prompt=True)
-            if decoder != 'free':
+            if decoder == 'matched':
+                body['grammar'] = grammar(legal_plans(dom, mod, r))
+            elif decoder != 'free':
                 body['response_format'] = dict(type='json_object', schema=schema(dom, decoder, mod, r))
             text, usage, sec = ask(urls[k], body)
             s = score(task, r, text)
