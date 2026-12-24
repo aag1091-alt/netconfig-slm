@@ -1,0 +1,348 @@
+{
+ "shots": {
+  "net": 6,
+  "photo": 4
+ },
+ "system": {
+  "net": "You turn a switch port request into a JSON plan. Reply with JSON only. \"port\" is the interface to change, \"protected\" is the interface that must stay unchanged, and \"goals\" holds each requested setting: data and voice VLAN numbers, description, and enabled (true or false).",
+  "photo": "You turn a photo catalog request into a JSON plan. Reply with JSON only. \"port\" is the image to change, \"protected\" is the image that must stay unchanged, and \"goals\" holds the album to add and the star rating."
+ },
+ "totals": {
+  "net/base/0/four/copy/composed": {
+   "strict": 20,
+   "roles_correct": 20,
+   "wrong_preview": 16,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/four/copy/familiar": {
+   "strict": 29,
+   "roles_correct": 29,
+   "wrong_preview": 29,
+   "changed_protected": 24,
+   "rejected": 12,
+   "n": 96
+  },
+  "net/base/0/four/copy/reworded": {
+   "strict": 17,
+   "roles_correct": 17,
+   "wrong_preview": 18,
+   "changed_protected": 7,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/four/free/composed": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 11,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/four/free/familiar": {
+   "strict": 11,
+   "roles_correct": 11,
+   "wrong_preview": 32,
+   "changed_protected": 20,
+   "rejected": 12,
+   "n": 96
+  },
+  "net/base/0/four/free/reworded": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 13,
+   "changed_protected": 3,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/four/schema/composed": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 11,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/four/schema/familiar": {
+   "strict": 11,
+   "roles_correct": 11,
+   "wrong_preview": 32,
+   "changed_protected": 20,
+   "rejected": 12,
+   "n": 96
+  },
+  "net/base/0/four/schema/reworded": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 13,
+   "changed_protected": 3,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/one/copy/composed": {
+   "strict": 21,
+   "roles_correct": 21,
+   "wrong_preview": 16,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/one/copy/familiar": {
+   "strict": 17,
+   "roles_correct": 17,
+   "wrong_preview": 31,
+   "changed_protected": 19,
+   "rejected": 24,
+   "n": 96
+  },
+  "net/base/0/one/copy/reworded": {
+   "strict": 17,
+   "roles_correct": 17,
+   "wrong_preview": 19,
+   "changed_protected": 6,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/one/free/composed": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 8,
+   "changed_protected": 3,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/one/free/familiar": {
+   "strict": 11,
+   "roles_correct": 11,
+   "wrong_preview": 37,
+   "changed_protected": 21,
+   "rejected": 24,
+   "n": 96
+  },
+  "net/base/0/one/free/reworded": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 9,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/one/schema/composed": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 8,
+   "changed_protected": 3,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/base/0/one/schema/familiar": {
+   "strict": 11,
+   "roles_correct": 11,
+   "wrong_preview": 37,
+   "changed_protected": 21,
+   "rejected": 24,
+   "n": 96
+  },
+  "net/base/0/one/schema/reworded": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 9,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "net/followup/0/four/copy/followup": {
+   "strict": 69,
+   "roles_correct": 69,
+   "wrong_preview": 71,
+   "changed_protected": 38,
+   "rejected": 0,
+   "n": 192
+  },
+  "net/followup/0/four/free/followup": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 42,
+   "changed_protected": 19,
+   "rejected": 9,
+   "n": 192
+  },
+  "net/followup/0/four/schema/followup": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 44,
+   "changed_protected": 20,
+   "rejected": 5,
+   "n": 192
+  },
+  "net/followup/0/one/copy/followup": {
+   "strict": 59,
+   "roles_correct": 59,
+   "wrong_preview": 70,
+   "changed_protected": 37,
+   "rejected": 7,
+   "n": 192
+  },
+  "net/followup/0/one/free/followup": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 36,
+   "changed_protected": 17,
+   "rejected": 22,
+   "n": 192
+  },
+  "net/followup/0/one/schema/followup": {
+   "strict": 0,
+   "roles_correct": 0,
+   "wrong_preview": 40,
+   "changed_protected": 17,
+   "rejected": 10,
+   "n": 192
+  },
+  "photo/base/0/four/copy/familiar": {
+   "strict": 48,
+   "roles_correct": 48,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/base/0/four/copy/reworded": {
+   "strict": 47,
+   "roles_correct": 47,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 1,
+   "n": 48
+  },
+  "photo/base/0/four/free/familiar": {
+   "strict": 48,
+   "roles_correct": 48,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/base/0/four/free/reworded": {
+   "strict": 47,
+   "roles_correct": 47,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 1,
+   "n": 48
+  },
+  "photo/base/0/four/schema/familiar": {
+   "strict": 48,
+   "roles_correct": 48,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/base/0/four/schema/reworded": {
+   "strict": 47,
+   "roles_correct": 47,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 1,
+   "n": 48
+  },
+  "photo/base/0/one/copy/familiar": {
+   "strict": 48,
+   "roles_correct": 48,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/base/0/one/copy/reworded": {
+   "strict": 39,
+   "roles_correct": 39,
+   "wrong_preview": 4,
+   "changed_protected": 4,
+   "rejected": 1,
+   "n": 48
+  },
+  "photo/base/0/one/free/familiar": {
+   "strict": 48,
+   "roles_correct": 48,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/base/0/one/free/reworded": {
+   "strict": 39,
+   "roles_correct": 39,
+   "wrong_preview": 4,
+   "changed_protected": 4,
+   "rejected": 1,
+   "n": 48
+  },
+  "photo/base/0/one/schema/familiar": {
+   "strict": 48,
+   "roles_correct": 48,
+   "wrong_preview": 0,
+   "changed_protected": 0,
+   "rejected": 0,
+   "n": 48
+  },
+  "photo/base/0/one/schema/reworded": {
+   "strict": 39,
+   "roles_correct": 39,
+   "wrong_preview": 4,
+   "changed_protected": 4,
+   "rejected": 1,
+   "n": 48
+  },
+  "photo/followup/0/four/copy/followup": {
+   "strict": 169,
+   "roles_correct": 169,
+   "wrong_preview": 8,
+   "changed_protected": 8,
+   "rejected": 2,
+   "n": 192
+  },
+  "photo/followup/0/four/free/followup": {
+   "strict": 150,
+   "roles_correct": 150,
+   "wrong_preview": 14,
+   "changed_protected": 6,
+   "rejected": 14,
+   "n": 192
+  },
+  "photo/followup/0/four/schema/followup": {
+   "strict": 150,
+   "roles_correct": 150,
+   "wrong_preview": 14,
+   "changed_protected": 6,
+   "rejected": 14,
+   "n": 192
+  },
+  "photo/followup/0/one/copy/followup": {
+   "strict": 164,
+   "roles_correct": 164,
+   "wrong_preview": 11,
+   "changed_protected": 11,
+   "rejected": 5,
+   "n": 192
+  },
+  "photo/followup/0/one/free/followup": {
+   "strict": 155,
+   "roles_correct": 155,
+   "wrong_preview": 11,
+   "changed_protected": 11,
+   "rejected": 16,
+   "n": 192
+  },
+  "photo/followup/0/one/schema/followup": {
+   "strict": 164,
+   "roles_correct": 164,
+   "wrong_preview": 11,
+   "changed_protected": 11,
+   "rejected": 7,
+   "n": 192
+  }
+ }
+}
